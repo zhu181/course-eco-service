@@ -1,0 +1,25 @@
+{
+ "fetched_at_utc": "20261113T115602Z",
+ "family": "storm_count",
+ "family_label": "Atlantic hurricane season count ladder",
+ "bucket_kind": "count",
+ "gamma_base": "https://gamma-api.polymarket.com",
+ "clob_base": "https://clob.polymarket.com",
+ "tag_ids": [
+  85
+ ],
+ "search_queries": [],
+ "fidelity_minutes": 1440,
+ "interval": "max",
+ "events": 5,
+ "legs": 18,
+ "legs_with_history": 18,
+ "event_titles": [
+  "# of named storms during Atlantic Hurricane Season? ",
+  "How many hurricanes will form during the Atlantic Hurricane Season in 2026?",
+  "How many named storms during Atlantic Hurricane Season?",
+  "How many named storms during Atlantic Hurricane Season?",
+  "How many named storms during Atlantic Hurricane Season?"
+ ],
+ "note": "Raw snapshot, committed to the repository. Analysis must read this directory."
+}

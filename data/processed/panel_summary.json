@@ -1,5 +1,7 @@
 {
  "snapshot": "data\\raw\\20261113T100627Z",
+ "family": null,
+ "bucket_kind": "continuous",
  "rows": 181,
  "events": 31,
  "legs_with_history": 181,
@@ -36,5 +38,6 @@
   "September 2025",
   "September 2026"
  ],
- "unparsed_bracket_labels": []
+ "unparsed_bracket_labels": [],
+ "partition_failures": []
 }

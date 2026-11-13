@@ -58,10 +58,10 @@ TAG_GLOBAL_WARMING = 92
 TAG_CLIMATE_SCIENCE = 103037
 TAG_TEMPERATURE = 104615
 
-# The Atlantic season count ladders were located by tag crawl and title match
-# in research/market-strength-ranking.md; the tag id is filled in when the API
-# is reachable (see the research notes for the crawl).
-TAG_HURRICANE: int | None = None
+# The Atlantic season count ladders were located by tag crawl on 2026-11-13:
+# tag "hurricanes" (85) holds every seasonal count ladder (see
+# research/market-strength-ranking.md and the collector's own manifest).
+TAG_HURRICANE = 85
 
 USER_AGENT = "course-eco-service-research/0.1 (+course project; contact: repository owner)"
 PACE_SECONDS = 0.35  # rate limits on Polymarket are delayed, not rejected
@@ -83,12 +83,14 @@ class Family:
         tag_ids: list[int],
         search_queries: list[str],
         label: str,
+        bucket_kind: str = "continuous",
     ) -> None:
         self.name = name
         self.title_pattern = re.compile(title_pattern, re.IGNORECASE)
         self.tag_ids = tag_ids
         self.search_queries = search_queries
         self.label = label
+        self.bucket_kind = bucket_kind
 
     def matches(self, title: str) -> bool:
         return bool(self.title_pattern.search(title)) and not is_partial_ladder(title)
@@ -104,10 +106,26 @@ FAMILIES: dict[str, Family] = {
     ),
     "storm_count": Family(
         name="storm_count",
-        title_pattern=r"(named storm|how many (named|hurricane)|hurricane season|storm.*total)",
-        tag_ids=[tag for tag in [TAG_HURRICANE] if tag],
+        # Seasonal count ladders only: "# of named storms during Atlantic
+        # Hurricane Season?" and "How many (named storms|hurricanes) will form
+        # during the Atlantic Hurricane Season in <year>?".
+        # Deliberately excluded: "When will the first hurricane form" (a date
+        # quantity), "Where will a hurricane make landfall" (a location
+        # quantity) and "Atlantic Named Storms forecast for 2026?" (a CSU
+        # forecast, not the observed season count).
+        title_pattern=r"(#\s*of named storms during Atlantic Hurricane Season|how many (named storms|hurricanes)\b.*Atlantic Hurricane Season)",
+        tag_ids=[TAG_HURRICANE],
         search_queries=[],
-        label="Atlantic hurricane season named-storm count ladder",
+        label="Atlantic hurricane season count ladder",
+        bucket_kind="count",
+    ),
+    "china_landfall": Family(
+        name="china_landfall",
+        title_pattern=r"(how many tropical cyclones.*landfall in China|landfall in China)",
+        tag_ids=[TAG_HURRICANE],
+        search_queries=[],
+        label="China tropical cyclone landfall count ladder",
+        bucket_kind="count",
     ),
 }
 
@@ -253,6 +271,7 @@ def collect(
         "fetched_at_utc": stamp,
         "family": family.name,
         "family_label": family.label,
+        "bucket_kind": family.bucket_kind,
         "gamma_base": GAMMA,
         "clob_base": CLOB,
         "tag_ids": family.tag_ids,

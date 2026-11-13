@@ -1,0 +1,311 @@
+{
+ "source": "NOAA NHC HURDAT2, hurdat2-1851-2025-092326.txt",
+ "method": "one header line per storm; UNNAMED systems excluded",
+ "caveat": "HURDAT2 counts run 1-2 storms above the NHC season-summary figures for some recent seasons (2020: 31 vs 30, 2022: 16 vs 14, 2018: 16 vs 15); the NHC summary counts are used for the settlement cross-check, HURDAT2 only for the climatology benchmark",
+ "seasons": {
+  "1950": {
+   "named": 13,
+   "unnamed": 3
+  },
+  "1951": {
+   "named": 10,
+   "unnamed": 2
+  },
+  "1952": {
+   "named": 6,
+   "unnamed": 5
+  },
+  "1953": {
+   "named": 8,
+   "unnamed": 6
+  },
+  "1954": {
+   "named": 9,
+   "unnamed": 7
+  },
+  "1955": {
+   "named": 10,
+   "unnamed": 3
+  },
+  "1956": {
+   "named": 7,
+   "unnamed": 5
+  },
+  "1957": {
+   "named": 6,
+   "unnamed": 2
+  },
+  "1958": {
+   "named": 10,
+   "unnamed": 2
+  },
+  "1959": {
+   "named": 10,
+   "unnamed": 4
+  },
+  "1960": {
+   "named": 6,
+   "unnamed": 2
+  },
+  "1961": {
+   "named": 10,
+   "unnamed": 2
+  },
+  "1962": {
+   "named": 5,
+   "unnamed": 2
+  },
+  "1963": {
+   "named": 8,
+   "unnamed": 2
+  },
+  "1964": {
+   "named": 9,
+   "unnamed": 4
+  },
+  "1965": {
+   "named": 5,
+   "unnamed": 5
+  },
+  "1966": {
+   "named": 12,
+   "unnamed": 5
+  },
+  "1967": {
+   "named": 8,
+   "unnamed": 9
+  },
+  "1968": {
+   "named": 7,
+   "unnamed": 6
+  },
+  "1969": {
+   "named": 13,
+   "unnamed": 10
+  },
+  "1970": {
+   "named": 7,
+   "unnamed": 14
+  },
+  "1971": {
+   "named": 12,
+   "unnamed": 5
+  },
+  "1972": {
+   "named": 7,
+   "unnamed": 10
+  },
+  "1973": {
+   "named": 8,
+   "unnamed": 6
+  },
+  "1974": {
+   "named": 7,
+   "unnamed": 9
+  },
+  "1975": {
+   "named": 8,
+   "unnamed": 13
+  },
+  "1976": {
+   "named": 8,
+   "unnamed": 13
+  },
+  "1977": {
+   "named": 6,
+   "unnamed": 9
+  },
+  "1978": {
+   "named": 11,
+   "unnamed": 13
+  },
+  "1979": {
+   "named": 8,
+   "unnamed": 12
+  },
+  "1980": {
+   "named": 11,
+   "unnamed": 7
+  },
+  "1981": {
+   "named": 11,
+   "unnamed": 11
+  },
+  "1982": {
+   "named": 5,
+   "unnamed": 3
+  },
+  "1983": {
+   "named": 4,
+   "unnamed": 2
+  },
+  "1984": {
+   "named": 12,
+   "unnamed": 8
+  },
+  "1985": {
+   "named": 11,
+   "unnamed": 3
+  },
+  "1986": {
+   "named": 6,
+   "unnamed": 4
+  },
+  "1987": {
+   "named": 6,
+   "unnamed": 8
+  },
+  "1988": {
+   "named": 11,
+   "unnamed": 8
+  },
+  "1989": {
+   "named": 11,
+   "unnamed": 4
+  },
+  "1990": {
+   "named": 14,
+   "unnamed": 2
+  },
+  "1991": {
+   "named": 7,
+   "unnamed": 5
+  },
+  "1992": {
+   "named": 6,
+   "unnamed": 4
+  },
+  "1993": {
+   "named": 8,
+   "unnamed": 2
+  },
+  "1994": {
+   "named": 7,
+   "unnamed": 5
+  },
+  "1995": {
+   "named": 19,
+   "unnamed": 2
+  },
+  "1996": {
+   "named": 13,
+   "unnamed": 0
+  },
+  "1997": {
+   "named": 7,
+   "unnamed": 2
+  },
+  "1998": {
+   "named": 14,
+   "unnamed": 0
+  },
+  "1999": {
+   "named": 12,
+   "unnamed": 4
+  },
+  "2000": {
+   "named": 14,
+   "unnamed": 5
+  },
+  "2001": {
+   "named": 15,
+   "unnamed": 2
+  },
+  "2002": {
+   "named": 12,
+   "unnamed": 2
+  },
+  "2003": {
+   "named": 16,
+   "unnamed": 5
+  },
+  "2004": {
+   "named": 15,
+   "unnamed": 1
+  },
+  "2005": {
+   "named": 30,
+   "unnamed": 1
+  },
+  "2006": {
+   "named": 9,
+   "unnamed": 1
+  },
+  "2007": {
+   "named": 17,
+   "unnamed": 0
+  },
+  "2008": {
+   "named": 17,
+   "unnamed": 0
+  },
+  "2009": {
+   "named": 11,
+   "unnamed": 0
+  },
+  "2010": {
+   "named": 21,
+   "unnamed": 0
+  },
+  "2011": {
+   "named": 19,
+   "unnamed": 1
+  },
+  "2012": {
+   "named": 19,
+   "unnamed": 0
+  },
+  "2013": {
+   "named": 14,
+   "unnamed": 1
+  },
+  "2014": {
+   "named": 9,
+   "unnamed": 0
+  },
+  "2015": {
+   "named": 12,
+   "unnamed": 0
+  },
+  "2016": {
+   "named": 16,
+   "unnamed": 0
+  },
+  "2017": {
+   "named": 18,
+   "unnamed": 0
+  },
+  "2018": {
+   "named": 16,
+   "unnamed": 0
+  },
+  "2019": {
+   "named": 20,
+   "unnamed": 0
+  },
+  "2020": {
+   "named": 31,
+   "unnamed": 0
+  },
+  "2021": {
+   "named": 21,
+   "unnamed": 0
+  },
+  "2022": {
+   "named": 16,
+   "unnamed": 0
+  },
+  "2023": {
+   "named": 20,
+   "unnamed": 1
+  },
+  "2024": {
+   "named": 18,
+   "unnamed": 0
+  },
+  "2025": {
+   "named": 13,
+   "unnamed": 0
+  }
+ }
+}

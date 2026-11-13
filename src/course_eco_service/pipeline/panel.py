@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from course_eco_service.pipeline.buckets import parse_bucket
+from course_eco_service.pipeline.buckets import covers_continuously, parse_bucket
 
 # Bracket labels look like "<1.35ºC", "1.35-1.40ºC", ">1.49ºC".
 _NUMBER = r"(\d+(?:\.\d+)?)"
@@ -31,13 +31,34 @@ _RANGE = re.compile(rf"{_NUMBER}\s*(?:-|to|–|—)\s*{_NUMBER}")
 _UPPER_ONLY = re.compile(rf">\s*{_NUMBER}")
 
 
-def parse_bracket(label: str) -> tuple[float | None, float | None]:
+def parse_bracket(label: str, kind: str = "continuous") -> tuple[float | None, float | None]:
     """Parse a bracket label into (lower, upper) bounds; None means open.
 
     Delegates to the shared helper so temperature ladders ("<1.35ºC") and
     count ladders ("1-3", "7+") behave identically.
     """
-    return parse_bucket(label)
+    return parse_bucket(label, kind)
+
+
+_YEAR = re.compile(r"(19|20)\d{2}")
+
+
+def event_period(event: dict[str, Any], kind: str) -> str:
+    """Period label of one ladder event.
+
+    Temperature ladders are one calendar month; count ladders are one
+    hurricane season, identified by the year in the title or, when the title
+    carries no year, by the end date of the event.
+    """
+    title = event.get("title", "")
+    if kind == "count":
+        match = _YEAR.search(title)
+        if match:
+            return match.group(0)
+        end_date = event.get("endDate") or ""
+        match = _YEAR.search(end_date)
+        return match.group(0) if match else title
+    return title.replace(" Temperature Increase (ºC)", "").strip()
 
 
 def latest_price(history: list[dict[str, float]]) -> float | None:
@@ -86,14 +107,18 @@ def outcome_prices(market: dict[str, Any]) -> tuple[float | None, float | None]:
     return yes, no
 
 
-def build_rows(events: list[dict[str, Any]], histories: dict[str, Any]) -> list[dict[str, Any]]:
+def build_rows(
+    events: list[dict[str, Any]],
+    histories: dict[str, Any],
+    kind: str = "continuous",
+) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for event in events:
         title = event.get("title", "")
-        month = title.replace(" Temperature Increase (ºC)", "").strip()
+        period = event_period(event, kind)
         for market in event.get("markets", []):
             label = market.get("groupItemTitle") or ""
-            lower, upper = parse_bracket(label)
+            lower, upper = parse_bracket(label, kind)
             history = histories.get(str(market.get("id")), []) or []
             closed = bool(market.get("closed"))
             yes_price, no_price = outcome_prices(market)
@@ -101,7 +126,7 @@ def build_rows(events: list[dict[str, Any]], histories: dict[str, Any]) -> list[
                 {
                     "event_slug": event.get("slug"),
                     "event_title": title,
-                    "month": month,
+                    "month": period,
                     "leg_label": label,
                     "lower": lower,
                     "upper": upper,
@@ -127,26 +152,73 @@ def build_rows(events: list[dict[str, Any]], histories: dict[str, Any]) -> list[
     return rows
 
 
+def partition_report(rows: list[dict[str, Any]], kind: str = "continuous") -> list[dict[str, Any]]:
+    """Check that the legs of every event form a gapless partition.
+
+    A ladder whose legs do not cover the outcome space cannot be
+    renormalised into a probability distribution, so this is an admission
+    criterion for a ladder family.
+    """
+    by_event: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        by_event.setdefault(row["event_slug"] or row["event_title"], []).append(row)
+    report: list[dict[str, Any]] = []
+    allowed_gap = 1.0 if kind == "count" else 0.05
+    lower_end = 0.0 if kind == "count" else None
+    for event, legs in by_event.items():
+        event_open = not all(leg["closed"] for leg in legs)
+        # A leg of a still-open event can be retired early (it becomes
+        # impossible, e.g. "0 hurricanes" once the first hurricane forms).
+        # Retired legs carry no probability mass; they stay in the coverage
+        # chain so that the remaining legs are checked against the full
+        # outcome space.
+        retired = [leg for leg in legs if event_open and leg["closed"]]
+        active = [leg for leg in legs if leg not in retired]
+        bounds = [(leg["lower"], leg["upper"]) for leg in legs]
+        ok, problems = covers_continuously(bounds, allowed_gap=allowed_gap, lower_end=lower_end)
+        report.append(
+            {
+                "event": event,
+                "title": legs[0]["event_title"],
+                "period": legs[0]["month"],
+                "legs": len(legs),
+                "active_legs": len(active),
+                "retired_legs": len(legs) - len(active),
+                "labels": [leg["leg_label"] for leg in active],
+                "is_partition": ok,
+                "problems": problems,
+            }
+        )
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", required=True, type=Path)
     parser.add_argument("--out", default="data/processed", type=Path)
+    parser.add_argument("--out-name", default="ladder_panel.csv")
     args = parser.parse_args()
 
     events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
-    rows = build_rows(events, histories)
+    manifest_path = args.snapshot / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    kind = manifest.get("bucket_kind", "continuous")
+    rows = build_rows(events, histories, kind)
 
     args.out.mkdir(parents=True, exist_ok=True)
-    panel_path = args.out / "ladder_panel.csv"
+    panel_path = args.out / args.out_name
     fieldnames = list(rows[0].keys()) if rows else []
     with panel_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
 
+    partitions = partition_report(rows, kind)
     summary = {
         "snapshot": str(args.snapshot),
+        "family": manifest.get("family"),
+        "bucket_kind": kind,
         "rows": len(rows),
         "events": len(events),
         "legs_with_history": sum(1 for row in rows if row["hist_points"]),
@@ -154,6 +226,7 @@ def main() -> None:
         "unparsed_bracket_labels": sorted(
             {row["leg_label"] for row in rows if row["lower"] is None and row["upper"] is None}
         ),
+        "partition_failures": [item for item in partitions if not item["is_partition"]],
     }
     (args.out / "panel_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"

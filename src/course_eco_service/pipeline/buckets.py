@@ -8,6 +8,11 @@ Two ladder families are supported:
   ``7+``, ``Less than 2``, ``More than 13``.
 
 Both return ``(lower, upper)`` bounds; ``None`` means an open-ended bound.
+
+For count ladders the underlying quantity is an integer, so the labels are
+read as inclusive integer intervals: ``<11`` means 0..10 and ``>14`` means
+15 and above. This keeps neighbouring buckets disjoint and exactly
+covering, which is what makes a partition check possible.
 """
 
 from __future__ import annotations
@@ -24,15 +29,23 @@ _MORE_THAN_WORDS = re.compile(r"more than\s*{_NUMBER}".replace("{_NUMBER}", _NUM
 _BARE_NUMBER = re.compile(rf"^\s*{_NUMBER}\s*$")
 
 
-def parse_bucket(label: str) -> tuple[float | None, float | None]:
-    """Parse a bracket label into (lower, upper); None means open-ended."""
+def parse_bucket(label: str, kind: str = "continuous") -> tuple[float | None, float | None]:
+    """Parse a bracket label into (lower, upper); None means open-ended.
+
+    ``kind`` is ``"continuous"`` for temperature ladders and ``"count"`` for
+    integer-count ladders, where the bounds are shifted to keep neighbouring
+    buckets disjoint (``<11`` -> 0..10, ``>14`` -> 15..).
+    """
     text = label.replace("ºC", "").replace("°C", "").strip()
     if not text:
         return None, None
 
+    integer_counts = kind == "count"
+
     lower_match = _LOWER_ONLY.search(text)
     if lower_match:
-        return None, float(lower_match.group(1))
+        upper = float(lower_match.group(1))
+        return None, (upper - 1 if integer_counts else upper)
 
     plus_match = _PLUS.match(text)
     if plus_match:
@@ -40,15 +53,18 @@ def parse_bucket(label: str) -> tuple[float | None, float | None]:
 
     upper_match = _UPPER_ONLY.search(text)
     if upper_match:
-        return float(upper_match.group(1)), None
+        lower = float(upper_match.group(1))
+        return (lower + 1 if integer_counts else lower), None
 
     more_match = _MORE_THAN_WORDS.search(text)
     if more_match:
-        return float(more_match.group(1)), None
+        lower = float(more_match.group(1))
+        return (lower + 1 if integer_counts else lower), None
 
     less_match = _LESS_THAN_WORDS.search(text)
     if less_match:
-        return None, float(less_match.group(1))
+        upper = float(less_match.group(1))
+        return None, (upper - 1 if integer_counts else upper)
 
     range_match = _RANGE.search(text)
     if range_match:
@@ -60,3 +76,46 @@ def parse_bucket(label: str) -> tuple[float | None, float | None]:
         return value, value  # an exact single-value bucket
 
     return None, None
+
+
+def covers_continuously(
+    buckets: list[tuple[float | None, float | None]],
+    allowed_gap: float = 0.0,
+    lower_end: float | None = None,
+) -> tuple[bool, list[str]]:
+    """Check that buckets form a gapless, non-overlapping cover of the line.
+
+    ``allowed_gap`` absorbs the labelling convention: count ladders are
+    integer intervals, so neighbouring buckets differ by one unit
+    (``allowed_gap=1``); temperature ladders print their upper edge rounded
+    down (``1.30-1.34`` really means ``[1.30, 1.35)``), so a gap of one bin
+    width is expected (``allowed_gap=0.05``).
+
+    ``lower_end`` sets the natural floor of the quantity. Count ladders count
+    events, so a ladder may start at 0 instead of running to minus infinity
+    (``lower_end=0``); temperature ladders must stay open at the bottom.
+
+    Returns (ok, problems). Buckets are sorted by their lower bound; open
+    ends are expected at the two extremes only.
+    """
+    problems: list[str] = []
+    if not buckets:
+        return False, ["no buckets"]
+    ordered = sorted(buckets, key=lambda b: (b[0] is not None, b[0]))
+    if ordered[0][0] is None:
+        pass
+    elif lower_end is not None and ordered[0][0] <= lower_end + 1e-9:
+        pass
+    else:
+        problems.append("first bucket is not open-ended below")
+    if ordered[-1][1] is not None:
+        problems.append("last bucket is not open-ended above")
+    for previous, current in zip(ordered, ordered[1:]):
+        if previous[1] is None or current[0] is None:
+            problems.append("open-ended bucket in the middle")
+            continue
+        if current[0] - previous[1] > allowed_gap + 1e-9:
+            problems.append(f"gap between {previous} and {current}")
+        elif current[0] < previous[1] - allowed_gap - 1e-9:
+            problems.append(f"overlap between {previous} and {current}")
+    return not problems, problems
