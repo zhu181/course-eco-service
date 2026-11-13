@@ -1,0 +1,300 @@
+{
+ "gistemp_url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.txt",
+ "gistemp_header": "GLOBAL Land-Ocean Temperature Index in 0.01 degrees Celsius   base period: 1951-1980",
+ "settled_months_compared": 30,
+ "months_where_current_value_left_winning_bracket": 6,
+ "details": [
+  {
+   "month": "April 2024",
+   "gistemp_current": 1.32,
+   "winning_bracket": ">1.31",
+   "lower": 1.31,
+   "upper": null,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "April 2025",
+   "gistemp_current": 1.24,
+   "winning_bracket": "1.22-1.26",
+   "lower": 1.22,
+   "upper": 1.26,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "April 2026",
+   "gistemp_current": 1.16,
+   "winning_bracket": "1.15–1.19ºC",
+   "lower": 1.15,
+   "upper": 1.19,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "August 2024",
+   "gistemp_current": 1.3,
+   "winning_bracket": ">1.29",
+   "lower": 1.29,
+   "upper": null,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "August 2025",
+   "gistemp_current": 1.17,
+   "winning_bracket": ">1.10",
+   "lower": 1.1,
+   "upper": null,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "August 2026",
+   "gistemp_current": 1.42,
+   "winning_bracket": ">1.29ºC",
+   "lower": 1.29,
+   "upper": null,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "December 2024",
+   "gistemp_current": 1.26,
+   "winning_bracket": "1.25-1.29",
+   "lower": 1.25,
+   "upper": 1.29,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "December 2025",
+   "gistemp_current": 1.05,
+   "winning_bracket": "1.05–1.09ºC",
+   "lower": 1.05,
+   "upper": 1.09,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "February 2025",
+   "gistemp_current": 1.25,
+   "winning_bracket": "1.25-1.29",
+   "lower": 1.25,
+   "upper": 1.29,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "February 2026",
+   "gistemp_current": 1.23,
+   "winning_bracket": "1.20–1.24ºC",
+   "lower": 1.2,
+   "upper": 1.24,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "January 2025",
+   "gistemp_current": 1.37,
+   "winning_bracket": ">1.34",
+   "lower": 1.34,
+   "upper": null,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "January 2026",
+   "gistemp_current": 1.08,
+   "winning_bracket": "1.05–1.09ºC",
+   "lower": 1.05,
+   "upper": 1.09,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "July 2025",
+   "gistemp_current": 1.02,
+   "winning_bracket": "1.00–1.04",
+   "lower": 1.0,
+   "upper": 1.04,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "July 2026",
+   "gistemp_current": 1.24,
+   "winning_bracket": "1.20–1.24ºC",
+   "lower": 1.2,
+   "upper": 1.24,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "June 2024",
+   "gistemp_current": 1.23,
+   "winning_bracket": "1.16-1.22",
+   "lower": 1.16,
+   "upper": 1.22,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "June 2025",
+   "gistemp_current": 1.06,
+   "winning_bracket": "1.00-1.04",
+   "lower": 1.0,
+   "upper": 1.04,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "June 2026",
+   "gistemp_current": 1.18,
+   "winning_bracket": "1.15–1.19ºC",
+   "lower": 1.15,
+   "upper": 1.19,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "March 2025",
+   "gistemp_current": 1.36,
+   "winning_bracket": "1.32-1.36",
+   "lower": 1.32,
+   "upper": 1.36,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "March 2026",
+   "gistemp_current": 1.3,
+   "winning_bracket": "1.25–1.29ºC",
+   "lower": 1.25,
+   "upper": 1.29,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "May 2024",
+   "gistemp_current": 1.16,
+   "winning_bracket": "1.10-1.16",
+   "lower": 1.1,
+   "upper": 1.16,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "May 2025",
+   "gistemp_current": 1.07,
+   "winning_bracket": "1.05-1.09",
+   "lower": 1.05,
+   "upper": 1.09,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "May 2026",
+   "gistemp_current": 1.13,
+   "winning_bracket": "1.10–1.14ºC",
+   "lower": 1.1,
+   "upper": 1.14,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "November 2024",
+   "gistemp_current": 1.29,
+   "winning_bracket": "1.30-1.34",
+   "lower": 1.3,
+   "upper": 1.34,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "November 2025",
+   "gistemp_current": 1.21,
+   "winning_bracket": "1.20–1.24ºC",
+   "lower": 1.2,
+   "upper": 1.24,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "October 2024",
+   "gistemp_current": 1.34,
+   "winning_bracket": "1.29-1.34",
+   "lower": 1.29,
+   "upper": 1.34,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "October 2025",
+   "gistemp_current": 1.19,
+   "winning_bracket": "1.20–1.24ºC",
+   "lower": 1.2,
+   "upper": 1.24,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "October 2026",
+   "gistemp_current": 1.55,
+   "winning_bracket": ">1.49ºC",
+   "lower": 1.49,
+   "upper": null,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "September 2024",
+   "gistemp_current": 1.21,
+   "winning_bracket": "1.23-1.28",
+   "lower": 1.23,
+   "upper": 1.28,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "September 2025",
+   "gistemp_current": 1.24,
+   "winning_bracket": ">1.19",
+   "lower": 1.19,
+   "upper": null,
+   "current_value_in_winning_bracket": true
+  },
+  {
+   "month": "September 2026",
+   "gistemp_current": 1.39,
+   "winning_bracket": "1.35–1.39ºC",
+   "lower": 1.35,
+   "upper": 1.39,
+   "current_value_in_winning_bracket": true
+  }
+ ],
+ "revisions_detail": [
+  {
+   "month": "June 2024",
+   "gistemp_current": 1.23,
+   "winning_bracket": "1.16-1.22",
+   "lower": 1.16,
+   "upper": 1.22,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "June 2025",
+   "gistemp_current": 1.06,
+   "winning_bracket": "1.00-1.04",
+   "lower": 1.0,
+   "upper": 1.04,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "March 2026",
+   "gistemp_current": 1.3,
+   "winning_bracket": "1.25–1.29ºC",
+   "lower": 1.25,
+   "upper": 1.29,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "November 2024",
+   "gistemp_current": 1.29,
+   "winning_bracket": "1.30-1.34",
+   "lower": 1.3,
+   "upper": 1.34,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "October 2025",
+   "gistemp_current": 1.19,
+   "winning_bracket": "1.20–1.24ºC",
+   "lower": 1.2,
+   "upper": 1.24,
+   "current_value_in_winning_bracket": false
+  },
+  {
+   "month": "September 2024",
+   "gistemp_current": 1.21,
+   "winning_bracket": "1.23-1.28",
+   "lower": 1.23,
+   "upper": 1.28,
+   "current_value_in_winning_bracket": false
+  }
+ ],
+ "pre_industrial_offset_vs_1951_1980": -0.21761904761904763,
+ "note": "A negative offset means the pre-industrial (1880-1900) mean anomaly lies below the 1951-1980 baseline, so a GISTEMP value of X corresponds to roughly X + |offset| above pre-industrial."
+}

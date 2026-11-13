@@ -1,0 +1,19 @@
+[project]
+name = "course-eco-service"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Zhu Liyang", email = "36814419+zhu181@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "marimo>=0.25.2",
+]
+
+[project.scripts]
+course-eco-service = "course_eco_service:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

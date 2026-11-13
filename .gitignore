@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Frozen Polymarket snapshots are committed to the repository so every number
+# in the paper can be reproduced without re-hitting the API.
+
+# Throwaway research scratch (crawlers, caches, intermediate extracts).
+# The curated reports in research/*.md are tracked; these are not.
+research/_*
+research/_cache/
+research/_first_release_cache/
+research/_tmp_*
