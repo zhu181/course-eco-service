@@ -18,3 +18,6 @@ research/_*
 research/_cache/
 research/_first_release_cache/
 research/_tmp_*
+
+# marimo session state
+src/course_eco_service/analysis/__marimo__/
