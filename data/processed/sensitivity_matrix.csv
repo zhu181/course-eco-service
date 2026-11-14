@@ -1,0 +1,41 @@
+months_scored,months_dropped,dropped_months,mean_brier,top_bucket_hits,top_bucket_accuracy,mean_prob_on_winner,configuration,axis,brier_difference_vs_climatology,sign_flip_p
+30,0,,0.295878,25,0.8333,0.661906,baseline,reference,-1.65105,5e-05
+28,2,"February 2026,September 2026",0.309292,23,0.8214,0.656433,min_volume=1000,liquidity,-1.637207,5e-05
+25,5,"August 2026,February 2026,June 2024,October 2026,September 2026",0.323092,21,0.84,0.644489,min_volume=10000,liquidity,-1.620778,5e-05
+13,17,"April 2024,April 2026,August 2026,February 2026,July 2026,June 2024,June 2025,June 2026,March 2026,May 2024,May 2025,May 2026,November 2025,October 2024,October 2025,October 2026,September 2026",0.255799,12,0.9231,0.685699,min_volume=100000,liquidity,-1.676769,0.00025
+29,1,October 2024,0.292212,24,0.8276,0.66798,min_history=20,liquidity,-1.655226,5e-05
+21,9,"April 2024,April 2026,August 2024,January 2025,June 2024,June 2025,March 2026,November 2025,October 2024",0.284462,18,0.8571,0.677584,min_history=30,liquidity,-1.660918,5e-05
+10,20,"April 2024,April 2025,April 2026,August 2024,August 2025,December 2024,December 2025,February 2026,January 2025,July 2025,June 2024,June 2025,March 2026,May 2024,November 2024,November 2025,October 2024,October 2025,October 2026,September 2026",0.114291,10,1.0,0.793126,min_history=40,liquidity,-1.832988,0.0023
+30,0,,0.827778,0,0.0,0.172222,additive_normalisation,normalisation,-1.119151,5e-05
+30,0,,0.296925,25,0.8333,0.65886,taker_fee_inverse,fee,-1.650004,5e-05
+24,6,"June 2024,June 2025,March 2026,November 2024,October 2025,September 2024",0.290369,20,0.8333,0.682562,drop_vintage_conflict_months,exclusions,-1.655039,5e-05
+29,1,April 2024,0.268088,25,0.8621,0.678233,leave_one_out:April 2024,leave_one_out,-1.678418,5e-05
+29,1,April 2025,0.25298,25,0.8621,0.680608,leave_one_out:April 2025,leave_one_out,-1.693527,5e-05
+29,1,April 2026,0.305969,24,0.8276,0.651877,leave_one_out:April 2026,leave_one_out,-1.640527,5e-05
+29,1,August 2024,0.301513,24,0.8276,0.659618,leave_one_out:August 2024,leave_one_out,-1.645452,5e-05
+29,1,August 2025,0.274952,25,0.8621,0.673957,leave_one_out:August 2025,leave_one_out,-1.67432,5e-05
+29,1,August 2026,0.306073,24,0.8276,0.650693,leave_one_out:August 2026,leave_one_out,-1.640893,5e-05
+29,1,December 2024,0.294773,24,0.8276,0.666035,leave_one_out:December 2024,leave_one_out,-1.651733,5e-05
+29,1,December 2025,0.300288,24,0.8276,0.661116,leave_one_out:December 2025,leave_one_out,-1.647593,5e-05
+29,1,February 2025,0.30502,24,0.8276,0.655194,leave_one_out:February 2025,leave_one_out,-1.642408,5e-05
+29,1,February 2026,0.29962,24,0.8276,0.663058,leave_one_out:February 2026,leave_one_out,-1.648254,5e-05
+29,1,January 2025,0.301795,24,0.8276,0.659504,leave_one_out:January 2025,leave_one_out,-1.644711,5e-05
+29,1,January 2026,0.304915,24,0.8276,0.655144,leave_one_out:January 2026,leave_one_out,-1.64294,5e-05
+29,1,July 2025,0.304212,24,0.8276,0.656843,leave_one_out:July 2025,leave_one_out,-1.644112,5e-05
+29,1,July 2026,0.299538,24,0.8276,0.661817,leave_one_out:July 2026,leave_one_out,-1.646968,5e-05
+29,1,June 2024,0.286491,25,0.8621,0.671683,leave_one_out:June 2024,leave_one_out,-1.659077,5e-05
+29,1,June 2025,0.288487,24,0.8276,0.669836,leave_one_out:June 2025,leave_one_out,-1.658006,5e-05
+29,1,June 2026,0.305369,24,0.8276,0.654254,leave_one_out:June 2026,leave_one_out,-1.640199,5e-05
+29,1,March 2025,0.29956,24,0.8276,0.661373,leave_one_out:March 2025,leave_one_out,-1.648337,5e-05
+29,1,March 2026,0.304551,24,0.8276,0.655926,leave_one_out:March 2026,leave_one_out,-1.643744,5e-05
+29,1,May 2024,0.261365,25,0.8621,0.682354,leave_one_out:May 2024,leave_one_out,-1.685141,5e-05
+29,1,May 2025,0.299237,24,0.8276,0.662379,leave_one_out:May 2025,leave_one_out,-1.64727,5e-05
+29,1,May 2026,0.306047,24,0.8276,0.651165,leave_one_out:May 2026,leave_one_out,-1.639521,5e-05
+29,1,November 2024,0.297683,24,0.8276,0.664676,leave_one_out:November 2024,leave_one_out,-1.648814,5e-05
+29,1,November 2025,0.305531,24,0.8276,0.653853,leave_one_out:November 2025,leave_one_out,-1.641437,5e-05
+29,1,October 2024,0.292212,24,0.8276,0.66798,leave_one_out:October 2024,leave_one_out,-1.655226,5e-05
+29,1,October 2025,0.303581,24,0.8276,0.657695,leave_one_out:October 2025,leave_one_out,-1.642912,5e-05
+29,1,October 2026,0.305769,24,0.8276,0.653087,leave_one_out:October 2026,leave_one_out,-1.640261,5e-05
+29,1,September 2024,0.289918,24,0.8276,0.668716,leave_one_out:September 2024,leave_one_out,-1.657051,5e-05
+29,1,September 2025,0.305723,24,0.8276,0.65308,leave_one_out:September 2025,leave_one_out,-1.642181,5e-05
+29,1,September 2026,0.305088,24,0.8276,0.655436,leave_one_out:September 2026,leave_one_out,-1.64048,5e-05

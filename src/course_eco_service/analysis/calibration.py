@@ -236,6 +236,62 @@ def _(datasets, mo, pd):
 
 @app.cell
 def _(datasets, mo):
+    _sens = datasets.sensitivity_matrix()
+    _loo = _sens[_sens["axis"] == "leave_one_out"]
+    _main = _sens[_sens["axis"] != "leave_one_out"]
+    _summary = datasets.sensitivity_summary()
+    mo.vstack(
+        [
+            mo.md(
+                f"""
+                ## Preprocessing sensitivity
+
+                The headline result has to survive every reasonable choice of
+                preprocessing. Across **{_summary.get('configurations')}**
+                configurations (liquidity filters, normalisation, fee
+                treatment, exclusions, and one leave-one-out run per month):
+
+                - only **{_summary.get('configurations_with_mean_brier_shift_gt_0.05')}**
+                  configurations move the mean Brier by more than 0.05, and both
+                  are explained: uniform normalisation destroys the ranking
+                  information, and the strictest history filter changes the
+                  sample;
+                - the leave-one-out band is
+                  **{_loo['mean_brier'].min():.3f} – {_loo['mean_brier'].max():.3f}**
+                  around the baseline
+                  **{_summary.get('baseline', {}).get('mean_brier'):.3f}**;
+                - the sign-flip p-value stays at its floor
+                  ({_loo['sign_flip_p'].min():.1e}) in every leave-one-out run.
+
+                Historical bid-ask spreads are not in the snapshot and the
+                quote fields of settled legs are stale, so liquidity filtering
+                uses lifetime volume and price-history depth; a spread filter
+                can only be applied to open ladders. That limitation is
+                reported rather than hidden.
+                """
+            ),
+            mo.ui.table(
+                _main[
+                    [
+                        "configuration",
+                        "months_scored",
+                        "months_dropped",
+                        "mean_brier",
+                        "top_bucket_hits",
+                        "mean_prob_on_winner",
+                        "brier_difference_vs_climatology",
+                        "sign_flip_p",
+                    ]
+                ],
+                selection=None,
+            ),
+        ]
+    )
+    return
+
+
+@app.cell
+def _(datasets, mo):
     _tests = datasets.calibration_tests()
     power = pd.DataFrame(_tests["power_table"])
     power["probability"] = power["probability"].map(lambda p: f"{p:.0%} leg")

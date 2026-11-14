@@ -113,6 +113,18 @@ def calibration_tests() -> dict:
     return json.loads((PROCESSED / "calibration_tests.json").read_text(encoding="utf-8"))
 
 
+def sensitivity_matrix() -> pd.DataFrame:
+    """Preprocessing sensitivity matrix (liquidity, normalisation, fee, exclusions)."""
+    path = PROCESSED / "sensitivity_matrix.csv"
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+def sensitivity_summary() -> dict:
+    """Summary of the sensitivity matrix, including the leave-one-out band."""
+    path = PROCESSED / "sensitivity_summary.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def panel_summary(name: str = "panel_summary.json") -> dict:
     """Panel build summary, including partition failures."""
     return json.loads((PROCESSED / name).read_text(encoding="utf-8"))

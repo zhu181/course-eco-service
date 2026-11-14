@@ -1,0 +1,46 @@
+{
+ "snapshot": "data\\raw\\20261113T100627Z",
+ "months_total": 30,
+ "configurations": 40,
+ "baseline": {
+  "months_scored": 30,
+  "months_dropped": 0,
+  "dropped_months": "",
+  "mean_brier": 0.295878,
+  "top_bucket_hits": 25,
+  "top_bucket_accuracy": 0.8333,
+  "mean_prob_on_winner": 0.661906,
+  "configuration": "baseline",
+  "axis": "reference",
+  "brier_difference_vs_climatology": -1.65105,
+  "sign_flip_p": 5e-05
+ },
+ "configurations_with_mean_brier_shift_gt_0.05": 2,
+ "worst_case": {
+  "months_scored": 10,
+  "months_dropped": 20,
+  "dropped_months": "April 2024,April 2025,April 2026,August 2024,August 2025,December 2024,December 2025,February 2026,January 2025,July 2025,June 2024,June 2025,March 2026,May 2024,November 2024,November 2025,October 2024,October 2025,October 2026,September 2026",
+  "mean_brier": 0.114291,
+  "top_bucket_hits": 10,
+  "top_bucket_accuracy": 1.0,
+  "mean_prob_on_winner": 0.793126,
+  "configuration": "min_history=40",
+  "axis": "liquidity",
+  "brier_difference_vs_climatology": -1.832988,
+  "sign_flip_p": 0.0023
+ },
+ "best_case": {
+  "months_scored": 30,
+  "months_dropped": 0,
+  "dropped_months": "",
+  "mean_brier": 0.827778,
+  "top_bucket_hits": 0,
+  "top_bucket_accuracy": 0.0,
+  "mean_prob_on_winner": 0.172222,
+  "configuration": "additive_normalisation",
+  "axis": "normalisation",
+  "brier_difference_vs_climatology": -1.119151,
+  "sign_flip_p": 5e-05
+ },
+ "note": "Historical bid-ask spreads are not in the snapshot, so a spread filter can only be applied to open ladders; liquidity filtering here uses lifetime volume and price-history depth."
+}
