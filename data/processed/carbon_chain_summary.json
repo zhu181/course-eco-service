@@ -26,6 +26,11 @@
  "median_market_width_over_no_market_width": 1.2401,
  "mean_interval_width_p5_p95": 501288278744.3,
  "months_where_market_shifts_median_value_up": 30,
+ "mean_variance_shares": {
+  "market_belief": 0.0,
+  "beta_regression": 0.0086,
+  "carbon_price": 0.9919
+ },
  "caveats": [
   "The sink response is estimated from the atmospheric growth rate, so it mixes land and ocean sinks and is not an ecosystem-only quantity.",
   "The regression is descriptive, not causal; the slope is uncertain and its bootstrap spread is propagated.",

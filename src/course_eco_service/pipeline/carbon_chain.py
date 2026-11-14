@@ -250,6 +250,7 @@ def main() -> None:
 
         values: list[float] = []
         counterfactual: list[float] = []
+        frozen: dict[str, list[float]] = {name: [] for name in ("market", "beta", "price")}
         for _ in range(args.draws):
             draw = draw_dirichlet()
             beta = rng.gauss(slope_mean, slope_sd) if slope_sd else slope_mean
@@ -260,6 +261,24 @@ def main() -> None:
             # to sit at the current climate (zero anomaly shift) and the only
             # uncertainty left is the regression slope and the carbon price.
             counterfactual.append(sink_pgc * PGC_TO_TCO2 * price)
+            # One-at-a-time variance decomposition: each source is frozen at
+            # its point estimate in turn, so the drop in variance is the
+            # marginal contribution of that source.
+            frozen["market"].append(
+                (sink_pgc + beta * sum(p * d for p, d in zip(probabilities, deltas)))
+                * PGC_TO_TCO2
+                * price
+            )
+            frozen["beta"].append(
+                (sink_pgc + slope_mean * sum(p * d for p, d in zip(draw, deltas)))
+                * PGC_TO_TCO2
+                * price
+            )
+            frozen["price"].append(
+                (sink_pgc + beta * sum(p * d for p, d in zip(draw, deltas)))
+                * PGC_TO_TCO2
+                * (args.carbon_price if args.carbon_price else sum(CARBON_PRICE_RANGE) / 2)
+            )
         values.sort()
         counterfactual.sort()
 
@@ -268,6 +287,20 @@ def main() -> None:
                 return float("nan")
             index = int(q * (len(values_sorted) - 1))
             return values_sorted[index]
+
+        def variance(values: list[float]) -> float:
+            if len(values) < 2:
+                return 0.0
+            mean = sum(values) / len(values)
+            return sum((value - mean) ** 2 for value in values) / (len(values) - 1)
+
+        total_variance = variance(values)
+        contributions = {
+            name: round((total_variance - variance(frozen_values)) / total_variance, 4)
+            if total_variance
+            else None
+            for name, frozen_values in frozen.items()
+        }
 
         rows.append(
             {
@@ -287,6 +320,9 @@ def main() -> None:
                     else None
                 ),
                 "market_shift_in_median_value": quantile(values, 0.50) - quantile(counterfactual, 0.50),
+                "variance_share_market_belief": contributions["market"],
+                "variance_share_beta": contributions["beta"],
+                "variance_share_carbon_price": contributions["price"],
             }
         )
 
@@ -337,6 +373,23 @@ def main() -> None:
         "months_where_market_shifts_median_value_up": sum(
             1 for row in rows if row["market_shift_in_median_value"] > 0
         ),
+        "mean_variance_shares": {
+            "market_belief": round(
+                sum(row["variance_share_market_belief"] for row in rows) / len(rows), 4
+            )
+            if rows
+            else None,
+            "beta_regression": round(
+                sum(row["variance_share_beta"] for row in rows) / len(rows), 4
+            )
+            if rows
+            else None,
+            "carbon_price": round(
+                sum(row["variance_share_carbon_price"] for row in rows) / len(rows), 4
+            )
+            if rows
+            else None,
+        },
         "caveats": [
             "The sink response is estimated from the atmospheric growth rate, "
             "so it mixes land and ocean sinks and is not an ecosystem-only quantity.",

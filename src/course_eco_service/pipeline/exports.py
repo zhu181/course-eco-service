@@ -1,0 +1,476 @@
+"""Generate the paper figures and tables from the processed artefacts.
+
+PROTOTYPE (ticket 06, W4). Figures are written as PNG at 300 dpi into
+``figures/`` and tables as CSV plus Markdown into ``tables/``. Everything is
+derived from the committed artefacts under ``data/processed`` and
+``data/reference``, so the paper's figures can be rebuilt without touching
+the network.
+
+Figure list (matching ticket 06):
+
+  fig1_ladder_structure   ladder bounds over time, one ladder's price path,
+                          overround by month
+  fig2_calibration        implied distribution against the realised bucket,
+                          Brier by arm
+  fig3_power              average implied CDF against the benchmarks, power
+                          table
+  fig4_value              value interval per month against the implied
+                          anomaly shift
+  fig5_variance           single-factor variance decomposition
+
+Usage::
+
+    python -m course_eco_service.pipeline.exports
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+from typing import Any
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[3]
+PROCESSED = REPO / "data" / "processed"
+REFERENCE = REPO / "data" / "reference"
+FIGURES = REPO / "figures"
+TABLES = REPO / "tables"
+
+STYLE = {
+    "market": "#1f5c99",
+    "climatology": "#b0b0b0",
+    "persistence": "#d98c2b",
+    "c3s": "#7a4fa3",
+    "accent": "#b03030",
+}
+
+
+def read_csv(name: str) -> list[dict[str, str]]:
+    path = PROCESSED / name
+    with path.open(encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def read_json(name: str) -> dict[str, Any]:
+    return json.loads((PROCESSED / name).read_text(encoding="utf-8"))
+
+
+def to_float(value: Any) -> float | None:
+    if value in (None, ""):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def month_order(labels: list[str]) -> list[str]:
+    """Sort month labels such as 'April 2024' chronologically."""
+    months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    ]
+
+    def key(label: str) -> tuple[int, int]:
+        parts = label.split()
+        if len(parts) != 2:
+            return (0, 0)
+        return (int(parts[1]), months.index(parts[0]) + 1 if parts[0] in months else 0)
+
+    return sorted(labels, key=key)
+
+
+def figure1(panel: list[dict[str, str]], scores: list[dict[str, str]]) -> None:
+    """Ladder bounds over time, one ladder's price path and the overround."""
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
+
+    by_month: dict[str, list[dict[str, str]]] = {}
+    for row in panel:
+        by_month.setdefault(row["month"], []).append(row)
+    months = month_order(list(by_month))
+
+    ax = axes[0]
+    for month in months:
+        legs = sorted(
+            by_month[month],
+            key=lambda row: to_float(row["lower"]) if row["lower"] else -99,
+        )
+        lowers = [to_float(leg["lower"]) for leg in legs]
+        uppers = [to_float(leg["upper"]) for leg in legs]
+        labels = [leg["leg_label"] for leg in legs]
+        x = [months.index(month)] * len(legs)
+        ax.plot(x, uppers, "o", color=STYLE["market"], markersize=3, alpha=0.6)
+        ax.plot(x, lowers, "o", color=STYLE["market"], markersize=3, alpha=0.6)
+    ax.set_title("Ladder bounds shift from month to month")
+    ax.set_xlabel("settled month")
+    ax.set_ylabel("temperature anomaly (degC, 1951-1980 base)")
+    ax.set_xticks(range(len(months)))
+    ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in months], rotation=45)
+
+    ax = axes[1]
+    reference_month = months[-2] if len(months) > 1 else months[0]
+    price_frame = read_csv("ladder_panel.csv")
+    ax = axes[1]
+    for leg in by_month[reference_month]:
+        label = leg["leg_label"]
+        history = price_frame
+        ax.plot([], [], label=label)
+    from course_eco_service.analysis import datasets  # noqa: PLC0415
+
+    snapshot = datasets.latest_snapshot("temperature")
+    frame = datasets.price_frame(snapshot)
+    subset = frame[frame["event_title"].str.startswith(reference_month)]
+    for label, group in subset.groupby("leg_label"):
+        ax.plot(group["t"], group["price"], marker="o", markersize=2, label=label)
+    ax.set_title(f"Leg prices of the {reference_month} ladder")
+    ax.set_xlabel("date")
+    ax.set_ylabel("price")
+    ax.legend(fontsize=6, ncol=2)
+    ax.tick_params(axis="x", rotation=30)
+
+    ax = axes[2]
+    values = [
+        (row["month"], to_float(row["overround"]))
+        for row in scores
+        if to_float(row["overround"]) is not None
+    ]
+    ordered = month_order([month for month, _ in values])
+    lookup = dict(values)
+    ax.bar(
+        range(len(ordered)),
+        [lookup[month] for month in ordered],
+        color=STYLE["market"],
+        alpha=0.8,
+    )
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.set_title("Overround before settlement (cost wedge)")
+    ax.set_xlabel("settled month")
+    ax.set_ylabel("sum of leg prices - 1")
+    ax.set_xticks(range(len(ordered)))
+    ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in ordered], rotation=45)
+
+    fig.tight_layout()
+    fig.savefig(FIGURES / "fig1_ladder_structure.png", dpi=300)
+    plt.close(fig)
+
+
+def figure2(scores: list[dict[str, str]], persistence: list[dict[str, str]], c3s: list[dict[str, str]]) -> None:
+    """Implied distribution against the realised bucket, and Brier by arm."""
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
+
+    ax = axes[0]
+    months = month_order([row["month"] for row in scores])
+    lookup = {row["month"]: to_float(row["implied_prob_on_realised"]) for row in scores}
+    hits = {row["month"]: row["vintage_conflict"] for row in scores}
+    plotted = [month for month in months if lookup.get(month) is not None]
+    values = [lookup[month] for month in plotted]
+    colours = [STYLE["accent"] if hits[month] == "True" else STYLE["market"] for month in plotted]
+    ax.bar(range(len(plotted)), values, color=colours, alpha=0.85)
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.axhline(sum(values) / len(values), color="black", linestyle="--", linewidth=1,
+               label=f"mean = {sum(values) / len(values):.3f}")
+    ax.set_ylim(0, 1)
+    ax.set_title("Probability mass on the realised bucket")
+    ax.set_xlabel("settled month")
+    ax.set_ylabel("implied probability")
+    ax.set_xticks(range(len(plotted)))
+    ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in plotted], rotation=45)
+    ax.legend(fontsize=8)
+
+    ax = axes[1]
+    arms = {
+        "market": [to_float(row["market_brier"]) for row in scores],
+        "climatology": [to_float(row["climatology_brier"]) for row in scores],
+        "persistence": [to_float(row["persistence_brier"]) for row in persistence],
+        "c3s": [to_float(row["c3s_brier"]) for row in c3s],
+    }
+    arms = {name: [value for value in values if value is not None] for name, values in arms.items()}
+    arms = {name: values for name, values in arms.items() if values}
+    boxplot = ax.boxplot(
+        [arms[name] for name in arms],
+        tick_labels=list(arms),
+        showmeans=True,
+        patch_artist=True,
+        boxprops={"facecolor": "white"},
+    )
+    for patch, name in zip(boxplot["boxes"], arms):
+        patch.set_edgecolor(STYLE.get(name, "black"))
+    ax.set_yscale("log")
+    ax.set_title("Multiclass Brier by arm (lower is better)")
+    ax.set_ylabel("Brier score (log scale)")
+    ax.tick_params(axis="x", rotation=20)
+
+    fig.tight_layout()
+    fig.savefig(FIGURES / "fig2_calibration.png", dpi=300)
+    plt.close(fig)
+
+
+def figure3(tests: dict[str, Any], scores: list[dict[str, str]]) -> None:
+    """Average implied CDF against the benchmarks, plus the power table."""
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
+
+    ax = axes[0]
+    months = month_order([row["month"] for row in scores])
+    # Average implied distribution per calendar month from the panel.
+    panel = read_csv("ladder_panel.csv")
+    climatology_reference = json.loads(
+        (REFERENCE / "c3s_climatology.json").read_text(encoding="utf-8")
+    )
+    implied_by_month: dict[int, list[float]] = {}
+    for row in scores:
+        value = to_float(row["implied_prob_on_realised"])
+        if value is None:
+            continue
+        month_name = row["month"].split()[0]
+        implied_by_month.setdefault(
+            [
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December",
+            ].index(month_name) + 1,
+            [],
+        ).append(value)
+    monthly_means = [
+        (month, sum(values) / len(values)) for month, values in sorted(implied_by_month.items())
+    ]
+    ax.bar(
+        range(len(monthly_means)),
+        [value for _, value in monthly_means],
+        color=STYLE["market"],
+        alpha=0.85,
+    )
+    ax.set_xticks(range(len(monthly_means)))
+    ax.set_xticklabels([str(month) for month, _ in monthly_means])
+    ax.set_title("Mean probability on the realised bucket, by calendar month")
+    ax.set_xlabel("calendar month")
+    ax.set_ylabel("mean implied probability")
+
+    ax = axes[1]
+    power = tests["power_table"]
+    probabilities = sorted({row["probability"] for row in power})
+    deltas = sorted({row["delta"] for row in power})
+    matrix = np.zeros((len(probabilities), len(deltas)))
+    for row in power:
+        i = probabilities.index(row["probability"])
+        j = deltas.index(row["delta"])
+        matrix[i, j] = row["n_required"]
+    image = ax.imshow(matrix, cmap="viridis_r", aspect="auto")
+    ax.set_xticks(range(len(deltas)))
+    ax.set_xticklabels([f"{delta:.0%}" for delta in deltas])
+    ax.set_yticks(range(len(probabilities)))
+    ax.set_yticklabels([f"{value:.0%}" for value in probabilities])
+    ax.set_xlabel("probability shift to detect")
+    ax.set_ylabel("leg probability")
+    ax.set_title("Months required (30 available)")
+    for i in range(len(probabilities)):
+        for j in range(len(deltas)):
+            ax.text(j, i, f"{int(matrix[i, j])}", ha="center", va="center", color="white", fontsize=8)
+    fig.colorbar(image, ax=ax, label="months required")
+
+    fig.tight_layout()
+    fig.savefig(FIGURES / "fig3_power.png", dpi=300)
+    plt.close(fig)
+
+
+def figure4(chain: list[dict[str, str]]) -> None:
+    """Value interval per month against the implied anomaly shift."""
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
+
+    ax = axes[0]
+    months = month_order([row["month"] for row in chain])
+    lookup = {row["month"]: row for row in chain}
+    positions: list[int] = []
+    shifts: list[float] = []
+    p5: list[float] = []
+    p50: list[float] = []
+    p95: list[float] = []
+    no_market: list[float] = []
+    for index, month in enumerate(months):
+        row = lookup[month]
+        values = [
+            to_float(row["implied_mean_anomaly_shift"]),
+            to_float(row["value_p5"]),
+            to_float(row["value_p50"]),
+            to_float(row["value_p95"]),
+            to_float(row["counterfactual_p50"]),
+        ]
+        if any(value is None for value in values):
+            continue
+        positions.append(index)
+        shifts.append(values[0])  # type: ignore[arg-type]
+        p5.append(values[1])  # type: ignore[arg-type]
+        p50.append(values[2])  # type: ignore[arg-type]
+        p95.append(values[3])  # type: ignore[arg-type]
+        no_market.append(values[4])  # type: ignore[arg-type]
+    ax.fill_between(positions, p5, p95, color=STYLE["market"], alpha=0.25, label="P5-P95")
+    ax.plot(positions, p50, color=STYLE["market"], marker="o", markersize=3, label="median")
+    ax.plot(positions, no_market, color=STYLE["accent"], linestyle="--", linewidth=1,
+            label="no market information")
+    ax.set_title("Service value interval per month")
+    ax.set_xlabel("settled month")
+    ax.set_ylabel("value (USD)")
+    ax.set_xticks(range(len(months)))
+    ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in months], rotation=45)
+    ax.legend(fontsize=8)
+
+    ax = axes[1]
+    ax.scatter(shifts, p50, color=STYLE["market"], s=18)
+    ax.set_xlabel("implied mean anomaly shift (degC)")
+    ax.set_ylabel("median value (USD)")
+    ax.set_title("Market information moves the estimate")
+
+    fig.tight_layout()
+    fig.savefig(FIGURES / "fig4_value.png", dpi=300)
+    plt.close(fig)
+
+
+def figure5(summary: dict[str, Any]) -> None:
+    """Single-factor variance decomposition of the value interval."""
+    shares = summary.get("mean_variance_shares", {})
+    labels = ["market belief", "sink response (beta)", "carbon price"]
+    values = [shares.get("market_belief"), shares.get("beta_regression"), shares.get("carbon_price")]
+    values = [value if value is not None else 0.0 for value in values]
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    bars = ax.bar(labels, values, color=[STYLE["market"], STYLE["persistence"], STYLE["accent"]])
+    for bar, value in zip(bars, values):
+        ax.text(bar.get_x() + bar.get_width() / 2, value + 0.02, f"{value:.1%}", ha="center", fontsize=9)
+    ax.set_ylabel("share of the value variance")
+    ax.set_ylim(0, 1.1)
+    ax.set_title("Where the uncertainty of the service value comes from")
+    fig.tight_layout()
+    fig.savefig(FIGURES / "fig5_variance.png", dpi=300)
+    plt.close(fig)
+
+
+def write_tables(
+    panel: list[dict[str, str]],
+    scores: list[dict[str, str]],
+    tests: dict[str, Any],
+    sensitivity: list[dict[str, str]],
+    chain: list[dict[str, str]],
+) -> None:
+    """Table 1 (monthly), table 2 (calibration and power) and table 3 (value)."""
+    TABLES.mkdir(parents=True, exist_ok=True)
+
+    table1 = []
+    for row in sorted(scores, key=lambda r: month_order([r["month"]]).index(r["month"])):
+        table1.append(
+            {
+                "month": row["month"],
+                "legs": row["legs"],
+                "implied_prob_on_realised": row["implied_prob_on_realised"],
+                "top_bucket_equals_realised": row["implied_top_bucket"] == row["realised_bucket_settled"],
+                "market_brier": row["market_brier"],
+                "climatology_brier": row["climatology_brier"],
+                "gistemp_current": row["gistemp_current"],
+                "vintage_conflict": row["vintage_conflict"],
+            }
+        )
+    _write_csv_and_md(TABLES / "table1_monthly.csv", table1, "Table 1: monthly ladder results")
+
+    table2 = [
+        {"quantity": "months scored", "value": tests["months_scored"]},
+        {"quantity": "mean Brier, market", "value": tests.get("mean_market_brier", "")},
+        {"quantity": "mean Brier, climatology", "value": tests.get("mean_climatology_brier", "")},
+        {"quantity": "Brier difference vs climatology", "value": tests["brier_market_vs_climatology"]["mean_difference"]},
+        {"quantity": "95% CI low", "value": tests["brier_market_vs_climatology"]["ci_low"]},
+        {"quantity": "95% CI high", "value": tests["brier_market_vs_climatology"]["ci_high"]},
+        {"quantity": "sign-flip p-value", "value": tests["brier_market_vs_climatology"]["p_value"]},
+        {"quantity": "top-bucket hits", "value": tests["top_bucket_accuracy"]["hits"]},
+    ]
+    _write_csv_and_md(TABLES / "table2_calibration.csv", table2, "Table 2: calibration results")
+
+    power_rows = [
+        {
+            "leg probability": row["probability"],
+            "probability shift": row["delta"],
+            "Brier shift": row["brier_shift"],
+            "months required": row["n_required"],
+            "detectable with 30 months": row["detectable_with_n30"],
+        }
+        for row in tests["power_table"]
+    ]
+    _write_csv_and_md(TABLES / "table2b_power.csv", power_rows, "Table 2b: power table")
+
+    sensitivity_rows = [
+        {
+            "configuration": row["configuration"],
+            "months scored": row["months_scored"],
+            "mean Brier": row["mean_brier"],
+            "top-bucket hits": row["top_bucket_hits"],
+            "Brier difference vs climatology": row["brier_difference_vs_climatology"],
+            "sign-flip p-value": row["sign_flip_p"],
+        }
+        for row in sensitivity
+    ]
+    _write_csv_and_md(TABLES / "table2c_sensitivity.csv", sensitivity_rows, "Table 2c: preprocessing sensitivity")
+
+    table3 = [
+        {
+            "month": row["month"],
+            "implied anomaly shift": row["implied_mean_anomaly_shift"],
+            "value P5": row["value_p5"],
+            "value P50": row["value_p50"],
+            "value P95": row["value_p95"],
+            "no-market P50": row["counterfactual_p50"],
+            "width ratio": row["market_width_over_no_market_width"],
+            "variance share: market belief": row["variance_share_market_belief"],
+            "variance share: beta": row["variance_share_beta"],
+            "variance share: carbon price": row["variance_share_carbon_price"],
+        }
+        for row in chain
+    ]
+    _write_csv_and_md(TABLES / "table3_value.csv", table3, "Table 3: service value intervals")
+
+
+def _write_csv_and_md(path: Path, rows: list[dict[str, Any]], title: str) -> None:
+    if not rows:
+        return
+    with path.with_suffix(".csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+    lines = [f"# {title}", ""]
+    headers = list(rows[0].keys())
+    lines.append("| " + " | ".join(headers) + " |")
+    lines.append("| " + " | ".join("---" for _ in headers) + " |")
+    for row in rows:
+        lines.append("| " + " | ".join(str(row.get(header, "")) for header in headers) + " |")
+    path.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    TABLES.mkdir(parents=True, exist_ok=True)
+
+    panel = read_csv("ladder_panel.csv")
+    scores = read_csv("implied_scores.csv")
+    persistence = read_csv("persistence_scores.csv")
+    c3s = read_csv("c3s_scores.csv")
+    chain = read_csv("carbon_chain.csv")
+    tests = read_json("calibration_tests.json")
+    sensitivity = read_csv("sensitivity_matrix.csv")
+    chain_summary = read_json("carbon_chain_summary.json")
+
+    figure1(panel, scores)
+    figure2(scores, persistence, c3s)
+    figure3(tests, scores)
+    figure4(chain)
+    figure5(chain_summary)
+    write_tables(panel, scores, tests, sensitivity, chain)
+
+    print("figures:", sorted(path.name for path in FIGURES.glob("*.png")))
+    print("tables:", sorted(path.name for path in TABLES.glob("*.md")))
+
+
+if __name__ == "__main__":
+    main()
+

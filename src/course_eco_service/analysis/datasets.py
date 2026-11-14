@@ -31,7 +31,9 @@ def snapshot_family(snapshot: Path) -> str:
 
 def latest_snapshot(family: str | None = None) -> Path:
     """Most recent snapshot directory, optionally filtered by family."""
-    candidates = sorted(path for path in RAW.iterdir() if path.is_dir())
+    candidates = sorted(
+        path for path in RAW.iterdir() if path.is_dir() and (path / "events.json").exists()
+    )
     if family:
         candidates = [path for path in candidates if snapshot_family(path) == family]
     if not candidates:
