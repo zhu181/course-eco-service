@@ -236,6 +236,91 @@ def _(datasets, mo, pd):
 
 @app.cell
 def _(datasets, mo):
+    _pers = datasets.persistence_scores()
+    _pers_summary = datasets.persistence_summary()
+    _cal = datasets.calibration_tests()
+    _arms = pd.DataFrame(
+        [
+            {
+                "arm": "market (Polymarket ladder)",
+                "mean Brier": _pers_summary.get("mean_market_brier"),
+                "probability on the realised bucket": _pers_summary.get("mean_market_prob_on_winner"),
+                "top bucket equals realised": f"{_pers_summary.get('market_top_bucket_hits')} / {_pers_summary.get('months_scored')}",
+            },
+            {
+                "arm": "persistence (previous month, self-contained)",
+                "mean Brier": _pers_summary.get("mean_persistence_brier"),
+                "probability on the realised bucket": _pers_summary.get("mean_persistence_prob_on_winner"),
+                "top bucket equals realised": f"{_pers_summary.get('persistence_top_bucket_hits')} / {_pers_summary.get('months_scored')}",
+            },
+            {
+                "arm": "seasonal climatology (weak)",
+                "mean Brier": round(float(datasets.implied_scores()["climatology_brier"].mean()), 6),
+                "probability on the realised bucket": None,
+                "top bucket equals realised": None,
+            },
+        ]
+    )
+    mo.vstack(
+        [
+            mo.md(
+                f"""
+                ## Three arms, not one
+
+                The climatology benchmark is weak, so the comparison is run
+                against a second, self-contained and genuinely strong baseline:
+                **persistence** — the forecast for a month is the observed
+                GISTEMP anomaly of the previous month, turned into a bucket
+                distribution by a residual bootstrap over 1991–2025.
+
+                Persistence is accurate in *level* (MAE 0.098 °C) yet nearly
+                useless at *bin level*, because the ladder bins are only
+                0.05 °C wide: bin-level skill requires probability mass on the
+                right bin, not a small point error. That is precisely the
+                skill a prediction market prices and a point forecast does
+                not, and it is why the comparison has to be made on bins.
+
+                The market beats persistence in **{_pers_summary.get('market_better_months')}**
+                of **{_pers_summary.get('months_scored')}** months (paired
+                sign-flip p = {_pers_summary.get('sign_flip_p'):.1e}).
+                """
+            ),
+            mo.ui.table(_arms, selection=None),
+        ]
+    )
+    return
+
+
+@app.cell
+def _(alt, datasets):
+    _pers = datasets.persistence_scores()
+    _long = _pers.melt(
+        id_vars=["month"],
+        value_vars=["market_brier", "persistence_brier"],
+        var_name="arm",
+        value_name="brier",
+    )
+    _long["arm"] = _long["arm"].map(
+        {"market_brier": "market", "persistence_brier": "persistence"}
+    )
+    _chart = (
+        alt.Chart(_long)
+        .mark_bar()
+        .encode(
+            x=alt.X("month:N", sort=list(_pers["month"]), title=None),
+            y=alt.Y("brier:Q", title="multiclass Brier (lower is better)"),
+            color=alt.Color("arm:N", title=None),
+            xOffset="arm:N",
+            tooltip=["month", "arm", "brier"],
+        )
+        .properties(width=760, height=260, title="Market vs persistence baseline")
+    )
+    _chart
+    return
+
+
+@app.cell
+def _(datasets, mo):
     _sens = datasets.sensitivity_matrix()
     _loo = _sens[_sens["axis"] == "leave_one_out"]
     _main = _sens[_sens["axis"] != "leave_one_out"]

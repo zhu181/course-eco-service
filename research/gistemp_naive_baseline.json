@@ -1,0 +1,94 @@
+{
+ "source": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+ "years_present": [
+  1880,
+  2026
+ ],
+ "offset_monthly_1991_2020_minus_1951_1980": {
+  "Jan": 0.6307,
+  "Feb": 0.6633,
+  "Mar": 0.6877,
+  "Apr": 0.625,
+  "May": 0.578,
+  "Jun": 0.5813,
+  "Jul": 0.5653,
+  "Aug": 0.5827,
+  "Sep": 0.5813,
+  "Oct": 0.6133,
+  "Nov": 0.633,
+  "Dec": 0.5943
+ },
+ "climatology_1951_1980": {
+  "Jan": -0.0007,
+  "Feb": 0.0,
+  "Mar": -0.0007,
+  "Apr": -0.0003,
+  "May": 0.0007,
+  "Jun": 0.0007,
+  "Jul": 0.0003,
+  "Aug": -0.0,
+  "Sep": 0.0003,
+  "Oct": 0.0,
+  "Nov": -0.001,
+  "Dec": -0.0003
+ },
+ "climatology_1991_2020": {
+  "Jan": 0.63,
+  "Feb": 0.6633,
+  "Mar": 0.687,
+  "Apr": 0.6247,
+  "May": 0.5787,
+  "Jun": 0.582,
+  "Jul": 0.5657,
+  "Aug": 0.5827,
+  "Sep": 0.5817,
+  "Oct": 0.6133,
+  "Nov": 0.632,
+  "Dec": 0.594
+ },
+ "annual_mean_1951_1980": -0.0001,
+ "annual_mean_1991_2020": 0.6113,
+ "offset_annual": 0.6113,
+ "scores": {
+  "1991-2025": {
+   "seasonal_climatology_1951-1980": {
+    "n": 420,
+    "MAE": 0.6776,
+    "RMSE": 0.7364,
+    "bias": -0.6776
+   },
+   "persistence_prev_month": {
+    "n": 420,
+    "MAE": 0.0978,
+    "RMSE": 0.1233,
+    "bias": -0.0015
+   },
+   "climatology_plus_persistence_drift": {
+    "n": 420,
+    "MAE": 0.0978,
+    "RMSE": 0.1233,
+    "bias": -0.0015
+   }
+  },
+  "1971-1990": {
+   "seasonal_climatology_1951-1980": {
+    "n": 240,
+    "MAE": 0.2008,
+    "RMSE": 0.245,
+    "bias": -0.1618
+   },
+   "persistence_prev_month": {
+    "n": 240,
+    "MAE": 0.0939,
+    "RMSE": 0.1182,
+    "bias": -0.0022
+   },
+   "climatology_plus_persistence_drift": {
+    "n": 240,
+    "MAE": 0.0939,
+    "RMSE": 0.1182,
+    "bias": -0.0022
+   }
+  }
+ }
+}

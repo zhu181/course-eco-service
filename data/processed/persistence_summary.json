@@ -1,0 +1,14 @@
+{
+ "months_scored": 30,
+ "mean_market_brier": 0.295878,
+ "mean_persistence_brier": 0.884921,
+ "mean_market_prob_on_winner": 0.661906,
+ "mean_persistence_prob_on_winner": 0.18245,
+ "market_better_months": 26,
+ "persistence_better_months": 4,
+ "market_top_bucket_hits": 25,
+ "persistence_top_bucket_hits": 4,
+ "paired_brier_difference": -0.589043,
+ "sign_flip_p": 0.0001,
+ "note": "Persistence uses the observed GISTEMP anomaly of the previous month as the forecast for the scored month, with a residual bootstrap over 1991-2025 to build the bucket distribution. It is accurate in level (MAE 0.098 degrees C over 1991-2025) but weak at bin level, because the ladder bins are only 0.05 degrees C wide: bin-level skill needs probability mass on the right bin, not a small point error."
+}

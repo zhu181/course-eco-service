@@ -119,6 +119,18 @@ def sensitivity_matrix() -> pd.DataFrame:
     return pd.read_csv(path) if path.exists() else pd.DataFrame()
 
 
+def persistence_scores() -> pd.DataFrame:
+    """Per-month market vs persistence-baseline scores."""
+    path = PROCESSED / "persistence_scores.csv"
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+def persistence_summary() -> dict:
+    """Summary of the market vs persistence comparison."""
+    path = PROCESSED / "persistence_summary.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def sensitivity_summary() -> dict:
     """Summary of the sensitivity matrix, including the leave-one-out band."""
     path = PROCESSED / "sensitivity_summary.json"
