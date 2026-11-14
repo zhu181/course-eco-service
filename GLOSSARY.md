@@ -76,4 +76,20 @@ A resampling scheme that draws whole contiguous blocks of observations instead o
 
 ## Statistical power of a calibration test
 
-The probability that a test detects a given size of miscalibration at a given sample size. Here the independent unit is the **month** (about 30), not the contract leg (about 180); treating legs as independent overstates power roughly sixfold. The consequence is that the study can rule out gross miscalibration (above roughly 10 percentage points) but cannot detect a 5-point shift concentrated on low-probability legs.
+The probability that a test detects a given size of miscalibration at a given sample size. Here the independent unit is the **month** (about 30), not the contract leg (about 180); treating legs as independent overstates power roughly sixfold. With the measured noise floor (sigma about 0.49), 30 months can only rule out a gross shift of roughly 20 percentage points on the main bucket and cannot detect a 5-point shift on a low-probability leg.
+
+## Shadow price
+
+The imputed value of a change in a non-traded ecosystem service flow, derived from a benchmark market or from a stated-preference study. In the first phase it is an external constant that does **not** vary with the market scenario, because no carbon-policy contract exists on the platform.
+
+## Scenario-dependent shadow price
+
+A shadow price that varies with the market-implied scenario rather than being a fixed external constant. Introduced in the second phase by using an energy-price ladder (WTI monthly brackets) as a proxy for the policy and energy-transition scenario. It adds an explicit modelling assumption (a mapping from the energy-price distribution to the carbon-price distribution) and gives market beliefs a second route into the valuation, through the price instead of through the service flow.
+
+## Energy-price leg
+
+A ladder whose underlying quantity is a traded commodity price rather than a physical climate variable. The strongest such family on the platform is the WTI monthly settlement-price ladder. It is not an admissible physical driver for a climate-impact chain, but it can serve as a proxy scenario carrier for the policy link, provided its settlement price can be checked against a public primary series.
+
+## Two-channel decomposition
+
+The separation of market belief's two routes into a service valuation: the physical channel (the implied distribution weights the service flow) and the price channel (the implied distribution moves the shadow price). The first phase reports a combined variance share of approximately zero; the second phase's purpose is to decide whether the price channel changes that result.
