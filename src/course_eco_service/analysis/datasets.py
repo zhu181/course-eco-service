@@ -131,6 +131,30 @@ def persistence_summary() -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def c3s_scores() -> pd.DataFrame:
+    """Per-month market vs C3S seasonal forecast scores."""
+    path = PROCESSED / "c3s_scores.csv"
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+def c3s_summary() -> dict:
+    """Summary of the C3S arm, including the hindcast diagnostic."""
+    path = PROCESSED / "c3s_summary.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def carbon_chain() -> pd.DataFrame:
+    """Per-month value chain output (service value intervals)."""
+    path = PROCESSED / "carbon_chain.csv"
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+def carbon_chain_summary() -> dict:
+    """Beta regression, sink baseline and value-chain summary."""
+    path = PROCESSED / "carbon_chain_summary.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def sensitivity_summary() -> dict:
     """Summary of the sensitivity matrix, including the leave-one-out band."""
     path = PROCESSED / "sensitivity_summary.json"

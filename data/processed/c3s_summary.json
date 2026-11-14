@@ -1,0 +1,89 @@
+{
+ "months_scored": 30,
+ "mean_c3s_brier": 0.866077,
+ "mean_market_brier": 0.295878,
+ "mean_c3s_prob_on_winner": 0.232026,
+ "mean_market_prob_on_winner": 0.661906,
+ "market_better_months": 27,
+ "c3s_better_months": 3,
+ "hindcast_diagnostic": {
+  "purpose": "SEAS5 hindcasts are climate runs, so observed year-to-year anomalies cannot be regressed onto hindcast members; the near-zero slope and R-squared below are the evidence that a regression-based bias correction is not admissible and the conversion must stay additive.",
+  "max_slope": 0.06208571946993462,
+  "max_r_squared": 0.002597328058402848,
+  "per_month": {
+   "1": {
+    "slope": 0.007853571571322037,
+    "intercept": 0.5858333333333337,
+    "r_squared": 4.930779749812153e-05,
+    "n": 600
+   },
+   "2": {
+    "slope": 0.03165745044489118,
+    "intercept": 0.6191666666666663,
+    "r_squared": 0.0010866476302766603,
+    "n": 600
+   },
+   "3": {
+    "slope": 0.02710878007902519,
+    "intercept": 0.6416666666666667,
+    "r_squared": 0.0006386993679106112,
+    "n": 600
+   },
+   "4": {
+    "slope": 0.02506112685265736,
+    "intercept": 0.5845833333333327,
+    "r_squared": 0.0008314312222312825,
+    "n": 600
+   },
+   "5": {
+    "slope": 0.04611341010749585,
+    "intercept": 0.5475000000000017,
+    "r_squared": 0.0016672386526783711,
+    "n": 600
+   },
+   "6": {
+    "slope": 0.03299730038417288,
+    "intercept": 0.5575000000000001,
+    "r_squared": 0.0014765762390275272,
+    "n": 600
+   },
+   "7": {
+    "slope": 0.03063548454897384,
+    "intercept": 0.538333333333334,
+    "r_squared": 0.0010358672468041563,
+    "n": 600
+   },
+   "8": {
+    "slope": 0.06208571946993462,
+    "intercept": 0.5645833333333315,
+    "r_squared": 0.0024511386297277893,
+    "n": 600
+   },
+   "9": {
+    "slope": 0.040840215227252695,
+    "intercept": 0.5662499999999996,
+    "r_squared": 0.001311196953068472,
+    "n": 600
+   },
+   "10": {
+    "slope": 0.02780208602799574,
+    "intercept": 0.5945833333333328,
+    "r_squared": 0.0006220073043776697,
+    "n": 600
+   },
+   "11": {
+    "slope": 0.028170411303669388,
+    "intercept": 0.6191666666666663,
+    "r_squared": 0.0008704981771804343,
+    "n": 600
+   },
+   "12": {
+    "slope": 0.04829238463975954,
+    "intercept": 0.5633333333333324,
+    "r_squared": 0.002597328058402848,
+    "n": 600
+   }
+  }
+ },
+ "note": "Members are the CDS SEAS5 subset (51 per forecast); the forecast anomaly is taken against the model's own 1993-2016 hindcast climate and shifted onto the GISTEMP 1951-1980 baseline with the monthly offset for the same reference period. A residual model bias relative to observations remains and is not corrected."
+}

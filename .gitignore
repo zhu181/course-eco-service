@@ -21,3 +21,7 @@ research/_tmp_*
 
 # marimo session state
 src/course_eco_service/analysis/__marimo__/
+
+
+# C3S NetCDF downloads (regenerable; derived global means are committed)
+data/raw/c3s/

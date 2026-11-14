@@ -1,0 +1,34 @@
+{
+ "beta_regression": {
+  "relation": "annual CO2 growth rate (ppm/yr) on annual GISTEMP anomaly",
+  "years": "1980-2025",
+  "slope_ppm_per_degC": 1.5837,
+  "intercept_ppm_per_yr": 1.013,
+  "r_squared": 0.5869,
+  "n": 46,
+  "bootstrap_slope_sd": 0.2112
+ },
+ "carbon_sink_baseline": {
+  "mean_annual_growth_ppm": 1.9298,
+  "sink_PgC_per_year": 4.0911,
+  "beta_PgC_per_year_per_degC": 3.3574,
+  "framing": "global carbon sink (land and ocean), used as the service proxy"
+ },
+ "carbon_price_range_usd_per_tco2": [
+  15.0,
+  45.0
+ ],
+ "dirichlet_concentration": 30.0,
+ "draws": 5000,
+ "months": 30,
+ "mean_value_p50_usd": 558470224527.8,
+ "mean_counterfactual_p50_usd": 450883071519.0,
+ "median_market_width_over_no_market_width": 1.2401,
+ "mean_interval_width_p5_p95": 501288278744.3,
+ "months_where_market_shifts_median_value_up": 30,
+ "caveats": [
+  "The sink response is estimated from the atmospheric growth rate, so it mixes land and ocean sinks and is not an ecosystem-only quantity.",
+  "The regression is descriptive, not causal; the slope is uncertain and its bootstrap spread is propagated.",
+  "The carbon price is an external input, not market data."
+ ]
+}

@@ -320,6 +320,171 @@ def _(alt, datasets):
 
 
 @app.cell
+def _(alt, datasets):
+    _c3s = datasets.c3s_scores()
+    _long = _c3s.melt(
+        id_vars=["month"],
+        value_vars=["market_brier", "c3s_brier"],
+        var_name="arm",
+        value_name="brier",
+    )
+    _long["arm"] = _long["arm"].map({"market_brier": "market", "c3s_brier": "C3S SEAS5"})
+    _chart = (
+        alt.Chart(_long)
+        .mark_bar()
+        .encode(
+            x=alt.X("month:N", sort=list(_c3s["month"]), title=None),
+            y=alt.Y("brier:Q", title="multiclass Brier (lower is better)"),
+            color=alt.Color("arm:N", title=None),
+            xOffset="arm:N",
+            tooltip=["month", "arm", "brier"],
+        )
+        .properties(width=760, height=260, title="Market vs the professional seasonal forecast")
+    )
+    _chart
+    return
+
+
+@app.cell
+def _(datasets, mo):
+    _c3s = datasets.c3s_summary()
+    _diag = _c3s.get("hindcast_diagnostic", {})
+    mo.vstack(
+        [
+            mo.md(
+                f"""
+                ## The professional forecast, and why it is hard to compare
+
+                The hard reference arm is the C3S/ECMWF SEAS5 ensemble, taken
+                from the run initialised one month before the scored month
+                (51 members). Converted into the ladder's buckets with the
+                additive protocol, it scores **mean Brier
+                {_c3s.get('mean_c3s_brier')}** against the market's
+                **{_c3s.get('mean_market_brier')}**, and the market is better in
+                **{_c3s.get('market_better_months')}** of
+                **{_c3s.get('months_scored')}** months.
+
+                This is *not* evidence that a market beats a forecast centre.
+                It is evidence that a professional ensemble is not directly
+                commensurable with an observation-based ladder:
+
+                - the ensemble spread is wide relative to the 0.05 degrees C
+                  bins, so most members land outside the ladder's range and
+                  the mass piles into the open-ended buckets;
+                - SEAS5's hindcasts are climate runs, so a regression-based
+                  bias correction is inadmissible: the diagnostic gives a
+                  maximum slope of **{_diag.get('max_slope')}** and a maximum
+                  R-squared of **{_diag.get('max_r_squared')}** across calendar
+                  months, i.e. the observed year-to-year signal is not
+                  recoverable from the hindcast members. The conversion must
+                  therefore stay additive, and a residual model bias remains
+                  uncorrected.
+
+                The honest statement for the paper is that the *market prices
+                the same bins the ladder settles on*, while a model output
+                has to be translated into that frame first - which is exactly
+                the commensurability problem the paper is about.
+                """
+            ),
+            mo.ui.table(
+                datasets.c3s_scores()[
+                    [
+                        "month",
+                        "members",
+                        "c3s_brier",
+                        "market_brier",
+                        "c3s_prob_on_winner",
+                        "market_prob_on_winner",
+                    ]
+                ],
+                selection=None,
+            ),
+        ]
+    )
+    return
+
+
+@app.cell
+def _(alt, datasets):
+    _chain = datasets.carbon_chain()
+    _chart = (
+        alt.Chart(_chain)
+        .mark_rule()
+        .encode(
+            x=alt.X("month:N", sort=list(_chain["month"]), title=None),
+            y=alt.Y("value_p5:Q", title="service value, USD (P5)"),
+            y2="value_p95:Q",
+        )
+        + alt.Chart(_chain)
+        .mark_point(filled=True, size=60)
+        .encode(
+            x=alt.X("month:N", sort=list(_chain["month"]), title=None),
+            y=alt.Y("value_p50:Q", title="service value, USD (P5)"),
+            tooltip=["month", "value_p5", "value_p50", "value_p95"],
+        )
+        .properties(width=760, height=260, title="Service value interval per month (market-implied)")
+    )
+    _chart
+    return
+
+
+@app.cell
+def _(datasets, mo):
+    _chain = datasets.carbon_chain_summary()
+    _beta = _chain.get("beta_regression", {})
+    _sink = _chain.get("carbon_sink_baseline", {})
+    mo.vstack(
+        [
+            mo.md(
+                f"""
+                ## From the implied distribution to a service value
+
+                The chain is deliberately explicit about what comes from where:
+
+                1. the **market** supplies the scenario weights (the implied
+                   distribution over the ladder buckets);
+                2. the **sink response** comes from a regression of the
+                   observed annual CO2 growth rate on the global temperature
+                   anomaly, 1980-2025 (n = {_beta.get('n')}), giving
+                   {_beta.get('slope_ppm_per_degC')} ppm/yr per degree C
+                   (R-squared {_beta.get('r_squared')}, bootstrap s.d.
+                   {_beta.get('bootstrap_slope_sd')});
+                3. the **shadow price** is an external input, not market data
+                   ({_chain.get('carbon_price_range_usd_per_tco2')} USD/tCO2).
+
+                With the modern sink at {_sink.get('sink_PgC_per_year')} PgC/yr,
+                the mean market-implied value is
+                **{_chain.get('mean_value_p50_usd')}** USD against
+                **{_chain.get('mean_counterfactual_p50_usd')}** USD without
+                market information; the market widens the interval to
+                {_chain.get('median_market_width_over_no_market_width')} times
+                the no-market width.
+
+                Caveats carried in the output: the sink response mixes land and
+                ocean and is not an ecosystem-only quantity; the regression is
+                descriptive rather than causal; the carbon price is external.
+                """
+            ),
+            mo.ui.table(
+                datasets.carbon_chain()[
+                    [
+                        "month",
+                        "implied_mean_anomaly_shift",
+                        "value_p5",
+                        "value_p50",
+                        "value_p95",
+                        "counterfactual_p50",
+                        "market_width_over_no_market_width",
+                    ]
+                ],
+                selection=None,
+            ),
+        ]
+    )
+    return
+
+
+@app.cell
 def _(datasets, mo):
     _sens = datasets.sensitivity_matrix()
     _loo = _sens[_sens["axis"] == "leave_one_out"]
