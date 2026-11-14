@@ -1,0 +1,363 @@
+"""Calibration workspace for the Polymarket climate ladders.
+
+Run with::
+
+    marimo edit src/course_eco_service/analysis/calibration.py
+
+The notebook reads only the frozen snapshots and the processed panels under
+``data/``; it never calls the Polymarket API, so every number below is
+reproducible offline from the committed artefacts (ticket 04).
+
+It follows the pre-registered inference plan of ticket 05: the month is the
+independent unit, the primary test is a paired sign-flip permutation test on
+the per-month Brier difference against a climatology benchmark, and the power
+table states what the sample can and cannot detect.
+"""
+
+import marimo
+
+__generated_with = "0.25.2"
+app = marimo.App(width="medium")
+
+
+@app.cell
+def _():
+    import altair as alt
+    import marimo as mo
+    import pandas as pd
+
+    from course_eco_service.analysis import datasets
+
+    return alt, datasets, mo, pd
+
+
+@app.cell
+def _(mo):
+    mo.md(
+        """
+        # Calibration of Polymarket climate ladders
+
+        **Question.** Do the market-implied distributions of the monthly global
+        temperature anomaly ladders match what actually happened, and do they
+        beat a seasonal climatology benchmark?
+
+        **Ground truth.** The bucket the market settled on. The settlement
+        already encodes the value GISTEMP published at resolution time, so no
+        historical GISTEMP vintage is needed (ticket 05).
+
+        **Unit of observation.** The month (n ≈ 30), not the contract leg
+        (n ≈ 180). Treating legs as independent overstates power roughly
+        sixfold (ticket 09).
+        """
+    )
+    return
+
+
+@app.cell
+def _(datasets, mo):
+    snapshot = datasets.latest_snapshot("temperature")
+    _manifest = datasets.manifest(snapshot)
+    mo.md(
+        f"""
+        ## Snapshot
+
+        - directory: `{snapshot.relative_to(datasets.REPO_ROOT)}`
+        - fetched at: `{_manifest.get('fetched_at_utc')}`
+        - family: `{_manifest.get('family')}` ({_manifest.get('family_label')})
+        - ladders: **{_manifest.get('events')}**, legs: **{_manifest.get('legs')}**,
+          legs with price history: **{_manifest.get('legs_with_history')}**
+        - price series: `interval={_manifest.get('interval')}`,
+          `fidelity={_manifest.get('fidelity_minutes')}` minutes
+        """
+    )
+    return (snapshot,)
+
+
+@app.cell
+def _(datasets, mo):
+    scores = datasets.implied_scores()
+    _tests = datasets.calibration_tests()
+
+    headline = pd.DataFrame(
+        [
+            {
+                "months scored": _tests["months_scored"],
+                "mean probability on the realised bucket": round(
+                    float(scores["implied_prob_on_realised"].mean()), 3
+                ),
+                "top bucket equals realised": f"{_tests['top_bucket_accuracy']['hits']}"
+                f" / {_tests['top_bucket_accuracy']['n']}",
+                "mean market Brier": round(float(scores["market_brier"].mean()), 3),
+                "mean climatology Brier": round(float(scores["climatology_brier"].mean()), 3),
+                "Brier difference (95% CI)": (
+                    f"{_tests['brier_market_vs_climatology']['mean_difference']:.3f} "
+                    f"[{_tests['brier_market_vs_climatology']['ci_low']:.3f}, "
+                    f"{_tests['brier_market_vs_climatology']['ci_high']:.3f}]"
+                ),
+                "sign-flip p-value": f"{_tests['brier_market_vs_climatology']['p_value']:.2e}",
+                "vintage conflicts": int(scores["vintage_conflict"].sum()),
+            }
+        ]
+    )
+    mo.vstack([mo.md("## Headline"), mo.ui.table(headline, selection=None)])
+    return headline, scores
+
+
+@app.cell
+def _(alt, scores):
+    _frame = scores.dropna(subset=["market_brier", "climatology_brier"]).copy()
+    _long = _frame.melt(
+        id_vars=["month"],
+        value_vars=["market_brier", "climatology_brier"],
+        var_name="arm",
+        value_name="brier",
+    )
+    _long["arm"] = _long["arm"].map(
+        {"market_brier": "market", "climatology_brier": "climatology"}
+    )
+    _chart = (
+        alt.Chart(_long)
+        .mark_bar()
+        .encode(
+            x=alt.X("month:N", sort=list(_frame["month"]), title=None),
+            y=alt.Y("brier:Q", title="multiclass Brier (lower is better)"),
+            color=alt.Color("arm:N", title=None),
+            xOffset="arm:N",
+            tooltip=["month", "arm", "brier"],
+        )
+        .properties(width=760, height=260, title="Per-month Brier: market vs climatology")
+    )
+    _chart
+    return
+
+
+@app.cell
+def _(alt, scores):
+    _frame = scores.dropna(subset=["implied_prob_on_realised"]).copy()
+    _frame["hit"] = _frame["implied_top_bucket"] == _frame["realised_bucket_settled"]
+    _chart = (
+        alt.Chart(_frame)
+        .mark_bar()
+        .encode(
+            x=alt.X("month:N", sort=list(_frame["month"]), title=None),
+            y=alt.Y(
+                "implied_prob_on_realised:Q",
+                title="probability on the realised bucket",
+                scale=alt.Scale(domain=[0, 1]),
+            ),
+            color=alt.Color("hit:N", title="top bucket = realised"),
+            tooltip=[
+                "month",
+                "implied_prob_on_realised",
+                "implied_top_bucket",
+                "realised_bucket_settled",
+                "hit",
+            ],
+        )
+        .properties(width=760, height=240, title="Probability mass on the realised bucket")
+    )
+    _chart
+    return
+
+
+@app.cell
+def _(datasets, mo):
+    _check = datasets.gistemp_check()
+    _conflicts = pd.DataFrame(_check["revisions_detail"])
+    mo.md(
+        f"""
+        ## Ground-truth vintage
+
+        GISTEMP publishes a first value and revises it later, while the market
+        settles on the value available at resolution. Comparing the *current*
+        GISTEMP file with the settled bucket shows:
+
+        - settled months compared: **{_check['settled_months_compared']}**
+        - months where the current value leaves the winning bucket:
+          **{_check['months_where_current_value_left_winning_bracket']}**
+        - 1880–1900 mean anomaly relative to the 1951–1980 baseline:
+          **{_check['pre_industrial_offset_vs_1951_1980']:.3f} °C**
+
+        The third number is the baseline offset a commensurability protocol has
+        to declare: literature and other platforms often use a pre-industrial
+        baseline, which is *not* what the ladder settles against.
+        """
+    )
+    mo.ui.table(_conflicts, selection=None) if not _conflicts.empty else mo.md("_no conflicts_")
+    return
+
+
+@app.cell
+def _(datasets, mo, pd):
+    _fr = datasets.first_release()
+    _reconstructed = int((_fr["first_release_in_winning_bracket"] == True).sum())  # noqa: E712
+    _current_ok = int((_fr["current_in_winning_bracket"] == True).sum())  # noqa: E712
+    mo.vstack(
+        [
+            mo.md(
+                f"""
+                ## Ground-truth vintage, reconstructed
+
+                The market settles against the value GISTEMP published at the
+                time. Rebuilding the first release from Wayback Machine
+                snapshots of the GISTEMP table gives a direct check of the
+                settlement:
+
+                - months with a reconstructed first release: **{len(_fr)}**
+                - first release inside the settled bucket: **{_reconstructed}**
+                  ({_reconstructed / len(_fr):.1%})
+                - *current* GISTEMP inside the settled bucket: **{_current_ok}**
+                  ({_current_ok / len(_fr):.1%})
+
+                So the settlement is right even where the current file would
+                misassign the month. The paper therefore uses the settled
+                bucket as ground truth and reports the revision effect as a
+                sensitivity, not as an error in the market.
+                """
+            ),
+            mo.ui.table(
+                _fr[
+                    [
+                        "month",
+                        "first_release_anomaly",
+                        "current_value",
+                        "revision_hundredths",
+                        "winning_bracket",
+                        "first_release_in_winning_bracket",
+                        "current_in_winning_bracket",
+                    ]
+                ],
+                selection=None,
+            ),
+        ]
+    )
+    return
+
+
+@app.cell
+def _(datasets, mo):
+    _tests = datasets.calibration_tests()
+    power = pd.DataFrame(_tests["power_table"])
+    power["probability"] = power["probability"].map(lambda p: f"{p:.0%} leg")
+    power["delta"] = power["delta"].map(lambda d: f"{d:.0%} shift")
+    power = power.rename(
+        columns={
+            "probability": "leg probability",
+            "delta": "probability shift",
+            "brier_shift": "Brier shift",
+            "n_required": "months required",
+            "detectable_with_n30": "detectable with 30 months",
+        }
+    )
+    mo.vstack(
+        [
+            mo.md(
+                """
+                ## What this sample can detect
+
+                The independent unit is the month, so the sample can rule out
+                gross miscalibration but not a small shift concentrated on
+                low-probability legs. The claim in the paper must stay inside
+                this boundary.
+                """
+            ),
+            mo.ui.table(power, selection=None),
+        ]
+    )
+    return (power,)
+
+
+@app.cell
+def _(datasets, mo, pd):
+    panel = datasets.ladder_panel()
+    open_overround = datasets.overround_by_event(panel, "mid")
+    settled_overround = datasets.overround_by_event(panel, "last_history_price")
+    _panel_summary = datasets.panel_summary()
+    mo.vstack(
+        [
+            mo.md(
+                f"""
+                ## Ladder integrity
+
+                - ladder legs parsed: **{len(panel)}**, unparsed labels:
+                  **{len(_panel_summary['unparsed_bracket_labels'])}**
+                - partition failures (legs that do not cover the outcome space):
+                  **{len(_panel_summary['partition_failures'])}**
+
+                Overround is a cost wedge, not evidence of inconsistent beliefs:
+                under neg-risk, no-arbitrage requires the leg probabilities to
+                sum to one, and the deviation is the cost of trading the bundle.
+                Settled legs report exactly 1.0 by construction, so the
+                meaningful number comes from prices observed *before* settlement.
+                """
+            ),
+            mo.md("**Open ladders (mid prices)**"),
+            mo.ui.table(open_overround, selection=None),
+            mo.md("**Settled ladders (last pre-settlement price)**"),
+            mo.ui.table(settled_overround, selection=None),
+        ]
+    )
+    return open_overround, panel, settled_overround
+
+@app.cell
+def _(datasets, mo):
+    _sc_scores = datasets.storm_count_scores()
+    _sc_summary = datasets.panel_summary("storm_count_summary.json")
+    _cols = [
+        "season",
+        "legs",
+        "is_partition",
+        "winning_label",
+        "implied_top_label",
+        "implied_prob_on_winner",
+        "raw_price_sum",
+        "official_noaa_count",
+        "official_count_in_winner_bucket",
+        "market_brier",
+        "climatology_brier",
+    ]
+    mo.vstack(
+        [
+            mo.md(
+                f"""
+                ## Extension: Atlantic season count ladders
+
+                The same estimator applied to a different physical quantity.
+                The official NOAA/NHC season count falls inside the bucket the
+                market settled on in
+                **{_sc_summary['winner_matches_noaa_count']} / {_sc_summary['events']}**
+                ladders, and only **{_sc_summary['settled_ladders_scored']}** seasons
+                are scorable — enough for a transferability example, far too few
+                for inference. A ladder whose legs do not partition the outcome
+                space (the 2023 two-leg contract) is reported but not scored.
+                """
+            ),
+            mo.ui.table(_sc_scores[_cols], selection=None),
+        ]
+    )
+    return
+
+
+@app.cell
+def _(datasets, mo):
+    price_history = datasets.price_frame(datasets.latest_snapshot("storm_count"))
+    mo.vstack(
+        [
+            mo.md(
+                """
+                ## Price histories
+
+                One row per leg and observation. Daily granularity only:
+                resolved legs have no sub-12-hour series, so an intraday
+                analysis would silently drop exactly the settled months the
+                calibration relies on (ticket 04).
+                """
+            ),
+            mo.ui.table(price_history.head(200), selection=None),
+        ]
+    )
+    return (price_history,)
+
+
+if __name__ == "__main__":
+    app.run()
