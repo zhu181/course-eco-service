@@ -58,6 +58,14 @@ CARBON_PRICE_RANGE = (15.0, 45.0)
 # stated modelling choice and is varied in the sensitivity run.
 DIRICHLET_CONCENTRATION = 30.0
 
+# Projection structure of the value layer, in the framing of ecosystem
+# service economics: the market-implied climate state conditions a flow of
+# service over a projection horizon, and the flow is discounted to a present
+# value.
+PROJECTION_YEARS = 10
+DISCOUNT_RATE = 0.03  # real social discount rate, varied in the sensitivity run
+RISK_AVERSION = 2.0  # CRRA eta for the certainty equivalent
+
 MONTHS_PER_YEAR = 12
 
 
@@ -139,6 +147,69 @@ def bootstrap_slope(x: list[float], y: list[float], draws: int = 2000, seed: int
         if result["slope"] == result["slope"]:  # skip degenerate draws
             slopes.append(result["slope"])
     return slopes
+
+
+def certainty_equivalent(values: list[float], weights: list[float], eta: float) -> float:
+    """Certainty equivalent of a weighted outcome distribution (CRRA).
+
+    With ``eta = 0`` the result is the risk-neutral expectation. With
+    ``eta > 0`` it is the certainty equivalent of the same distribution.
+    CRRA is not defined for non-positive outcomes, so the distribution is
+    shifted upwards by the smallest amount that makes every outcome positive
+    and the shift is removed afterwards; the shift does not change the
+    ordering of states, only their relative distances.
+    """
+    if not values:
+        return float("nan")
+    if eta <= 0:
+        return sum(weight * value for weight, value in zip(weights, values))
+    shift = max(0.0, -min(values)) + 1.0
+    utilities = [(value + shift) ** (1 - eta) for value in values]
+    equivalent = sum(weight * utility for weight, utility in zip(weights, utilities)) ** (1 / (1 - eta))
+    return equivalent - shift
+
+
+def risk_adjusted_discount_rate(
+    values: list[float],
+    weights: list[float],
+    eta: float,
+    target: float,
+    low: float | None = None,
+    high: float = 0.60,
+) -> float | None:
+    """Discount rate that equates the risk-neutral present value to the certainty equivalent.
+
+    This is the classical treatment of risk in natural capital accounting
+    (risk as an addition to the discount rate) and it needs no assumption
+    about the risk premium embedded in prices: the dispersion comes from the
+    market's own scenario distribution.
+    """
+    low = DISCOUNT_RATE if low is None else low
+
+    if any(value < 0 for value in values):
+        # A negative scenario flow breaks the monotonicity of the present
+        # value in the discount rate, so the equivalent rate is not defined
+        # for that month.
+        return None
+
+    def present_value(rate: float) -> float:
+        return sum(
+            weight * value / (1 + rate) ** k
+            for weight, value in zip(weights, values)
+            for k in range(1, PROJECTION_YEARS + 1)
+        )
+
+    value_low = present_value(low)
+    value_high = present_value(high)
+    if (target - value_low) * (target - value_high) > 0:
+        return None  # the target lies outside the bracket
+    for _ in range(100):
+        middle = (low + high) / 2
+        if (present_value(middle) - target) * (value_low - target) > 0:
+            low = middle
+        else:
+            high = middle
+    return (low + high) / 2
 
 
 def last_price_before(history: list[dict[str, float]], cutoff: float | None) -> float | None:
@@ -238,6 +309,11 @@ def main() -> None:
 
         current = climatology.get(month_number, 0.0)
         deltas = [midpoint - current for midpoint in midpoints]
+        # Point values used for the scenario-level present value: the mean
+        # slope and the mean carbon price, so that the risk adjustment is not
+        # contaminated by the parameter uncertainty.
+        beta_point = regression["slope"] * PPM_TO_PGC
+        price_point = args.carbon_price if args.carbon_price else sum(CARBON_PRICE_RANGE) / 2
 
         # Dirichlet posterior over the bucket probabilities.
         alpha = [max(probability * DIRICHLET_CONCENTRATION, 1e-6) for probability in probabilities]
@@ -250,6 +326,9 @@ def main() -> None:
 
         values: list[float] = []
         counterfactual: list[float] = []
+        npv_risk_neutral: list[float] = []
+        npv_certainty_equivalent: list[float] = []
+        npv_no_market: list[float] = []
         frozen: dict[str, list[float]] = {name: [] for name in ("market", "beta", "price")}
         for _ in range(args.draws):
             draw = draw_dirichlet()
@@ -261,6 +340,19 @@ def main() -> None:
             # to sit at the current climate (zero anomaly shift) and the only
             # uncertainty left is the regression slope and the carbon price.
             counterfactual.append(sink_pgc * PGC_TO_TCO2 * price)
+            # Present value of the service flow over the projection horizon,
+            # conditional on the scenario the market assigns to the month.
+            # The annual flow follows the market-implied climate state (a
+            # persistence assumption) and is discounted at the social rate.
+            flow = beta * sum(p * d for p, d in zip(draw, deltas)) * PGC_TO_TCO2 * price
+            npv = sum(flow / (1 + DISCOUNT_RATE) ** k for k in range(1, PROJECTION_YEARS + 1))
+            npv_risk_neutral.append(npv)
+            npv_no_market.append(
+                sum(
+                    sink_pgc * PGC_TO_TCO2 * price / (1 + DISCOUNT_RATE) ** k
+                    for k in range(1, PROJECTION_YEARS + 1)
+                )
+            )
             # One-at-a-time variance decomposition: each source is frozen at
             # its point estimate in turn, so the drop in variance is the
             # marginal contribution of that source.
@@ -302,11 +394,46 @@ def main() -> None:
             for name, frozen_values in frozen.items()
         }
 
+        # Scenario-level present values, used for the certainty equivalent
+        # and the risk-adjusted discount rate. Each bucket is a scenario.
+        # Two quantities are reported: the present value of the *total*
+        # service flow (comparable with a no-market baseline) and of the
+        # *increment* that the climate state adds, which is the part the
+        # market information actually determines.
+        scenario_weights = probabilities
+        total_flows: list[float] = []
+        increment_flows: list[float] = []
+        for delta in deltas:
+            increment = beta_point * delta * PGC_TO_TCO2 * price_point
+            total = (sink_pgc * PGC_TO_TCO2 * price_point) + increment
+            total_flows.append(
+                sum(total / (1 + DISCOUNT_RATE) ** k for k in range(1, PROJECTION_YEARS + 1))
+            )
+            increment_flows.append(
+                sum(increment / (1 + DISCOUNT_RATE) ** k for k in range(1, PROJECTION_YEARS + 1))
+            )
+        risk_neutral_npv = certainty_equivalent(total_flows, scenario_weights, 0.0)
+        certainty_npv = certainty_equivalent(total_flows, scenario_weights, RISK_AVERSION)
+        increment_risk_neutral = certainty_equivalent(increment_flows, scenario_weights, 0.0)
+        increment_certainty = certainty_equivalent(increment_flows, scenario_weights, RISK_AVERSION)
+        implied_rate = risk_adjusted_discount_rate(
+            increment_flows, scenario_weights, RISK_AVERSION, increment_certainty
+        )
+
         rows.append(
             {
                 "month": period,
                 "legs": len(buckets),
                 "implied_mean_anomaly_shift": sum(p * d for p, d in zip(probabilities, deltas)),
+                "npv_risk_neutral": risk_neutral_npv,
+                "npv_certainty_equivalent": certainty_npv,
+                "npv_no_market": sum(
+                    sink_pgc * PGC_TO_TCO2 * price_point / (1 + DISCOUNT_RATE) ** k
+                    for k in range(1, PROJECTION_YEARS + 1)
+                ),
+                "npv_increment_risk_neutral": increment_risk_neutral,
+                "npv_increment_certainty_equivalent": increment_certainty,
+                "implied_risk_adjusted_discount_rate": implied_rate,
                 "value_p5": quantile(values, 0.05),
                 "value_p50": quantile(values, 0.50),
                 "value_p95": quantile(values, 0.95),
@@ -352,8 +479,51 @@ def main() -> None:
         },
         "carbon_price_range_usd_per_tco2": list(CARBON_PRICE_RANGE),
         "dirichlet_concentration": DIRICHLET_CONCENTRATION,
+        "projection": {
+            "years": PROJECTION_YEARS,
+            "discount_rate": DISCOUNT_RATE,
+            "risk_aversion_eta": RISK_AVERSION,
+            "framing": (
+                "Present value of the ecosystem service flow over the "
+                "projection horizon, conditional on the market-implied "
+                "climate state (persistence assumption)."
+            ),
+        },
         "draws": args.draws,
         "months": len(rows),
+        "mean_npv_risk_neutral_usd": round(
+            sum(row["npv_risk_neutral"] for row in rows) / len(rows), 1
+        )
+        if rows
+        else None,
+        "mean_npv_certainty_equivalent_usd": round(
+            sum(row["npv_certainty_equivalent"] for row in rows) / len(rows), 1
+        )
+        if rows
+        else None,
+        "mean_npv_no_market_usd": round(sum(row["npv_no_market"] for row in rows) / len(rows), 1)
+        if rows
+        else None,
+        "mean_implied_risk_adjusted_discount_rate": round(
+            sum(row["implied_risk_adjusted_discount_rate"] for row in rows if row["implied_risk_adjusted_discount_rate"] is not None)
+            / max(1, sum(1 for row in rows if row["implied_risk_adjusted_discount_rate"] is not None)),
+            4,
+        )
+        if rows
+        else None,
+        "months_with_defined_risk_adjusted_rate": sum(
+            1 for row in rows if row["implied_risk_adjusted_discount_rate"] is not None
+        ),
+        "mean_npv_increment_risk_neutral_usd": round(
+            sum(row["npv_increment_risk_neutral"] for row in rows) / len(rows), 1
+        )
+        if rows
+        else None,
+        "mean_npv_increment_certainty_equivalent_usd": round(
+            sum(row["npv_increment_certainty_equivalent"] for row in rows) / len(rows), 1
+        )
+        if rows
+        else None,
         "mean_value_p50_usd": round(sum(row["value_p50"] for row in rows) / len(rows), 1) if rows else None,
         "mean_counterfactual_p50_usd": round(
             sum(row["counterfactual_p50"] for row in rows) / len(rows), 1

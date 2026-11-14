@@ -433,13 +433,18 @@ def _(datasets, mo):
     _chain = datasets.carbon_chain_summary()
     _beta = _chain.get("beta_regression", {})
     _sink = _chain.get("carbon_sink_baseline", {})
+    _proj = _chain.get("projection", {})
     mo.vstack(
         [
             mo.md(
                 f"""
-                ## From the implied distribution to a service value
+                ## From the implied distribution to the present value of a service
 
-                The chain is deliberately explicit about what comes from where:
+                The chain follows the framing of ecosystem service economics:
+                **policy/scenario -> future service flow -> present value**.
+                Each segment has a different owner: the market supplies the
+                scenario weights, an external model supplies the flow, and the
+                financial layer supplies discounting and risk treatment.
 
                 1. the **market** supplies the scenario weights (the implied
                    distribution over the ladder buckets);
@@ -450,19 +455,33 @@ def _(datasets, mo):
                    (R-squared {_beta.get('r_squared')}, bootstrap s.d.
                    {_beta.get('bootstrap_slope_sd')});
                 3. the **shadow price** is an external input, not market data
-                   ({_chain.get('carbon_price_range_usd_per_tco2')} USD/tCO2).
+                   ({_chain.get('carbon_price_range_usd_per_tco2')} USD/tCO2),
+                   and it does **not** move with the market scenario: with no
+                   carbon-policy contract on Polymarket, the policy-to-price
+                   link has to be held outside the model.
 
-                With the modern sink at {_sink.get('sink_PgC_per_year')} PgC/yr,
-                the mean market-implied value is
-                **{_chain.get('mean_value_p50_usd')}** USD against
-                **{_chain.get('mean_counterfactual_p50_usd')}** USD without
-                market information; the market widens the interval to
-                {_chain.get('median_market_width_over_no_market_width')} times
-                the no-market width.
+                With a {_proj.get('years')}-year horizon and a
+                {_proj.get('discount_rate')} social discount rate, the
+                market-implied state lifts the risk-neutral present value to
+                **{_chain.get('mean_npv_risk_neutral_usd')}** USD against
+                **{_chain.get('mean_npv_no_market_usd')}** USD without market
+                information. But the market contributes almost no risk
+                premium: the certainty equivalent is
+                {_chain.get('mean_npv_increment_certainty_equivalent_usd')}
+                against a risk-neutral
+                {_chain.get('mean_npv_increment_risk_neutral_usd')} USD for
+                the climate-sensitive part, a ratio of about 0.996, and the
+                equivalent discount rate has no finite solution. The single
+                factor decomposition says the same thing: shadow price
+                {_chain.get('mean_variance_shares', {}).get('carbon_price')},
+                beta {_chain.get('mean_variance_shares', {}).get('beta_regression')},
+                market belief
+                {_chain.get('mean_variance_shares', {}).get('market_belief')}.
 
-                Caveats carried in the output: the sink response mixes land and
-                ocean and is not an ecosystem-only quantity; the regression is
-                descriptive rather than causal; the carbon price is external.
+                So the market moves the **centre** of the service valuation and
+                contributes almost nothing to its **risk**: it is a source for
+                the central scenario, not a tool for narrowing the interval or
+                for forming a risk premium.
                 """
             ),
             mo.ui.table(
@@ -470,11 +489,13 @@ def _(datasets, mo):
                     [
                         "month",
                         "implied_mean_anomaly_shift",
-                        "value_p5",
-                        "value_p50",
-                        "value_p95",
-                        "counterfactual_p50",
-                        "market_width_over_no_market_width",
+                        "npv_risk_neutral",
+                        "npv_no_market",
+                        "npv_increment_risk_neutral",
+                        "npv_increment_certainty_equivalent",
+                        "variance_share_market_belief",
+                        "variance_share_beta",
+                        "variance_share_carbon_price",
                     ]
                 ],
                 selection=None,

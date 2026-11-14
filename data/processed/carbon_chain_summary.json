@@ -19,17 +19,30 @@
   45.0
  ],
  "dirichlet_concentration": 30.0,
- "draws": 5000,
+ "projection": {
+  "years": 10,
+  "discount_rate": 0.03,
+  "risk_aversion_eta": 2.0,
+  "framing": "Present value of the ecosystem service flow over the projection horizon, conditional on the market-implied climate state (persistence assumption)."
+ },
+ "draws": 4000,
  "months": 30,
- "mean_value_p50_usd": 558470224527.8,
- "mean_counterfactual_p50_usd": 450883071519.0,
- "median_market_width_over_no_market_width": 1.2401,
- "mean_interval_width_p5_p95": 501288278744.3,
+ "mean_npv_risk_neutral_usd": 5784245369064.7,
+ "mean_npv_certainty_equivalent_usd": 5782444356349.0,
+ "mean_npv_no_market_usd": 3838807127768.7,
+ "mean_implied_risk_adjusted_discount_rate": 0.0,
+ "months_with_defined_risk_adjusted_rate": 0,
+ "mean_npv_increment_risk_neutral_usd": 1945438241295.9,
+ "mean_npv_increment_certainty_equivalent_usd": 1939849496296.2,
+ "mean_value_p50_usd": 556893549713.6,
+ "mean_counterfactual_p50_usd": 449703858719.9,
+ "median_market_width_over_no_market_width": 1.2402,
+ "mean_interval_width_p5_p95": 502051448428.4,
  "months_where_market_shifts_median_value_up": 30,
  "mean_variance_shares": {
   "market_belief": 0.0,
-  "beta_regression": 0.0086,
-  "carbon_price": 0.9919
+  "beta_regression": 0.0088,
+  "carbon_price": 0.992
  },
  "caveats": [
   "The sink response is estimated from the atmospheric growth rate, so it mixes land and ocean sinks and is not an ecosystem-only quantity.",

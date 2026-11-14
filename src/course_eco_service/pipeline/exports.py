@@ -279,51 +279,45 @@ def figure3(tests: dict[str, Any], scores: list[dict[str, str]]) -> None:
 
 
 def figure4(chain: list[dict[str, str]]) -> None:
-    """Value interval per month against the implied anomaly shift."""
+    """Present value per month against the no-market baseline, and the shift."""
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
 
     ax = axes[0]
     months = month_order([row["month"] for row in chain])
     lookup = {row["month"]: row for row in chain}
     positions: list[int] = []
-    shifts: list[float] = []
-    p5: list[float] = []
-    p50: list[float] = []
-    p95: list[float] = []
+    npv: list[float] = []
     no_market: list[float] = []
+    shifts: list[float] = []
     for index, month in enumerate(months):
         row = lookup[month]
         values = [
+            to_float(row["npv_risk_neutral"]),
+            to_float(row["npv_no_market"]),
             to_float(row["implied_mean_anomaly_shift"]),
-            to_float(row["value_p5"]),
-            to_float(row["value_p50"]),
-            to_float(row["value_p95"]),
-            to_float(row["counterfactual_p50"]),
         ]
         if any(value is None for value in values):
             continue
         positions.append(index)
-        shifts.append(values[0])  # type: ignore[arg-type]
-        p5.append(values[1])  # type: ignore[arg-type]
-        p50.append(values[2])  # type: ignore[arg-type]
-        p95.append(values[3])  # type: ignore[arg-type]
-        no_market.append(values[4])  # type: ignore[arg-type]
-    ax.fill_between(positions, p5, p95, color=STYLE["market"], alpha=0.25, label="P5-P95")
-    ax.plot(positions, p50, color=STYLE["market"], marker="o", markersize=3, label="median")
+        npv.append(values[0])  # type: ignore[arg-type]
+        no_market.append(values[1])  # type: ignore[arg-type]
+        shifts.append(values[2])  # type: ignore[arg-type]
+    ax.plot(positions, npv, color=STYLE["market"], marker="o", markersize=3,
+            label="market-implied scenario")
     ax.plot(positions, no_market, color=STYLE["accent"], linestyle="--", linewidth=1,
             label="no market information")
-    ax.set_title("Service value interval per month")
+    ax.set_title("Present value of the service flow per month")
     ax.set_xlabel("settled month")
-    ax.set_ylabel("value (USD)")
+    ax.set_ylabel("NPV (USD)")
     ax.set_xticks(range(len(months)))
     ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in months], rotation=45)
     ax.legend(fontsize=8)
 
     ax = axes[1]
-    ax.scatter(shifts, p50, color=STYLE["market"], s=18)
+    ax.scatter(shifts, npv, color=STYLE["market"], s=18)
     ax.set_xlabel("implied mean anomaly shift (degC)")
-    ax.set_ylabel("median value (USD)")
-    ax.set_title("Market information moves the estimate")
+    ax.set_ylabel("risk-neutral NPV (USD)")
+    ax.set_title("Market information moves the centre of the valuation")
 
     fig.tight_layout()
     fig.savefig(FIGURES / "fig4_value.png", dpi=300)
@@ -415,18 +409,17 @@ def write_tables(
         {
             "month": row["month"],
             "implied anomaly shift": row["implied_mean_anomaly_shift"],
-            "value P5": row["value_p5"],
-            "value P50": row["value_p50"],
-            "value P95": row["value_p95"],
-            "no-market P50": row["counterfactual_p50"],
-            "width ratio": row["market_width_over_no_market_width"],
+            "NPV risk-neutral": row["npv_risk_neutral"],
+            "NPV no market": row["npv_no_market"],
+            "increment NPV risk-neutral": row["npv_increment_risk_neutral"],
+            "increment NPV certainty equivalent": row["npv_increment_certainty_equivalent"],
             "variance share: market belief": row["variance_share_market_belief"],
             "variance share: beta": row["variance_share_beta"],
             "variance share: carbon price": row["variance_share_carbon_price"],
         }
         for row in chain
     ]
-    _write_csv_and_md(TABLES / "table3_value.csv", table3, "Table 3: service value intervals")
+    _write_csv_and_md(TABLES / "table3_value.csv", table3, "Table 3: present value of the service flow")
 
 
 def _write_csv_and_md(path: Path, rows: list[dict[str, Any]], title: str) -> None:
