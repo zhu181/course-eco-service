@@ -226,7 +226,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", required=True, type=Path)
     parser.add_argument("--out", default="data/processed", type=Path)
-    parser.add_argument("--draws", type=int, default=10000)
+    # 4,000 draws is the canonical setting: it reproduces the committed
+    # artefacts exactly (the Monte Carlo seed is fixed at 20261114) and keeps
+    # a full replay under a minute. Raise it for tighter Monte Carlo error.
+    parser.add_argument("--draws", type=int, default=4000)
     parser.add_argument("--carbon-price", type=float, default=None)
     args = parser.parse_args()
 

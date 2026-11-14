@@ -43,6 +43,30 @@ REFERENCE = REPO / "data" / "reference"
 FIGURES = REPO / "figures"
 TABLES = REPO / "tables"
 
+# --- figure style (single source of truth, ticket 04) ------------------------
+# Every figure is written at 300 dpi, every panel is 3.6 inch wide (so a
+# one-panel figure is 7.5 inch wide, the width a journal column expects) and
+# no label is smaller than 9 pt.
+FIG_DPI = 300
+PANEL_WIDTH = 3.6
+PANEL_HEIGHT = 4.0
+BASE_FONT_SIZE = 10
+MIN_FONT_SIZE = 9
+
+matplotlib.rcParams.update(
+    {
+        "figure.dpi": FIG_DPI,
+        "savefig.dpi": FIG_DPI,
+        "font.size": BASE_FONT_SIZE,
+        "axes.titlesize": BASE_FONT_SIZE + 1,
+        "axes.labelsize": BASE_FONT_SIZE,
+        "xtick.labelsize": MIN_FONT_SIZE,
+        "ytick.labelsize": MIN_FONT_SIZE,
+        "legend.fontsize": MIN_FONT_SIZE,
+        "figure.autolayout": False,
+    }
+)
+
 STYLE = {
     "market": "#1f5c99",
     "climatology": "#b0b0b0",
@@ -87,9 +111,31 @@ def month_order(labels: list[str]) -> list[str]:
     return sorted(labels, key=key)
 
 
+def short_month(label: str) -> str:
+    """Compact month label such as '24-04' for dense axes."""
+    parts = label.split()
+    if len(parts) != 2:
+        return label
+    return f"{parts[1][2:]}-{months_short_index(parts[0]):02d}"
+
+
+def months_short_index(name: str) -> int:
+    months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    ]
+    return months.index(name) + 1 if name in months else 0
+
+
+def thin_month_labels(months: list[str], step: int = 2) -> list[str]:
+    """Label every `step`-th month so dense axes stay readable."""
+    labels = [short_month(month) for month in months]
+    return [label if index % step == 0 else "" for index, label in enumerate(labels)]
+
+
 def figure1(panel: list[dict[str, str]], scores: list[dict[str, str]]) -> None:
     """Ladder bounds over time, one ladder's price path and the overround."""
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
+    fig, axes = plt.subplots(1, 3, figsize=(3 * PANEL_WIDTH, PANEL_HEIGHT))
 
     by_month: dict[str, list[dict[str, str]]] = {}
     for row in panel:
@@ -112,16 +158,10 @@ def figure1(panel: list[dict[str, str]], scores: list[dict[str, str]]) -> None:
     ax.set_xlabel("settled month")
     ax.set_ylabel("temperature anomaly (degC, 1951-1980 base)")
     ax.set_xticks(range(len(months)))
-    ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in months], rotation=45)
+    ax.set_xticklabels(thin_month_labels(months, 3), rotation=90)
 
     ax = axes[1]
     reference_month = months[-2] if len(months) > 1 else months[0]
-    price_frame = read_csv("ladder_panel.csv")
-    ax = axes[1]
-    for leg in by_month[reference_month]:
-        label = leg["leg_label"]
-        history = price_frame
-        ax.plot([], [], label=label)
     from course_eco_service.analysis import datasets  # noqa: PLC0415
 
     snapshot = datasets.latest_snapshot("temperature")
@@ -132,7 +172,7 @@ def figure1(panel: list[dict[str, str]], scores: list[dict[str, str]]) -> None:
     ax.set_title(f"Leg prices of the {reference_month} ladder")
     ax.set_xlabel("date")
     ax.set_ylabel("price")
-    ax.legend(fontsize=6, ncol=2)
+    ax.legend(fontsize=MIN_FONT_SIZE, ncol=2)
     ax.tick_params(axis="x", rotation=30)
 
     ax = axes[2]
@@ -150,20 +190,20 @@ def figure1(panel: list[dict[str, str]], scores: list[dict[str, str]]) -> None:
         alpha=0.8,
     )
     ax.axhline(0, color="black", linewidth=0.8)
-    ax.set_title("Overround before settlement (cost wedge)")
+    ax.set_title("Overround before settlement")
     ax.set_xlabel("settled month")
     ax.set_ylabel("sum of leg prices - 1")
     ax.set_xticks(range(len(ordered)))
-    ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in ordered], rotation=45)
+    ax.set_xticklabels(thin_month_labels(ordered, 3), rotation=90)
 
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig1_ladder_structure.png", dpi=300)
+    fig.savefig(FIGURES / "fig1_ladder_structure.png", dpi=FIG_DPI)
     plt.close(fig)
 
 
 def figure2(scores: list[dict[str, str]], persistence: list[dict[str, str]], c3s: list[dict[str, str]]) -> None:
     """Implied distribution against the realised bucket, and Brier by arm."""
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
+    fig, axes = plt.subplots(1, 2, figsize=(2 * PANEL_WIDTH, PANEL_HEIGHT))
 
     ax = axes[0]
     months = month_order([row["month"] for row in scores])
@@ -181,8 +221,8 @@ def figure2(scores: list[dict[str, str]], persistence: list[dict[str, str]], c3s
     ax.set_xlabel("settled month")
     ax.set_ylabel("implied probability")
     ax.set_xticks(range(len(plotted)))
-    ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in plotted], rotation=45)
-    ax.legend(fontsize=8)
+    ax.set_xticklabels(thin_month_labels(plotted, 3), rotation=90)
+    ax.legend(fontsize=MIN_FONT_SIZE)
 
     ax = axes[1]
     arms = {
@@ -208,13 +248,15 @@ def figure2(scores: list[dict[str, str]], persistence: list[dict[str, str]], c3s
     ax.tick_params(axis="x", rotation=20)
 
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig2_calibration.png", dpi=300)
+    fig.savefig(FIGURES / "fig2_calibration.png", dpi=FIG_DPI)
     plt.close(fig)
 
 
 def figure3(tests: dict[str, Any], scores: list[dict[str, str]]) -> None:
     """Average implied CDF against the benchmarks, plus the power table."""
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
+    fig, axes = plt.subplots(
+        1, 2, figsize=(2.5 * PANEL_WIDTH, PANEL_HEIGHT), gridspec_kw={"width_ratios": [1.0, 1.5]}
+    )
 
     ax = axes[0]
     months = month_order([row["month"] for row in scores])
@@ -247,7 +289,7 @@ def figure3(tests: dict[str, Any], scores: list[dict[str, str]]) -> None:
     )
     ax.set_xticks(range(len(monthly_means)))
     ax.set_xticklabels([str(month) for month, _ in monthly_means])
-    ax.set_title("Mean probability on the realised bucket, by calendar month")
+    ax.set_title("Mean probability on the realised bucket")
     ax.set_xlabel("calendar month")
     ax.set_ylabel("mean implied probability")
 
@@ -268,19 +310,23 @@ def figure3(tests: dict[str, Any], scores: list[dict[str, str]]) -> None:
     ax.set_xlabel("probability shift to detect")
     ax.set_ylabel("leg probability")
     ax.set_title("Months required (30 available)")
+    largest = float(matrix.max()) if matrix.size else 1.0
     for i in range(len(probabilities)):
         for j in range(len(deltas)):
-            ax.text(j, i, f"{int(matrix[i, j])}", ha="center", va="center", color="white", fontsize=8)
+            # Light cells need dark text, dark cells light text.
+            colour = "black" if matrix[i, j] < 0.55 * largest else "white"
+            ax.text(j, i, f"{int(matrix[i, j])}", ha="center", va="center", color=colour,
+                    fontsize=MIN_FONT_SIZE)
     fig.colorbar(image, ax=ax, label="months required")
 
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig3_power.png", dpi=300)
+    fig.savefig(FIGURES / "fig3_power.png", dpi=FIG_DPI)
     plt.close(fig)
 
 
 def figure4(chain: list[dict[str, str]]) -> None:
     """Present value per month against the no-market baseline, and the shift."""
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
+    fig, axes = plt.subplots(1, 2, figsize=(2 * PANEL_WIDTH, PANEL_HEIGHT))
 
     ax = axes[0]
     months = month_order([row["month"] for row in chain])
@@ -306,21 +352,21 @@ def figure4(chain: list[dict[str, str]]) -> None:
             label="market-implied scenario")
     ax.plot(positions, no_market, color=STYLE["accent"], linestyle="--", linewidth=1,
             label="no market information")
-    ax.set_title("Present value of the service flow per month")
+    ax.set_title("Service-flow NPV by settled month")
     ax.set_xlabel("settled month")
     ax.set_ylabel("NPV (USD)")
     ax.set_xticks(range(len(months)))
-    ax.set_xticklabels([month.split()[0][:3] + " " + month.split()[1][2:] for month in months], rotation=45)
-    ax.legend(fontsize=8)
+    ax.set_xticklabels(thin_month_labels(months, 3), rotation=90)
+    ax.legend(fontsize=MIN_FONT_SIZE)
 
     ax = axes[1]
     ax.scatter(shifts, npv, color=STYLE["market"], s=18)
     ax.set_xlabel("implied mean anomaly shift (degC)")
     ax.set_ylabel("risk-neutral NPV (USD)")
-    ax.set_title("Market information moves the centre of the valuation")
+    ax.set_title("NPV against the implied anomaly shift")
 
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig4_value.png", dpi=300)
+    fig.savefig(FIGURES / "fig4_value.png", dpi=FIG_DPI)
     plt.close(fig)
 
 
@@ -330,7 +376,7 @@ def figure5(summary: dict[str, Any]) -> None:
     labels = ["market belief", "sink response (beta)", "carbon price"]
     values = [shares.get("market_belief"), shares.get("beta_regression"), shares.get("carbon_price")]
     values = [value if value is not None else 0.0 for value in values]
-    fig, ax = plt.subplots(figsize=(7, 3.8))
+    fig, ax = plt.subplots(figsize=(7.5, 3.8))
     bars = ax.bar(labels, values, color=[STYLE["market"], STYLE["persistence"], STYLE["accent"]])
     for bar, value in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, value + 0.02, f"{value:.1%}", ha="center", fontsize=9)
@@ -338,7 +384,7 @@ def figure5(summary: dict[str, Any]) -> None:
     ax.set_ylim(0, 1.1)
     ax.set_title("Where the uncertainty of the service value comes from")
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig5_variance.png", dpi=300)
+    fig.savefig(FIGURES / "fig5_variance.png", dpi=FIG_DPI)
     plt.close(fig)
 
 
@@ -362,7 +408,7 @@ def write_tables(
                 "top_bucket_equals_realised": row["implied_top_bucket"] == row["realised_bucket_settled"],
                 "market_brier": row["market_brier"],
                 "climatology_brier": row["climatology_brier"],
-                "gistemp_current": row["gistemp_current"],
+                "gistemp_current (degC)": row["gistemp_current"],
                 "vintage_conflict": row["vintage_conflict"],
             }
         )
@@ -408,11 +454,11 @@ def write_tables(
     table3 = [
         {
             "month": row["month"],
-            "implied anomaly shift": row["implied_mean_anomaly_shift"],
-            "NPV risk-neutral": row["npv_risk_neutral"],
-            "NPV no market": row["npv_no_market"],
-            "increment NPV risk-neutral": row["npv_increment_risk_neutral"],
-            "increment NPV certainty equivalent": row["npv_increment_certainty_equivalent"],
+            "implied anomaly shift (degC)": row["implied_mean_anomaly_shift"],
+            "NPV risk-neutral (USD)": row["npv_risk_neutral"],
+            "NPV no market (USD)": row["npv_no_market"],
+            "increment NPV risk-neutral (USD)": row["npv_increment_risk_neutral"],
+            "increment NPV certainty equivalent (USD)": row["npv_increment_certainty_equivalent"],
             "variance share: market belief": row["variance_share_market_belief"],
             "variance share: beta": row["variance_share_beta"],
             "variance share: carbon price": row["variance_share_carbon_price"],
@@ -422,18 +468,34 @@ def write_tables(
     _write_csv_and_md(TABLES / "table3_value.csv", table3, "Table 3: present value of the service flow")
 
 
+def _format_cell(header: str, value: Any) -> str:
+    """Render one cell, with USD amounts scaled to 10^12 to avoid bare numbers."""
+    text = str(value)
+    if "usd" in header.lower() and text:
+        try:
+            number = float(text)
+        except ValueError:
+            return text
+        return f"{number / 1e12:.3f}×10¹²"
+    return text
+
+
 def _write_csv_and_md(path: Path, rows: list[dict[str, Any]], title: str) -> None:
     if not rows:
         return
+    headers = list(rows[0].keys())
+    rendered = [{header: _format_cell(header, row.get(header, "")) for header in headers} for row in rows]
     with path.with_suffix(".csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(handle, fieldnames=headers)
         writer.writeheader()
         writer.writerows(rows)
     lines = [f"# {title}", ""]
-    headers = list(rows[0].keys())
+    if any("usd" in header.lower() for header in headers):
+        lines.append("USD amounts are shown in units of 10^12 USD; the CSV files carry the raw values.")
+        lines.append("")
     lines.append("| " + " | ".join(headers) + " |")
     lines.append("| " + " | ".join("---" for _ in headers) + " |")
-    for row in rows:
+    for row in rendered:
         lines.append("| " + " | ".join(str(row.get(header, "")) for header in headers) + " |")
     path.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -466,4 +528,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

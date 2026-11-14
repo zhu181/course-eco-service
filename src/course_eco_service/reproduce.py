@@ -1,0 +1,235 @@
+"""One-command reproduction of the paper artefacts.
+
+The paper's appendix C lists eight pipeline commands. This module chains
+them into a single entry point that
+
+* resolves the frozen snapshot (latest by default, overridable),
+* replays every offline stage in order (panel -> implied -> persistence ->
+  calibration -> sensitivity -> value chain -> figures and tables),
+* prints the produced artefacts and the headline numbers, read back from the
+  ``data/processed/*_summary.json`` artefacts so that the console output
+  cannot drift away from the numbers the paper quotes.
+
+Network stages are optional and off by default:
+
+* ``--with-collect`` re-fetches the Polymarket snapshots (needs
+  ``gamma-api.polymarket.com`` and ``clob.polymarket.com``),
+* ``--with-c3s`` re-runs the Copernicus C3S arm (needs CDS credentials in
+  ``~/.cdsapirc``; the derived artefacts are committed, so the replay does
+  not need it),
+* ``--with-storm`` replays the Atlantic hurricane season extension case.
+
+The GISTEMP table is cached under ``data/reference/GLB.Ts+dSST.txt``, so a
+replay needs no network at all.
+
+Usage::
+
+    python -m course_eco_service.reproduce
+    python -m course_eco_service.reproduce --snapshot data/raw/20261113T100627Z
+    python -m course_eco_service.reproduce --with-storm
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+PROCESSED = REPO / "data" / "processed"
+FIGURES = REPO / "figures"
+TABLES = REPO / "tables"
+
+
+def run_step(label: str, args: list[str]) -> None:
+    """Run one pipeline stage as a subprocess and report its timing."""
+    started = time.time()
+    print(f"[reproduce] {label}: {' '.join(args)}", flush=True)
+    result = subprocess.run(
+        [sys.executable, "-m", *args],
+        cwd=REPO,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise SystemExit(f"[reproduce] stage failed: {label} (exit {result.returncode})")
+    print(f"[reproduce] {label} done in {time.time() - started:.1f}s", flush=True)
+
+
+def resolve_snapshot(snapshot: str | None, family: str = "temperature") -> Path:
+    """Resolve the snapshot directory to replay."""
+    if snapshot:
+        path = Path(snapshot)
+        if not path.is_absolute():
+            path = REPO / path
+        if not path.exists():
+            raise SystemExit(f"[reproduce] snapshot not found: {path}")
+        return path
+    sys.path.insert(0, str(REPO / "src"))
+    from course_eco_service.analysis.datasets import latest_snapshot  # noqa: PLC0415
+
+    return latest_snapshot(family)
+
+
+def as_repo_path(path: Path) -> str:
+    """Path relative to the repository root, so artefacts stay machine-independent."""
+    try:
+        return path.resolve().relative_to(REPO).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def read_json(name: str) -> dict:
+    path = PROCESSED / name
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def print_headlines() -> None:
+    """Print the headline numbers, read back from the committed artefacts."""
+    calibration = read_json("calibration_tests.json")
+    persistence = read_json("persistence_summary.json")
+    chain = read_json("carbon_chain_summary.json")
+    sensitivity = read_json("sensitivity_summary.json")
+
+    print("\n[reproduce] headline numbers")
+    print(f"  months scored                : {calibration.get('months_scored')}")
+    print(f"  mean Brier, market           : {calibration.get('mean_market_brier')}")
+    print(f"  mean Brier, climatology      : {calibration.get('mean_climatology_brier')}")
+    print(f"  mean probability on realised  : {calibration.get('mean_probability_on_realised_bucket')}")
+    print(f"  top-bucket hits               : {calibration.get('top_bucket_accuracy', {}).get('hits')}")
+    if persistence:
+        print(f"  persistence arm, paired p     : {persistence.get('sign_flip_p')}")
+    if sensitivity:
+        print(f"  sensitivity configurations     : {sensitivity.get('configurations')}")
+    if chain:
+        shares = chain.get("mean_variance_shares", {})
+        print(f"  NPV risk-neutral (mean, USD)  : {chain.get('mean_npv_risk_neutral_usd')}")
+        print(f"  NPV no market (mean, USD)     : {chain.get('mean_npv_no_market_usd')}")
+        print(f"  months shifted up             : {chain.get('months_where_market_shifts_median_value_up')}")
+        print(f"  variance share: market belief : {shares.get('market_belief')}")
+        print(f"  variance share: beta          : {shares.get('beta_regression')}")
+        print(f"  variance share: carbon price  : {shares.get('carbon_price')}")
+    print()
+
+
+def print_artefacts() -> None:
+    """List the produced artefacts."""
+    print("[reproduce] artefacts")
+    for label, directory, patterns in (
+        ("figures", FIGURES, ("*.png",)),
+        ("tables", TABLES, ("*.csv", "*.md")),
+        ("processed", PROCESSED, ("*.csv", "*.json")),
+    ):
+        for pattern in patterns:
+            for path in sorted(directory.glob(pattern)):
+                print(f"  {label:>10}: {path.relative_to(REPO).as_posix()}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--snapshot",
+        default=None,
+        help="snapshot directory to replay (default: latest temperature snapshot)",
+    )
+    parser.add_argument(
+        "--with-collect",
+        action="store_true",
+        help="re-fetch the Polymarket snapshots first (network)",
+    )
+    parser.add_argument(
+        "--with-c3s",
+        action="store_true",
+        help="re-run the Copernicus C3S arm (network and CDS credentials)",
+    )
+    parser.add_argument(
+        "--with-storm",
+        action="store_true",
+        help="replay the Atlantic hurricane season extension case",
+    )
+    args = parser.parse_args()
+
+    snapshot = resolve_snapshot(args.snapshot)
+    snapshot_arg = as_repo_path(snapshot)
+    print(f"[reproduce] snapshot: {snapshot_arg}")
+
+    if args.with_collect:
+        run_step("collect temperature", ["course_eco_service.pipeline.collect", "--family", "temperature"])
+        run_step("collect storm_count", ["course_eco_service.pipeline.collect", "--family", "storm_count"])
+
+    run_step(
+        "panel",
+        [
+            "course_eco_service.pipeline.panel",
+            "--snapshot", snapshot_arg,
+            "--out-name", "ladder_panel.csv",
+        ],
+    )
+    run_step(
+        "implied distribution",
+        [
+            "course_eco_service.pipeline.implied",
+            "--snapshot", snapshot_arg,
+        ],
+    )
+    run_step(
+        "persistence baseline",
+        [
+            "course_eco_service.pipeline.persistence",
+            "--snapshot", snapshot_arg,
+        ],
+    )
+    if args.with_c3s:
+        run_step(
+            "C3S seasonal forecast",
+            [
+                "course_eco_service.pipeline.c3s_reference",
+                "--snapshot", snapshot_arg,
+                "--stage", "forecast",
+            ],
+        )
+    run_step("calibration tests", ["course_eco_service.pipeline.calibration"])
+    run_step(
+        "sensitivity matrix",
+        [
+            "course_eco_service.pipeline.sensitivity",
+            "--snapshot", snapshot_arg,
+        ],
+    )
+    run_step(
+        "value chain",
+        [
+            "course_eco_service.pipeline.carbon_chain",
+            "--snapshot", snapshot_arg,
+        ],
+    )
+    if args.with_storm:
+        storm_snapshot = resolve_snapshot(None, "storm_count")
+        run_step(
+            "storm panel",
+            [
+                "course_eco_service.pipeline.panel",
+                "--snapshot", as_repo_path(storm_snapshot),
+                "--out-name", "storm_count_panel.csv",
+            ],
+        )
+        run_step(
+            "storm implied distribution",
+            [
+                "course_eco_service.pipeline.implied_counts",
+                "--snapshot", as_repo_path(storm_snapshot),
+            ],
+        )
+    run_step("figures and tables", ["course_eco_service.pipeline.exports"])
+
+    print_headlines()
+    print_artefacts()
+    print("[reproduce] done")
+
+
+if __name__ == "__main__":
+    main()

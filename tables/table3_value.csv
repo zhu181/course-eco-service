@@ -1,4 +1,4 @@
-month,implied anomaly shift,NPV risk-neutral,NPV no market,increment NPV risk-neutral,increment NPV certainty equivalent,variance share: market belief,variance share: beta,variance share: carbon price
+month,implied anomaly shift (degC),NPV risk-neutral (USD),NPV no market (USD),increment NPV risk-neutral (USD),increment NPV certainty equivalent (USD),variance share: market belief,variance share: beta,variance share: carbon price
 April 2024,0.6574037685060565,5909864638783.225,3838807127768.7314,2071057511014.493,2062677593120.307,0.0002,0.0085,0.9911
 April 2025,0.5764721673254282,5654901085890.197,3838807127768.7314,1816093958121.4653,1814555993495.514,-0.0,0.0092,0.9931
 April 2026,0.5472907580477673,5562969186862.863,3838807127768.7314,1724162059094.131,1722955333218.2366,-0.0001,0.0062,0.9937

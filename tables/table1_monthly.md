@@ -1,6 +1,6 @@
 # Table 1: monthly ladder results
 
-| month | legs | implied_prob_on_realised | top_bucket_equals_realised | market_brier | climatology_brier | gistemp_current | vintage_conflict |
+| month | legs | implied_prob_on_realised | top_bucket_equals_realised | market_brier | climatology_brier | gistemp_current (degC) | vintage_conflict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | April 2024 | 5 | 0.18842530282637954 | False | 1.101783436695736 | 1.9591855882904858 | 1.32 | False |
 | April 2025 | 6 | 0.11956521739130434 | False | 1.539940672405443 | 1.9591855882904858 | 1.24 | False |

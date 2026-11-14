@@ -24,6 +24,7 @@ Label: wayfinder:map
 <!-- 索引：每条已关闭的票一行，链接到该票的详细答案 -->
 
 - [下一轮任务与存档形式](issues/00-next-round-scope.md)（grilling，2026-11-14 收口）：下一轮 = **补链**（以 `oil_price_level` 为首选腿）为主任务，**提质三件套**为并行执行项；存档 = **新地图 + ADR + 交接文档**；**数据刷新纳入**（只纳入已结算月份，重跑即更新，正文改为引用生成物）。
+- [提质三件套与数据刷新](issues/04-polish-and-refresh.md)（task，2026-11-14 定案）：一键复现入口 `python -m course_eco_service.reproduce`（GISTEMP 已缓存入库，离线可跑）；措辞自查清单 `paper/wording-check.md`（§4.2/§4.4/§5.2/§6 统一为「移动中心情景、不贡献风险溢价」，并加口径说明）；图表规范化（300 dpi、字号 ≥9pt、紧凑月份标签、USD 以 ×10¹² 标注）；数据刷新因出口不可达未成功，样本仍 N=30，详见 `data/processed/refresh_log.md`。
 
 ## Not yet specified
 

@@ -32,17 +32,31 @@ from pathlib import Path
 from typing import Any
 
 GISTEMP_URL = "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.txt"
+REPO = Path(__file__).resolve().parents[3]
+GISTEMP_CACHE = REPO / "data" / "reference" / "GLB.Ts+dSST.txt"
 MONTHS = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
 ]
 
 
-def fetch_gistemp() -> tuple[dict[tuple[int, int], float], dict[int, float], str]:
-    """Return {(year, month): anomaly}, {year: annual mean anomaly}, header."""
-    request = urllib.request.Request(GISTEMP_URL, headers={"User-Agent": "course-eco-service/0.1"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        text = response.read().decode("utf-8", errors="replace")
+def fetch_gistemp(force_download: bool = False) -> tuple[dict[tuple[int, int], float], dict[int, float], str]:
+    """Return {(year, month): anomaly}, {year: annual mean anomaly}, header.
+
+    The table is cached under ``data/reference/GLB.Ts+dSST.txt`` so that the
+    whole pipeline can be replayed offline and so that every run sees the
+    same GISTEMP vintage. The cache is refreshed only on request (or when it
+    is missing).
+    """
+    text = ""
+    if not force_download and GISTEMP_CACHE.exists():
+        text = GISTEMP_CACHE.read_text(encoding="utf-8", errors="replace")
+    if not text:
+        request = urllib.request.Request(GISTEMP_URL, headers={"User-Agent": "course-eco-service/0.1"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            text = response.read().decode("utf-8", errors="replace")
+        GISTEMP_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        GISTEMP_CACHE.write_text(text, encoding="utf-8")
 
     monthly: dict[tuple[int, int], float] = {}
     annual: dict[int, float] = {}
