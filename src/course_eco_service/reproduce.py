@@ -59,7 +59,14 @@ def run_step(label: str, args: list[str]) -> None:
 
 
 def resolve_snapshot(snapshot: str | None, family: str = "temperature") -> Path:
-    """Resolve the snapshot directory to replay."""
+    """Resolve the snapshot directory to replay.
+
+    With no argument the replay uses the snapshot recorded in the committed
+    ``data/processed/panel_summary.json`` (the frozen analysis snapshot), not
+    the newest snapshot on disk: newer refresh snapshots exist, but the
+    published artefacts were produced from the frozen one and must stay
+    reproducible byte for byte.
+    """
     if snapshot:
         path = Path(snapshot)
         if not path.is_absolute():
@@ -67,6 +74,17 @@ def resolve_snapshot(snapshot: str | None, family: str = "temperature") -> Path:
         if not path.exists():
             raise SystemExit(f"[reproduce] snapshot not found: {path}")
         return path
+
+    summary = PROCESSED / "panel_summary.json"
+    if summary.exists():
+        recorded = json.loads(summary.read_text(encoding="utf-8")).get("snapshot")
+        if recorded:
+            candidate = Path(recorded.replace("\\", "/"))
+            if not candidate.is_absolute():
+                candidate = REPO / candidate
+            if candidate.exists():
+                return candidate
+
     sys.path.insert(0, str(REPO / "src"))
     from course_eco_service.analysis.datasets import latest_snapshot  # noqa: PLC0415
 
