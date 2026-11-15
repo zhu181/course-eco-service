@@ -1,0 +1,1128 @@
+{
+ "meta": {
+  "purpose": "phase-3 thresholds for the market (physical) channel",
+  "snapshot": "data/raw/20261113T100627Z",
+  "draws": 4000,
+  "seed": 20261114,
+  "target_share": 0.05,
+  "offline": true,
+  "expected_pi_usd_per_tco2": 120.78,
+  "beta_pgc_per_year_per_degC": 3.3548467894333283,
+  "sink_pgc_per_year": 4.091139130434782,
+  "factor_annuity_x_pgc_to_tco2": 31277410401.511368,
+  "months": 30,
+  "note": "shares are reported both as the mean of the per-month shares (as in the phase-2 summary) and as a pooled share (sum var_physical / sum var_total)."
+ },
+ "baseline": {
+  "mean_share_physical": 1.2215599028664011e-05,
+  "mean_share_price": 0.999957310778962,
+  "mean_share_interaction": 3.0473622009353364e-05,
+  "pooled_share_physical": 1.2315252863892958e-05,
+  "mean_implied_shift_degC": 0.6175291726192832,
+  "mean_posterior_sd_shift_degC": 0.005444632379070396,
+  "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+ },
+ "validation_vs_phase2": {
+  "available": true,
+  "months_compared": 30,
+  "max_rel_diff_variance_total": 0.0,
+  "max_abs_diff_share_physical": 0.0
+ },
+ "structural_ceiling": {
+  "max_mean_share_physical": 0.00037729464669664987,
+  "max_pooled_share_physical": 0.0003785282024418854,
+  "at_dirichlet_concentration": 0.01,
+  "posterior_sd_shift_at_ceiling_degC": 0.03006453704803343,
+  "max_expressible_posterior_sd_shift_degC": {
+   "mean": 0.030214482202354863,
+   "median": 0.029308586659417622,
+   "min": 0.010707133060377414,
+   "max": 0.0599298591726435
+  },
+  "observed_posterior_sd_shift_degC": 0.005444632379070396,
+  "ratio_max_expressible_over_observed": 5.549407214066786
+ },
+ "knob_ds_scale": {
+  "description": "deltas (bucket midpoint minus 1991-2020 climatology) multiplied by k: the market-implied anomaly shift dS and its posterior dispersion both scale by k.",
+  "grid": [
+   {
+    "knob": "ds_scale",
+    "value": 1.0,
+    "mean_share_physical": 1.2215599028664011e-05,
+    "pooled_share_physical": 1.2315252863892958e-05,
+    "mean_share_price": 0.999957310778962,
+    "mean_share_interaction": 3.0473622009353364e-05,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 3.0,
+    "mean_share_physical": 3.946959244747615e-05,
+    "pooled_share_physical": 3.9368007483046436e-05,
+    "mean_share_price": 0.9998881509892938,
+    "mean_share_interaction": 7.237941825872771e-05,
+    "mean_posterior_sd_shift_degC": 0.01633389713721119,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 10.0,
+    "mean_share_physical": 7.664872715606358e-05,
+    "pooled_share_physical": 7.482454761163159e-05,
+    "mean_share_price": 0.9998006122239899,
+    "mean_share_interaction": 0.00012273904885406851,
+    "mean_posterior_sd_shift_degC": 0.05444632379070397,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 30.0,
+    "mean_share_physical": 9.758449904654217e-05,
+    "pooled_share_physical": 9.399261873938167e-05,
+    "mean_share_price": 0.9997526786766103,
+    "mean_share_interaction": 0.00014973682434324425,
+    "mean_posterior_sd_shift_degC": 0.16333897137211192,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 100.0,
+    "mean_share_physical": 0.00010703792547960373,
+    "pooled_share_physical": 0.00010245745214866135,
+    "mean_share_price": 0.9997312357672068,
+    "mean_share_interaction": 0.00016172630731357813,
+    "mean_posterior_sd_shift_degC": 0.5444632379070398,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 300.0,
+    "mean_share_physical": 0.00010999896849686871,
+    "pooled_share_physical": 0.00010508455095592633,
+    "mean_share_price": 0.9997245409113962,
+    "mean_share_interaction": 0.00016546012010693344,
+    "mean_posterior_sd_shift_degC": 1.633389713721119,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 1000.0,
+    "mean_share_physical": 0.00011106522905143108,
+    "pooled_share_physical": 0.00010602772786247551,
+    "mean_share_price": 0.999722132483925,
+    "mean_share_interaction": 0.00016680228702341176,
+    "mean_posterior_sd_shift_degC": 5.444632379070397,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 3000.0,
+    "mean_share_physical": 0.00011137280268125059,
+    "pooled_share_physical": 0.00010629951836372919,
+    "mean_share_price": 0.9997214379768729,
+    "mean_share_interaction": 0.00016718922044593092,
+    "mean_posterior_sd_shift_degC": 16.333897137211192,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 10000.0,
+    "mean_share_physical": 0.00011148076377462643,
+    "pooled_share_physical": 0.00010639488971000821,
+    "mean_share_price": 0.9997211942227543,
+    "mean_share_interaction": 0.00016732501347107627,
+    "mean_posterior_sd_shift_degC": 54.44632379070397,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 30000.0,
+    "mean_share_physical": 0.00011151163943945318,
+    "pooled_share_physical": 0.00010642216202475271,
+    "mean_share_price": 0.9997211245140983,
+    "mean_share_interaction": 0.00016736384646217638,
+    "mean_posterior_sd_shift_degC": 163.3389713721119,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 100000.0,
+    "mean_share_physical": 0.0001115224490370916,
+    "pooled_share_physical": 0.0001064317097895682,
+    "mean_share_price": 0.9997211001092773,
+    "mean_share_interaction": 0.00016737744168558486,
+    "mean_posterior_sd_shift_degC": 544.4632379070397,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "ds_scale",
+    "value": 1000000.0,
+    "mean_share_physical": 0.00011152661888509152,
+    "pooled_share_physical": 0.00010643539283908391,
+    "mean_share_price": 0.9997210906950477,
+    "mean_share_interaction": 0.0001673826860672369,
+    "mean_posterior_sd_shift_degC": 5444.632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   }
+  ],
+  "k_star_mean_share": null,
+  "reaches_target": false,
+  "analytic_limit_share": 0.00011247440547704222,
+  "analytic_limit_share_per_month": {
+   "min": 7.73311174473218e-06,
+   "median": 9.328238496625127e-05,
+   "mean": 0.00011247440547704222,
+   "max": 0.0003468968423541717
+  },
+  "bisect_trace": [
+   {
+    "knob": 1.0,
+    "metric": 1.2215599028664011e-05,
+    "mean_share_physical": 1.2215599028664011e-05,
+    "pooled_share_physical": 1.2315252863892958e-05
+   },
+   {
+    "knob": 1000000000.0,
+    "metric": 0.00011152708175304225,
+    "mean_share_physical": 0.00011152708175304225,
+    "pooled_share_physical": 0.00010643580166926025
+   }
+  ],
+  "asymptote_note": "the share saturates: the price channel is anchored at the same market-implied shift, so both channels grow like k^2 and the ratio stops improving."
+ },
+ "knob_dirichlet_concentration": {
+  "description": "Dirichlet concentration c of the market-belief posterior (baseline 30). Var(p_i) = p_i(1-p_i)/c, so the posterior sd of the implied shift scales as 1/sqrt(c).",
+  "grid": [
+   {
+    "knob": "dirichlet_concentration",
+    "value": 30.0,
+    "mean_share_physical": 1.2215599028664011e-05,
+    "pooled_share_physical": 1.2315252863892958e-05,
+    "mean_share_price": 0.999957310778962,
+    "mean_share_interaction": 3.0473622009353364e-05,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 10.0,
+    "mean_share_physical": 3.442585398945945e-05,
+    "pooled_share_physical": 3.4649566069162424e-05,
+    "mean_share_price": 1.0000424275985986,
+    "mean_share_interaction": -7.685345258804279e-05,
+    "mean_posterior_sd_shift_degC": 0.00912543160215476,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.71721923960949
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 3.0,
+    "mean_share_physical": 9.531624443446131e-05,
+    "pooled_share_physical": 9.601982074491984e-05,
+    "mean_share_price": 0.9998136914570854,
+    "mean_share_interaction": 9.099229848006433e-05,
+    "mean_posterior_sd_shift_degC": 0.015097496770060328,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.55446027208421
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 1.0,
+    "mean_share_physical": 0.0001901280474185691,
+    "pooled_share_physical": 0.00019127473910525008,
+    "mean_share_price": 0.9998241064609322,
+    "mean_share_interaction": -1.4234508350751598e-05,
+    "mean_posterior_sd_shift_degC": 0.021491832481372153,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.66454993942178
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 0.3,
+    "mean_share_physical": 0.0002894301343292132,
+    "pooled_share_physical": 0.0002912960086085679,
+    "mean_share_price": 0.9991311605271769,
+    "mean_share_interaction": 0.0005794093384939024,
+    "mean_posterior_sd_shift_degC": 0.02652430659017773,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.80977800096485
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 0.1,
+    "mean_share_physical": 0.00033705980994662313,
+    "pooled_share_physical": 0.00033947619845257746,
+    "mean_share_price": 0.9993635051112241,
+    "mean_share_interaction": 0.0002994350788293312,
+    "mean_posterior_sd_shift_degC": 0.028589457373459953,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.84565254763689
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 0.03,
+    "mean_share_physical": 0.0003720190226018618,
+    "pooled_share_physical": 0.00037431965983685515,
+    "mean_share_price": 0.9994101524819501,
+    "mean_share_interaction": 0.00021782849544806874,
+    "mean_posterior_sd_shift_degC": 0.02992244921047524,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.55592864542908
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 0.01,
+    "mean_share_physical": 0.00037729464669664987,
+    "pooled_share_physical": 0.0003785282024418854,
+    "mean_share_price": 0.9995892846272167,
+    "mean_share_interaction": 3.34207260865684e-05,
+    "mean_posterior_sd_shift_degC": 0.03006453704803343,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.43897595779718
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 0.003,
+    "mean_share_physical": 0.0003373705345248226,
+    "pooled_share_physical": 0.00033949261804850684,
+    "mean_share_price": 0.9995452339106226,
+    "mean_share_interaction": 0.00011739555485262231,
+    "mean_posterior_sd_shift_degC": 0.028494750652814465,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.5300947718226
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 0.001,
+    "mean_share_physical": 0.00020153201066065469,
+    "pooled_share_physical": 0.00020280679297157085,
+    "mean_share_price": 0.9996649977838461,
+    "mean_share_interaction": 0.00013347020549329107,
+    "mean_posterior_sd_shift_degC": 0.022047335639323547,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.45552732688049
+   },
+   {
+    "knob": "dirichlet_concentration",
+    "value": 0.0003,
+    "mean_share_physical": 8.029515900007091e-05,
+    "pooled_share_physical": 8.082135382918308e-05,
+    "mean_share_price": 0.9998397855329618,
+    "mean_share_interaction": 7.991930803799545e-05,
+    "mean_posterior_sd_shift_degC": 0.014098173879156054,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.59090003952302
+   }
+  ],
+  "best_mean_share_physical": 0.00037729464669664987,
+  "best_dirichlet_concentration": 0.01,
+  "reaches_target": false
+ },
+ "knob_mispricing_sigma": {
+  "description": "additive market mispricing error on the implied shift: shift_used = shift_market + N(0, sigma^2). Only the physical channel widens; the price channel stays anchored at the market-implied shift.",
+  "grid": [
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.0,
+    "mean_share_physical": 1.2215599028664011e-05,
+    "pooled_share_physical": 1.2315252863892958e-05,
+    "mean_share_price": 0.999957310778962,
+    "mean_share_interaction": 3.0473622009353364e-05,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.005,
+    "mean_share_physical": 2.148813859782518e-05,
+    "pooled_share_physical": 2.1400593054305946e-05,
+    "mean_share_price": 0.9999140023576523,
+    "mean_share_interaction": 6.450950374987283e-05,
+    "mean_posterior_sd_shift_degC": 0.0075163882737492894,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.01,
+    "mean_share_physical": 4.932144012199881e-05,
+    "pooled_share_physical": 4.885897200326083e-05,
+    "mean_share_price": 0.9999047566391316,
+    "mean_share_interaction": 4.5921920746311324e-05,
+    "mean_posterior_sd_shift_degC": 0.011537637613128081,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.02,
+    "mean_share_physical": 0.00016055370469077724,
+    "pooled_share_physical": 0.0001585852265053172,
+    "mean_share_price": 0.9997862904642703,
+    "mean_share_interaction": 5.3155831038912824e-05,
+    "mean_posterior_sd_shift_degC": 0.020862620630962152,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.05,
+    "mean_share_physical": 0.0009377684256024838,
+    "pooled_share_physical": 0.0009253132517625646,
+    "mean_share_price": 0.9986326344219872,
+    "mean_share_interaction": 0.0004295971524102673,
+    "mean_posterior_sd_shift_degC": 0.050443996491187366,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.1,
+    "mean_share_physical": 0.0036963591501199835,
+    "pooled_share_physical": 0.0036473586454817105,
+    "mean_share_price": 0.9940744517660831,
+    "mean_share_interaction": 0.002229189083796906,
+    "mean_posterior_sd_shift_degC": 0.10037739609705745,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.15,
+    "mean_share_physical": 0.00823484503980423,
+    "pooled_share_physical": 0.008127668284872307,
+    "mean_share_price": 0.9863070678361789,
+    "mean_share_interaction": 0.0054580871240169195,
+    "mean_posterior_sd_shift_degC": 0.15042088061581807,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.2,
+    "mean_share_physical": 0.014466331346543326,
+    "pooled_share_physical": 0.014282772565205408,
+    "mean_share_price": 0.9754830230750572,
+    "mean_share_interaction": 0.010050645578399452,
+    "mean_posterior_sd_shift_degC": 0.20049211149925986,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.3,
+    "mean_share_physical": 0.03151808240406757,
+    "pooled_share_physical": 0.031144010292850452,
+    "mean_share_price": 0.9455328464438437,
+    "mean_share_interaction": 0.022949071152088663,
+    "mean_posterior_sd_shift_degC": 0.30066238182645416,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 0.5,
+    "mean_share_physical": 0.07953427384581511,
+    "pooled_share_physical": 0.07874889088147423,
+    "mean_share_price": 0.8603409718370532,
+    "mean_share_interaction": 0.060124754317131705,
+    "mean_posterior_sd_shift_degC": 0.5010363292767027,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 1.0,
+    "mean_share_physical": 0.2225744224664496,
+    "pooled_share_physical": 0.22135173230151953,
+    "mean_share_price": 0.6042301984078968,
+    "mean_share_interaction": 0.1731953791256536,
+    "mean_posterior_sd_shift_degC": 1.0020101977856617,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   },
+   {
+    "knob": "mispricing_sigma",
+    "value": 2.0,
+    "mean_share_physical": 0.40448560713051546,
+    "pooled_share_physical": 0.4034833995620923,
+    "mean_share_price": 0.2757510894601952,
+    "mean_share_interaction": 0.3197633034092894,
+    "mean_posterior_sd_shift_degC": 2.0039830135927477,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.77941967030252
+   }
+  ],
+  "sigma_star_mean_share": 0.384674072265625,
+  "sigma_star_pooled_share": 0.387054443359375,
+  "reaches_target": true,
+  "at_sigma_star": {
+   "mean_share_physical": 0.049994800245355096,
+   "pooled_share_physical": 0.049441963864338884,
+   "mean_posterior_sd_shift_degC": 0.3854919443007196
+  },
+  "bisect_trace": [
+   {
+    "knob": 0.0,
+    "metric": 1.2215599028664011e-05,
+    "mean_share_physical": 1.2215599028664011e-05,
+    "pooled_share_physical": 1.2315252863892958e-05
+   },
+   {
+    "knob": 2.0,
+    "metric": 0.40448560713051546,
+    "mean_share_physical": 0.40448560713051546,
+    "pooled_share_physical": 0.4034833995620923
+   },
+   {
+    "knob": 1.0,
+    "metric": 0.2225744224664496,
+    "mean_share_physical": 0.2225744224664496,
+    "pooled_share_physical": 0.22135173230151953
+   },
+   {
+    "knob": 0.5,
+    "metric": 0.07953427384581511,
+    "mean_share_physical": 0.07953427384581511,
+    "pooled_share_physical": 0.07874889088147423
+   },
+   {
+    "knob": 0.25,
+    "metric": 0.022274320763260066,
+    "mean_share_physical": 0.022274320763260066,
+    "pooled_share_physical": 0.022000300669137395
+   },
+   {
+    "knob": 0.375,
+    "metric": 0.047724913375546074,
+    "mean_share_physical": 0.047724913375546074,
+    "pooled_share_physical": 0.04719258436200602
+   },
+   {
+    "knob": 0.4375,
+    "metric": 0.06300609117334316,
+    "mean_share_physical": 0.06300609117334316,
+    "pooled_share_physical": 0.062343157747361884
+   },
+   {
+    "knob": 0.40625,
+    "metric": 0.055188155932580855,
+    "mean_share_physical": 0.055188155932580855,
+    "pooled_share_physical": 0.0545898714078221
+   },
+   {
+    "knob": 0.390625,
+    "metric": 0.05140949330120515,
+    "mean_share_physical": 0.05140949330120515,
+    "pooled_share_physical": 0.050844074935484665
+   },
+   {
+    "knob": 0.3828125,
+    "metric": 0.049555104844632186,
+    "mean_share_physical": 0.049555104844632186,
+    "pooled_share_physical": 0.049006210073506556
+   },
+   {
+    "knob": 0.38671875,
+    "metric": 0.050479316695923156,
+    "mean_share_physical": 0.050479316695923156,
+    "pooled_share_physical": 0.049922153989798566
+   },
+   {
+    "knob": 0.384765625,
+    "metric": 0.05001645989309037,
+    "mean_share_physical": 0.05001645989309037,
+    "pooled_share_physical": 0.04946342972752757
+   },
+   {
+    "knob": 0.3837890625,
+    "metric": 0.04978559398935866,
+    "mean_share_physical": 0.04978559398935866,
+    "pooled_share_physical": 0.04923463117779784
+   },
+   {
+    "knob": 0.38427734375,
+    "metric": 0.049900979928866565,
+    "mean_share_physical": 0.049900979928866565,
+    "pooled_share_physical": 0.049348983352807234
+   },
+   {
+    "knob": 0.384521484375,
+    "metric": 0.04995870816820443,
+    "mean_share_physical": 0.04995870816820443,
+    "pooled_share_physical": 0.049406194775307624
+   },
+   {
+    "knob": 0.3846435546875,
+    "metric": 0.04998758109624336,
+    "mean_share_physical": 0.04998758109624336,
+    "pooled_share_physical": 0.04943480931146572
+   },
+   {
+    "knob": 0.38470458984375,
+    "metric": 0.05000201976122705,
+    "mean_share_physical": 0.05000201976122705,
+    "pooled_share_physical": 0.04944911878466657
+   }
+  ]
+ },
+ "knob_pi_dispersion": {
+  "description": "pi' = E[pi] + f * (pi - E[pi]); the shadow-price dispersion around E[pi] is divided by f; the price-channel variance scales with f^2.",
+  "grid": [
+   {
+    "knob": "pi_disp_scale",
+    "value": 1.0,
+    "mean_share_physical": 1.2215599028664011e-05,
+    "pooled_share_physical": 1.2315252863892958e-05,
+    "mean_share_price": 0.999957310778962,
+    "mean_share_interaction": 3.0473622009353364e-05,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 108.79390451850013
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.5,
+    "mean_share_physical": 4.885789666222221e-05,
+    "pooled_share_physical": 4.925781577303121e-05,
+    "mean_share_price": 0.9998924196830363,
+    "mean_share_interaction": 5.872242030138587e-05,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 54.396952259250064
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.3,
+    "mean_share_physical": 0.0001356919200244438,
+    "pooled_share_physical": 0.0001368101909976583,
+    "mean_share_price": 0.999767969507775,
+    "mean_share_interaction": 9.633857220060459e-05,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 32.638171355550035
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.2,
+    "mean_share_physical": 0.0003052098824726498,
+    "pooled_share_physical": 0.0003077559757668098,
+    "mean_share_price": 0.9995515187947236,
+    "mean_share_interaction": 0.0001432713228037556,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 21.758780903700025
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.1,
+    "mean_share_physical": 0.0012189292993782415,
+    "pooled_share_physical": 0.0012297168793291289,
+    "mean_share_price": 0.9984977003025381,
+    "mean_share_interaction": 0.0002833703980835931,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 10.879390451850012
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.05,
+    "mean_share_physical": 0.004847218346947167,
+    "pooled_share_physical": 0.004899426351026651,
+    "mean_share_price": 0.9945934127851906,
+    "mean_share_interaction": 0.0005593688678622729,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 5.439695225925007
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.03,
+    "mean_share_physical": 0.013286482070885623,
+    "pooled_share_physical": 0.013487048675689312,
+    "mean_share_price": 0.9857982876194776,
+    "mean_share_interaction": 0.0009152303096367076,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 3.2638171355550036
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.02,
+    "mean_share_physical": 0.02915995940086594,
+    "pooled_share_physical": 0.029829286709806755,
+    "mean_share_price": 0.9695059978159595,
+    "mean_share_interaction": 0.0013340427831745531,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 2.175878090370003
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.015,
+    "mean_share_physical": 0.05015464595602812,
+    "pooled_share_physical": 0.05180458312645848,
+    "mean_share_price": 0.948127454628817,
+    "mean_share_interaction": 0.0017178994151549514,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 1.6319085677775018
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.01,
+    "mean_share_physical": 0.10357756696957883,
+    "pooled_share_physical": 0.10938088727419781,
+    "mean_share_price": 0.8940536589913557,
+    "mean_share_interaction": 0.002368774039065398,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 1.0879390451850015
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.005,
+    "mean_share_physical": 0.2954073025671358,
+    "pooled_share_physical": 0.3288109506501426,
+    "mean_share_price": 0.7011158322132457,
+    "mean_share_interaction": 0.003476865219618433,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 0.5439695225925008
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.002,
+    "mean_share_physical": 0.6797308901442182,
+    "pooled_share_physical": 0.7522623974035877,
+    "mean_share_price": 0.3166720788736782,
+    "mean_share_interaction": 0.0035970309821036243,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 0.21758780903700028
+   },
+   {
+    "knob": "pi_disp_scale",
+    "value": 0.001,
+    "mean_share_physical": 0.8794514828160938,
+    "pooled_share_physical": 0.9229648805546132,
+    "mean_share_price": 0.11786249708441071,
+    "mean_share_interaction": 0.0026860200994956187,
+    "mean_posterior_sd_shift_degC": 0.005444632379070396,
+    "mean_posterior_sd_pi_usd_per_tco2": 0.10879390451850011
+   }
+  ],
+  "f_star_mean_share": 0.015046150970458985,
+  "f_star_pooled_share": 0.015290291351318357,
+  "reaches_target": true,
+  "at_f_star": {
+   "mean_share_physical": 0.049869885578060234,
+   "pooled_share_physical": 0.051503891973102955,
+   "mean_posterior_sd_pi_usd_per_tco2": 1.636929512051053
+  },
+  "pi_sd_before_usd_per_tco2": 108.79390451850013,
+  "pi_sd_after_usd_per_tco2": 1.636929512051053,
+  "pi_sd_narrowing_factor": 66.46218039174006,
+  "bisect_trace": [
+   {
+    "knob": 1e-06,
+    "metric": 0.9999961274017186,
+    "mean_share_physical": 0.9999961274017186,
+    "pooled_share_physical": 0.9999976508161872
+   },
+   {
+    "knob": 1.0,
+    "metric": 1.2215599028664011e-05,
+    "mean_share_physical": 1.2215599028664011e-05,
+    "pooled_share_physical": 1.2315252863892958e-05
+   },
+   {
+    "knob": 0.5000005,
+    "metric": 4.8857798957379026e-05,
+    "mean_share_physical": 4.8857798957379026e-05,
+    "pooled_share_physical": 4.925771726515152e-05
+   },
+   {
+    "knob": 0.25000075,
+    "metric": 0.0001953727765647988,
+    "mean_share_physical": 0.0001953727765647988,
+    "pooled_share_physical": 0.0001969899678214687
+   },
+   {
+    "knob": 0.12500087499999998,
+    "metric": 0.0007806786107553749,
+    "mean_share_physical": 0.0007806786107553749,
+    "pooled_share_physical": 0.0007874002961346927
+   },
+   {
+    "knob": 0.06250093749999999,
+    "metric": 0.003110756140055705,
+    "mean_share_physical": 0.003110756140055705,
+    "pooled_share_physical": 0.0031414290175360896
+   },
+   {
+    "knob": 0.03125096875,
+    "metric": 0.012263736902502613,
+    "mean_share_physical": 0.012263736902502613,
+    "pooled_share_physical": 0.012442516627754701
+   },
+   {
+    "knob": 0.015625984375,
+    "metric": 0.04648536590036309,
+    "mean_share_physical": 0.04648536590036309,
+    "pooled_share_physical": 0.047935450261098016
+   },
+   {
+    "knob": 0.0078134921875,
+    "metric": 0.15560960179372693,
+    "mean_share_physical": 0.15560960179372693,
+    "pooled_share_physical": 0.16736843390773842
+   },
+   {
+    "knob": 0.01171973828125,
+    "metric": 0.07852909185946202,
+    "mean_share_physical": 0.07852909185946202,
+    "pooled_share_physical": 0.08210752459347945
+   },
+   {
+    "knob": 0.013672861328124999,
+    "metric": 0.05947826404799983,
+    "mean_share_physical": 0.05947826404799983,
+    "pooled_share_physical": 0.0616883022459013
+   },
+   {
+    "knob": 0.0146494228515625,
+    "metric": 0.052397637647696546,
+    "mean_share_physical": 0.052397637647696546,
+    "pooled_share_physical": 0.05417551578945244
+   },
+   {
+    "knob": 0.01513770361328125,
+    "metric": 0.049311953127382444,
+    "mean_share_physical": 0.049311953127382444,
+    "pooled_share_physical": 0.050914950878678936
+   },
+   {
+    "knob": 0.014893563232421875,
+    "metric": 0.0508205273218031,
+    "mean_share_physical": 0.0508205273218031,
+    "pooled_share_physical": 0.05250799184885152
+   },
+   {
+    "knob": 0.015015633422851563,
+    "metric": 0.050057918622678624,
+    "mean_share_physical": 0.050057918622678624,
+    "pooled_share_physical": 0.051702436523666864
+   },
+   {
+    "knob": 0.015076668518066407,
+    "metric": 0.04968288521687666,
+    "mean_share_physical": 0.04968288521687666,
+    "pooled_share_physical": 0.05130646834471115
+   }
+  ]
+ },
+ "interpretation": {
+  "ladder_spread_degC": {
+   "median": 0.23999999999999977,
+   "min": 0.18999999999999995,
+   "max": 0.31999999999999984,
+   "note": "max minus min of the bucket midpoints of a month"
+  },
+  "bucket_midpoints_degC": {
+   "min": 0.875,
+   "max": 1.515
+  },
+  "climatology_anomaly_degC": {
+   "min": 0.5656666666666667,
+   "max": 0.6869999999999999
+  },
+  "mean_implied_shift_degC": 0.6175291726192832,
+  "observed_posterior_sd_shift_degC": 0.005444632379070396,
+  "max_expressible_posterior_sd_shift_degC": {
+   "mean": 0.030214482202354863,
+   "median": 0.029308586659417622,
+   "min": 0.010707133060377414,
+   "max": 0.0599298591726435
+  },
+  "posterior_sd_ratio_required_over_observed": 70.80219883762612,
+  "sigma_star_in_ladder_steps": 1.6028086344401058,
+  "sigma_star_over_max_expressible_dispersion": 12.731446784007577,
+  "required_mispricing_sigma_degC": {
+   "min": 0.35086239266298297,
+   "median": 0.3885726202478872,
+   "mean": 0.3876637946688531,
+   "max": 0.44055363053889895
+  }
+ },
+ "per_month_translation": [
+  {
+   "month": "April 2024",
+   "implied_shift_degC": 0.6574037685060565,
+   "posterior_sd_shift_degC": 0.007203148386614023,
+   "geometric_cap_sd_shift_degC": 0.039879641385974995,
+   "ladder_spread_degC": 0.21999999999999997,
+   "share_physical": 1.757820873850692e-05,
+   "required_mispricing_sigma_degC": 0.4024992019318304,
+   "required_sd_of_implied_shift_degC": 0.4025636507466117
+  },
+  {
+   "month": "April 2025",
+   "implied_shift_degC": 0.5764721673254282,
+   "posterior_sd_shift_degC": 0.003205677120879665,
+   "geometric_cap_sd_shift_degC": 0.017721634179951175,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 3.938729893831368e-06,
+   "required_mispricing_sigma_degC": 0.37846950928699497,
+   "required_sd_of_implied_shift_degC": 0.3784830852571117
+  },
+  {
+   "month": "April 2026",
+   "implied_shift_degC": 0.5472907580477673,
+   "posterior_sd_shift_degC": 0.002733094110477578,
+   "geometric_cap_sd_shift_degC": 0.015309552682451294,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 3.0334558783082998e-06,
+   "required_mispricing_sigma_degC": 0.36768752559438195,
+   "required_sd_of_implied_shift_degC": 0.3676976832686548
+  },
+  {
+   "month": "August 2024",
+   "implied_shift_degC": 0.7179410681399632,
+   "posterior_sd_shift_degC": 0.004840188541543433,
+   "geometric_cap_sd_shift_degC": 0.02695602238060382,
+   "ladder_spread_degC": 0.18999999999999995,
+   "share_physical": 7.514273445445292e-06,
+   "required_mispricing_sigma_degC": 0.41370662018288284,
+   "required_sd_of_implied_shift_degC": 0.4137349332703993
+  },
+  {
+   "month": "August 2025",
+   "implied_shift_degC": 0.5055242165242166,
+   "posterior_sd_shift_degC": 0.0051901126301666985,
+   "geometric_cap_sd_shift_degC": 0.029032820810510687,
+   "ladder_spread_degC": 0.25,
+   "share_physical": 1.0845409260998174e-05,
+   "required_mispricing_sigma_degC": 0.36924364484157235,
+   "required_sd_of_implied_shift_degC": 0.36928011932001303
+  },
+  {
+   "month": "August 2026",
+   "implied_shift_degC": 0.73128370554177,
+   "posterior_sd_shift_degC": 0.0018371699926269644,
+   "geometric_cap_sd_shift_degC": 0.010707133060377414,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 1.1049654132344981e-06,
+   "required_mispricing_sigma_degC": 0.40952133066336915,
+   "required_sd_of_implied_shift_degC": 0.4095254515434643
+  },
+  {
+   "month": "December 2024",
+   "implied_shift_degC": 0.6642329317269077,
+   "posterior_sd_shift_degC": 0.006424333830479436,
+   "geometric_cap_sd_shift_degC": 0.03542682882565029,
+   "ladder_spread_degC": 0.18999999999999995,
+   "share_physical": 1.4441954002666439e-05,
+   "required_mispricing_sigma_degC": 0.39605793368712133,
+   "required_sd_of_implied_shift_degC": 0.3961100338311031
+  },
+  {
+   "month": "December 2025",
+   "implied_shift_degC": 0.4648736263736264,
+   "posterior_sd_shift_degC": 0.005327756234234875,
+   "geometric_cap_sd_shift_degC": 0.029759148288038,
+   "ladder_spread_degC": 0.23999999999999988,
+   "share_physical": 1.2438213673272493e-05,
+   "required_mispricing_sigma_degC": 0.3539302147354109,
+   "required_sd_of_implied_shift_degC": 0.35397031215787794
+  },
+  {
+   "month": "February 2025",
+   "implied_shift_degC": 0.6036064077025233,
+   "posterior_sd_shift_degC": 0.003966138607090637,
+   "geometric_cap_sd_shift_degC": 0.02204407153800719,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 6.016428381336876e-06,
+   "required_mispricing_sigma_degC": 0.3788599580983414,
+   "required_sd_of_implied_shift_degC": 0.3788807175163809
+  },
+  {
+   "month": "February 2026",
+   "implied_shift_degC": 0.5499037642650314,
+   "posterior_sd_shift_degC": 0.007337862454231799,
+   "geometric_cap_sd_shift_degC": 0.04044191243508937,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 2.063027754284699e-05,
+   "required_mispricing_sigma_degC": 0.3784719887361085,
+   "required_sd_of_implied_shift_degC": 0.37854311575203986
+  },
+  {
+   "month": "January 2025",
+   "implied_shift_degC": 0.7194904137235116,
+   "posterior_sd_shift_degC": 0.005554366513883984,
+   "geometric_cap_sd_shift_degC": 0.031027113869745403,
+   "ladder_spread_degC": 0.18999999999999995,
+   "share_physical": 1.0048977270168743e-05,
+   "required_mispricing_sigma_degC": 0.41052185337478553,
+   "required_sd_of_implied_shift_degC": 0.41055942698425457
+  },
+  {
+   "month": "January 2026",
+   "implied_shift_degC": 0.4477671851480181,
+   "posterior_sd_shift_degC": 0.0041336860706887866,
+   "geometric_cap_sd_shift_degC": 0.022667827274156616,
+   "ladder_spread_degC": 0.23999999999999988,
+   "share_physical": 7.619874208905332e-06,
+   "required_mispricing_sigma_degC": 0.35086239266298297,
+   "required_sd_of_implied_shift_degC": 0.35088674233393924
+  },
+  {
+   "month": "July 2025",
+   "implied_shift_degC": 0.45675194981349615,
+   "posterior_sd_shift_degC": 0.004459428049921355,
+   "geometric_cap_sd_shift_degC": 0.02486253640517991,
+   "ladder_spread_degC": 0.25,
+   "share_physical": 8.573085078644803e-06,
+   "required_mispricing_sigma_degC": 0.356845056114952,
+   "required_sd_of_implied_shift_degC": 0.3568729193595609
+  },
+  {
+   "month": "July 2026",
+   "implied_shift_degC": 0.6419041394335512,
+   "posterior_sd_shift_degC": 0.005179239867296154,
+   "geometric_cap_sd_shift_degC": 0.0290575999531358,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 9.317873855246326e-06,
+   "required_mispricing_sigma_degC": 0.39753325651287386,
+   "required_sd_of_implied_shift_degC": 0.3975669938002064
+  },
+  {
+   "month": "June 2024",
+   "implied_shift_degC": 0.637081081081081,
+   "posterior_sd_shift_degC": 0.010731450608835031,
+   "geometric_cap_sd_shift_degC": 0.0599298591726435,
+   "ladder_spread_degC": 0.24999999999999978,
+   "share_physical": 4.0550191567368315e-05,
+   "required_mispricing_sigma_degC": 0.3947227180568497,
+   "required_sd_of_implied_shift_degC": 0.39486857077052506
+  },
+  {
+   "month": "June 2025",
+   "implied_shift_degC": 0.4733415369161225,
+   "posterior_sd_shift_degC": 0.007150028050623875,
+   "geometric_cap_sd_shift_degC": 0.040727424808603474,
+   "ladder_spread_degC": 0.23999999999999988,
+   "share_physical": 2.240027959216352e-05,
+   "required_mispricing_sigma_degC": 0.353907728366082,
+   "required_sd_of_implied_shift_degC": 0.35397994731109444
+  },
+  {
+   "month": "June 2026",
+   "implied_shift_degC": 0.5858897715988082,
+   "posterior_sd_shift_degC": 0.003455307519465239,
+   "geometric_cap_sd_shift_degC": 0.019249595738477284,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 4.475640130574076e-06,
+   "required_mispricing_sigma_degC": 0.3826890296883566,
+   "required_sd_of_implied_shift_degC": 0.3827046283935823
+  },
+  {
+   "month": "March 2025",
+   "implied_shift_degC": 0.6393196186653287,
+   "posterior_sd_shift_degC": 0.00478439450086117,
+   "geometric_cap_sd_shift_degC": 0.02623449201824169,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 8.352961261049718e-06,
+   "required_mispricing_sigma_degC": 0.387861609104791,
+   "required_sd_of_implied_shift_degC": 0.38789111648515173
+  },
+  {
+   "month": "March 2026",
+   "implied_shift_degC": 0.5862831325301205,
+   "posterior_sd_shift_degC": 0.003872085871992574,
+   "geometric_cap_sd_shift_degC": 0.02168224239250115,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 5.431542037818068e-06,
+   "required_mispricing_sigma_degC": 0.3892836313909834,
+   "required_sd_of_implied_shift_degC": 0.3893028881448879
+  },
+  {
+   "month": "May 2024",
+   "implied_shift_degC": 0.642207287050714,
+   "posterior_sd_shift_degC": 0.008445789454371376,
+   "geometric_cap_sd_shift_degC": 0.04659411113639439,
+   "ladder_spread_degC": 0.31999999999999984,
+   "share_physical": 2.5737739953624772e-05,
+   "required_mispricing_sigma_degC": 0.38998649277715464,
+   "required_sd_of_implied_shift_degC": 0.39007793568482346
+  },
+  {
+   "month": "May 2025",
+   "implied_shift_degC": 0.5026668316015176,
+   "posterior_sd_shift_degC": 0.005522865461456094,
+   "geometric_cap_sd_shift_degC": 0.030266678981834674,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 1.2702668786252572e-05,
+   "required_mispricing_sigma_degC": 0.36305141027168253,
+   "required_sd_of_implied_shift_degC": 0.3630934157254341
+  },
+  {
+   "month": "May 2026",
+   "implied_shift_degC": 0.5417019391507859,
+   "posterior_sd_shift_degC": 0.0024601333445903855,
+   "geometric_cap_sd_shift_degC": 0.01255986816120162,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 2.4118822723402093e-06,
+   "required_mispricing_sigma_degC": 0.3711730582613626,
+   "required_sd_of_implied_shift_degC": 0.37118121104814294
+  },
+  {
+   "month": "November 2024",
+   "implied_shift_degC": 0.6889881529348412,
+   "posterior_sd_shift_degC": 0.007035181531514213,
+   "geometric_cap_sd_shift_degC": 0.03792839482162481,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 1.6662112143551658e-05,
+   "required_mispricing_sigma_degC": 0.4037794688030249,
+   "required_sd_of_implied_shift_degC": 0.40384075228490046
+  },
+  {
+   "month": "November 2025",
+   "implied_shift_degC": 0.5886453226613306,
+   "posterior_sd_shift_degC": 0.0031426485187341546,
+   "geometric_cap_sd_shift_degC": 0.01789116580299722,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 3.7718465845958665e-06,
+   "required_mispricing_sigma_degC": 0.37914797876046363,
+   "required_sd_of_implied_shift_degC": 0.37916100279150183
+  },
+  {
+   "month": "October 2024",
+   "implied_shift_degC": 0.7193997383055284,
+   "posterior_sd_shift_degC": 0.008947573352810038,
+   "geometric_cap_sd_shift_degC": 0.04933973665152438,
+   "ladder_spread_degC": 0.2799999999999998,
+   "share_physical": 2.6357714088863045e-05,
+   "required_mispricing_sigma_degC": 0.40826600699582993,
+   "required_sd_of_implied_shift_degC": 0.4083640429043955
+  },
+  {
+   "month": "October 2025",
+   "implied_shift_degC": 0.6124285009861933,
+   "posterior_sd_shift_degC": 0.005631395521332697,
+   "geometric_cap_sd_shift_degC": 0.03151342006149998,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 1.208262622088201e-05,
+   "required_mispricing_sigma_degC": 0.37956766279454407,
+   "required_sd_of_implied_shift_degC": 0.3796094351499056
+  },
+  {
+   "month": "October 2026",
+   "implied_shift_degC": 0.8940578570180038,
+   "posterior_sd_shift_degC": 0.005463634254814835,
+   "geometric_cap_sd_shift_degC": 0.030472990198194275,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 8.443159189866953e-06,
+   "required_mispricing_sigma_degC": 0.44055363053889895,
+   "required_sd_of_implied_shift_degC": 0.4405875085386274
+  },
+  {
+   "month": "September 2024",
+   "implied_shift_degC": 0.7129133728590249,
+   "posterior_sd_shift_degC": 0.008762336496672055,
+   "geometric_cap_sd_shift_degC": 0.04860272439864632,
+   "ladder_spread_degC": 0.2799999999999998,
+   "share_physical": 2.565687794848234e-05,
+   "required_mispricing_sigma_degC": 0.4052405475872883,
+   "required_sd_of_implied_shift_degC": 0.40533526857371566
+  },
+  {
+   "month": "September 2025",
+   "implied_shift_degC": 0.6266908212560385,
+   "posterior_sd_shift_degC": 0.005157851276058302,
+   "geometric_cap_sd_shift_degC": 0.028988345271689805,
+   "ladder_spread_degC": 0.23999999999999988,
+   "share_physical": 9.453262095280167e-06,
+   "required_mispricing_sigma_degC": 0.39304586562103694,
+   "required_sd_of_implied_shift_degC": 0.3930797068173021
+  },
+  {
+   "month": "September 2026",
+   "implied_shift_degC": 0.7898141116911881,
+   "posterior_sd_shift_degC": 0.005384093197844482,
+   "geometric_cap_sd_shift_degC": 0.02955957336569945,
+   "ladder_spread_degC": 0.23999999999999977,
+   "share_physical": 8.875740343794485e-06,
+   "required_mispricing_sigma_degC": 0.4234265146236348,
+   "required_sd_of_implied_shift_degC": 0.42346074404350903
+  }
+ ]
+}

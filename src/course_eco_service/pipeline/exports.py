@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import warnings
 from pathlib import Path
 from typing import Any
 
@@ -74,6 +75,44 @@ STYLE = {
     "c3s": "#7a4fa3",
     "accent": "#b03030",
 }
+
+# --- vector export (LaTeX build and reveal.js slides) ------------------------
+# Every figure is additionally written as SVG (primary vector format) and PDF
+# (LaTeX-friendly fallback). The committed PNG artefacts must stay byte
+# identical, so these options are applied through ``matplotlib.rc_context``
+# only around the vector savefig calls and never alter the PNG path.
+VECTOR_FORMATS = ("svg", "pdf")
+SVG_FONTTYPE = "none"  # keep SVG text as text (editable in LaTeX / slides)
+PDF_FONTTYPE = 42  # embed TrueType fonts instead of Type 3 bitmaps
+
+
+def save_figure(fig: Any, name: str) -> None:
+    """Write ``figures/<name>.png`` plus the vector variants.
+
+    The PNG is written first, with exactly the same arguments as before, so
+    its bytes stay identical to the committed artefacts. The vector formats
+    are written afterwards and are best effort: a missing backend only
+    produces a warning, never a crash.
+    """
+    fig.savefig(FIGURES / f"{name}.png", dpi=FIG_DPI)
+    for fmt in VECTOR_FORMATS:
+        path = FIGURES / f"{name}.{fmt}"
+        overrides = {}
+        if fmt == "svg":
+            overrides["svg.fonttype"] = SVG_FONTTYPE
+        elif fmt == "pdf":
+            overrides["pdf.fonttype"] = PDF_FONTTYPE
+        try:
+            with matplotlib.rc_context(overrides):
+                fig.savefig(path)
+        except Exception as exc:  # pragma: no cover - depends on matplotlib build
+            warnings.warn(
+                f"skipping {fmt} export for {name}: {exc}",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+            if path.exists():
+                path.unlink()
 
 
 def read_csv(name: str) -> list[dict[str, str]]:
@@ -197,7 +236,7 @@ def figure1(panel: list[dict[str, str]], scores: list[dict[str, str]]) -> None:
     ax.set_xticklabels(thin_month_labels(ordered, 3), rotation=90)
 
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig1_ladder_structure.png", dpi=FIG_DPI)
+    save_figure(fig, "fig1_ladder_structure")
     plt.close(fig)
 
 
@@ -248,7 +287,7 @@ def figure2(scores: list[dict[str, str]], persistence: list[dict[str, str]], c3s
     ax.tick_params(axis="x", rotation=20)
 
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig2_calibration.png", dpi=FIG_DPI)
+    save_figure(fig, "fig2_calibration")
     plt.close(fig)
 
 
@@ -320,7 +359,7 @@ def figure3(tests: dict[str, Any], scores: list[dict[str, str]]) -> None:
     fig.colorbar(image, ax=ax, label="months required")
 
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig3_power.png", dpi=FIG_DPI)
+    save_figure(fig, "fig3_power")
     plt.close(fig)
 
 
@@ -366,7 +405,7 @@ def figure4(chain: list[dict[str, str]]) -> None:
     ax.set_title("NPV against the implied anomaly shift")
 
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig4_value.png", dpi=FIG_DPI)
+    save_figure(fig, "fig4_value")
     plt.close(fig)
 
 
@@ -384,7 +423,7 @@ def figure5(summary: dict[str, Any]) -> None:
     ax.set_ylim(0, 1.1)
     ax.set_title("Where the uncertainty of the service value comes from")
     fig.tight_layout()
-    fig.savefig(FIGURES / "fig5_variance.png", dpi=FIG_DPI)
+    save_figure(fig, "fig5_variance")
     plt.close(fig)
 
 
@@ -523,6 +562,8 @@ def main() -> None:
     write_tables(panel, scores, tests, sensitivity, chain)
 
     print("figures:", sorted(path.name for path in FIGURES.glob("*.png")))
+    print("vector figures:", sorted(path.name for path in FIGURES.glob("*.svg")))
+    print("pdf figures:", sorted(path.name for path in FIGURES.glob("*.pdf")))
     print("tables:", sorted(path.name for path in TABLES.glob("*.md")))
 
 

@@ -93,3 +93,11 @@ A ladder whose underlying quantity is a traded commodity price rather than a phy
 ## Two-channel decomposition
 
 The separation of market belief's two possible routes into a service valuation: the **physical channel** (the implied distribution weights the service flow) and the **price channel** (a scenario-dependent shadow price). Computed by freezing one channel at a time inside the Monte Carlo and reporting each channel's variance share plus the interaction term. In the second phase the physical channel contributes 0.0001%-0.005% of the value variance and the price channel more than 99.95%: making the price assumption scenario-dependent makes the **external** price assumption even more dominant, it does not make the market more influential.
+
+## Structural ceiling of the market channel
+
+The largest share of value variance the market (physical) channel can reach **under the contract structure that actually exists**, as opposed to the share it happens to reach in the data. Because a bracket ladder's geometry bounds how dispersed an implied shift can be (a fully diffuse posterior over the published buckets expresses at most about 0.03 degC of shift dispersion), the ceiling is about 0.04% - three orders of magnitude below the 5% rewrite threshold the second phase pre-committed to. A ceiling is a statement about the contracts, not about the moment: a finer ladder or a continuous quote would raise it.
+
+## Threshold analysis of the market channel
+
+Turning "if the market's share exceeded 5% we would rewrite the conclusion" into a computable condition. Two monotone devices are used: a **market mispricing error** sigma (degC added to the implied shift) and a **compression factor** on the scenario shadow-price dispersion. Both are counterfactual model devices (assumption **A13**), never observed quantities, so the resulting statements are conditional: any mispricing smaller than about 0.385 degC, or any price-scenario dispersion not compressed to about 1.5% of its baseline, leaves the market channel below 5%. See "Structural ceiling of the market channel" and "Scenario-dependent shadow price".

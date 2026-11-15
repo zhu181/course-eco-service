@@ -1,0 +1,35 @@
+knob,parameter,share,interpretation
+baseline,none (phase-2 mapping),1.2215599028664011e-05,market channel explains 1.22e-05 of the monthly value variance
+dS scaling (k),k = 1,1.2215599028664011e-05,"saturating: both channels scale like k^2, the share stops at 1.12e-04"
+dS scaling (k),k = 10,7.664872715606358e-05,"saturating: both channels scale like k^2, the share stops at 1.12e-04"
+dS scaling (k),k = 100,0.00010703792547960373,"saturating: both channels scale like k^2, the share stops at 1.12e-04"
+dS scaling (k),k = 1000,0.00011106522905143108,"saturating: both channels scale like k^2, the share stops at 1.12e-04"
+dS scaling (k),k = 1e+06,0.00011152661888509152,"saturating: both channels scale like k^2, the share stops at 1.12e-04"
+dS scaling (k),analytic limit (k -> inf),0.00011247440547704222,analytic asymptote (per-month median 9.33e-05); the knob can never reach 5%
+Dirichlet concentration (c),c = 30,1.2215599028664011e-05,widest admissible market belief; posterior sd of the implied shift 0.0054 degC
+Dirichlet concentration (c),c = 3,9.531624443446131e-05,widest admissible market belief; posterior sd of the implied shift 0.0151 degC
+Dirichlet concentration (c),c = 0.3,0.0002894301343292132,widest admissible market belief; posterior sd of the implied shift 0.0265 degC
+Dirichlet concentration (c),c = 0.01,0.00037729464669664987,widest admissible market belief; posterior sd of the implied shift 0.0301 degC
+Dirichlet concentration (c),c = 0.001,0.00020153201066065469,widest admissible market belief; posterior sd of the implied shift 0.0220 degC
+structural ceiling,c = 0.01 (best),0.00037729464669664987,max market-channel share under the ladder geometry; 133x below the 5% target
+market mispricing (sigma),sigma = 0 degC,1.2215599028664011e-05,0.005 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.005 degC,2.148813859782518e-05,0.008 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.01 degC,4.932144012199881e-05,0.012 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.02 degC,0.00016055370469077724,0.021 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.05 degC,0.0009377684256024838,0.050 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.1 degC,0.0036963591501199835,0.100 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.15 degC,0.00823484503980423,0.150 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.2 degC,0.014466331346543326,0.200 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.3 degC,0.03151808240406757,0.301 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 0.5 degC,0.07953427384581511,0.501 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 1 degC,0.2225744224664496,1.002 degC posterior sd of the implied shift
+market mispricing (sigma),sigma = 2 degC,0.40448560713051546,2.004 degC posterior sd of the implied shift
+market mispricing (sigma),sigma* = 0.3847 degC,0.05,"5% threshold; 1.60 ladder steps, 12.7x the largest expressible dispersion"
+pi dispersion (f),f = 1,1.2215599028664011e-05,pi sd 108.79 USD/tCO2 (E[pi] = 120.78)
+pi dispersion (f),f = 0.1,0.0012189292993782415,pi sd 10.88 USD/tCO2 (E[pi] = 120.78)
+pi dispersion (f),f = 0.05,0.004847218346947167,pi sd 5.44 USD/tCO2 (E[pi] = 120.78)
+pi dispersion (f),f = 0.02,0.02915995940086594,pi sd 2.18 USD/tCO2 (E[pi] = 120.78)
+pi dispersion (f),f = 0.015,0.05015464595602812,pi sd 1.63 USD/tCO2 (E[pi] = 120.78)
+pi dispersion (f),f = 0.01,0.10357756696957883,pi sd 1.09 USD/tCO2 (E[pi] = 120.78)
+pi dispersion (f),f = 0.005,0.2954073025671358,pi sd 0.54 USD/tCO2 (E[pi] = 120.78)
+pi dispersion (f),f* = 0.01505,0.05,5% threshold; pi sd must fall from 108.79 to 1.64 USD/tCO2 (66x narrower)

@@ -1,14 +1,21 @@
 """One-command reproduction of the paper artefacts.
 
-The paper's appendix C lists eight pipeline commands. This module chains
+The paper's appendix C lists the pipeline commands. This module chains
 them into a single entry point that
 
-* resolves the frozen snapshot (latest by default, overridable),
+* resolves the frozen snapshot (the one recorded in the committed panel
+  summary by default, overridable),
 * replays every offline stage in order (panel -> implied -> persistence ->
-  calibration -> sensitivity -> value chain -> figures and tables),
+  calibration -> sensitivity -> value chain -> second-phase scenario map and
+  dual-channel decomposition -> third-phase market-channel threshold ->
+  figures and tables),
 * prints the produced artefacts and the headline numbers, read back from the
   ``data/processed/*_summary.json`` artefacts so that the console output
   cannot drift away from the numbers the paper quotes.
+
+``--with-exports`` additionally regenerates the LaTeX manuscript and the
+reveal.js slide deck; both are derived from ``paper/draft.md`` and need no
+network.
 
 Network stages are optional and off by default:
 
@@ -113,6 +120,7 @@ def print_headlines() -> None:
     chain = read_json("carbon_chain_summary.json")
     sensitivity = read_json("sensitivity_summary.json")
     scenarios = read_json("carbon_chain_scenarios_summary.json")
+    threshold = read_json("threshold_summary.json")
 
     print("\n[reproduce] headline numbers")
     print(f"  months scored                : {calibration.get('months_scored')}")
@@ -144,6 +152,13 @@ def print_headlines() -> None:
         print(f"  market / no-market ratio       : {scenarios.get('mean_npv_market_over_no_market')}")
         print(f"  variance share: physical ch.  : {dual.get('physical_channel_market_belief')}")
         print(f"  variance share: price ch.     : {dual.get('price_channel_shadow_price')}")
+    if threshold:
+        ceiling = threshold.get("structural_ceiling", {})
+        print("  -- third phase: market-channel threshold")
+        print(f"  market-channel ceiling (share) : {ceiling.get('max_mean_share_physical')}")
+        print(f"  ceiling at Dirichlet c         : {ceiling.get('at_dirichlet_concentration')}")
+        print(f"  sigma* (mispricing, degC)      : {threshold.get('knob_mispricing_sigma', {}).get('sigma_star_mean_share')}")
+        print(f"  f* (pi dispersion)             : {threshold.get('knob_pi_dispersion', {}).get('f_star_mean_share')}")
     scenario_map = read_json("scenario_price_map.json")
     stability = (scenario_map or {}).get("window_stability") or []
     if stability:
@@ -192,6 +207,16 @@ def main() -> None:
         "--without-phase2",
         action="store_true",
         help="skip the second-phase stages (scenario map and dual-channel decomposition)",
+    )
+    parser.add_argument(
+        "--without-phase3",
+        action="store_true",
+        help="skip the third-phase stage (market-channel threshold)",
+    )
+    parser.add_argument(
+        "--with-exports",
+        action="store_true",
+        help="also regenerate the LaTeX manuscript and the reveal.js slides (offline)",
     )
     args = parser.parse_args()
 
@@ -266,6 +291,14 @@ def main() -> None:
                 "--snapshot", snapshot_arg,
             ],
         )
+    if not args.without_phase3:
+        run_step(
+            "phase-3 market-channel threshold",
+            [
+                "course_eco_service.pipeline.threshold",
+                "--snapshot", snapshot_arg,
+            ],
+        )
     if args.with_storm:
         storm_snapshot = resolve_snapshot(None, "storm_count")
         run_step(
@@ -284,6 +317,9 @@ def main() -> None:
             ],
         )
     run_step("figures and tables", ["course_eco_service.pipeline.exports"])
+    if args.with_exports:
+        run_step("LaTeX manuscript", ["course_eco_service.export.latex"])
+        run_step("reveal.js slides", ["course_eco_service.export.slides"])
 
     print_headlines()
     print_artefacts()

@@ -1,0 +1,49 @@
+knob,value,unit,mean_share_physical,pooled_share_physical
+ds_scale,1.0,x (multiplier on the market-implied shift),1.2215599028664011e-05,1.2315252863892958e-05
+ds_scale,3.0,x (multiplier on the market-implied shift),3.946959244747615e-05,3.9368007483046436e-05
+ds_scale,10.0,x (multiplier on the market-implied shift),7.664872715606358e-05,7.482454761163159e-05
+ds_scale,30.0,x (multiplier on the market-implied shift),9.758449904654217e-05,9.399261873938167e-05
+ds_scale,100.0,x (multiplier on the market-implied shift),0.00010703792547960373,0.00010245745214866135
+ds_scale,300.0,x (multiplier on the market-implied shift),0.00010999896849686871,0.00010508455095592633
+ds_scale,1000.0,x (multiplier on the market-implied shift),0.00011106522905143108,0.00010602772786247551
+ds_scale,3000.0,x (multiplier on the market-implied shift),0.00011137280268125059,0.00010629951836372919
+ds_scale,10000.0,x (multiplier on the market-implied shift),0.00011148076377462643,0.00010639488971000821
+ds_scale,30000.0,x (multiplier on the market-implied shift),0.00011151163943945318,0.00010642216202475271
+ds_scale,100000.0,x (multiplier on the market-implied shift),0.0001115224490370916,0.0001064317097895682
+ds_scale,1000000.0,x (multiplier on the market-implied shift),0.00011152661888509152,0.00010643539283908391
+dirichlet_concentration,30.0,dimensionless (Dirichlet concentration),1.2215599028664011e-05,1.2315252863892958e-05
+dirichlet_concentration,10.0,dimensionless (Dirichlet concentration),3.442585398945945e-05,3.4649566069162424e-05
+dirichlet_concentration,3.0,dimensionless (Dirichlet concentration),9.531624443446131e-05,9.601982074491984e-05
+dirichlet_concentration,1.0,dimensionless (Dirichlet concentration),0.0001901280474185691,0.00019127473910525008
+dirichlet_concentration,0.3,dimensionless (Dirichlet concentration),0.0002894301343292132,0.0002912960086085679
+dirichlet_concentration,0.1,dimensionless (Dirichlet concentration),0.00033705980994662313,0.00033947619845257746
+dirichlet_concentration,0.03,dimensionless (Dirichlet concentration),0.0003720190226018618,0.00037431965983685515
+dirichlet_concentration,0.01,dimensionless (Dirichlet concentration),0.00037729464669664987,0.0003785282024418854
+dirichlet_concentration,0.003,dimensionless (Dirichlet concentration),0.0003373705345248226,0.00033949261804850684
+dirichlet_concentration,0.001,dimensionless (Dirichlet concentration),0.00020153201066065469,0.00020280679297157085
+dirichlet_concentration,0.0003,dimensionless (Dirichlet concentration),8.029515900007091e-05,8.082135382918308e-05
+mispricing_sigma,0.0,degC (sd of the market mispricing error),1.2215599028664011e-05,1.2315252863892958e-05
+mispricing_sigma,0.005,degC (sd of the market mispricing error),2.148813859782518e-05,2.1400593054305946e-05
+mispricing_sigma,0.01,degC (sd of the market mispricing error),4.932144012199881e-05,4.885897200326083e-05
+mispricing_sigma,0.02,degC (sd of the market mispricing error),0.00016055370469077724,0.0001585852265053172
+mispricing_sigma,0.05,degC (sd of the market mispricing error),0.0009377684256024838,0.0009253132517625646
+mispricing_sigma,0.1,degC (sd of the market mispricing error),0.0036963591501199835,0.0036473586454817105
+mispricing_sigma,0.15,degC (sd of the market mispricing error),0.00823484503980423,0.008127668284872307
+mispricing_sigma,0.2,degC (sd of the market mispricing error),0.014466331346543326,0.014282772565205408
+mispricing_sigma,0.3,degC (sd of the market mispricing error),0.03151808240406757,0.031144010292850452
+mispricing_sigma,0.5,degC (sd of the market mispricing error),0.07953427384581511,0.07874889088147423
+mispricing_sigma,1.0,degC (sd of the market mispricing error),0.2225744224664496,0.22135173230151953
+mispricing_sigma,2.0,degC (sd of the market mispricing error),0.40448560713051546,0.4034833995620923
+pi_disp_scale,1.0,dimensionless (multiplier on the pi dispersion),1.2215599028664011e-05,1.2315252863892958e-05
+pi_disp_scale,0.5,dimensionless (multiplier on the pi dispersion),4.885789666222221e-05,4.925781577303121e-05
+pi_disp_scale,0.3,dimensionless (multiplier on the pi dispersion),0.0001356919200244438,0.0001368101909976583
+pi_disp_scale,0.2,dimensionless (multiplier on the pi dispersion),0.0003052098824726498,0.0003077559757668098
+pi_disp_scale,0.1,dimensionless (multiplier on the pi dispersion),0.0012189292993782415,0.0012297168793291289
+pi_disp_scale,0.05,dimensionless (multiplier on the pi dispersion),0.004847218346947167,0.004899426351026651
+pi_disp_scale,0.03,dimensionless (multiplier on the pi dispersion),0.013286482070885623,0.013487048675689312
+pi_disp_scale,0.02,dimensionless (multiplier on the pi dispersion),0.02915995940086594,0.029829286709806755
+pi_disp_scale,0.015,dimensionless (multiplier on the pi dispersion),0.05015464595602812,0.05180458312645848
+pi_disp_scale,0.01,dimensionless (multiplier on the pi dispersion),0.10357756696957883,0.10938088727419781
+pi_disp_scale,0.005,dimensionless (multiplier on the pi dispersion),0.2954073025671358,0.3288109506501426
+pi_disp_scale,0.002,dimensionless (multiplier on the pi dispersion),0.6797308901442182,0.7522623974035877
+pi_disp_scale,0.001,dimensionless (multiplier on the pi dispersion),0.8794514828160938,0.9229648805546132
