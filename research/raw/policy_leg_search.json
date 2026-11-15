@@ -1,0 +1,248 @@
+{
+  "queries": {
+    "carbon price": 1,
+    "carbon tax": 2,
+    "carbon credit": 12,
+    "carbon allowance": 12,
+    "EU ETS": 50,
+    "emissions price": 2,
+    "carbon market": 1,
+    "CO2 price": 8,
+    "carbon auction": 50,
+    "emission trading": 2
+  },
+  "events_seen": 123,
+  "policy_titled_events": 15,
+  "price_ladders_with_3plus_legs": 0,
+  "verdict": "no carbon-price ladder found",
+  "candidates": [],
+  "all_policy_events": [
+    {
+      "title": "EU agrees use of Russian assets to fund Ukraine by…?",
+      "slug": "eu-agrees-use-of-russian-assets-to-fund-ukraine-by",
+      "closed": true,
+      "end": "2025-12-31",
+      "legs": 2,
+      "volume": 532055.186569,
+      "ladder_like": false,
+      "leg_titles": [
+        "December 19",
+        "December 31"
+      ]
+    },
+    {
+      "title": "Gemini Carbon released by...?",
+      "slug": "gemini-carbon-released-byptptpt-20261026",
+      "closed": true,
+      "end": "2027-01-01",
+      "legs": 11,
+      "volume": 345757.505043,
+      "ladder_like": false,
+      "leg_titles": [
+        "November 30",
+        "December 31",
+        "October 31",
+        "November 15",
+        "November 6",
+        "November 2",
+        "November 4",
+        "November 11",
+        "November 13",
+        "November 9",
+        "November 10"
+      ]
+    },
+    {
+      "title": "When will Gemini Carbon be released?",
+      "slug": "when-will-gemini-carbon-be-released-20261027",
+      "closed": true,
+      "end": "2027-01-04",
+      "legs": 11,
+      "volume": 259569.80100200002,
+      "ladder_like": false,
+      "leg_titles": [
+        "Prior to November 2",
+        "November 2–November 8",
+        "November 9–November 15",
+        "November 16–November 22",
+        "November 23–November 29",
+        "November 30–December 6",
+        "December 7–December 13",
+        "December 14–December 20",
+        "December 21–December 27",
+        "December 28–January 3",
+        "No release by January 3"
+      ]
+    },
+    {
+      "title": "Gemini Carbon released on...?",
+      "slug": "gemini-carbon-released-onptptpt-20261028",
+      "closed": true,
+      "end": "2026-12-01",
+      "legs": 32,
+      "volume": 251842.392174,
+      "ladder_like": false,
+      "leg_titles": [
+        "On or prior to October 31",
+        "November 1",
+        "November 2",
+        "November 3",
+        "November 4",
+        "November 5",
+        "November 6",
+        "November 7",
+        "November 8",
+        "November 9",
+        "November 10",
+        "November 11"
+      ]
+    },
+    {
+      "title": "Will daily atmospheric CO2 be above 418 ppm on March 22, 2021?",
+      "slug": "will-daily-atmospheric-co-2-be-above-418-ppm-on-march-22-2021",
+      "closed": true,
+      "end": "2021-03-22",
+      "legs": 1,
+      "volume": 195828.003379,
+      "ladder_like": true,
+      "leg_titles": [
+        "Will daily atmospheric CO2 be above 418 ppm on March 22, 202"
+      ]
+    },
+    {
+      "title": "Gemini Carbon: HLE-Diamond Debut?",
+      "slug": "gemini-carbon-hle-diamond-debut-20261028",
+      "closed": true,
+      "end": "2027-07-01",
+      "legs": 5,
+      "volume": 122229.08462799998,
+      "ladder_like": false,
+      "leg_titles": [
+        "50%+",
+        "55%+",
+        "60%+",
+        "65%+",
+        "70%+"
+      ]
+    },
+    {
+      "title": "Will daily atmospheric CO2 be above 418.25 ppm on March 23, 2021?",
+      "slug": "will-daily-atmospheric-co-2-be-above-418-25-ppm-on-march-23-2021",
+      "closed": true,
+      "end": "2021-03-23",
+      "legs": 1,
+      "volume": 113623.071298,
+      "ladder_like": true,
+      "leg_titles": [
+        "Will daily atmospheric CO2 be above 418.25 ppm on March 23, "
+      ]
+    },
+    {
+      "title": "Next Gemini Carbon (4.1+) released on...?",
+      "slug": "next-gemini-carbon-4pt1-released-onptptpt-20261113",
+      "closed": false,
+      "end": "2027-01-01",
+      "legs": 50,
+      "volume": 17840.778417,
+      "ladder_like": false,
+      "leg_titles": [
+        "On or prior to November 13",
+        "November 14",
+        "November 15",
+        "November 16",
+        "November 17",
+        "November 18",
+        "November 19",
+        "November 20",
+        "November 21",
+        "November 22",
+        "November 23",
+        "November 24"
+      ]
+    },
+    {
+      "title": "Will daily atmospheric CO2 be above 419 ppm on June 16, 2021?",
+      "slug": "will-daily-atmospheric-co2-be-above-419-ppm-on-june-16-2021",
+      "closed": true,
+      "end": "2021-06-16",
+      "legs": 1,
+      "volume": 10461.154861,
+      "ladder_like": true,
+      "leg_titles": [
+        "Will daily atmospheric CO2 be above 419 ppm on June 16, 2021"
+      ]
+    },
+    {
+      "title": "Will Washington's anti-carbon cap initiative pass?",
+      "slug": "will-washingtons-anti-carbon-cap-and-credit-trading-initiative-pass",
+      "closed": true,
+      "end": "2024-11-05",
+      "legs": 1,
+      "volume": 10269.289117,
+      "ladder_like": false,
+      "leg_titles": [
+        "Will Washington's anti-carbon cap initiative pass?"
+      ]
+    },
+    {
+      "title": "Will daily atmospheric CO2 be above 416 ppm on Christmas Eve?",
+      "slug": "will-daily-atmospheric-co2-be-above-416-ppm-on-christmas-eve",
+      "closed": true,
+      "end": "2021-12-24",
+      "legs": 1,
+      "volume": 9569.310977,
+      "ladder_like": true,
+      "leg_titles": [
+        "Will daily atmospheric CO2 be above 416 ppm on Christmas Eve"
+      ]
+    },
+    {
+      "title": "Will daily atmospheric CO2 be above 418.5 ppm on July 22, 2021?",
+      "slug": "will-daily-atmospheric-co2-be-above-4185-ppm-on-july-22-2021",
+      "closed": true,
+      "end": "2021-07-23",
+      "legs": 1,
+      "volume": 5703.666543,
+      "ladder_like": true,
+      "leg_titles": [
+        "Will daily atmospheric CO2 be above 418.5 ppm on July 22, 20"
+      ]
+    },
+    {
+      "title": "Will daily atmospheric CO2 be above 416.2 ppm on August 3, 2021?",
+      "slug": "will-daily-atmospheric-co2-be-above-4162-ppm-on-august-3-2021",
+      "closed": true,
+      "end": "2021-08-04",
+      "legs": 1,
+      "volume": 4197.547461,
+      "ladder_like": true,
+      "leg_titles": [
+        "Will daily atmospheric CO2 be above 416.2 ppm on August 3, 2"
+      ]
+    },
+    {
+      "title": "Will daily atmospheric CO2 be above 417 ppm on January 9?",
+      "slug": "will-daily-atmospheric-co2-be-above-417-ppm-on-january-9",
+      "closed": true,
+      "end": "2022-01-10",
+      "legs": 1,
+      "volume": 4016.660333,
+      "ladder_like": true,
+      "leg_titles": [
+        "Will daily atmospheric CO2 be above 417 ppm on January 9?"
+      ]
+    },
+    {
+      "title": "Will daily atmospheric CO2 be above 414 ppm on November 13, 2021?",
+      "slug": "will-daily-atmospheric-co2-be-above-414-ppm-on-november-13-2021",
+      "closed": true,
+      "end": "2021-11-13",
+      "legs": 1,
+      "volume": 3773.557403,
+      "ladder_like": true,
+      "leg_titles": [
+        "Will daily atmospheric CO2 be above 414 ppm on November 13, "
+      ]
+    }
+  ]
+}
