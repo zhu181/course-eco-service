@@ -25,3 +25,9 @@ src/course_eco_service/analysis/__marimo__/
 
 # C3S NetCDF downloads (regenerable; derived global means are committed)
 data/raw/c3s/
+
+# LaTeX build by-products (the PDF itself is committed)
+paper/latex/*.aux
+paper/latex/*.log
+paper/latex/*.out
+paper/latex/*.toc

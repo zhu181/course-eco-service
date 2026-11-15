@@ -320,6 +320,10 @@ def main() -> None:
     if args.with_exports:
         run_step("LaTeX manuscript", ["course_eco_service.export.latex"])
         run_step("reveal.js slides", ["course_eco_service.export.slides"])
+        run_step(
+            "typesetting check",
+            ["course_eco_service.export.check", "--out", "paper/submission-check.md"],
+        )
 
     print_headlines()
     print_artefacts()

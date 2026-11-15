@@ -210,6 +210,18 @@
 
 ---
 
+# 交付形态与守门
+
+- **唯一真源**：`paper/draft.md`；其余全部是生成物
+  - `paper/latex/main.pdf`（XeLaTeX + ctex，23 页）：公式带编号与交叉引用，图注表注内嵌源文件，参考文献按 GB/T 7714
+- **守门脚本**：`python -m course_eco_service.export.check` → `paper/submission-check.md`
+  - 本次运行：**0 ERROR / 0 WARN**；含「数字—产物一致性」13 项自动核对
+- **一键复现**：`python -m course_eco_service.reproduce --with-exports`（面板 → 隐含分布 → 校准 → 价值链 → 门槛 → 图与表 → LaTeX/幻灯片/校验清单）
+
+> 排印与数字一致性由脚本守住，不再靠人工记忆。
+
+---
+
 # 讨论问题
 
 1. **市场信息该用在哪一环？** 若目标是缩小估值区间或形成风险溢价，预测市场数据是不是**错误工具**？

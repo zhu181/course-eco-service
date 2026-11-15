@@ -84,6 +84,7 @@ STYLE = {
 VECTOR_FORMATS = ("svg", "pdf")
 SVG_FONTTYPE = "none"  # keep SVG text as text (editable in LaTeX / slides)
 PDF_FONTTYPE = 42  # embed TrueType fonts instead of Type 3 bitmaps
+SVG_HASH_SALT = "course-eco-service"  # fixed element ids -> byte-identical SVGs
 
 
 def save_figure(fig: Any, name: str) -> None:
@@ -98,13 +99,19 @@ def save_figure(fig: Any, name: str) -> None:
     for fmt in VECTOR_FORMATS:
         path = FIGURES / f"{name}.{fmt}"
         overrides = {}
+        metadata = None
         if fmt == "svg":
             overrides["svg.fonttype"] = SVG_FONTTYPE
+            overrides["svg.hashsalt"] = SVG_HASH_SALT
+            # omit the embedded creation date so reruns are byte-identical
+            metadata = {"Date": None}
         elif fmt == "pdf":
             overrides["pdf.fonttype"] = PDF_FONTTYPE
+            # omit the creation/modification dates so reruns are byte-identical
+            metadata = {"CreationDate": None, "ModDate": None}
         try:
             with matplotlib.rc_context(overrides):
-                fig.savefig(path)
+                fig.savefig(path, metadata=metadata)
         except Exception as exc:  # pragma: no cover - depends on matplotlib build
             warnings.warn(
                 f"skipping {fmt} export for {name}: {exc}",

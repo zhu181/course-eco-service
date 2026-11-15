@@ -7,6 +7,20 @@ Design goals
   degraded gracefully instead of raising.
 * Chinese-capable: ``\\documentclass[UTF8,11pt]{ctexart}`` + XeLaTeX.
 
+Source conventions understood by this module
+--------------------------------------------
+* Inline math is written ``$...$`` (single line, no CJK inside) and is emitted
+  verbatim as LaTeX math.  A ``$`` that does not form a matched pair is
+  ordinary text and becomes ``\\$``.
+* Display math is written as a ``$$`` block; an optional ``{#eq:key}`` suffix on
+  the closing line turns it into a numbered, labelled equation.
+* Tables may be preceded by a caption line ``表：<caption>`` (optionally
+  ``{#tab:key}``).
+* Figures are written as ``![图 1：<caption>](figures/x.png){#fig:key}``; the
+  legacy sidecar file ``paper/latex/figures.md`` is still honoured as a
+  fallback.
+* Cross references are written ``[@fig:key]`` / ``[@tab:3]`` / ``[@eq:key]``.
+
 Usage
 -----
     python -m course_eco_service.export.latex
@@ -30,9 +44,9 @@ DEFAULT_OUT = REPO_ROOT / "paper" / "latex" / "main.tex"
 FIGURE_DIR = REPO_ROOT / "figures"
 
 #: Preference order when several renditions of the same figure exist.
-#: ``.pdf`` and ``.png`` are directly usable by ``graphicx``; ``.svg`` needs
-#: extra tooling, so it is only reported (and used as a last-resort note).
-FIGURE_PREFERENCE = (".pdf", ".svg", ".png")
+#: Only ``.pdf`` and ``.png`` are directly usable by ``graphicx``; ``.svg``
+#: needs extra tooling and is therefore never used.
+FIGURE_PREFERENCE = (".pdf", ".png")
 GRAPHICX_USABLE = (".pdf", ".png")
 
 # --------------------------------------------------------------------------
@@ -75,12 +89,20 @@ def _escape_verbatim(text: str) -> str:
 # --------------------------------------------------------------------------
 
 _CODE_SPAN_RE = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.DOTALL)
-_MATH_RE = re.compile(r"(\$\$.+?\$\$|\$[^$\n]+?\$)", re.DOTALL)
 _LINK_RE = re.compile(r"\[([^\]]*?)\]\(([^)\s]+)\)")
 _IMAGE_RE = re.compile(r"!\[([^\]]*?)\]\(([^)\s]+)\)")
 _BOLD_RE = re.compile(r"\*\*(.+?)\*\*", re.DOTALL)
 _ITALIC_RE = re.compile(r"(?<![\*\w])\*([^*\n]+?)\*(?!\*)")
 _SUPERSCRIPT_RE = re.compile(r"(?P<base>[A-Za-z0-9\u4e00-\u9fff)\]])\^(?P<exp>\d+|\{[^{}]*\})")
+
+#: cross references: ``[@fig:fig1]`` -> ``\ref{fig:fig1}``
+_REF_RE = re.compile(r"\[@(?P<kind>[A-Za-z]+):(?P<key>[^\]\s]+)\]")
+
+#: ``$$...$$`` written inside a paragraph (kept verbatim as math)
+_DISPLAY_INLINE_RE = re.compile(r"\$\$[^\n]*?\$\$")
+
+#: CJK ranges -- inline math must not contain them
+_CJK_RE = re.compile(r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]")
 
 #: unicode super/subscript digits -> LaTeX commands (font-independent)
 _SUPER_MAP = {
@@ -126,46 +148,104 @@ class _Placeholders:
         return text
 
 
-def _convert_superscripts(text: str) -> str:
-    """``x^2`` -> ``x\\textsuperscript{2}`` (conservative, digits/brace only)."""
+class _Stats:
+    """Counters and label registries collected while rendering."""
 
-    def repl(m: re.Match[str]) -> str:
-        exp = m.group("exp")
-        if exp.startswith("{"):
-            exp = exp[1:-1]
-        if not exp:
-            return m.group(0)
-        return "%s\\textsuperscript{%s}" % (m.group("base"), escape_text(exp))
+    def __init__(self) -> None:
+        self.math_inline = 0
+        self.math_display = 0
+        self.equations_numbered = 0
+        self.eq_labels: list[str] = []
+        self.fig_labels: list[str] = []
+        self.tab_labels: list[str] = []
+        self.referenced: list[str] = []
+        self.figures_with_label = 0
 
-    return _SUPERSCRIPT_RE.sub(repl, text)
+
+# --------------------------------------------------------------------------
+# math extraction
+# --------------------------------------------------------------------------
 
 
-def _looks_like_math(raw: str) -> bool:
-    """Heuristic: is this ``$...$`` span real math or just a currency symbol?
+def _find_math_close(text: str, start: int) -> int | None:
+    """Index of the ``$`` that closes an inline math span, or ``None``."""
+    n = len(text)
+    for j in range(start, n):
+        if text[j] != "$":
+            continue
+        if j + 1 < n:
+            nxt = text[j + 1]
+            # a "$" directly followed by a word character is currency, not a
+            # closing delimiter (``US$2010``)
+            if nxt.isascii() and nxt.isalnum():
+                continue
+            if nxt == "$":
+                continue
+        return j
+    return None
 
-    Real math spans are short, contain no CJK text, and are not followed by a
-    digit (which would suggest ``$5 ... $10``).
+
+def _escape_math_percent(text: str) -> str:
+    """Escape bare ``%`` inside LaTeX math (it would start a comment).
+
+    An already escaped ``\\%`` is left untouched.
     """
-    if raw.startswith("$$") and raw.endswith("$$"):
-        body = raw[2:-2]
-    else:
-        body = raw[1:-1]
-    if not body or len(body) > 80:
-        return False
-    if re.search(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]", body):
-        return False
-    if "**" in body or "*" in body:
-        return False
-    if re.search(r"\$\d", raw[raw.rfind("$") + 1:]):
-        return False
-    if re.search(r"[A-Za-z]{4,}", body) and "=" not in body and "\\" not in body:
-        # long words -> probably prose, not math
-        return False
-    return True
+    out: list[str] = []
+    for index, ch in enumerate(text):
+        if ch == "%" and (index == 0 or text[index - 1] != "\\"):
+            out.append("\\%")
+        else:
+            out.append(ch)
+    return "".join(out)
 
 
-def _convert_inline(text: str, ph: _Placeholders, images: list[dict[str, Any]]) -> str:
+def _extract_inline_math(text: str, ph: _Placeholders, stats: _Stats) -> str:
+    """Replace inline ``$...$`` spans by verbatim LaTeX math.
+
+    The source reserves ``$`` for mathematics, so the rule is purely
+    syntactic: a ``$`` that does not form a matched pair stays ordinary text
+    and is escaped to ``\\$`` by :func:`escape_text` later on.
+    """
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch != "$" or text.startswith("$$", i):
+            out.append(ch)
+            i += 1
+            continue
+        # an opening "$" must not follow an ASCII word character: that is the
+        # "US$2010" currency form
+        if i > 0 and text[i - 1].isascii() and text[i - 1].isalnum():
+            out.append(ch)
+            i += 1
+            continue
+        end = _find_math_close(text, i + 1)
+        if end is None:
+            out.append(ch)
+            i += 1
+            continue
+        body = text[i + 1:end]
+        if not body or "$" in body or _CJK_RE.search(body):
+            out.append(ch)
+            i += 1
+            continue
+        out.append(ph.add("$%s$" % _escape_math_percent(body)))
+        stats.math_inline += 1
+        i = end + 1
+    return "".join(out)
+
+
+def _convert_inline(
+    text: str,
+    ph: _Placeholders,
+    images: list[dict[str, Any]],
+    stats: _Stats | None = None,
+) -> str:
     """Convert one line of inline markdown into LaTeX source."""
+    if stats is None:
+        stats = _Stats()
     if not text:
         return ""
 
@@ -175,26 +255,29 @@ def _convert_inline(text: str, ph: _Placeholders, images: list[dict[str, Any]]) 
 
     text = _CODE_SPAN_RE.sub(code_sub, text)
 
-    # 2. display math $$...$$ and inline math $...$ are kept as-is, but only
-    #    when the span really looks like math (a lone "$" is usually money).
-    def math_sub(m: re.Match[str]) -> str:
-        raw = m.group(1)
-        if _looks_like_math(raw):
-            return ph.add(raw)
-        # not math: let the plain escaper turn "$" into "\$"
-        return raw
+    # 2. cross references: [@fig:fig1] -> \ref{fig:fig1}
+    def ref_sub(m: re.Match[str]) -> str:
+        target = "%s:%s" % (m.group("kind"), m.group("key"))
+        stats.referenced.append(target)
+        return ph.add(r"\ref{%s}" % target)
 
-    text = _MATH_RE.sub(math_sub, text)
+    text = _REF_RE.sub(ref_sub, text)
 
-    # 3. images
+    # 3. $$...$$ written inside a paragraph stays verbatim math
+    text = _DISPLAY_INLINE_RE.sub(lambda m: ph.add(_escape_math_percent(m.group(0))), text)
+
+    # 4. inline math $...$ (the source reserves "$" for mathematics)
+    text = _extract_inline_math(text, ph, stats)
+
+    # 5. images
     def img_sub(m: re.Match[str]) -> str:
         alt, src = m.group(1), m.group(2)
-        images.append({"alt": alt, ** _figure_target(src)})
+        images.append({"alt": alt, **_figure_target(src)})
         return ph.add(r"\textit{[图：%s]}" % escape_text(alt or src))
 
     text = _IMAGE_RE.sub(img_sub, text)
 
-    # 4. links
+    # 6. links
     def link_sub(m: re.Match[str]) -> str:
         label, url = m.group(1), m.group(2)
         if not label:
@@ -205,7 +288,7 @@ def _convert_inline(text: str, ph: _Placeholders, images: list[dict[str, Any]]) 
 
     text = _LINK_RE.sub(link_sub, text)
 
-    # 5. unicode super/subscripts -> \textsuperscript{} / \textsubscript{}
+    # 7. unicode super/subscripts -> \textsuperscript{} / \textsubscript{}
     def uni_sup(m: re.Match[str]) -> str:
         chars = "".join(_SUPER_MAP[c] for c in m.group(0)).replace("\u2212", "-")
         return ph.add(r"\textsuperscript{%s}" % chars)
@@ -217,7 +300,7 @@ def _convert_inline(text: str, ph: _Placeholders, images: list[dict[str, Any]]) 
     text = _UNI_SUP_RE.sub(uni_sup, text)
     text = _UNI_SUB_RE.sub(uni_sub, text)
 
-    # 5b. symbols / circled digits that the main font may not cover
+    # 7b. symbols / circled digits that the main font may not cover
     def sym_sub(m: re.Match[str]) -> str:
         return ph.add(_SYMBOL_MAP[m.group(0)])
 
@@ -225,7 +308,7 @@ def _convert_inline(text: str, ph: _Placeholders, images: list[dict[str, Any]]) 
     text = re.compile("[" + "".join(_CIRCLED) + "]").sub(
         lambda m: ph.add(r"\textcircled{%d}" % _CIRCLED[m.group(0)]), text)
 
-    # 6. conservative ascii superscripts (x^2)
+    # 8. conservative ascii superscripts (x^2)
     def ascii_sup(m: re.Match[str]) -> str:
         exp = m.group("exp").strip("{}")
         if not exp:
@@ -234,10 +317,10 @@ def _convert_inline(text: str, ph: _Placeholders, images: list[dict[str, Any]]) 
 
     text = _SUPERSCRIPT_RE.sub(ascii_sup, text)
 
-    # 7. escape the remaining plain text
+    # 9. escape the remaining plain text
     text = escape_text(text)
 
-    # 8. emphasis (after escaping, so the inserted commands stay intact)
+    # 10. emphasis (after escaping, so the inserted commands stay intact)
     text = _BOLD_RE.sub(lambda m: r"\textbf{%s}" % m.group(1), text)
     text = _ITALIC_RE.sub(lambda m: r"\emph{%s}" % m.group(1), text)
 
@@ -281,6 +364,48 @@ def _col_spec(cells: list[str]) -> str:
     return "".join(spec) or "l"
 
 
+#: standalone image line, optionally carrying a ``{#fig:key}`` attribute
+_IMG_LINE_RE = re.compile(
+    r"^!\[(?P<alt>[^\]]*)\]\((?P<src>[^)\s]+)\)"
+    r"\s*(?:\{#fig:(?P<key>[^}]+)\})?\s*$"
+)
+
+#: standalone table caption line: ``表：<caption>`` (optional ``{#tab:key}``)
+_TABLE_CAPTION_RE = re.compile(
+    r"^表\s*(?:\d+)?\s*[:：]\s*(?P<text>.+?)\s*"
+    r"(?:\{#tab:(?P<key>[^}]+)\})?$"
+)
+
+#: run-in bold lead paragraph: ``**5.1 标题**``
+_RUNIN_RE = re.compile(
+    r"^\*\*(?P<title>\d+(?:\.\d+)+\s*[^*\n]+?)\*\*\s*(?P<rest>.*)$", re.DOTALL
+)
+
+#: math attribute on a ``$$`` delimiter: ``{#eq:key}``
+_MATH_ATTR_RE = re.compile(r"\{\#(eq:[^}]+)\}")
+
+
+def _parse_math_attr(line: str) -> str | None:
+    m = _MATH_ATTR_RE.search(line)
+    return m.group(1) if m else None
+
+
+def _strip_figure_prefix(alt: str) -> str:
+    """Drop a leading ``图 N：`` from an image alt text."""
+    return re.sub(r"^图\s*\d*\s*[:：]\s*", "", alt or "").strip()
+
+
+def _figure_number(src: str, fallback: int) -> int:
+    """Figure number taken from the image file name (``fig3_power.png`` -> 3).
+
+    Keeping the number with the artefact file lets the manuscript, the slides
+    and the figure files agree even when a figure is discussed before an
+    earlier-numbered one appears.
+    """
+    match = re.search(r"fig(\d+)", Path(src).stem, re.IGNORECASE)
+    return int(match.group(1)) if match else fallback
+
+
 def _figure_target(src: str) -> dict[str, Any]:
     """Resolve a markdown image path to the best available rendition."""
     p = Path(src)
@@ -322,6 +447,18 @@ def _figure_target(src: str) -> dict[str, Any]:
     return found
 
 
+def _graphicx_path(info: dict[str, Any]) -> str:
+    """Path handed to ``\\includegraphics`` (relative to ``\\graphicspath``)."""
+    used = info.get("used")
+    if not used:
+        return ""
+    p = Path(used)
+    try:
+        return str(p.relative_to(FIGURE_DIR)).replace("\\", "/")
+    except ValueError:
+        return str(p)
+
+
 def _load_figure_sidecar(path: Path) -> list[dict[str, Any]]:
     """Read an optional figure sidecar file.
 
@@ -353,27 +490,42 @@ def _load_figure_sidecar(path: Path) -> list[dict[str, Any]]:
     return entries
 
 
-def _figure_float(entry: dict[str, Any], ph: _Placeholders) -> tuple[str, bool]:
-    """Render one ``figure`` environment; returns (latex, found_file)."""
-    info = _figure_target(entry["img"])
-    cap = _convert_inline(entry["caption"], ph, [])
+def _sidecar_key(entry: dict[str, Any]) -> str:
+    """Derive a ``fig:`` key from a sidecar label such as ``图 1``."""
+    m = re.search(r"(\d+)", entry.get("label", "") or "")
+    if m:
+        return m.group(1)
+    slug = re.sub(r"[^\w-]+", "-", (entry.get("label") or "").strip()).strip("-")
+    return slug
+
+
+def _figure_environment(
+    src: str,
+    caption: str,
+    label: str | None,
+    ph: _Placeholders,
+    stats: _Stats,
+) -> tuple[str, bool]:
+    """Render one ``figure`` environment; returns ``(latex, found_file)``."""
+    info = _figure_target(src)
+    cap = _convert_inline(caption, ph, [], stats)
+    label_line = "\n\\label{%s}" % label if label else ""
     if not info["exists"] or not info["used"]:
         return (
             "\\begin{figure}[htbp]\n\\centering\n"
             "\\fbox{\\parbox{0.8\\textwidth}{\\centering 图示缺失：%s}}\n"
-            "\\caption{%s}\n\\end{figure}" % (escape_text(entry["img"]), cap),
+            "\\caption{%s}%s\n\\end{figure}" % (escape_text(src), cap, label_line),
             False,
         )
-    used = Path(info["used"])
     return (
         "\\begin{figure}[htbp]\n\\centering\n"
-        "\\includegraphics[width=0.92\\textwidth]{%s}\n"
-        "\\caption{%s}\n\\end{figure}" % (used.name, cap),
+        "\\includegraphics[width=0.85\\textwidth]{%s}\n"
+        "\\caption{%s}%s\n\\end{figure}" % (_graphicx_path(info), cap, label_line),
         True,
     )
 
 
-def _tabular(rows: list[list[str]], ph: _Placeholders) -> str:
+def _tabular(rows: list[list[str]], ph: _Placeholders, stats: _Stats) -> str:
     ncols = max(len(r) for r in rows)
     rows = [r + [""] * (ncols - len(r)) for r in rows]
     header, body = rows[0], rows[1:]
@@ -381,13 +533,79 @@ def _tabular(rows: list[list[str]], ph: _Placeholders) -> str:
     lines = []
     lines.append(r"\begin{tabular}{%s}" % spec)
     lines.append(r"\toprule")
-    lines.append(" & ".join(_convert_inline(c, ph, []) for c in header) + r" \\")
+    lines.append(" & ".join(_convert_inline(c, ph, [], stats) for c in header) + r" \\")
     lines.append(r"\midrule")
     for r in body:
-        lines.append(" & ".join(_convert_inline(c, ph, []) for c in r) + r" \\")
+        lines.append(" & ".join(_convert_inline(c, ph, [], stats) for c in r) + r" \\")
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}")
     return "\n".join(lines)
+
+
+def _looks_like_formula(block: list[str]) -> bool:
+    """Heuristic: does an indented block look like a formula?
+
+    A formula-ish block contains ``=`` or a summation/fraction marker, mentions
+    no shell keywords and is short enough to be a single display equation.
+    """
+    text = "\n".join(block)
+    if not text.strip():
+        return False
+    if len(text) > 400 or text.count("\n") > 12:
+        return False
+    lowered = text.lower()
+    for kw in ("powershell", "pwsh", "cmd", "bash", "shell", "invoke-", "set-",
+               "get-", "echo", "python", "pip ", "sudo", "apt ", "npm ", "git "):
+        if kw in lowered:
+            return False
+    has_marker = ("\\" in text or "frac" in lowered or "sum" in lowered
+                  or "\u03a3" in text or "\u2211" in text)
+    if "=" not in text and not has_marker:
+        return False
+    return True
+
+
+def _render_display_math(lines: list[str], key: str | None, stats: _Stats) -> str:
+    """Render a display math block as ``equation``/``align``."""
+    content = [_escape_math_percent(l) for l in lines]
+    body = "\n".join(content)
+    has_rows = "\\\\" in body
+    env = "align" if has_rows else "equation"
+    if key:
+        stats.eq_labels.append(key)
+        stats.equations_numbered += 1
+    else:
+        env += "*"
+    if has_rows:
+        if key and content:
+            last = content[-1].rstrip()
+            if last.endswith("\\\\"):
+                last = last[:-2].rstrip()
+            content = content[:-1] + [last + " \\label{%s}" % key]
+        inner = "\n".join(content)
+    else:
+        inner = body
+        if key:
+            inner = inner + "\n\\label{%s}" % key
+    stats.math_display += 1
+    return "\\begin{%s}\n%s\n\\end{%s}" % (env, inner, env)
+
+
+def _next_is_table(lines: list[str], idx: int) -> bool:
+    """Is the next non-empty line a Markdown table header?"""
+    j = idx
+    while j < len(lines) and not lines[j].strip():
+        j += 1
+    if j >= len(lines):
+        return False
+    if "|" not in lines[j]:
+        return False
+    k = j + 1
+    while k < len(lines) and not lines[k].strip():
+        k += 1
+    if k >= len(lines):
+        return False
+    return _is_table_separator(lines[k])
 
 
 def _blocks(md: str) -> list[tuple[str, Any]]:
@@ -412,6 +630,22 @@ def _blocks(md: str) -> list[tuple[str, Any]]:
             i += 1
             out.append(("code", buf))
             continue
+        # display math block: $$ on its own line
+        if stripped.startswith("$$") and not (stripped.count("$$") >= 2 and len(stripped) > 4):
+            open_attr = _parse_math_attr(stripped)
+            i += 1
+            buf = []
+            key = None
+            while i < n:
+                s = lines[i].strip()
+                if s.startswith("$$"):
+                    key = _parse_math_attr(s) or open_attr
+                    i += 1
+                    break
+                buf.append(lines[i])
+                i += 1
+            out.append(("displaymath", (buf, key)))
+            continue
         # heading
         m = re.match(r"^(#{1,6})\s+(.*)$", stripped)
         if m:
@@ -421,6 +655,18 @@ def _blocks(md: str) -> list[tuple[str, Any]]:
         # horizontal rule
         if re.match(r"^(-{3,}|\*{3,}|_{3,})$", stripped):
             out.append(("hr", None))
+            i += 1
+            continue
+        # standalone image line -> figure float
+        m = _IMG_LINE_RE.fullmatch(stripped)
+        if m:
+            out.append(("figure", (m.group("alt"), m.group("src"), m.group("key"))))
+            i += 1
+            continue
+        # table caption line immediately before a table
+        m = _TABLE_CAPTION_RE.match(stripped)
+        if m and _next_is_table(lines, i + 1):
+            out.append(("table_caption", (m.group("text"), m.group("key"))))
             i += 1
             continue
         # table
@@ -472,12 +718,20 @@ def _blocks(md: str) -> list[tuple[str, Any]]:
                 i += 1
             while buf and not buf[-1].strip():
                 buf.pop()
-            out.append(("code", buf))
+            out.append(("indent", buf))
             continue
         # paragraph
         buf = []
-        while i < n and lines[i].strip() and not re.match(r"^\s*([-*+]|\d+\.)\s+", lines[i]) \
-                and not lines[i].strip().startswith(">") and not lines[i].strip().startswith("```"):
+        while i < n and lines[i].strip() \
+                and not re.match(r"^\s*([-*+]|\d+\.)\s+", lines[i]) \
+                and not lines[i].strip().startswith(">") \
+                and not lines[i].strip().startswith("```") \
+                and not _IMG_LINE_RE.fullmatch(lines[i].strip()) \
+                and not lines[i].strip().startswith("$$") \
+                and not (_TABLE_CAPTION_RE.match(lines[i].strip())
+                         and _next_is_table(lines, i + 1)) \
+                and not (buf and _RUNIN_RE.match(lines[i].strip())) \
+                and not (lines[i].startswith("    ") and lines[i].strip()):
             buf.append(lines[i].strip())
             i += 1
         if buf:
@@ -521,9 +775,11 @@ PREAMBLE = r"""\documentclass[UTF8,11pt]{ctexart}
 
 \captionsetup{font=small,labelfont=bf}
 \setlist{nosep,leftmargin=2em}
-\setlist[itemize]{label=\textbullet}
 \setlength{\parskip}{0.4em}
 \renewcommand{\arraystretch}{1.15}
+
+% long equations may break across pages
+\allowdisplaybreaks
 
 \begin{document}
 """
@@ -541,97 +797,146 @@ def build(
     if figure_map is None:
         figure_map = REPO_ROOT / "paper" / "latex" / "figures.md"
     pending_figures = _load_figure_sidecar(Path(figure_map))
+    sidecar_by_stem: dict[str, dict[str, Any]] = {}
+    for entry in pending_figures:
+        sidecar_by_stem.setdefault(Path(entry["img"]).stem, entry)
 
     ph = _Placeholders()
+    stats = _Stats()
     body: list[str] = []
     images: list[dict[str, Any]] = []
     headings: list[tuple[int, str]] = []
     table_no = 0
-    fig_no = [0]
+    fig_no = 0
+    tables_with_caption = 0
+    tables_without_caption = 0
+    pending_caption: tuple[str, str | None] | None = None
 
     para_buffer: list[str] = []
-    table_specs: list[tuple[str, list[list[str]]]] = []
 
     def flush_paragraph() -> None:
+        nonlocal fig_no
         if not para_buffer:
             return
         text = " ".join(para_buffer)
         para_buffer.clear()
         stripped = text.strip()
+        # legacy: a paragraph that is nothing but $$...$$
         if stripped.startswith("$$") and stripped.endswith("$$") and stripped.count("$$") == 2:
-            body.append("\\[" + stripped[2:-2] + "\\]")
+            body.append(_render_display_math([stripped[2:-2]], None, stats))
+            return
+        # run-in bold lead paragraph: **5.1 ...**
+        m = _RUNIN_RE.match(stripped)
+        if m:
+            title = m.group("title").strip()
+            rest = (m.group("rest") or "").strip()
+            level = 3 + (title.count(".") - 1)
+            level = max(1, min(6, level))
+            headings.append((level, title))
+            cmd = {1: "section", 2: "subsection", 3: "subsubsection",
+                   4: "paragraph", 5: "subparagraph", 6: "subparagraph"}[level]
+            body.append("\\%s{%s}" % (cmd, _convert_inline(title, ph, images, stats)))
+            if rest:
+                body.append(_convert_inline(rest, ph, images, stats))
+                body.append("")
             return
         # a paragraph that is nothing but an image becomes a float
         m = _IMAGE_RE.fullmatch(stripped)
         if m:
             alt, src = m.group(1), m.group(2)
-            info = _figure_target(src)
-            images.append({"alt": alt, **info})
-            fig_no[0] += 1
-            if info["used"]:
-                body.append(
-                    "\\begin{figure}[htbp]\n\\centering\n"
-                    "\\includegraphics[width=0.85\\textwidth]{%s}\n"
-                    "\\caption{%s}\n\\end{figure}" % (info["used"], escape_text(alt or src))
-                )
-            else:
-                body.append(
-                    "\\begin{figure}[htbp]\n\\centering\n"
-                    "\\fbox{\\parbox{0.8\\textwidth}{\\centering 图示缺失：%s}}\n"
-                    "\\caption{%s}\n\\end{figure}" % (escape_text(src), escape_text(alt or src))
-                )
+            fig_no += 1
+            _emit_figure(src, alt, None)
             return
-        body.append(_convert_inline(text, ph, images))
+        body.append(_convert_inline(text, ph, images, stats))
+        # an empty entry yields a blank line, i.e. a real paragraph break
+        body.append("")
         _place_pending_figures(text)
+
+    def _emit_figure(src: str, alt: str, key: str | None) -> None:
+        """Render one figure float and register its label."""
+        nonlocal fig_no
+        caption_text = _strip_figure_prefix(alt)
+        number = _figure_number(src, fig_no)
+        fig_no = max(fig_no, number)
+        side = sidecar_by_stem.get(Path(src).stem)
+        if side is not None:
+            # the sidecar entry is superseded by the source image
+            if side in pending_figures:
+                pending_figures.remove(side)
+            if not key:
+                caption_text = side["caption"] or caption_text
+                key = "fig:%s" % _sidecar_key(side) if _sidecar_key(side) else None
+        if not caption_text:
+            caption_text = Path(src).name
+        label = "fig:%s" % key if key and not key.startswith("fig:") else key
+        if label is None:
+            label = "fig:%d" % fig_no
+        caption = "图 %d：%s" % (number, caption_text)
+        latex, found = _figure_environment(src, caption, label, ph, stats)
+        body.append(latex)
+        stats.fig_labels.append(label)
+        stats.figures_with_label += 1
+        info = _figure_target(src)
+        images.append({
+            "alt": alt,
+            "src": src,
+            "preferred": info["preferred"],
+            "used": info["used"],
+            "path": info["path"],
+            "exists": found,
+            "candidates": info["candidates"],
+        })
 
     def _place_pending_figures(raw_text: str) -> None:
         """Insert a figure float right after the paragraph that mentions it."""
+        nonlocal fig_no
         for entry in list(pending_figures):
             anchor = entry["anchor"]
             if anchor and anchor in raw_text:
                 pending_figures.remove(entry)
-                latex, found = _figure_float(entry, ph)
-                body.append(latex)
-                if found:
-                    images.append({
-                        "alt": entry["label"],
-                        "src": entry["img"],
-                        "preferred": None,
-                        "used": entry["img"],
-                        "path": None,
-                        "exists": True,
-                        "candidates": [],
-                    })
-                else:
-                    images.append({
-                        "alt": entry["label"],
-                        "src": entry["img"],
-                        "preferred": None,
-                        "used": None,
-                        "path": None,
-                        "exists": False,
-                        "candidates": [],
-                    })
+                fig_no += 1
+                _emit_figure(entry["img"], entry["caption"], None)
 
     for kind, payload in blocks:
         if kind == "paragraph":
             para_buffer.append(payload)
+            # every Markdown paragraph is its own LaTeX paragraph
+            flush_paragraph()
             continue
         flush_paragraph()
+        if kind == "table_caption":
+            pending_caption = payload
+            continue
+        if pending_caption is not None and kind != "table":
+            cap_text, cap_key = pending_caption
+            pending_caption = None
+            body.append(_convert_inline(cap_text, ph, images, stats))
         if kind == "heading":
             level, title = payload
             level = min(level, 6)
             headings.append((level, title))
             cmd = {1: "section", 2: "subsection", 3: "subsubsection",
                    4: "paragraph", 5: "subparagraph", 6: "subparagraph"}[level]
-            body.append("\\%s{%s}" % (cmd, _convert_inline(title, ph, images)))
+            body.append("\\%s{%s}" % (cmd, _convert_inline(title, ph, images, stats)))
         elif kind == "hr":
             body.append("\\medskip")
         elif kind == "code":
             body.append("\\begin{verbatim}\n" + "\n".join(payload) + "\n\\end{verbatim}")
+        elif kind == "indent":
+            if _looks_like_formula(payload):
+                body.append(_render_display_math(payload, None, stats))
+            else:
+                body.append("\\begin{verbatim}\n" + "\n".join(payload) + "\n\\end{verbatim}")
+        elif kind == "displaymath":
+            content, key = payload
+            body.append(_render_display_math(content, key, stats))
+        elif kind == "figure":
+            alt, src, key = payload
+            fig_no += 1
+            _emit_figure(src, alt, key)
         elif kind == "quote":
             inner = "\n".join(payload).strip()
-            body.append("\\begin{quote}\n" + _convert_inline(inner, ph, images) + "\n\\end{quote}")
+            body.append("\\begin{quote}\n" + _convert_inline(inner, ph, images, stats) + "\n\\end{quote}")
         elif kind == "list":
             env = None
             for item_kind, text, sub in payload:
@@ -640,56 +945,81 @@ def build(
                         body.append("\\end{%s}" % env)
                     env = "enumerate" if item_kind == "ol" else "itemize"
                     body.append("\\begin{%s}" % env)
-                body.append("\\item " + _convert_inline(text, ph, images))
+                body.append("\\item " + _convert_inline(text, ph, images, stats))
                 for s in sub:
-                    body.append("  \\item " + _convert_inline(s, ph, images))
+                    body.append("  \\item " + _convert_inline(s, ph, images, stats))
             if env:
                 body.append("\\end{%s}" % env)
         elif kind == "table":
             header, align, rows = payload
             table_no += 1
-            table_specs.append(("t", [header] + rows))
             ncols = len(header)
-            inner = _tabular([header] + rows, ph)
+            inner = _tabular([header] + rows, ph, stats)
+            if pending_caption is not None:
+                cap_text, cap_key = pending_caption
+                pending_caption = None
+                caption = "表 %d：%s" % (table_no, cap_text)
+                label = "tab:%s" % cap_key if cap_key else "tab:%d" % table_no
+                tables_with_caption += 1
+            else:
+                caption = "表 %d" % table_no
+                label = "tab:%d" % table_no
+                tables_without_caption += 1
+            stats.tab_labels.append(label)
+            tail = "\n\\caption{%s}\n\\label{%s}\n\\end{table}" % (caption, label)
             if ncols >= 6:
                 body.append(
                     "\\begin{table}[htbp]\n\\centering\n\\small\n"
-                    "\\resizebox{\\textwidth}{!}{%\n" + inner + "\n}\n"
-                    "\\caption{%s}\n\\end{table}" % ("表 %d" % table_no)
+                    "\\resizebox{\\textwidth}{!}{%\n" + inner + "\n}\n" + tail
                 )
             else:
                 body.append(
-                    "\\begin{table}[htbp]\n\\centering\n\\small\n" + inner +
-                    "\n\\caption{%s}\n\\end{table}" % ("表 %d" % table_no)
+                    "\\begin{table}[htbp]\n\\centering\n\\small\n" + inner + tail
                 )
     flush_paragraph()
+    if pending_caption is not None:
+        cap_text, cap_key = pending_caption
+        pending_caption = None
+        body.append(_convert_inline(cap_text, ph, images, stats))
 
     # figures whose anchor text never appeared are appended at the end
     if pending_figures:
         body.append("\\section*{附图}")
         for entry in pending_figures:
-            latex, found = _figure_float(entry, ph)
-            body.append(latex)
-            images.append({
-                "alt": entry["label"], "src": entry["img"], "preferred": None,
-                "used": entry["img"] if found else None, "path": None,
-                "exists": found, "candidates": [],
-            })
+            fig_no += 1
+            _emit_figure(entry["img"], entry["caption"], None)
         pending_figures.clear()
 
     tex = PREAMBLE + "\n".join(body) + "\n\n\\end{document}\n"
 
     missing = [im for im in images if not im.get("exists", False)]
+    defined = set(stats.fig_labels) | set(stats.tab_labels) | set(stats.eq_labels)
+    missing_figure_keys = sorted(
+        {r for r in stats.referenced if r.startswith("fig:") and r not in set(stats.fig_labels)}
+    )
     report = {
         "draft": str(draft_path),
         "headings": len(headings),
         "heading_levels": {str(lvl): sum(1 for l, _ in headings if l == lvl) for lvl in range(1, 7)},
         "tables": table_no,
+        "tables_with_caption": tables_with_caption,
+        "tables_without_caption": tables_without_caption,
         "images_referenced": len(images),
         "images_missing": len(missing),
         "missing_images": missing,
         "blocks": len(blocks),
         "chars": len(tex),
+        "math_inline": stats.math_inline,
+        "math_display": stats.math_display,
+        "equations_numbered": stats.equations_numbered,
+        "figures_with_label": stats.figures_with_label,
+        "missing_figure_keys": missing_figure_keys,
+        "eq_labels": list(stats.eq_labels),
+        "fig_labels": list(stats.fig_labels),
+        "tab_labels": list(stats.tab_labels),
+        "unresolved_references": sorted(
+            {r for r in stats.referenced if r not in defined}
+        ),
     }
     return tex, report
 
@@ -699,7 +1029,7 @@ def build(
 # --------------------------------------------------------------------------
 
 def validate(tex: str) -> list[str]:
-    """Cheap static checks: balanced braces and balanced environments."""
+    """Cheap static checks: balanced braces, environments, labels, refs."""
     problems: list[str] = []
     depth = 0
     i = 0
@@ -747,6 +1077,16 @@ def validate(tex: str) -> list[str]:
                 stack.pop()
     for name in stack:
         problems.append("unclosed environment: %s" % name)
+
+    labels = re.findall(r"\\label\{([^}]+)\}", tex)
+    seen: set[str] = set()
+    for name in labels:
+        if name in seen:
+            problems.append("duplicate \\label{%s}" % name)
+        seen.add(name)
+    for name in re.findall(r"\\ref\{([^}]+)\}", tex):
+        if name not in seen:
+            problems.append("\\ref{%s} has no matching \\label" % name)
     return problems
 
 
@@ -776,10 +1116,16 @@ def main(argv: list[str] | None = None) -> int:
     print("  source      : %s" % report["draft"])
     print("  output      : %s%s" % (out, " (not written: --check-only)" if args.check_only else ""))
     print("  headings    : %d %s" % (report["headings"], report["heading_levels"]))
-    print("  tables      : %d -> tabular" % report["tables"])
+    print("  tables      : %d -> tabular (%d with caption, %d without)"
+          % (report["tables"], report["tables_with_caption"], report["tables_without_caption"]))
+    print("  math        : %d inline, %d display (%d numbered)"
+          % (report["math_inline"], report["math_display"], report["equations_numbered"]))
     print("  images      : %d referenced, %d missing" % (report["images_referenced"], report["images_missing"]))
     for m in report["missing_images"]:
         print("    MISSING   : %s" % m["src"])
+    if report["missing_figure_keys"]:
+        for key in report["missing_figure_keys"]:
+            print("    MISSING REF: %s" % key)
     print("  validation  : %s" % ("OK (balanced braces & environments)" if not problems else "PROBLEMS"))
     for p in problems:
         print("    - %s" % p)

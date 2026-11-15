@@ -30,9 +30,11 @@
 
 \captionsetup{font=small,labelfont=bf}
 \setlist{nosep,leftmargin=2em}
-\setlist[itemize]{label=\textbullet}
 \setlength{\parskip}{0.4em}
 \renewcommand{\arraystretch}{1.15}
+
+% long equations may break across pages
+\allowdisplaybreaks
 
 \begin{document}
 \section{从合约价格到生态系统服务价值：Polymarket 气候阶梯隐含分布的通约、校准与货币化}
@@ -43,13 +45,22 @@
 \medskip
 \subsection{1. 引言}
 \subsubsection{1.1 问题背景}
-生态系统服务是典型的非市场公共品：其价值无法通过常规交易形成价格，只能依靠条件价值法（CVM）、选择实验（CE）等陈述偏好方法估算。这些方法长期受困于三个问题：假想偏差与社会期望偏差、调查成本高、数据是静态截面——\textbf{偏好被一次性问出，而不再随事件与政策进展更新}。 预测市场提供了另一种可能：用真实货币对二元事件下注，市场价格聚合参与者对事件概率的信念。它具备陈述偏好方法所缺的三点——高频（价格随时更新）、激励相容（参与者押上真钱）、以及\textbf{可审计的结算口径}（合约写明数据来源与判定规则）。Polymarket 是其中规模最大、公开数据最全的平台。 但把预测市场价格当作生态系统服务价值的来源，有一条至今没有被跨越的鸿沟：\textbf{价格是概率，WTP 是货币化的边际效用}，二者量纲与经济学含义都不同。把概率反推成 WTP 需要极强的假设（代表性行为人、效用线性、无财富效应、风险中性、偏好同质），而生态公共品几乎全都不满足这些假设。
+生态系统服务是典型的非市场公共品：其价值无法通过常规交易形成价格，只能依靠条件价值法（CVM）、选择实验（CE）等陈述偏好方法估算。这些方法长期受困于三个问题：假想偏差与社会期望偏差、调查成本高、数据是静态截面——\textbf{偏好被一次性问出，而不再随事件与政策进展更新}。
+
+预测市场提供了另一种可能：用真实货币对二元事件下注，市场价格聚合参与者对事件概率的信念。它具备陈述偏好方法所缺的三点——高频（价格随时更新）、激励相容（参与者押上真钱）、以及\textbf{可审计的结算口径}（合约写明数据来源与判定规则）。Polymarket 是其中规模最大、公开数据最全的平台。
+
+但把预测市场价格当作生态系统服务价值的来源，有一条至今没有被跨越的鸿沟：\textbf{价格是概率，WTP 是货币化的边际效用}，二者量纲与经济学含义都不同。把概率反推成 WTP 需要极强的假设（代表性行为人、效用线性、无财富效应、风险中性、偏好同质），而生态公共品几乎全都不满足这些假设。
+
 \subsubsection{1.2 本文的定位与空白}
-既有文献沿三条线展开：（i）预测市场用于非市场估值的\textbf{推断估值}理论（实验室尺度，不使用真实市场）；（ii）预测市场用于\textbf{气候风险预测与政策信念度量}（不做估值）；（iii）自然资本核算（NCAVES/SEEA）提供\textbf{货币化技术}（没有概率输入）。\textbf{尚不存在}一项同行评审研究，把真实预测市场的价格引入生态服务估值并完成货币化。 本文因此不做「用市场价给生态系统服务定价」这件事，而是做一件更窄也更诚实的事：
+既有文献沿三条线展开：（i）预测市场用于非市场估值的\textbf{推断估值}理论（实验室尺度，不使用真实市场）；（ii）预测市场用于\textbf{气候风险预测与政策信念度量}（不做估值）；（iii）自然资本核算（NCAVES/SEEA）提供\textbf{货币化技术}（没有概率输入）。\textbf{尚不存在}一项同行评审研究，把真实预测市场的价格引入生态服务估值并完成货币化。
+
+本文因此不做「用市场价给生态系统服务定价」这件事，而是做一件更窄也更诚实的事：
+
 \begin{quote}
 \textbf{把「合约价格 → 隐含概率分布 → 校准检验 → 情景加权 → 服务价值区间」这条链做成可审计的，并明确标出链上每一环的证据强度。}
 \end{quote}
 三项具体贡献：
+
 \begin{enumerate}
 \item \textbf{通约协议（commensurability protocol）}：给出把不同平台、不同基线、不同窗口、不同分布形态的气候概率放到同一坐标系所需的显式变换——并证明这一步不是形式主义（见 §3.3 与 §4.3）。
 \end{enumerate}
@@ -60,7 +71,10 @@
 \item \textbf{一条端到端的价值链}：把隐含分布作为\textbf{情景权重}接入生态系统服务估值，并分解价值区间的不确定性来源，给出「市场信息到底贡献了什么」的量化答案（§4.4）。
 \end{enumerate}
 \subsubsection{1.3 研究路线与综述的关系}
-初始综述（用户提供的初步调研）提出四条路线，本文的路线是其中的\textbf{方案 2}（把市场概率作为外生变量嵌入服务估值），但\textbf{做了一次收缩}：Polymarket 上不存在碳政策或碳价合约（§2.2），因此冲击变量无法是「政策通过概率」，只能是\textbf{气候物理量的隐含分布}。 这一收缩不是退让，反而是本文与综述的实质差异：\textbf{冲击变量变得可审计、可回溯、可校准}（它有机器可读的一手结算源），代价是必须处理一组新的通约问题（基线、窗口、指数、分布形态），而这恰是既有文献都未处理的部分。
+初始综述（用户提供的初步调研）提出四条路线，本文的路线是其中的\textbf{方案 2}（把市场概率作为外生变量嵌入服务估值），但\textbf{做了一次收缩}：Polymarket 上不存在碳政策或碳价合约（§2.2），因此冲击变量无法是「政策通过概率」，只能是\textbf{气候物理量的隐含分布}。
+
+这一收缩不是退让，反而是本文与综述的实质差异：\textbf{冲击变量变得可审计、可回溯、可校准}（它有机器可读的一手结算源），代价是必须处理一组新的通约问题（基线、窗口、指数、分布形态），而这恰是既有文献都未处理的部分。
+
 \medskip
 \subsection{2. 数据与市场景观}
 \subsubsection{2.1 数据来源与冻结策略}
@@ -78,11 +92,18 @@
 季节预报 & Copernicus C3S \texttt{seasonal-monthly-single-levels}（ECMWF SEAS5） & 硬基准臂 & 仅入库派生量；原始 NetCDF 不入库 \\
 \bottomrule
 \end{tabular}
-\caption{表 1}
+\caption{表 1：数据来源与冻结处置}
+\label{tab:1}
 \end{table}
 \textbf{冻结原则}：抓取即冻结，分析只读快照，不再回访 API。所有数字可离线复现。
+
 \subsubsection{2.2 市场普查：一个负面发现先行}
-按 19 个驱动量家族实测市场强度（规模、流动性、点差、历史深度、可重复性）后，有两个结论必须先说： \textbf{（1）Polymarket 上没有碳市场。} 对 2,800 个标签与约 45 个关键词做全库普查，唯一命中的碳合约是\textbf{华盛顿州 I-2117 反碳上限公投}——一个二元法律程序事件，2024-11-05 结算为 No，成交额约 1.03 万美元，流动性为零。碳信用、碳价、EU ETS、CBAM、毁林、生物多样性信用类合约\textbf{均不存在}。因此综述方案 2 的原始形式（政策概率 → 碳价情景 → 生态碳汇价值）\textbf{缺少一条市场腿}，必须改道。 \textbf{（2）成交额最高的两个家族不是合格的物理驱动量。} 城市日最高温（成交 2.03 亿美元）与原油价格阶梯（3.27 亿美元）分别属于天气尺度与价格变量，与传导链不同构。真正可用的物理气候驱动量中，市场腿最强的是\textbf{月度全球温度异常阶梯}。
+按 19 个驱动量家族实测市场强度（规模、流动性、点差、历史深度、可重复性）后，有两个结论必须先说：
+
+\textbf{（1）Polymarket 上没有碳市场。} 对 2,800 个标签与约 45 个关键词做全库普查，唯一命中的碳合约是\textbf{华盛顿州 I-2117 反碳上限公投}——一个二元法律程序事件，2024-11-05 结算为 No，成交额约 1.03 万美元，流动性为零。碳信用、碳价、EU ETS、CBAM、毁林、生物多样性信用类合约\textbf{均不存在}。因此综述方案 2 的原始形式（政策概率 → 碳价情景 → 生态碳汇价值）\textbf{缺少一条市场腿}，必须改道。
+
+\textbf{（2）成交额最高的两个家族不是合格的物理驱动量。} 城市日最高温（成交 2.03 亿美元）与原油价格阶梯（3.27 亿美元）分别属于天气尺度与价格变量，与传导链不同构。真正可用的物理气候驱动量中，市场腿最强的是\textbf{月度全球温度异常阶梯}。
+
 \subsubsection{2.3 主案例：月度全球温度异常阶梯}
 \begin{table}[htbp]
 \centering
@@ -94,29 +115,39 @@
 事件数 / 腿数 & \textbf{31 / 181}（2024-04 → 2026-11） \\
 家族成交额 & 约 4,550 万美元 \\
 点差 & 家族中位 \textbf{0.001}；\textbf{近月阶梯可达 0.06} \\
-腿数 & 每月 5–6 档（如 \texttt{\textless{}1.30ºC}、\texttt{1.30–1.34ºC}、…、\texttt{\textgreater{}1.49ºC}） \\
+腿数 & 每月 5–6 档（如 \texttt{\textless{}1.30°C}、\texttt{1.30–1.34°C}、…、\texttt{\textgreater{}1.49°C}） \\
 结算源 & NASA GISTEMP v4（56 条腿直连该文件） \\
 已结算月 & \textbf{30}（用于校准）；11 月 2026 仍开放 \\
 \bottomrule
 \end{tabular}
-\caption{表 2}
+\caption{表 2：月度全球温度异常阶梯的主案例属性}
+\label{tab:2}
 \end{table}
-阶梯是\textbf{互斥完备的区间划分}（§3.1 的完备性检查），且\textbf{档位边界逐月平移}（图 1 左）：2024 年 10 月从 1.30 起，2026 年 11 月从 1.35 起。\textbf{跨月比较必须先对齐边界}，这是通约协议的第一项。 图 1（中）给出一个典型阶梯的价格演化：2026 年 10 月阶梯中 \texttt{\textgreater{}1.49ºC} 一腿在 11 月初从约 0.15 升至 0.95。价格本身是有信息的事件序列。 图 1（右）是结算前的 overround（腿价之和减 1）：全样本在 \textbf{−0.085 至 +0.115} 之间波动。在 neg-risk 结构下无套利要求各腿概率之和为 1，因此这个偏离是\textbf{交易成本楔子（cost wedge）}，而不是「市场对分布看法矛盾」的证据——这一区分对方法设计有直接影响（§3.2）。
+阶梯是\textbf{互斥完备的区间划分}（§3.1 的完备性检查），且\textbf{档位边界逐月平移}（图 1 左）：2024 年 10 月从 1.30 起，2026 年 11 月从 1.35 起。\textbf{跨月比较必须先对齐边界}，这是通约协议的第一项。
+
+图 1（中）给出一个典型阶梯的价格演化：2026 年 10 月阶梯中 \texttt{\textgreater{}1.49°C} 一腿在 11 月初从约 0.15 升至 0.95。价格本身是有信息的事件序列。
+
+图 1（右）是结算前的 overround（腿价之和减 1）：全样本在 \textbf{−0.085 至 +0.115} 之间波动。在 neg-risk 结构下无套利要求各腿概率之和为 1，因此这个偏离是\textbf{交易成本楔子（cost wedge）}，而不是「市场对分布看法矛盾」的证据——这一区分对方法设计有直接影响（§3.2）。
+
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{fig1_ladder_structure.pdf}
-\caption{阶梯结构：左—各结算月的阶梯上下界；中—2026 年 10 月阶梯各腿价格演化；右—结算前的 overround（腿价之和减 1）。}
+\includegraphics[width=0.85\textwidth]{fig1_ladder_structure.pdf}
+\caption{图 1：阶梯结构、腿价演化与结算前 overround}
+\label{fig:fig1}
 \end{figure}
 \medskip
 \subsection{3. 方法}
 \subsubsection{3.1 从价格到隐含分布：离散、约束型、不插值}
-对每个已结算月，取每条腿\textbf{结算前的最后成交价} u\_k，乘性归一得隐含分布：
-\begin{verbatim}
-p_k = u_k / Σ_k u_k ，  并保留离散桶质量与分段常数 CDF
-\end{verbatim}
+对每个已结算月，取每条腿\textbf{结算前的最后成交价} $u_k$，乘性归一得隐含分布：
+
+\begin{equation}
+p_k=\frac{u_k}{\sum_j u_j},\qquad \text{保留离散桶质量与分段常数 CDF}
+\label{eq:implied-norm}
+\end{equation}
 设计选择及其理由：
+
 \begin{itemize}
-\item \textbf{不插值。} 桶宽本身就是信息（0.05 ºC）；线性插值会把相邻档之间的分歧抹掉，反而\textbf{高估}校准程度。拒绝在连续温度轴上重建分布。
+\item \textbf{不插值。} 桶宽本身就是信息（0.05 °C）；线性插值会把相邻档之间的分歧抹掉，反而\textbf{高估}校准程度。拒绝在连续温度轴上重建分布。
 \end{itemize}
 \begin{itemize}
 \item \textbf{乘性而非加性归一。} overround 是\textbf{尺度}而非\textbf{形状}（§2.3），除以总和只修正尺度。
@@ -125,21 +156,23 @@ p_k = u_k / Σ_k u_k ，  并保留离散桶质量与分段常数 CDF
 \item \textbf{不外推。} 开区间首尾档按\textbf{截尾质量}处理，下游损害计算用桶中点温度，尾部不确定性流入损害函数的参数不确定性。
 \end{itemize}
 \begin{itemize}
-\item \textbf{Dirichlet-multinomial 只给区间。} 先验 Dirichlet(κ·p̂) 用于给出各档概率的边际区间，不作为点估计。
+\item \textbf{Dirichlet-multinomial 只给区间。} 先验 Dirichlet($\kappa\cdot\hat{p}$) 用于给出各档概率的边际区间，不作为点估计。
 \end{itemize}
-\textbf{档位完备性检查}：腿数不足或档位之间存在缺口/重叠的阶梯\textbf{不进入任何分析}（计数阶梯用整数邻接判据，温度阶梯用 0.05 ºC 的容差）。这一检查在扩展案例中直接淘汰了一个两腿阶梯（§4.5）。
+\textbf{档位完备性检查}：腿数不足或档位之间存在缺口/重叠的阶梯\textbf{不进入任何分析}（计数阶梯用整数邻接判据，温度阶梯用 0.05 °C 的容差）。这一检查在扩展案例中直接淘汰了一个两腿阶梯（§4.5）。
+
 \subsubsection{3.2 三层校正（到风险中性概率为止）}
 \begin{enumerate}
-\item \textbf{风险溢价与信念离散}：Manski (2006) 表明价格是风险-模糊加权的平均信念，\textbf{不可}反推信念分布；Wolfers \& Zitzewitz (NBER w12200) 认为流动市场中风险溢价较小但存在 favourite-longshot 偏误。本文\textbf{不对风险溢价做数值校正}，而把它作为不确定性带承载，并运行可观测代理检验（favourite-longshot 斜率、阶梯内 inside-trader 一致性、overround 对剩余期限的回归、点差对价格的回归、成交价与中价的偏离）。
+\item \textbf{风险溢价与信念离散}：Manski (2006)[1] 表明价格是风险-模糊加权的平均信念，\textbf{不可}反推信念分布；Wolfers \& Zitzewitz[2] (NBER w12200) 认为流动市场中风险溢价较小但存在 favourite-longshot 偏误。本文\textbf{不对风险溢价做数值校正}，而把它作为不确定性带承载，并运行可观测代理检验（favourite-longshot 斜率、阶梯内 inside-trader 一致性、overround 对剩余期限的回归、点差对价格的回归、成交价与中价的偏离）。
 \end{enumerate}
 \begin{enumerate}
-\item \textbf{费用}：官方费率 \texttt{fee = C × rate × p × (1−p)}（rate 0.05，仅 taker）。\textbf{不从报价里扣除费用}——报价是费前价，费用在撮合时收取；中价是 maker 的概率信念，可成交阈值是 \texttt{p* = ask + 0.05·ask(1−ask)}。逐腿同时报告 u\_k（中价）、c\_k（全成本）与 p\_k（归一后）。
+\item \textbf{费用}：官方费率 $\mathrm{fee}=C\times\mathrm{rate}\times p\times(1-p)$（rate 0.05，仅 taker）。\textbf{不从报价里扣除费用}——报价是费前价，费用在撮合时收取；中价是 maker 的概率信念，可成交阈值是 $p^*=\mathrm{ask}+0.05\,\mathrm{ask}(1-\mathrm{ask})$。逐腿同时报告 $u_k$（中价）、$c_k$（全成本）与 $p_k$（归一后）。
 \end{enumerate}
 \begin{enumerate}
-\item \textbf{流动性与筛选}：点差 \textgreater{} 0.05、单边报价或生命周期成交 \textless{} 1,000 美元的腿剔除；某月存活腿的 Σu 偏离 1 超过 0.05 则整月剔除。\textbf{已结算腿一律用 Gamma \texttt{outcomePrices}}（结算后 CLOB 报价读成 1.00），且 \texttt{/book} 对已结算 token 返回 404。
+\item \textbf{流动性与筛选}：点差 \textgreater{} 0.05、单边报价或生命周期成交 \textless{} 1,000 美元的腿剔除；某月存活腿的 $\sum_k u_k$ 偏离 1 超过 0.05 则整月剔除。\textbf{已结算腿一律用 Gamma \texttt{outcomePrices}}（结算后 CLOB 报价读成 1.00），且 \texttt{/book} 对已结算 token 返回 404。
 \end{enumerate}
 \subsubsection{3.3 通约协议}
 把不同来源关于同一物理量的概率放到一起，需要四项显式变换：
+
 \begin{table}[htbp]
 \centering
 \small
@@ -147,31 +180,38 @@ p_k = u_k / Σ_k u_k ，  并保留离散桶质量与分段常数 CDF
 \toprule
 维度 & 变换 & 本文取值 \\
 \midrule
-基线 & GISTEMP 为 \textbf{1951–1980}；文献与多数平台用工业化前 & 1880–1900 相对 1951–1980 的\textbf{逐月}偏移（实测 +0.565…+0.688 ºC，年度 +0.6113） \\
+基线 & GISTEMP 为 \textbf{1951–1980}；文献与多数平台用工业化前 & 1880–1900 相对 1951–1980 的\textbf{逐月}偏移（实测 +0.565…+0.688 °C，年度 +0.6113） \\
 窗口 & 月度 vs 年度、季节 vs 年度 & 阶梯按\textbf{日历月}；C3S 按 lead time 1 个月对齐 \\
 指数 & Niño3.4 周 SSTA vs 峰值 RONI；命名风暴 vs 飓风 & 阶梯只与同结算源、同口径的参照比较 \\
 分布形态 & 阶梯 CDF vs 连续预测分布 & 参照一律离散化成\textbf{同一批档位}后再评分 \\
 \bottomrule
 \end{tabular}
-\caption{表 3}
+\caption{表 3：通约协议的四项显式变换}
+\label{tab:3}
 \end{table}
-\textbf{基线偏移是最容易出错的一项}：文献常引的「\textasciitilde{}0.7 ºC」是\textbf{当代水平}与 1951–1980 的差，不是基线差；本文实测的基线偏移是 \textbf{−0.218 ºC}（1880–1900 相对 1951–1980），两者不可混用。
+\textbf{基线偏移是最容易出错的一项}：文献常引的「约 0.7 °C」是\textbf{当代水平}与 1951–1980 的差，不是基线差；本文实测的基线偏移是 \textbf{−0.218 °C}（1880–1900 相对 1951–1980），两者不可混用。
+
 \subsubsection{3.4 校准检验与功效边界}
-\textbf{真值}：Polymarket \textbf{结算时赢下的那一档}。这一选择有一个独立验证——见 §4.1。 \textbf{统计量}：多分类 Brier 得分（对数得分为辅）。\textbf{推断}：逐月配对\textbf{符号翻转置换检验}（20,000 次），CI 用\textbf{按月分块 bootstrap}（月内自相关，渐近 KS 与正态近似均不适用）。 \textbf{独立单位是「月」（N=30），不是「腿」（≈180）}——按腿检验会把功效高估约六倍。 \textbf{功效}：配对差的噪声下限 \textbf{σ 由数据实测}：市场 vs 持续性基准的逐月 Brier 配对差标准差 \textbf{σ = 0.492}（市场 vs 气候学基准为 0.408）。功效公式
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.92\textwidth]{fig3_power.pdf}
-\caption{功效：左—按日历月聚合的落档平均隐含概率；右—达到给定检验功效所需的月份数（可用样本仅 30 个月）。}
-\end{figure}
-\begin{verbatim}
-N = (z_{α/2} + z_{β})² σ² / ΔBS² ，  ΔBS = 2pδ + δ²
-\end{verbatim}
-给出：50\% 的腿上 5pp 偏移需 \textbf{N≈689}、10pp 需 \textbf{N≈157}；10\% 的腿上 5pp 需 \textbf{N≈1.2 万}。\textbf{30 个月的最小可检出位移是 Brier 0.2515，相当于主档（≈50\% 概率档）上约 20.8pp 的系统性偏移。}
+\textbf{真值}：Polymarket \textbf{结算时赢下的那一档}。这一选择有一个独立验证——见 §4.1。
+
+\textbf{统计量}：多分类 Brier 得分（对数得分为辅）。\textbf{推断}：逐月配对\textbf{符号翻转置换检验}（20,000 次），CI 用\textbf{按月分块 bootstrap}（月内自相关，渐近 KS 与正态近似均不适用）。
+
+\textbf{独立单位是「月」（$N=30$），不是「腿」（≈180）}——按腿检验会把功效高估约六倍。
+
+\textbf{功效}：配对差的噪声下限 \textbf{σ 由数据实测}：市场 vs 持续性基准的逐月 Brier 配对差标准差 \textbf{$\sigma=0.492$}（市场 vs 气候学基准为 $\sigma=0.408$）。功效公式
+
+\begin{equation}
+N=\frac{(z_{\alpha/2}+z_{\beta})^2\sigma^2}{\Delta BS^2},\qquad \Delta BS=2p\delta+\delta^2
+\label{eq:power}
+\end{equation}
+给出：50\% 的腿上 5pp 偏移需 \textbf{$N\approx689$}、10pp 需 \textbf{$N\approx157$}；10\% 的腿上 5pp 需 \textbf{$N\approx1.2$ 万}。\textbf{30 个月的最小可检出位移是 Brier 0.2515，相当于主档（≈50\% 概率档）上约 20.8pp 的系统性偏移。}（最小可检出位移与检验功效见图 3）
+
 \begin{quote}
 因此本文\textbf{只能声称「排除了严重（\textgreater{}20pp 量级）的失准」}，不能声称「证明了市场校准良好」。功效表与所用 σ 一并公开，是本文的方法学贡献之一。
 \end{quote}
 \subsubsection{3.5 从市场情景到服务的当前折现价值}
 按生态系统服务研究的常规框架，价值层分三段：\textbf{当前政策/情景 → 未来生态系统服务流量 → 当前折现价值}。本文把三段各自的责任分清楚：
+
 \begin{table}[htbp]
 \centering
 \small
@@ -184,27 +224,69 @@ N = (z_{α/2} + z_{β})² σ² / ΔBS² ，  ΔBS = 2pδ + δ²
 折现与风险 & \textbf{财务层} & 社会折现率 r、确定性等价（CE）与风险调整折现率 \\
 \bottomrule
 \end{tabular}
-\caption{表 4}
+\caption{表 4：价值链三段的责任划分}
+\label{tab:4}
 \end{table}
-\textbf{一个必须交代的替代}：严格说，「当前政策」这一段应当由\textbf{政策合约}提供，但 Polymarket 上不存在碳政策合约（§2.2）。因此本文用\textbf{政策条件化的物理气候状态}替代：阶梯隐含的月度温度异常分布，就是当前政策路径下气候状态的分布。这一替代不是等价替换，而是\textbf{降级替换}——它丢掉政策路径的显式结构（政策可能改变碳价、从而改变服务货币化的影子价格），只保留物理状态这一环。本文据此在讨论中明确：影子价格\textbf{不随市场情景变化}，这是保守处理，也是本文与「政策合约 → 服务」完整链条的差距。（第二期把 π 改为\textbf{情景函数}并给出否定证据，见 §4.6；第一期正文仍按常数 π 报告，两者差异只在外生价格档位。） \textbf{传导算子}（离散桶上的期望）：
-\begin{verbatim}
-V_market = Σ_k p_k · V(T_k) ，  V(T) = [S_base + β·(T − T_ref)] · π
-\end{verbatim}
-其中 \textbf{π} 为外部影子价格，\textbf{β} 为温度异常对服务流的敏感度。\textbf{价格只决定「哪个情景以多大权重发生」}；损害函数、基线、影子价格与折现率全部来自市场之外，在文中显式标注为外部建模假设。 \textbf{现值结构}：投影期 T = 10 年（隐含状态按持续性假设延续），社会实际折现率 r = 3\%（2\%–6\% 作敏感性），流量按年折现：
-\begin{verbatim}
-NPV = Σ_{k=1..T} ΔS_k · π / (1 + r)^k
-\end{verbatim}
+\textbf{一个必须交代的替代}：严格说，「当前政策」这一段应当由\textbf{政策合约}提供，但 Polymarket 上不存在碳政策合约（§2.2）。因此本文用\textbf{政策条件化的物理气候状态}替代：阶梯隐含的月度温度异常分布，就是当前政策路径下气候状态的分布。这一替代不是等价替换，而是\textbf{降级替换}——它丢掉政策路径的显式结构（政策可能改变碳价、从而改变服务货币化的影子价格），只保留物理状态这一环。本文据此在讨论中明确：影子价格\textbf{不随市场情景变化}，这是保守处理，也是本文与「政策合约 → 服务」完整链条的差距。（第二期把 π 改为\textbf{情景函数}并给出否定证据，见 §4.6；第一期正文仍按常数 π 报告，两者差异只在外生价格档位。）
+
+\textbf{传导算子}（离散桶上的期望）：
+
+\begin{equation}
+V_{\mathrm{market}}=\sum_k p_k\,V(T_k),\qquad V(T)=\bigl[S_{\mathrm{base}}+\beta\,(T-T_{\mathrm{ref}})\bigr]\,\pi
+\label{eq:damage}
+\end{equation}
+其中 \textbf{π} 为外部影子价格，\textbf{β} 为温度异常对服务流的敏感度。\textbf{价格只决定「哪个情景以多大权重发生」}；损害函数、基线、影子价格与折现率全部来自市场之外，在文中显式标注为外部建模假设。
+
+\textbf{现值结构}：投影期 $T=10$ 年（隐含状态按持续性假设延续），社会实际折现率 $r=3\%$（2\%–6\% 作敏感性），流量按年折现：
+
+\begin{equation}
+\mathrm{NPV}=\sum_{k=1}^{T}\frac{\Delta S_k\,\pi}{(1+r)^k}
+\label{eq:npv}
+\end{equation}
 \textbf{风险处理}：生态经济学处理不确定性的经典做法是「风险即折现率加成」。本文的做法有一个好处：\textbf{不需要从价格中识别风险溢价}（Manski 不可识别性），因为离散度直接来自市场自己的情景分布：
+
 \begin{itemize}
-\item \textbf{风险中性现值}：以 p\_k 加权；
+\item \textbf{风险中性现值}：以 $p_k$ 加权；
 \end{itemize}
 \begin{itemize}
-\item \textbf{确定性等价（CE）}：CRRA（η = 2）对 p\_k 加权后的效用期望；
+\item \textbf{确定性等价（CE）}：CRRA（$\eta=2$）对 $p_k$ 加权后的效用期望；
 \end{itemize}
 \begin{itemize}
 \item \textbf{隐含风险调整折现率}：使风险中性现值等于 CE 的折现率（Arrow-Klik/Dasgupta 式）。
 \end{itemize}
-\textbf{β 的估计}：对 1980–2025 年回归\textbf{年均大气 CO\textsubscript{2} 增长率}（ppm/yr，NOAA GML）对\textbf{年均 GISTEMP 异常}：斜率 \textbf{1.584 ppm/yr per ºC}，R\textsuperscript{2} \textbf{0.587}，n=46，bootstrap 标准差 \textbf{0.211}。现代碳汇 \textbf{4.09 PgC/yr}，β = \textbf{3.36 PgC/yr per ºC}。 \textbf{不确定性传播}：4,000 次蒙特卡洛（随机种子固定为 20261114，与入库产物逐位一致；改用 10,000 次只会在最后一位小数上改变蒙特卡洛噪声，不改变任何结论），同时抽取四项来源——价格噪声（中价 ± 半点点差后重新归一）、信念不确定性（Dirichlet 后验）、β（回归自助后验）、影子价格（区间）——输出 P5/P50/P95，并做\textbf{单因子方差分解}。
+\textbf{β 的估计}：对 1980–2025 年回归\textbf{年均大气 CO\textsubscript{2} 增长率}（ppm/yr，NOAA GML[3]）对\textbf{年均 GISTEMP 异常}[4]：斜率 \textbf{1.584 ppm/yr per °C}，R\textsuperscript{2} \textbf{0.587}，$n=46$，bootstrap 标准差 \textbf{0.211}。现代碳汇 \textbf{4.09 PgC/yr}，$\beta$ = \textbf{3.36 PgC/yr per °C}。
+
+\textbf{不确定性传播}：4,000 次蒙特卡洛（随机种子固定为 20261114，与入库产物逐位一致；改用 10,000 次只会在最后一位小数上改变蒙特卡洛噪声，不改变任何结论），同时抽取四项来源——价格噪声（中价 ± 半点点差后重新归一）、信念不确定性（Dirichlet 后验）、β（回归自助后验）、影子价格（区间）——输出 P5/P50/P95，并做\textbf{单因子方差分解}。
+
+\subsubsection{3.5.1 符号表}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+符号 & 含义 \\
+\midrule
+$p_k$ & 档位 $k$ 的隐含概率 \\
+$u_k$ & 未归一化的腿价（结算前最后成交价） \\
+$\beta$ & 损害函数对温度异常的斜率 \\
+$\pi$ & 外部碳影子价格 \\
+$S_{\mathrm{base}}$ & 基准服务流 \\
+$T_{\mathrm{ref}}$ & 参考温度 \\
+$T$ & 当期温度异常 \\
+$\Delta S$ & 服务流变化 \\
+$\bar{d}$ & 市场隐含平均位移 \\
+$\delta$ & 市场隐含位移 \\
+$\sigma$ & 市场错价噪声（标准差） \\
+$f$ & $\pi$ 情景离散压缩因子 \\
+$\kappa$ & Dirichlet 浓度 \\
+$r$ & 折现率 \\
+$\eta$ & 相对风险规避系数 \\
+$N$ & 样本量（月数） \\
+\bottomrule
+\end{tabular}
+\caption{表 5：主要符号与含义}
+\label{tab:5}
+\end{table}
 \subsubsection{3.6 识别假设与措辞规范}
 \begin{table}[htbp]
 \centering
@@ -228,18 +310,16 @@ A12 & NGFS 影子价格档位（US\$2010/tCO\textsubscript{2}）与观察到的 
 A13 & 「市场信念通道何时够 5\%」这一门槛可以用两个反事实装置计算：市场误价误差 σ（°C）与 π 情景离散压缩因子 f & \textbf{否（模型装置）}：第三期引入；σ 与 f 都是人为设定的反事实量，\textbf{不是}市场隐含量或观测值；因此结论只写成条件式（"任何 σ \textless{} 0.385 °C 的误价、或任何未把 π 离散压到 1.5\% 的情形，都使市场通道低于 5\%"），不写成"市场通道恒等于某个数"（§4.7） \\
 \bottomrule
 \end{tabular}
-\caption{表 5}
+\caption{表 6：识别假设清单及其地位}
+\label{tab:6}
 \end{table}
 \textbf{措辞规范}：可以说「市场隐含的概率分布，在 [X] 假设下，可作为气候情景的加权依据，并经由外部损害函数与影子价格折算为服务价值区间」；\textbf{不得}说「Polymarket 价格反映公众对生态系统服务的支付意愿」「市场价格为生态系统服务定价」「证明预测市场具备生态估值能力」。
+
 \medskip
 \subsection{4. 结果}
 \subsubsection{4.1 结算真值与 GISTEMP 版本问题（一个方法学发现）}
 GISTEMP 首发值与修订值不同，而市场结算用的是\textbf{当时发布的值}。用 Wayback Machine 的 GISTEMP 快照重建首发版后（30 个已结算月中 28 个可重建）：
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.92\textwidth]{fig2_calibration.pdf}
-\caption{校准：左—市场给实际落档的隐含概率（30 个月均值 0.662）；右—四个臂的多类 Brier 分数（越低越好）。}
-\end{figure}
+
 \begin{table}[htbp]
 \centering
 \small
@@ -251,11 +331,16 @@ GISTEMP 首发值与修订值不同，而市场结算用的是\textbf{当时发�
 当前修订版 & 24 / 30（80\%） \\
 \bottomrule
 \end{tabular}
-\caption{表 6}
+\caption{表 7：GISTEMP 首发版与当前修订版的落档比较}
+\label{tab:7}
 \end{table}
-6 个「当前值错档」的月份，其\textbf{首发版全部在获胜档内} → 错档来自\textbf{修订}，不是市场结算错误；另有 1 个月的当前值已落到阶梯范围之外。 两个结论：\textcircled{1} \textbf{「市场结算准确」是可引用的实证结论}，而不只是假设；\textcircled{2} \textbf{不得用当前 GISTEMP 文件做回测}——那会系统性误判 20\% 的样本。这是本研究对同类工作的一个具体提醒。
+6 个「当前值错档」的月份，其\textbf{首发版全部在获胜档内} → 错档来自\textbf{修订}，不是市场结算错误；另有 1 个月的当前值已落到阶梯范围之外。
+
+两个结论：\textcircled{1} \textbf{「市场结算准确」是可引用的实证结论}，而不只是假设；\textcircled{2} \textbf{不得用当前 GISTEMP 文件做回测}——那会系统性误判 20\% 的样本。这是本研究对同类工作的一个具体提醒。
+
 \subsubsection{4.2 校准结果：四个臂}
-30 个已结算月，\textbf{市场给实际落档的平均概率 0.662}，众数档命中实际落档 \textbf{25/30（83\%）}。
+30 个已结算月，\textbf{市场给实际落档的平均概率 0.662}，众数档命中实际落档 \textbf{25/30（83\%）}（四臂校准比较见图 2）。
+
 \begin{table}[htbp]
 \centering
 \small
@@ -269,27 +354,44 @@ C3S/ECMWF SEAS5 集合 & 0.866 & 0.232 & — & 市场 \textbf{27/30} 更优 \\
 季节气候学 & 1.947 & — & — & −1.651（\textbf{5.0×10\textsuperscript{-5}}），CI [−1.776, −1.546] \\
 \bottomrule
 \end{tabular}
-\caption{表 7}
+\caption{表 8：30 个已结算月的四臂校准比较}
+\label{tab:8}
 \end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig2_calibration.pdf}
+\caption{图 2：市场与气候学基线的逐月校准比较}
+\label{fig:fig2}
+\end{figure}
 \textbf{三个必须诚实说明的点}：
+
 \begin{enumerate}
-\item \textbf{气候学是弱基准}，「市场打败气候学」几乎必然成立。持续性基准在\textbf{数值}上很强（1991–2025 的 MAE 0.098 ºC）却在\textbf{档位}上很弱（命中 4/30）——因为档宽只有 0.05 ºC。\textbf{档位层面的技巧不是「点误差小」，而是「概率质量落在正确的档上」}，后者正是预测市场（对档位）定价、而点预测无法表达的东西。
+\item \textbf{气候学是弱基准}，「市场打败气候学」几乎必然成立。持续性基准在\textbf{数值}上很强（1991–2025 的 MAE 0.098 °C）却在\textbf{档位}上很弱（命中 4/30）——因为档宽只有 0.05 °C。\textbf{档位层面的技巧不是「点误差小」，而是「概率质量落在正确的档上」}，后者正是预测市场（对档位）定价、而点预测无法表达的东西。
 \end{enumerate}
 \begin{enumerate}
 \item \textbf{C3S 结果不是「市场打败预报中心」}。专业集合与观测型阶梯默认\textbf{不可通约}：集合离散度相对档宽过宽；且 \textbf{SEAS5 的回报期是气候运行}（24 个年份的成员均值仅差 0.054 K），因此基于年份回归的偏差校正\textbf{在方法上不成立}——诊断给出的最大斜率 0.062、最大 R\textsuperscript{2} 0.0026 正是这一点的证据。市场的优势在于它\textbf{直接对结算的同一批档位定价}。
 \end{enumerate}
 \begin{enumerate}
-\item \textbf{功效边界}：以上比较只能排除严重（\textgreater{}20pp 量级）失准。
+\item \textbf{功效边界}：以上比较只能排除严重（\textgreater{}20pp 量级）失准（见图 3）。
 \end{enumerate}
-\subsubsection{4.3 预处理敏感性}
-40 组配置（成交额门槛、历史深度门槛、加性 vs 乘性归一、费用处理、剔除 vintage 冲突月、逐月留一法）：\textbf{仅 2/40 组使 mean Brier 偏移超过 0.05}，且均有解释——\textbf{加性归一把众数命中打到 0}（说明校准结论依赖\textbf{市场的排序信息}而非绝对水平），\textbf{最严历史门槛只剩 10 个月}（样本自选择偏倚）。留一法带 \textbf{0.253–0.306}（基线 0.296），\textbf{每一组 p 值都处于下限}。 费用处理无关紧要（0.2969 vs 0.2959）——这些价位上费用楔子远小于点差。 \textbf{一条诚实的限制}：历史点差\textbf{不在快照内}，已结算腿的报价字段陈旧，故点差筛选只能作用于开放阶梯；流动性过滤改用成交额与历史深度。
-\subsubsection{4.4 价值链：市场信息在现值框架里贡献了什么}
-\textbf{口径说明（先说清楚这组数字是什么）}：下文所有 USD 数值，都是\textbf{「在外部影子价格 π 与损害函数假设下，由市场隐含情景权重折算得到的服务流现值」}，不是市场对生态系统服务给出的价格，也不是任何人对该服务支付意愿的估计（§3.6 措辞规范）。市场只提供情景权重。 \textbf{（1）市场移动了中心情景}（30 个月的均值）：
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{fig4_value.pdf}
-\caption{价值：左—逐月的服务流现值（市场隐含情景 vs 无市场信息）；右—风险中性现值对隐含温度异常位移的散点。}
+\includegraphics[width=0.85\textwidth]{fig3_power.pdf}
+\caption{图 3：最小可检出位移与检验功效}
+\label{fig:fig3}
 \end{figure}
+\subsubsection{4.3 预处理敏感性}
+40 组配置（成交额门槛、历史深度门槛、加性 vs 乘性归一、费用处理、剔除 vintage 冲突月、逐月留一法）：\textbf{仅 2/40 组使 mean Brier 偏移超过 0.05}，且均有解释——\textbf{加性归一把众数命中打到 0}（说明校准结论依赖\textbf{市场的排序信息}而非绝对水平），\textbf{最严历史门槛只剩 10 个月}（样本自选择偏倚）。留一法带 \textbf{0.253–0.306}（基线 0.296），\textbf{每一组 p 值都处于下限}。
+
+费用处理无关紧要（0.2969 vs 0.2959）——这些价位上费用楔子远小于点差。
+
+\textbf{一条诚实的限制}：历史点差\textbf{不在快照内}，已结算腿的报价字段陈旧，故点差筛选只能作用于开放阶梯；流动性过滤改用成交额与历史深度。
+
+\subsubsection{4.4 价值链：市场信息在现值框架里贡献了什么}
+\textbf{口径说明（先说清楚这组数字是什么）}：下文所有 USD 数值，都是\textbf{「在外部影子价格 π 与损害函数假设下，由市场隐含情景权重折算得到的服务流现值」}，不是市场对生态系统服务给出的价格，也不是任何人对该服务支付意愿的估计（§3.6 措辞规范）。市场只提供情景权重。
+
+\textbf{（1）市场移动了中心情景}（30 个月的均值，见图 4）：
+
 \begin{table}[htbp]
 \centering
 \small
@@ -302,9 +404,17 @@ C3S/ECMWF SEAS5 集合 & 0.866 & 0.232 & — & 市场 \textbf{27/30} 更优 \\
 提升幅度 & \textbf{+51\%}，\textbf{30/30 个月同向} \\
 \bottomrule
 \end{tabular}
-\caption{表 8}
+\caption{表 9：市场隐含情景下的中心情景现值（30 个月均值）}
+\label{tab:9}
 \end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig4_value.pdf}
+\caption{图 4：服务流现值与不确定区间}
+\label{fig:fig4}
+\end{figure}
 \textbf{（2）但市场几乎不贡献风险溢价}：
+
 \begin{table}[htbp]
 \centering
 \small
@@ -317,14 +427,11 @@ CE / 风险中性 比值 & \textbf{0.996}（风险调整仅 \textbf{0.4\%}） \\
 隐含风险调整折现率 & \textbf{无有限解}——任何正的折现率溢价都会把现值压低远超 0.4\%，故市场离散度\textbf{不支持任何有意义的风险溢价} \\
 \bottomrule
 \end{tabular}
-\caption{表 9}
+\caption{表 10：风险中性现值与确定性等价现值的比较}
+\label{tab:10}
 \end{table}
-\textbf{（3）价值区间的不确定性几乎全部来自外部}（单因子方差分解）：
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.92\textwidth]{fig5_variance.pdf}
-\caption{单因子方差分解：影子价格 99.2\%、β（传递函数）0.9\%、市场信念约 0。}
-\end{figure}
+\textbf{（3）价值区间的不确定性几乎全部来自外部}（单因子方差分解，见图 5）：
+
 \begin{table}[htbp]
 \centering
 \small
@@ -337,9 +444,17 @@ CE / 风险中性 比值 & \textbf{0.996}（风险调整仅 \textbf{0.4\%}） \\
 \textbf{市场信念} & \textbf{≈ 0} \\
 \bottomrule
 \end{tabular}
-\caption{表 10}
+\caption{表 11：价值方差的单因子来源分解}
+\label{tab:11}
 \end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig5_variance.pdf}
+\caption{图 5：价值方差的来源分解}
+\label{fig:fig5}
+\end{figure}
 三个结论：
+
 \begin{enumerate}
 \item \textbf{市场信息移动了中心情景的现值}（+51\%，30/30 月同向），因为隐含的气候状态相对 1991–2020 气候偏暖，而 β 为正（更暖 → 碳汇增长更大）。
 \end{enumerate}
@@ -353,10 +468,17 @@ CE / 风险中性 比值 & \textbf{0.996}（风险调整仅 \textbf{0.4\%}） \\
 这三点合起来给出本文对「市场数据对生态系统服务估值有什么用」的分层回答：\textbf{市场概率的价值在于情景权重的相对结构（中心情景的位置），而不在于不确定性的宽度或风险溢价的形成。} 若研究目标是缩小估值区间或降低风险溢价，预测市场数据不是正确工具；若目标是\textbf{及时更新未来服务流量的中心情景}，它是有实质信息且可审计的来源。
 \end{quote}
 \textbf{三条警示}：碳汇响应由大气增长率估计，\textbf{混合陆地与海洋}，不是纯生态系统量；回归是描述性而非因果；影子价格是外部输入且\textbf{不随市场情景变化}（§3.5 的降级替代）。
+
 \subsubsection{4.5 扩展案例：方法可迁移，但样本量是硬限制}
 同一条链路用于\textbf{大西洋飓风季命名风暴计数阶梯}（5 个阶梯，2023–2026）：官方 NOAA/NHC 季节计数 \textbf{4/4 全部落在市场获胜档内}，3 个可评分阶梯的 P(获胜档) 均值 \textbf{0.934}，腿价和均值 1.019。\textbf{仅 3 个赛季}，因此只能作「同一方法在不同物理量家族上可迁移」的示例，不作统计推断。
+
 \subsubsection{4.6 第二期：把影子价格从常数变成情景函数 π(scenario)}
-本节只做加法：第一期的校准数字、四臂对照、方法四工具与 §4.4 的全部数字均不改动（红线）。 \textbf{（0）问题。} §3.5 的降级替代把 π 当作\textbf{不随情景变化的外置常数}，这是第一期自认的「缺政策合约一环」。第二期问两件事：平台上的\textbf{能源价格腿}能否充当政策情景的代理（从而把 π 写成 π(scenario)）？若 π 变成情景函数，\textbf{市场信息在新的方差结构里占多少}？ \textbf{（1）平台侧能源价格腿：一个否定证据。} 全库普查（2026-11-12 第一期快照；2026-11-14/15 抓取端全部不可达，故为快照值）显示 \texttt{oil\_price\_level} 族有 \textbf{2,688 条腿、累计成交额 3.27 亿美元}、\textbf{353 个}油价事件（368 个去重标题）、模板五类。但按第一期自己定下的准入规则逐条核对：
+本节只做加法：第一期的校准数字、四臂对照、方法四工具与 §4.4 的全部数字均不改动（红线）。
+
+\textbf{（0）问题。} §3.5 的降级替代把 π 当作\textbf{不随情景变化的外置常数}，这是第一期自认的「缺政策合约一环」。第二期问两件事：平台上的\textbf{能源价格腿}能否充当政策情景的代理（从而把 π 写成 π(scenario)）？若 π 变成情景函数，\textbf{市场信息在新的方差结构里占多少}？
+
+\textbf{（1）平台侧能源价格腿：一个否定证据。} 全库普查（2026-11-12 第一期快照；2026-11-14/15 抓取端全部不可达，故为快照值）显示 \texttt{oil\_price\_level} 族有 \textbf{2,688 条腿、累计成交额 3.27 亿美元}、\textbf{353 个}油价事件（368 个去重标题）、模板五类。但按第一期自己定下的准入规则逐条核对：
+
 \begin{table}[htbp]
 \centering
 \small
@@ -373,30 +495,37 @@ R6 存在价格空间分档阶梯 & \textbf{不通过}：仅 \texttt{CL\_settle\
 R7 可审计性（免费公开序列可核对结算基准） & \textbf{部分通过（2026-11-15 复核）}：16 个已结算月度阶梯逐条对照 FRED DCOILWTICO，\textbf{12 项一致、1 项在基差容差内一致、0 项不一致}；但公开序列是 WTI 现货、平台按 CME 近月结算价结算，存在系统基差（见下） & EIA / FRED / CME / Yahoo 逐一尝试 + 复核 \\
 \bottomrule
 \end{tabular}
-\caption{表 11}
+\caption{表 12：能源价格腿的第一阶段准入规则逐条判定}
+\label{tab:12}
 \end{table}
-此外三条结构性问题：\textbf{族级结算基准主体是 Pyth（≈93\% 腿）而非 CME 一手}（\texttt{resolutionSource} 字段系统性低报 CME：48 腿 vs 规则文本 116 腿）；\textbf{基准在 2026-09→10 换轴}（由 CME CL 切到 ICE Europe 的 Pyth "CLL"），窗口约定随模板变、执行价网格逐月不同；月度阶梯只有 12 个事件（复核后按已结算计 16 个）、跨年不可比。 \textbf{穷举式复核（2026-11-15）}：Gamma 的 Oil(309) / crude-oil(250) / energy(404) 三个 tag 共 610 个事件被完整分页爬取，模板构成为月度结算分档 2、周度 hit 33、日度 close 142、月度 hit 11、日度结算 1、其余 421；标题含 settle/range/monthly 的事件仅 3 个（2026-03 月度、2026-04-08 日度、2026-06 月度）。与自由文本搜索合起来，\textbf{全平台的月度结算分档阶梯最多 3 个月}，因此\textbf{「市场油价分布给出情景权重」这条路线不是检索不足、而是确定关闭}（R6 不通过为终局结论）。
+此外三条结构性问题：\textbf{族级结算基准主体是 Pyth（≈93\% 腿）而非 CME 一手}（\texttt{resolutionSource} 字段系统性低报 CME：48 腿 vs 规则文本 116 腿）；\textbf{基准在 2026-09→10 换轴}（由 CME CL 切到 ICE Europe 的 Pyth "CLL"），窗口约定随模板变、执行价网格逐月不同；月度阶梯只有 12 个事件（复核后按已结算计 16 个）、跨年不可比。
+
+\textbf{穷举式复核（2026-11-15）}：Gamma 的 Oil(309) / crude-oil(250) / energy(404) 三个 tag 共 610 个事件被完整分页爬取，模板构成为月度结算分档 2、周度 hit 33、日度 close 142、月度 hit 11、日度结算 1、其余 421；标题含 settle/range/monthly 的事件仅 3 个（2026-03 月度、2026-04-08 日度、2026-06 月度）。与自由文本搜索合起来，\textbf{全平台的月度结算分档阶梯最多 3 个月}，因此\textbf{「市场油价分布给出情景权重」这条路线不是检索不足、而是确定关闭}（R6 不通过为终局结论）。
+
 \begin{itemize}
-\item 成交额最大的月度「touch」阶梯\textbf{不是划分}（各腿是独立的触及事件）。早期审计把它读成「月内最高/最低」再与公开序列比，\textbf{20 项子检查中 9 项不一致}；\textbf{2026-11-15 复核改用阶梯自己的结算规则}（月末最后交易日的触及/收盘）后，可核对的 13 项中 \textbf{12 项一致、1 项在基差容差内一致、0 项不一致}（如 2026-03 触及 ↑\$100 ↔ FRED 月内最高 104.69；2026-08 触及 ↓\$80 ↔ 月内最低 76.78）。两种口径的差别不是矛盾，而是\textbf{比较对象不同}：前一种问「公开序列能否重建阶梯的月度极值」，后一种问「平台按自己的规则判定得对不对」；
+\item 成交额最大的月度「touch」阶梯\textbf{不是划分}（各腿是独立的触及事件）。早期审计把它读成「月内最高/最低」再与公开序列比，\textbf{20 项子检查中 9 项不一致}；\textbf{2026-11-15 复核改用阶梯自己的结算规则}（月末最后交易日的触及/收盘）后，可核对的 13 项中 \textbf{12 项一致、1 项在基差容差内一致、0 项不一致}（如 2026-03 触及 ↑\texttt{\$100} ↔ FRED 月内最高 104.69；2026-08 触及 ↓\texttt{\$80} ↔ 月内最低 76.78）。两种口径的差别不是矛盾，而是\textbf{比较对象不同}：前一种问「公开序列能否重建阶梯的月度极值」，后一种问「平台按自己的规则判定得对不对」；按 creation batch 对齐窗口的逐腿口径，全部价格腿的一致率为 91.5\%；
 \end{itemize}
 \begin{itemize}
 \item 2026-06 的分档阶梯胜出档 \texttt{\$63-\$70}：\textbf{在基差容差内一致}（FRED 月末收盘 70.56，仅高出上界 0.56；EIA 的 84.81 是当月均价而非结算价，不能用来判分档）。基准差来自公开序列是 WTI 库欣现货、平台按 CME CL 近月结算价结算；2026-02（\texttt{\$65-\$70} ↔ FRED 66.96）与 2026-03（\texttt{\$90+} ↔ 102.86）则完全落在档内；
 \end{itemize}
 \begin{itemize}
-\item \textbf{关键的核查边界（仍然存在）}：唯一免费的一手近月结算价序列 EIA RCLC1 的覆盖\textbf{止于 2024-04-05}（周频末行 "2024 Apr- 1 to Apr- 5"，月频 2024 年仅 1–4 月），因此 \textbf{2025–2026 年的近月结算价本身在免费公开数据上没有对应数值}。复核之所以还能做，是因为\textbf{日频代理} FRED DCOILWTICO 覆盖到 2026-11-11，能核对「月末最后交易日的收盘/触及」这一层；但它不是结算源本身，\textbf{只能给出基差容差内的核对，不能给出严格的一手核对}。
+\item \textbf{关键的核查边界（仍然存在）}：唯一免费的一手近月结算价序列 EIA RCLC1[5] 的覆盖\textbf{止于 2024-04-05}（周频末行 "2024 Apr- 1 to Apr- 5"，月频 2024 年仅 1–4 月），因此 \textbf{2025–2026 年的近月结算价本身在免费公开数据上没有对应数值}。复核之所以还能做，是因为\textbf{日频代理} FRED DCOILWTICO[6] 覆盖到 2026-11-11，能核对「月末最后交易日的收盘/触及」这一层；但它不是结算源本身，\textbf{只能给出基差容差内的核对，不能给出严格的一手核对}。
 \end{itemize}
-\textbf{判定（2026-11-15 复核后：结论不变，理由改变）}：平台油价腿在「按自己的结算规则复核」这一层是\textbf{自洽且几乎全部可复核}的（16 个已结算月度阶梯，0 项不一致，1 项仅差 0.56 美元），因此它作为\textbf{内部一致性检查}是有用的；但它\textbf{仍不满足准入规则}——R3/R4/R5 不通过、R6 的已结算分档月份只有 3 个（\textless{} 6，穷举爬取确认这是全平台的上限而非检索缺口）、公开序列只是基差代理而非 CME 一手结算文件。\textbf{降级结论不变}：按设计审查的 Q4，它不进入 π 的数值链路，情景权重仍取自公开可审计的 EIA RCLC1 序列。\textbf{主张强度上调一档}：结算基准可写到「规则文本确证 + 数值在公开代理序列的基差容差内可复核（0 项不一致）」，但仍不可写成「由公开序列完全核实」（详见 \texttt{research/energy-price-leg-admission.md}）。 \textbf{（2）π(scenario) 的构造（公开、可复核、非估计的弹性）。}
+\textbf{判定（2026-11-15 复核后：结论不变，理由改变）}：平台油价腿在「按自己的结算规则复核」这一层是\textbf{自洽且几乎全部可复核}的（16 个已结算月度阶梯，0 项不一致，1 项仅差 0.56 美元），因此它作为\textbf{内部一致性检查}是有用的；但它\textbf{仍不满足准入规则}——R3/R4/R5 不通过、R6 的已结算分档月份只有 3 个（\textless{} 6，穷举爬取确认这是全平台的上限而非检索缺口）、公开序列只是基差代理而非 CME 一手结算文件。\textbf{降级结论不变}：按设计审查的 Q4，它不进入 π 的数值链路，情景权重仍取自公开可审计的 EIA RCLC1 序列。\textbf{主张强度上调一档}：结算基准可写到「规则文本确证 + 数值在公开代理序列的基差容差内可复核（0 项不一致）」，但仍不可写成「由公开序列完全核实」（详见 \texttt{research/energy-price-leg-admission.md}）。
+
+\textbf{（2）π(scenario) 的构造（公开、可复核、非估计的弹性）。}
+
 \begin{itemize}
 \item \textbf{情景与权重}：EIA RCLC1 月度近月 CL 结算价（1983-04 至 \textbf{2024-04}，\textbf{493} 个月，均值 45.96 USD/bbl）按三分位切分为 low ≤ \textbf{24.70}、mid ≤ \textbf{57.53}、high \textgreater{} 57.53 USD/bbl；权重取历史频率：\textbf{0.335 / 0.333 / 0.333}。注意该免费序列\textbf{止于 2024-04-05}，2024-05 之后没有公开的近月结算价，故权重是「历史频率」而非「近两年频率」（§5.3 局限 11）；
 \end{itemize}
 \begin{itemize}
-\item \textbf{价格档位（政策档位，非估计弹性）}：Current Policies \textbf{0–28} US\$2010/tCO\textsubscript{2}（NGFS）、观察到的政策价格 \textbf{75–90} USD/tCO\textsubscript{2}（ICAP：EU ETS 2025 拍卖均价 EUR 73.43，≈1.13 USD/EUR 折算并取整档）、Net Zero 2050（2030）\textbf{100–260} US\$2010/tCO\textsubscript{2}（NGFS）；
+\item \textbf{价格档位（政策档位，非估计弹性）}：Current Policies \textbf{0–28} US\$2010/tCO\textsubscript{2}（NGFS[7]）、观察到的政策价格 \textbf{75–90} USD/tCO\textsubscript{2}（ICAP[8]：EU ETS 2025 拍卖均价 EUR 73.43，≈1.13 USD/EUR 折算并取整档）、Net Zero 2050（2030）\textbf{100–260} US\$2010/tCO\textsubscript{2}（NGFS[7]）；
 \end{itemize}
 \begin{itemize}
-\item \textbf{价格年份统一 = 假设 A12}：NGFS 档位是 US\$2010，ICAP 拍卖均价是 2025 年美元，两者直接并列会把政策雄心高估。用\textbf{美国 GDP 隐含平减指数}（FRED GDPDEF，2005=100，季度值取年度均值）把 2010 年的 89.6285 折到 2025 年的 128.8852，\textbf{因子 1.4380}（敏感性 ±20\%）。这是\textbf{显式假设}：平减指数是全美国经济的平减指数，不是碳市场的平减指数，故换算本身带不确定性（§5.3 局限 10）；
+\item \textbf{价格年份统一 = 假设 A12}：NGFS 档位是 US\$2010，ICAP 拍卖均价是 2025 年美元，两者直接并列会把政策雄心高估。用\textbf{美国 GDP 隐含平减指数}（FRED GDPDEF[9]，2005=100，季度值取年度均值）把 2010 年的 89.6285 折到 2025 年的 128.8852，\textbf{因子 1.4380}（敏感性 ±20\%）。这是\textbf{显式假设}：平减指数是全美国经济的平减指数，不是碳市场的平减指数，故换算本身带不确定性（§5.3 局限 10）；
 \end{itemize}
 \begin{itemize}
-\item \textbf{对应关系 = 假设 A11}：油价越高 → 政策雄心越弱 → π 越低（文献中油价↔碳价双向且符号随状态变，故不作因果主张，只作有界对应）。
+\item \textbf{对应关系 = 假设 A11}：油价越高 → 政策雄心越弱 → π 越低（文献中油价↔碳价双向且符号随状态变[10][11][12]，故不作因果主张，只作有界对应）。
 \end{itemize}
 \begin{table}[htbp]
 \centering
@@ -410,9 +539,13 @@ mid oil & 0.333 & 观察到的政策价格（ICAP, EU ETS） & 75–90 & 82.5 \\
 high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \bottomrule
 \end{tabular}
-\caption{表 12}
+\caption{表 13：油价情景、权重与政策价格档位的对应}
+\label{tab:13}
 \end{table}
-情景加权：\textbf{E[π] = 120.78 USD/tCO\textsubscript{2}}（加权带 73.1–168.5），情景间离散 \textbf{sd = 101.2}。 \textbf{（3）结果：价值水平抬升 4.03 倍，但抬升全部来自外部价格档位。}
+情景加权：\textbf{$E[\pi]=120.78$ USD/tCO\textsubscript{2}}（加权带 73.1–168.5），情景间离散 \textbf{$\mathrm{sd}=101.2$}。
+
+\textbf{（3）结果：价值水平抬升 4.03 倍，但抬升全部来自外部价格档位。}
+
 \begin{table}[htbp]
 \centering
 \small
@@ -424,9 +557,15 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 第二期：π(scenario)，E[π]=120.78 & \textbf{2.33×10\textsuperscript{13} USD} & \textbf{4.03×} \\
 \bottomrule
 \end{tabular}
-\caption{表 13}
+\caption{表 14：常数 π 与情景化 π 的价值水平比较}
+\label{tab:14}
 \end{table}
-倍数有两个来源，且都可分辨：\textbf{（i）价格档位本身}——第一期外置的 15–45 USD/t 明显低于观察到的政策价格（EUA 拍卖均价对应约 83 USD/t），第二期把 π 锚到公开政策档位上，因此中心值上移；\textbf{（ii）价格年份统一（A12）}——NGFS 档位从 US\$2010 折算到 2025 年美元后（因子 1.4380）再抬升约 31\%。\textbf{市场信息没有变化}：见下条不变量。 \textbf{（4）不变量：市场位移结论逐位保持。} 情景化 π 同时缩放分子与分母，因此\textbf{市场/无市场比值 = 1.5064（+51\%）}，与第一期完全一致（30/30 月同向）；第一期「市场移动中心情景、几乎不贡献风险溢价」的结论不受影响。 \textbf{（5）双通道方差分解（第二期的新结构）。}
+倍数有两个来源，且都可分辨：\textbf{（i）价格档位本身}——第一期外置的 15–45 USD/t 明显低于观察到的政策价格（EUA 拍卖均价对应约 83 USD/t），第二期把 π 锚到公开政策档位上，因此中心值上移；\textbf{（ii）价格年份统一（A12）}——NGFS 档位从 US\$2010 折算到 2025 年美元后（因子 1.4380）再抬升约 31\%。\textbf{市场信息没有变化}：见下条不变量。
+
+\textbf{（4）不变量：市场位移结论逐位保持。} 情景化 π 同时缩放分子与分母，因此\textbf{市场/无市场比值 = 1.5064（+51\%）}，与第一期完全一致（30/30 月同向）；第一期「市场移动中心情景、几乎不贡献风险溢价」的结论不受影响。
+
+\textbf{（5）双通道方差分解（第二期的新结构）。}
+
 \begin{table}[htbp]
 \centering
 \small
@@ -439,9 +578,13 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 交互项 & −0.08\% – +0.047\%（量级 10\textsuperscript{-3}） \\
 \bottomrule
 \end{tabular}
-\caption{表 14}
+\caption{表 15：双通道方差分解的逐月份额}
+\label{tab:15}
 \end{table}
-第一期的单因子分解是「影子价格 99.2\% / β 0.9\% / 市场信念 ≈ 0」；改写成双通道后，\textbf{外生价格通道的支配程度从 99.2\% 升到 ≥99.95\%，市场信念通道仍可忽略}。也就是说，情景化 π 并没有把市场信息「救活」到风险层，而是把结论\textbf{加强}：价值区间的宽度几乎完全由外部政策价格档位决定。 \textbf{（6）敏感性：真正重要的是档位选择，不是符号。}
+第一期的单因子分解是「影子价格 99.2\% / β 0.9\% / 市场信念 ≈ 0」；改写成双通道后，\textbf{外生价格通道的支配程度从 99.2\% 升到 ≥99.95\%，市场信念通道仍可忽略}。也就是说，情景化 π 并没有把市场信息「救活」到风险层，而是把结论\textbf{加强}：价值区间的宽度几乎完全由外部政策价格档位决定。
+
+\textbf{（6）敏感性：真正重要的是档位选择，不是符号。}
+
 \begin{table}[htbp]
 \centering
 \small
@@ -458,9 +601,13 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 平减指数 ×1.2（A12 上界） & 139.45 & 2.69×10\textsuperscript{13} & +15.5\% \\
 \bottomrule
 \end{tabular}
-\caption{表 15}
+\caption{表 16：π 情景映射的敏感性变体}
+\label{tab:16}
 \end{table}
-油价→政策的\textbf{符号}几乎不影响结果（三分位权重近似相等），影响价值水平的是\textbf{政策价格档位的选择}与\textbf{价格年份换算}；即使取文献中最大的长-run 弹性上界（0.58），价值水平仍比第一期高 114\%。表见 \texttt{tables/table4\_scenario\_price.md}、\texttt{tables/table5\_scenario\_sensitivity.md}。 \textbf{（6′）油价样本窗口的稳定性（第二期补做）。} 因为免费的一手序列止于 2024-04（局限 11），需要检查 E[π] 是否由样本窗口决定。把 493 个月切成四个十年窗口重算（分位切点、权重、各变体 E[π]）：
+油价→政策的\textbf{符号}几乎不影响结果（三分位权重近似相等），影响价值水平的是\textbf{政策价格档位的选择}与\textbf{价格年份换算}；即使取文献中最大的长-run 弹性上界（0.58）[13]，价值水平仍比第一期高 114\%。表见 \texttt{tables/table4\_scenario\_price.md}、\texttt{tables/table5\_scenario\_sensitivity.md}。
+
+\textbf{（6′）油价样本窗口的稳定性（第二期补做）。} 因为免费的一手序列止于 2024-04（局限 11），需要检查 $E[\pi]$ 是否由样本窗口决定。把 493 个月切成四个十年窗口重算（分位切点、权重、各变体 E[π]）：
+
 \begin{table}[htbp]
 \centering
 \small
@@ -477,21 +624,43 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \bottomrule
 \end{tabular}
 }
-\caption{表 16}
+
+\caption{表 17：油价样本窗口对 E[π] 的影响}
+\label{tab:17}
 \end{table}
-结论有两条，方向相反，都要写明：\textbf{价值水平对窗口不敏感}（基线 E[π] 在 120.48–121.60 之间，弹性 0.58 的变体在 62.48–63.04 之间，差异 \textless{}1\%），因为情景是三分位构造、权重近似相等且价格档位固定；但\textbf{油价分位切点对窗口高度敏感}（1980 年代 18.6/21.8 vs 2004–2014 的 65.6/92.4），因此「low/mid/high oil」的\textbf{绝对油价格义不可跨年代比较}，A11 的对应只能理解为\textbf{相对位置}（当期分布中的分位），不能读作某个具体油价水平触发某个政策反应。 \textbf{（7）边界与不改动的声明。} π 的语义从「外置区间 [15,45]」变为「政策档位加权的 π(scenario)」，改变的是\textbf{价值水平}，不改变市场在链条中的角色；第一期正文的全部数字保留。\textbf{平台内不存在碳价阶梯}（2026-11-15 检索：10 组碳/ETS/碳配额查询、123 个事件、\textbf{0 个含 ≥3 条价格腿的碳价阶梯}；命中项为加密货币「Gemini Carbon」、大气 CO\textsubscript{2} ppm 阶梯与一条华盛顿反碳上限公投，均非价格阶梯）。因此第二期的政策合约\textbf{只能外取}：π 的档位来自公开政策文本（NGFS / ICAP），平台在链条中不充当碳价合约。 π 各档位已统一到 \textbf{2025 年美元}（NGFS 的 US\$2010 档位按美国 GDP 平减指数因子 1.4380 换算，假设 A12，敏感性 ±20\%）；换算只改变\textbf{水平}，不改变市场/无市场比值等任何市场侧结论。
+结论有两条，方向相反，都要写明：\textbf{价值水平对窗口不敏感}（基线 $E[\pi]$ 在 120.48–121.60 之间，弹性 0.58 的变体在 62.48–63.04 之间，差异 \textless{}1\%），因为情景是三分位构造、权重近似相等且价格档位固定；但\textbf{油价分位切点对窗口高度敏感}（1980 年代 18.6/21.8 vs 2004–2014 的 65.6/92.4），因此「low/mid/high oil」的\textbf{绝对油价格义不可跨年代比较}，A11 的对应只能理解为\textbf{相对位置}（当期分布中的分位），不能读作某个具体油价水平触发某个政策反应。
+
+\textbf{（7）边界与不改动的声明。} π 的语义从「外置区间 [15,45]」变为「政策档位加权的 π(scenario)」，改变的是\textbf{价值水平}，不改变市场在链条中的角色；第一期正文的全部数字保留。\textbf{平台内不存在碳价阶梯}（2026-11-15 检索：10 组碳/ETS/碳配额查询、123 个事件、\textbf{0 个含 ≥3 条价格腿的碳价阶梯}；命中项为加密货币「Gemini Carbon」、大气 CO\textsubscript{2} ppm 阶梯与一条华盛顿反碳上限公投，均非价格阶梯）。因此第二期的政策合约\textbf{只能外取}：π 的档位来自公开政策文本（NGFS / ICAP），平台在链条中不充当碳价合约。
+
+π 各档位已统一到 \textbf{2025 年美元}（NGFS 的 US\$2010 档位按美国 GDP 平减指数因子 1.4380 换算，假设 A12，敏感性 ±20\%）；换算只改变\textbf{水平}，不改变市场/无市场比值等任何市场侧结论。
+
 \subsubsection{4.7 第三期：把「市场通道何时够 5\%」变成可计算的门槛}
-\textbf{（1）问题。} 第二期预先承诺过一条规则：「若市场信念通道的方差份额 \textgreater{} 5\%，就诚实改写第一期结论」。实测份额是 0.0001\%–0.005\%，远低于阈值，于是规则没有触发。但\textbf{没有触发}与\textbf{不可能触发}是两件事：如果存在某种合理的市场信念（或某个 π 映射）能让该份额越过 5\%，第一期与第二期的结论就只是碰巧成立。本节把这条规则变成\textbf{可计算、可证伪的门槛}。 \textbf{（2）只有两个来源能让物理通道变大。} 在双通道分解下（§4.6(5)），物理通道方差 Var(V\_phys) = (factor·β·E[π])\textsuperscript{2}·Var(shift)，价格通道方差 Var(V\_price) = (factor·(sink+β·d̄))\textsuperscript{2}·Var(π)。因此物理份额只可能被两件事推高：市场隐含位移的\textbf{离散度} Var(shift) 变大，或 π 情景的\textbf{离散度} Var(π) 相对变小。据此有四个可操作旋钮：(a) 缩放 dS（δ → k·δ）；(b) 放宽市场信念后验（Dirichlet 浓度 c 下降）；(c) 引入市场误价噪声 σ（shift\_used = shift\_market + N(0, σ\textsuperscript{2})，只加宽物理通道，价格通道仍锚在点估计 d̄）；(d) 压缩 π 情景离散（π' = E[π] + f·(π − E[π])）。 \textbf{（3）结构性上限：两个旋钮给出的是上限，不是门槛。} 旋钮 (a) \textbf{饱和}：物理通道按 k\textsuperscript{2} 增长，但价格通道锚在同一个 d̄ 上、同样按 k\textsuperscript{2} 增长，比值因此不再改善（k = 10\textsuperscript{6} 时份额 1.115×10\textsuperscript{-4}；逐月解析上限的中位数为 9.3×10\textsuperscript{-5}，30 月均值口径 1.12×10\textsuperscript{-4}）。旋钮 (b) 受\textbf{阶梯几何}限制：完全扩散的后验最多只能表达 0.0302 °C 的位移离散（实测后验 sd 0.00544 °C），份额峰值 0.0377\%（c = 0.01），再放宽反而回落。也就是说，\textbf{在当前合约结构允许的任何市场信念下，市场通道的份额都不超过约 0.04\%}——「市场信念通道够 5\%」不是尚未观察到的事件，而是\textbf{在阶梯几何下不可能发生}的事件，除非市场被误价到阶梯本身表达不出的程度。 \textbf{（4）两个反事实例外（表 6）。} 旋钮 (c) 与 (d) 是单调的，因而可以解出确切的门槛：
+\textbf{（1）问题。} 第二期预先承诺过一条规则：「若市场信念通道的方差份额 \textgreater{} 5\%，就诚实改写第一期结论」。实测份额是 0.0001\%–0.005\%，远低于阈值，于是规则没有触发。但\textbf{没有触发}与\textbf{不可能触发}是两件事：如果存在某种合理的市场信念（或某个 π 映射）能让该份额越过 5\%，第一期与第二期的结论就只是碰巧成立。本节把这条规则变成\textbf{可计算、可证伪的门槛}。
+
+\textbf{（2）只有两个来源能让物理通道变大。} 在双通道分解下（§4.6(5)），物理通道方差 $\mathrm{Var}(V_{\mathrm{phys}})=(\text{factor}\cdot\beta\cdot E[\pi])^2\mathrm{Var}(\mathrm{shift})$，价格通道方差 $\mathrm{Var}(V_{\mathrm{price}})=(\text{factor}\cdot(\text{sink}+\beta\bar{d}))^2\mathrm{Var}(\pi)$。因此物理份额只可能被两件事推高：市场隐含位移的\textbf{离散度} $\mathrm{Var}(\mathrm{shift})$ 变大，或 π 情景的\textbf{离散度} $\mathrm{Var}(\pi)$ 相对变小。据此有四个可操作旋钮：(a) 缩放 dS（$\delta\to k\cdot\delta$）；(b) 放宽市场信念后验（Dirichlet 浓度 c 下降）；(c) 引入市场误价噪声 σ（$\mathrm{shift}_{\mathrm{used}}=\mathrm{shift}_{\mathrm{market}}+\mathcal{N}(0,\sigma^2)$，只加宽物理通道，价格通道仍锚在点估计 $\bar{d}$）；(d) 压缩 π 情景离散（$\pi'=E[\pi]+f\,(\pi-E[\pi])$）。
+
+\textbf{（3）结构性上限：两个旋钮给出的是上限，不是门槛。} 旋钮 (a) \textbf{饱和}：物理通道按 k\textsuperscript{2} 增长，但价格通道锚在同一个 $\bar{d}$ 上、同样按 k\textsuperscript{2} 增长，比值因此不再改善（k = 10\textsuperscript{6} 时份额 1.115×10\textsuperscript{-4}；逐月解析上限的中位数为 9.3×10\textsuperscript{-5}，30 月均值口径 1.12×10\textsuperscript{-4}）。旋钮 (b) 受\textbf{阶梯几何}限制：完全扩散的后验最多只能表达 0.0302 °C 的位移离散（实测后验 sd 0.00544 °C），份额峰值 0.0377\%（c = 0.01，即 3.77e-04），再放宽反而回落。也就是说，\textbf{在当前合约结构允许的任何市场信念下，市场通道的份额都不超过约 0.04\%（约为 5\% 门槛的 1/133）}——「市场信念通道够 5\%」不是尚未观察到的事件，而是\textbf{在阶梯几何下不可能发生}的事件，除非市场被误价到阶梯本身表达不出的程度。
+
+\textbf{（4）两个反事实例外}（见 \texttt{tables/table6\_market\_channel\_threshold.md}）。 旋钮 (c) 与 (d) 是单调的，因而可以解出确切的门槛：
+
 \begin{itemize}
-\item \textbf{σ\textbackslash{}\emph{ = 0.385 °C}：市场须把每个结算月的温度异常错价 1σ 达到 0.385 °C，物理通道才够 5\%（逐月解析解 0.351 / 0.389 / 0.441 °C）。对照阶梯本身：桶中点步长中位 0.24 °C（0.19–0.32），阶梯可表达的最大离散 0.0302 °C——σ\textbackslash{}} 是\textbf{一个多阶梯步长}，约 \textbf{13 倍}于最大可表达离散；等价地，后验 sd 须从 0.00544 °C 变成 0.3855 °C（约 71 倍）。而平均隐含位移只有 0.618 °C（桶中点 0.875–1.515 °C 对气候态 0.566–0.687 °C），所需错价是信号本身的一个大比例。
+\item \textbf{$\sigma^*$ = 0.385 °C}（阈值算子精确值 0.3847）：市场须把每个结算月的温度异常错价 1σ 达到 0.385 °C，物理通道才够 5\%（逐月解析解 0.351 / 0.389 / 0.441 °C）。对照阶梯本身：桶中点步长中位 0.240 °C（0.19–0.32），阶梯可表达的最大离散 0.0302 °C——$\sigma^*$ 是\textbf{一个多阶梯步长}（约 1.60 个步长），约 \textbf{13 倍}（12.73 倍）于最大可表达离散；等价地，后验 sd 须从 0.00544 °C 变成 0.3855 °C（约 71 倍，精确 70.8 倍）。而平均隐含位移只有 0.618 °C（桶中点 0.875–1.515 °C 对气候态 0.566–0.687 °C（精确区间 0.5657–0.6870 °C）），所需错价是信号本身的一个大比例。
 \end{itemize}
 \begin{itemize}
-\item \textbf{f\textbackslash{}* = 0.015}：π 的情景离散须压到 1.5\%（π 的 MC sd 从 108.79 降到 1.64 USD/tCO\textsubscript{2}，约 \textbf{66 倍}窄，带 ±1.6 USD/tCO\textsubscript{2} 围绕 E[π] = 120.78）。这等于要求三个政策档位几乎无差别。
+\item \textbf{$f^*$ = 0.015}（精确值 0.01505）：π 的情景离散须压到 1.5\%（π 的 MC sd 从 108.79 降到 1.64 USD/tCO\textsubscript{2}，约 \textbf{66 倍}（66.46 倍）窄，带 ±1.6 USD/tCO\textsubscript{2} 围绕 E[π] = 120.78）。这等于要求三个政策档位几乎无差别。
 \end{itemize}
-\textbf{（5）对已有结论的影响。} 预承诺的 5\% 规则在\textbf{可容许的市场信念与可容许的 π 映射下不可能触发}。因此「市场几乎不贡献风险溢价」与「市场/无市场 = 1.5064」不是碰巧成立，而是\textbf{结构性稳健}：要推翻它们，需要的不是更好的市场数据，而是\textbf{能表达超过 0.03 °C 离散的合约结构}，或一个近乎退化的价格情景。第二期那条「价格通道 ≥99.95\%」的结论同样被加强为「≥99.95\%，且上限由阶梯几何封顶」。 \textbf{（6）边界。} σ 与 f 是\textbf{模型装置}而非观测量，故结论只写成条件式（"任何 σ \textless{} 0.385 °C 的误价、或任何未把 π 离散压到 1.5\% 的情形，都使市场通道低于 5\%"），不写成"市场通道恒等于某个数"（假设 A13）。门槛以 30 个月份额的均值为口径，pooled 口径的门槛相差 ≤2\%。基线下个别月份的交互项会让月度份额略大于 1 或略小于 0（见 \texttt{data/processed/carbon\_chain\_scenarios.csv}），这也是为什么门槛用月均值报告。旋钮 (a) 单调但饱和、旋钮 (b) 非单调（峰值在 c = 0.01 附近），两者都只用于说明上限。
+\textbf{（5）对已有结论的影响。} 预承诺的 5\% 规则在\textbf{可容许的市场信念与可容许的 π 映射下不可能触发}。因此「市场几乎不贡献风险溢价」与「市场/无市场 = 1.5064」不是碰巧成立，而是\textbf{结构性稳健}：要推翻它们，需要的不是更好的市场数据，而是\textbf{能表达超过 0.03 °C 离散的合约结构}，或一个近乎退化的价格情景。第二期那条「价格通道 ≥99.95\%」的结论同样被加强为「≥99.95\%，且上限由阶梯几何封顶」。
+
+\textbf{（6）边界。} σ 与 f 是\textbf{模型装置}而非观测量，故结论只写成条件式（"任何 $\sigma<0.385$ °C 的误价、或任何未把 π 离散压到 1.5\% 的情形，都使市场通道低于 5\%"），不写成"市场通道恒等于某个数"（假设 A13）。门槛以 30 个月份额的均值为口径，pooled 口径的门槛相差 ≤2\%。基线下个别月份的交互项会让月度份额略大于 1 或略小于 0（见 \texttt{data/processed/carbon\_chain\_scenarios.csv}），这也是为什么门槛用月均值报告。旋钮 (a) 单调但饱和、旋钮 (b) 非单调（峰值在 c = 0.01 附近），两者都只用于说明上限。
+
 \medskip
 \subsection{5. 讨论}
-\textbf{5.1 本文对文献的增量。} 相对 Wolfers \& Zitzewitz 的「价格→信念」理论（单一事件）、预测市场气候研究（只做风险预测）、Berzaghi 等的外部碳价估值（无概率环节）与 NCAVES/SEEA 的货币化技术（无概率输入），本文的增量是把\textbf{阶梯式合约价格 → 离散隐含分布 → 校准（含功效边界）→ 生物物理情景 → 服务价值区间}串成一条可审计的链，并附\textbf{通约协议}与\textbf{功效表}两项工具。 \textbf{5.2 「市场数据对生态系统服务估值有什么用」。} 在\textbf{现值框架}（政策/情景 → 未来服务流量 → 当前折现价值）里，结论是分层的：
+\subsubsection{5.1 本文对文献的增量}
+相对 Wolfers \& Zitzewitz 的「价格→信念」理论（单一事件）、预测市场气候研究（只做风险预测）、Berzaghi 等的外部碳价估值（无概率环节）与 NCAVES/SEEA 的货币化技术（无概率输入），本文的增量是把\textbf{阶梯式合约价格 → 离散隐含分布 → 校准（含功效边界）→ 生物物理情景 → 服务价值区间}串成一条可审计的链，并附\textbf{通约协议}与\textbf{功效表}两项工具。
+
+\subsubsection{5.2 「市场数据对生态系统服务估值有什么用」}
+在\textbf{现值框架}（政策/情景 → 未来服务流量 → 当前折现价值）里，结论是分层的：
+
 \begin{itemize}
 \item \textbf{情景层（市场的本职）}：市场隐含分布在\textbf{档位层面与已结算结果一致}（落档平均 0.662、众数命中 83\%；只能排除 \textgreater{}20pp 量级的失准，见 §3.4），并\textbf{移动了中心情景的现值}（+51\%，30/30 月同向）。
 \end{itemize}
@@ -501,7 +670,9 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \begin{itemize}
 \item \textbf{货币化层}：一旦乘上影子价格，外部假设立刻主导（方差 99.2\%）。
 \end{itemize}
-因此研究设计的方向应当是：用市场数据改善\textbf{未来服务流量的中心情景}（及时、可审计），而不是指望它压缩\textbf{估值区间}或形成\textbf{风险溢价}。 \textbf{5.3 局限（逐条）}：
+因此研究设计的方向应当是：用市场数据改善\textbf{未来服务流量的中心情景}（及时、可审计），而不是指望它压缩\textbf{估值区间}或形成\textbf{风险溢价}。
+
+\subsubsection{5.3 局限（逐条）}
 \begin{enumerate}
 \item 基准层级：气候学弱、持续性强但档位弱、C3S 需通约；本文\textbf{没有}一个「同等通约程度的专业预报」作为基准。
 \end{enumerate}
@@ -530,7 +701,7 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \item \textbf{假设 A11 未被识别}：油价→政策雄心的对应只是有界构造，文献显示油价↔碳价双向且符号随状态翻转；已做符号相反与有界弹性敏感性，但敏感性不能替代识别（§4.6）。
 \end{enumerate}
 \begin{enumerate}
-\item \textbf{π 档位的价格年份已换算但换算本身是假设（A12）}：NGFS 档位为 US\$2010、ICAP 拍卖均价为 2025 年 USD；两者用美国 GDP 隐含平减指数（因子 1.4380）统一到 2025 年美元，但该平减指数是全美国经济的、不是碳市场的，换算存在不确定性，敏感性为 ±20\%（E[π] 102.1–139.5 USD/tCO\textsubscript{2}）。
+\item \textbf{π 档位的价格年份已换算但换算本身是假设（A12）}：NGFS 档位为 US\$2010、ICAP 拍卖均价为 2025 年 USD；两者用美国 GDP 隐含平减指数（因子 1.4380）统一到 2025 年美元，但该平减指数是全美国经济的、不是碳市场的，换算存在不确定性，敏感性为 ±20\%（$E[\pi]$ 102.1–139.5 USD/tCO\textsubscript{2}）。
 \end{enumerate}
 \begin{enumerate}
 \item \textbf{油价情景序列的覆盖截止与代理的性质}：免费的一手近月结算价序列 EIA RCLC1 \textbf{止于 2024-04-05}，因此 (a) 情景权重反映的是 1983–2024 的历史频率，不是近两年的分布；(b) 2025–2026 只能用日频代理 FRED DCOILWTICO（覆盖到 2026-11-11）做\textbf{基差容差内}的核对（16 个已结算阶梯 0 项不一致、1 项差 0.56 美元），\textbf{不是}对 CME 近月结算价的一手核对——严格核对仍需付费/授权的 CME 结算文件。
@@ -550,7 +721,9 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \begin{enumerate}
 \item \textbf{月度份额的口径}：双通道分解中的交互项使个别月份的份额可能略大于 1 或略小于 0，故门槛以 30 个月均值报告并给出 pooled 口径作为稳健性检查。
 \end{enumerate}
-\textbf{5.4 下一步}：把通约协议用于 Metaculus 平台（其 API 需鉴权与 Unrestricted 层级，且 ToU 禁止未经许可的引用与再分发，故本文只做描述性提及）；引入官方季节预报作为\textbf{同等通约}的硬基准；把同一方法用于中国口径的登陆/风暴家族；在同一事件上比较「市场概率」与「情景概率」的服务价值贡献。
+\subsubsection{5.4 下一步}
+把通约协议用于 Metaculus 平台（其 API 需鉴权与 Unrestricted 层级，且 ToU 禁止未经许可的引用与再分发，故本文只做描述性提及）；引入官方季节预报作为\textbf{同等通约}的硬基准；把同一方法用于中国口径的登陆/风暴家族；在同一事件上比较「市场概率」与「情景概率」的服务价值贡献。
+
 \medskip
 \subsection{6. 结论}
 \begin{enumerate}
@@ -560,7 +733,7 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \item 这条结论有明确的\textbf{功效边界}：以实测噪声下限计算，30 个月只能排除严重（\textgreater{}20pp 量级）的失准；本文\textbf{不主张}市场概率「已被证明校准良好」。
 \end{enumerate}
 \begin{enumerate}
-\item 把隐含分布作为情景权重接入服务流量的现值框架后，市场信息\textbf{移动了中心情景的现值（+51\%）}（风险中性 NPV 5.78×10\textsuperscript{12} vs 无市场 3.84×10\textsuperscript{12} USD，30/30 月同向），但\textbf{几乎不贡献风险溢价}：市场离散度只带来 0.4\% 的确定性等价调整（折现率等价形式无解），而价值方差的 \textbf{99.2\% 来自影子价格}。这组 USD 数值是\textbf{外部影子价格假设下的情景加权现值}，不是市场对生态系统服务的定价。
+\item 把隐含分布作为情景权重接入服务流量的现值框架后，市场信息\textbf{移动了中心情景的现值（+51\%）}（风险中性 NPV 5.78×10\textsuperscript{12} vs 无市场 3.84×10\textsuperscript{12} USD，30/30 月同向；风险中性均值精确值 5.7842e12 USD），但\textbf{几乎不贡献风险溢价}：市场离散度只带来 0.4\% 的确定性等价调整（折现率等价形式无解），而价值方差的 \textbf{99.2\% 来自影子价格}。这组 USD 数值是\textbf{外部影子价格假设下的情景加权现值}，不是市场对生态系统服务的定价。
 \end{enumerate}
 \begin{enumerate}
 \item 方法上，本文给出两件可复用的东西：\textbf{通约协议}（基线/窗口/指数/分布形态）与\textbf{带实测噪声下限的功效表}；并给出一条纪律：\textbf{不得用当前的 GISTEMP 文件回测已结算的阶梯}（会误判 20\% 的样本）。
@@ -572,24 +745,31 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \item \textbf{第二期（§4.6）}尝试用平台上的能源价格腿补这一环，结果是一个\textbf{否定证据加一个有价值的替代}：平台油价腿中只有互斥完备的分档阶梯符合第一期的方法学前提，已结算分档月份复核后为 3 个（\textless{} 6），且公开序列只是基差代理而非 CME 一手结算文件，因此它\textbf{不能充当可审计的政策代理}；替代做法是把 π 锚到\textbf{公开政策档位}（NGFS/ICAP）上，用\textbf{公开可审计的油价序列}给出情景权重，得到 E[π] = 120.78 USD/tCO\textsubscript{2}、均值现值 2.33×10\textsuperscript{13} USD（第一期常数 π 视图的 4.03 倍，差额来自外部档位抬升与价格年份换算，A12）。\textbf{市场位移结论逐位保持}（市场/无市场 = 1.5064，+51\%），而\textbf{双通道分解显示价格通道方差份额 \textgreater{} 99.95\%、市场信念通道 ≤ 0.005\%}：把影子价格情景化并没有改变市场在这条链上的角色，反而把「价值区间的宽度几乎完全由外部政策价格决定」这一第一期结论钉得更牢。
 \end{enumerate}
 \begin{enumerate}
-\item \textbf{第三期（§4.7）}把第二期那条预先承诺的改写规则（「市场信念份额 \textgreater{} 5\% 则改写」）从一条\textbf{未触发}的承诺变成一条\textbf{可计算的门槛}：在阶梯几何允许的任何市场信念下，市场通道的份额\textbf{不超过约 0.04\%}（结构性上限；dS 缩放旋钮在 k = 10\textsuperscript{6} 处饱和于 1.115×10\textsuperscript{-4}，逐月解析上限中位 9.3×10\textsuperscript{-5}），因此该规则不是碰巧未触发，而是\textbf{在当前合约结构下不可能触发}；两个反事实例外需要市场把温度异常错价到 σ\textbackslash{}\emph{ = 0.385 °C（一个多阶梯步长、约 13 倍于阶梯可表达的最大离散）或把 π 情景离散压到 f\textbackslash{}} = 0.015（π 的 sd 从 108.79 降到 1.64 USD/tCO\textsubscript{2}）。含义是：第一期「市场几乎不贡献风险溢价」与第二期「市场/无市场 = 1.5064」是\textbf{结构性稳健}的结论——要推翻它们，需要的是能表达更细离散的\textbf{合约结构}，而不是更好的市场数据。
+\item \textbf{第三期（§4.7）}把第二期那条预先承诺的改写规则（「市场信念份额 \textgreater{} 5\% 则改写」）从一条\textbf{未触发}的承诺变成一条\textbf{可计算的门槛}：在阶梯几何允许的任何市场信念下，市场通道的份额\textbf{不超过约 0.04\%}（结构性上限；dS 缩放旋钮在 k = 10\textsuperscript{6} 处饱和于 1.115×10\textsuperscript{-4}，逐月解析上限中位 9.3×10\textsuperscript{-5}），因此该规则不是碰巧未触发，而是\textbf{在当前合约结构下不可能触发}；两个反事实例外需要市场把温度异常错价到 $\sigma^*$ = 0.385 °C（一个多阶梯步长、约 13 倍于阶梯可表达的最大离散）或把 π 情景离散压到 $f^*$ = 0.015（π 的 sd 从 108.79 降到 1.64 USD/tCO\textsubscript{2}）。含义是：第一期「市场几乎不贡献风险溢价」与第二期「市场/无市场 = 1.5064」是\textbf{结构性稳健}的结论——要推翻它们，需要的是能表达更细离散的\textbf{合约结构}，而不是更好的市场数据。
 \end{enumerate}
 \medskip
 \subsection{附录}
 \subsubsection{A. 逐月结果}
 见 \texttt{tables/table1\_monthly.csv}（Markdown 版 \texttt{tables/table1\_monthly.md}）：逐月的档数、隐含落档概率、众数是否命中、市场与气候学的 Brier、当前 GISTEMP 值、是否版本冲突。
+
 \subsubsection{B. 功效表}
 见 \texttt{tables/table2b\_power.csv}：各档概率与各概率偏移下所需的月份数，以及在 30 个月下是否可检出；所用 σ 与「最小可检出位移」见 \texttt{data/processed/calibration\_tests.json}。
+
 \subsubsection{C. 复现步骤}
 \textbf{一条命令（推荐）}：从已入库快照重跑全链路（面板 → 隐含分布 → 持续性 → 校准 → 敏感性 → 价值链 → 图与表）：
+
 \begin{verbatim}
 python -m course_eco_service.reproduce --snapshot data/raw/20261113T100627Z
 \end{verbatim}
-该命令读入已冻结的快照（\texttt{data/raw/\textless{}stamp\textgreater{}/manifest.json} 记录了端点、参数与抓取时间戳），重跑全部分析步骤，并从 \texttt{data/processed/*\_summary.json} 回读正文引用的全部数字。GISTEMP v4 的原始序列已随仓库提供（\texttt{data/reference/GLB.Ts+dSST.txt}），因此重跑不需要联网。 如需重新抓取（会写入新的快照目录，且只纳入已结算的月份）：
+该命令读入已冻结的快照（\texttt{data/raw/\textless{}stamp\textgreater{}/manifest.json} 记录了端点、参数与抓取时间戳），重跑全部分析步骤，并从 \texttt{data/processed/*\_summary.json} 回读正文引用的全部数字。GISTEMP v4 的原始序列已随仓库提供（\texttt{data/reference/GLB.Ts+dSST.txt}），因此重跑不需要联网。
+
+如需重新抓取（会写入新的快照目录，且只纳入已结算的月份）：
+
 \begin{verbatim}
 python -m course_eco_service.reproduce --with-collect --with-c3s --with-storm
 \end{verbatim}
 分步命令（等价，供逐步核查使用）：
+
 \begin{verbatim}
 # 1) 抓取并冻结快照（Polymarket 公开接口）
 python -m course_eco_service.pipeline.collect --family temperature
@@ -612,6 +792,7 @@ python -m course_eco_service.pipeline.carbon_chain --snapshot data/raw/<stamp>
 python -m course_eco_service.pipeline.exports
 \end{verbatim}
 \textbf{第二期（影子价格情景化）}：
+
 \begin{verbatim}
 # 6) 公开油价参考序列（EIA RCLC1 月度近月结算价，缓存后离线可重跑）
 python -m course_eco_service.pipeline.oil_reference
@@ -627,15 +808,20 @@ python -m course_eco_service.pipeline.carbon_chain_scenarios --snapshot data/raw
 python -m course_eco_service.pipeline.phase2_sensitivity --snapshot data/raw/20261113T100627Z
 \end{verbatim}
 上述 6)–9) 步已并入一条命令（第二期默认执行，\texttt{--without-phase2} 可跳过）：
+
 \begin{verbatim}
 python -m course_eco_service.reproduce --snapshot data/raw/20261113T100627Z
 \end{verbatim}
 \textbf{第三期（门槛化）}：
+
 \begin{verbatim}
 # 10) 市场通道门槛：四个旋钮的扫描与两个门槛的求解，产出 tables/table6_market_channel_threshold.md
 python -m course_eco_service.pipeline.threshold --snapshot data/raw/20261113T100627Z
 \end{verbatim}
-第 10) 步同样已并入 \texttt{python -m course\_eco\_service.reproduce}（第三期默认执行）。 \textbf{交付形式（第三期，脚本生成）}：
+第 10) 步同样已并入 \texttt{python -m course\_eco\_service.reproduce}（第三期默认执行）。
+
+\textbf{交付形式（第三期，脚本生成）}：
+
 \begin{verbatim}
 # 11) LaTeX 稿件（XeLaTeX + ctex；编译：cd paper\latex; xelatex -interaction=nonstopmode -halt-on-error main.tex）
 python -m course_eco_service.export.latex
@@ -644,10 +830,12 @@ python -m course_eco_service.export.latex
 python -m course_eco_service.export.slides
 \end{verbatim}
 11)–12) 步可用一条命令一并执行：
+
 \begin{verbatim}
 python -m course_eco_service.reproduce --with-exports
 \end{verbatim}
 \texttt{paper/draft.md} 是唯一真源：\texttt{paper/latex/main.tex} 与 \texttt{paper/slides/index.html} 均为生成物，不得手工编辑（改稿请改 Markdown 后重跑脚本）。
+
 \subsubsection{D. 数据可得性声明}
 \begin{itemize}
 \item \textbf{Polymarket 数据}：来自 \texttt{gamma-api.polymarket.com} 与 \texttt{clob.polymarket.com} 的公开接口。原始快照（\texttt{data/raw/}）连同抓取时间戳、端点与参数（\texttt{manifest.json}）一并入库，使论文数字可离线复现。Polymarket 的服务条款在批量抓取前须人工核实。
@@ -665,7 +853,7 @@ python -m course_eco_service.reproduce --with-exports
 \item \textbf{Metaculus}：\textbf{不入库任何数值}。其 API 需鉴权且聚合历史需 Unrestricted 层级，条款禁止未经书面许可的复制与再分发；正文仅以题号、标题、URL 作描述性提及。
 \end{itemize}
 \begin{itemize}
-\item \textbf{EIA 油价参考（第二期）}：\texttt{https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet\&s=rclc1\&f=m}（RCLC1 月度近月 CL 结算价，1983-04 至 2024-04）与 \texttt{…\&s=rwtc\&f=m}（WTI 现货月均）；派生 CSV 入库为 \texttt{data/reference/eia\_rclc1\_monthly.csv}，抓取脚本 \texttt{pipeline/oil\_reference.py} 可复现。
+\item \textbf{EIA 油价参考（第二期）}：\texttt{https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet\&s=rclc1\&f=m}（RCLC1 月度近月 CL 结算价，1983-04 至 2024-04）与 \texttt{…\&s=rwtc\&f=m}（WTI 现货月均[14]）；派生 CSV 入库为 \texttt{data/reference/eia\_rclc1\_monthly.csv}，抓取脚本 \texttt{pipeline/oil\_reference.py} 可复现。
 \end{itemize}
 \begin{itemize}
 \item \textbf{FRED DCOILWTICO}（WTI 现货日频）：用于油价腿的公开序列一致性检查（\texttt{research/raw/fred\_dcoilwtico\_2026.csv}）。
@@ -677,6 +865,53 @@ python -m course_eco_service.reproduce --with-exports
 \item \textbf{第三期产物（门槛化）}：全部为\textbf{派生量}，不引入新的外部数据来源——门槛由第一、二期已入库的产物（隐含分布、β 回归、双通道分解、EIA 油价序列、公开政策档位）在已冻结快照上重算得到，脚本 \texttt{pipeline/threshold.py} 可离线复现，产物为 \texttt{data/processed/threshold\_summary.json}、\texttt{data/processed/threshold\_sweep.csv}、\texttt{tables/table6\_market\_channel\_threshold.md}。
 \end{itemize}
 \subsubsection{E. 未核实项清单}
-ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺失的 2 个月（2026-09、2026-10）与 1 个疑似假象月（2026-07）；Tierney/IPCC 碳反馈系数的具体取值（相关页面 403，改用本地回归）；EUA/EEX 拍卖价的可下载链接（当前 404，影子价格因此改用 World Bank 与 Global Carbon Council 的口径区间）；InVEST 旧版本是否存在 NPP 模型；\texttt{fidelity=60} 小时序列在已结算腿上的行为（仅单例验证，且本文不使用小时序列）；\textbf{CME 近月原油结算价的一手文件（2025–2026）尚未取得}，因此油价腿的公开序列核对仍止于基差容差，§4.7 的门槛在「合约结构不变」的条件下成立，若平台出现更细档位需重算。 \textbf{第二期新增未核实项}：平台油价腿的\textbf{结算基准原文}（Pyth/CME 近月与 EIA 近月结算的对应关系）未能取得，2026-06 分档阶梯因此无法判定是口径差异还是结算记录问题；CME 原始结算文件需付费或申请，未纳入；ICAP EUA 拍卖数据有约 6 个月发布滞后，本文只使用 2025 年拍卖均价；NGFS 影子碳价区间为 US\$2010 口径，本文用美国 GDP 平减指数折算到 2025 年美元（因子 1.4380），该换算为假设 A12，只做了 ±20\% 的检验；CME 原始结算文件与 EIA 2024-05 之后的近月结算价仍未取得。
+ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺失的 2 个月（2026-09、2026-10）与 1 个疑似假象月（2026-07）；Tierney/IPCC 碳反馈系数的具体取值（相关页面 403，改用本地回归）；EUA/EEX 拍卖价的可下载链接（当前 404，影子价格因此改用 World Bank 与 Global Carbon Council 的口径区间）；InVEST 旧版本是否存在 NPP 模型；\texttt{fidelity=60} 小时序列在已结算腿上的行为（仅单例验证，且本文不使用小时序列）；\textbf{CME 近月原油结算价的一手文件（2025–2026）尚未取得}，因此油价腿的公开序列核对仍止于基差容差，§4.7 的门槛在「合约结构不变」的条件下成立，若平台出现更细档位需重算。
+
+\textbf{第二期新增未核实项}：平台油价腿的\textbf{结算基准原文}（Pyth/CME 近月与 EIA 近月结算的对应关系）未能取得，2026-06 分档阶梯因此无法判定是口径差异还是结算记录问题；CME 原始结算文件需付费或申请，未纳入；ICAP EUA 拍卖数据有约 6 个月发布滞后，本文只使用 2025 年拍卖均价；NGFS 影子碳价区间为 US\$2010 口径，本文用美国 GDP 平减指数折算到 2025 年美元（因子 1.4380），该换算为假设 A12，只做了 ±20\% 的检验；CME 原始结算文件与 EIA 2024-05 之后的近月结算价仍未取得。
+
+\medskip
+\subsection{参考文献}
+\begin{enumerate}
+\item MANSKI C F. Interpreting the predictions of prediction markets[J]. Journal of Political Economy, 2006, 114(4): 1034-1054.
+\end{enumerate}
+\begin{enumerate}
+\item WOLFERS J, ZITZEWITZ J. Interpreting prediction market prices as probabilities[R/OL]. Cambridge: National Bureau of Economic Research, 2006[2026-11-14]. https://www.nber.org/papers/w12200.
+\end{enumerate}
+\begin{enumerate}
+\item NOAA GLOBAL MONITORING LABORATORY. Trends in atmospheric carbon dioxide: annual mean global values[EB/OL]. [2026-11-14]. https://gml.noaa.gov/webdata/ccgg/trends/co2/co2\_annmean\_gl.txt.
+\end{enumerate}
+\begin{enumerate}
+\item NASA GODDARD INSTITUTE FOR SPACE STUDIES. GISTEMP v4: global surface temperature analysis[EB/OL]. [2026-11-14]. https://data.giss.nasa.gov/gistemp/tabledata\_v4/GLB.Ts+dSST.txt.
+\end{enumerate}
+\begin{enumerate}
+\item U.S. ENERGY INFORMATION ADMINISTRATION. Cushing, OK crude oil future contract 1 (dollars per barrel)[EB/OL]. [2026-11-14]. https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet\&s=rclc1\&f=m.
+\end{enumerate}
+\begin{enumerate}
+\item FEDERAL RESERVE BANK OF ST. LOUIS. Crude oil prices: West Texas intermediate (WTI) - Cushing, Oklahoma (DCOILWTICO)[EB/OL]. [2026-11-14]. https://fred.stlouisfed.org/series/DCOILWTICO.
+\end{enumerate}
+\begin{enumerate}
+\item NETWORK FOR GREENING THE FINANCIAL SYSTEM. NGFS scenarios narratives and key findings: Net Zero 2050, Current Policies and Fragmented World[R/OL]. Paris: NGFS, 2021[2026-11-14]. https://pure.iiasa.ac.at/id/eprint/21047/1/NGFS\%20scenarios\%20narratives\%20and\%20key\%20findings\_0\_pdf.pdf.
+\end{enumerate}
+\begin{enumerate}
+\item ICAP. EU ETS prices[EB/OL]. [2026-11-14]. https://icapcarbonaction.com/en/ets-prices.
+\end{enumerate}
+\begin{enumerate}
+\item FEDERAL RESERVE BANK OF ST. LOUIS. Gross domestic product implicit price deflator (GDPDEF)[EB/OL]. [2026-11-14]. https://fred.stlouisfed.org/series/GDPDEF.
+\end{enumerate}
+\begin{enumerate}
+\item LUTZ B J, PIGORSCH U, ROTFUSS W. Nonlinearity in cap-and-trade systems: the EUA price and its fundamentals[J]. Energy Economics, 2013, 40: 222-232. DOI: 10.1016/j.eneco.2013.05.022.
+\end{enumerate}
+\begin{enumerate}
+\item MA Z, YAN Y, WU R, LI F. Research on the correlation between WTI crude oil futures price and European carbon futures price[J]. Frontiers in Energy Research, 2021, 9: 735665. DOI: 10.3389/fenrg.2021.735665.
+\end{enumerate}
+\begin{enumerate}
+\item MAXAND S. European carbon pricing in boom and bust times: a structural VAR investigation[R/OL]. 2024[2026-11-14]. https://smaxand.github.io/maxand\_EUcprice.pdf.
+\end{enumerate}
+\begin{enumerate}
+\item MOULIM A, SOUMBARA S, EL GHINI A. Cointegration analysis of fundamental drivers affecting carbon price dynamics in the EU ETS[J]. AIMS Environmental Science, 2025, 12(1): 165-192. DOI: 10.3934/envronsci.2025008.
+\end{enumerate}
+\begin{enumerate}
+\item U.S. ENERGY INFORMATION ADMINISTRATION. Cushing, OK WTI spot price FOB (dollars per barrel)[EB/OL]. [2026-11-14]. https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet\&s=rwtc\&f=m.
+\end{enumerate}
 
 \end{document}
