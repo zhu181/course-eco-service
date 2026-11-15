@@ -86,7 +86,7 @@
 数据 & 来源 & 用途 & 处置 \\
 \midrule
 市场元数据 & \texttt{gamma-api.polymarket.com}（公开、无鉴权） & 阶梯结构、腿价、成交、结算源 & \textbf{原始快照入库}（\texttt{data/raw/\textless{}timestamp\textgreater{}/}） \\
-腿价历史 & \texttt{clob.polymarket.com/prices-history}（日频） & 结算前隐含分布 & 同上 \\
+腿价历史 & 第一期快照内已冻结的 \texttt{clob.polymarket.com/prices-history}（日频）；\textbf{本期起不再使用 CLOB 接口} & 结算前隐含分布 & 同上 \\
 全球温度 & NASA GISTEMP v4 \texttt{GLB.Ts+dSST.txt} & 阶梯结算真值交叉核对 & 入库 \\
 大气 CO\textsubscript{2} & NOAA GML 年均序列 & 碳汇响应 β 的回归 & 入库 \\
 季节预报 & Copernicus C3S \texttt{seasonal-monthly-single-levels}（ECMWF SEAS5） & 硬基准臂 & 仅入库派生量；原始 NetCDF 不入库 \\
@@ -704,7 +704,7 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \item \textbf{π 档位的价格年份已换算但换算本身是假设（A12）}：NGFS 档位为 US\$2010、ICAP 拍卖均价为 2025 年 USD；两者用美国 GDP 隐含平减指数（因子 1.4380）统一到 2025 年美元，但该平减指数是全美国经济的、不是碳市场的，换算存在不确定性，敏感性为 ±20\%（$E[\pi]$ 102.1–139.5 USD/tCO\textsubscript{2}）。
 \end{enumerate}
 \begin{enumerate}
-\item \textbf{油价情景序列的覆盖截止与代理的性质}：免费的一手近月结算价序列 EIA RCLC1 \textbf{止于 2024-04-05}，因此 (a) 情景权重反映的是 1983–2024 的历史频率，不是近两年的分布；(b) 2025–2026 只能用日频代理 FRED DCOILWTICO（覆盖到 2026-11-11）做\textbf{基差容差内}的核对（16 个已结算阶梯 0 项不一致、1 项差 0.56 美元），\textbf{不是}对 CME 近月结算价的一手核对——严格核对仍需付费/授权的 CME 结算文件。
+\item \textbf{油价情景序列的覆盖截止与代理的性质}：免费的一手近月结算价序列 EIA RCLC1 \textbf{止于 2024-04-05}，因此 (a) 情景权重反映的是 1983–2024 的历史频率，不是近两年的分布；(b) 2025–2026 只能用日频代理 FRED DCOILWTICO（覆盖到 2026-11-11）做\textbf{基差容差内}的核对（16 个已结算阶梯 0 项不一致、1 项差 0.56 美元），\textbf{不是}对 CME 近月结算价的一手核对。 \textbf{本项目不使用 CME 或 Polymarket CLOB 接口}（2026-11-15 作者决定）：油价腿的一手结算文件不再追取，CLOB 历史价也不再抓取；已冻结入库的第一期快照仍是数字的唯一来源。因此本文把「严格一手核对」列为\textbf{方法边界}而非待办事项：主张强度停在「规则文本确证 + 数值在公开代理序列的基差容差内可复核（16 个已结算阶梯 0 项不一致）」。
 \end{enumerate}
 \begin{enumerate}
 \item \textbf{同族替代（天然气腿）更弱}：\texttt{gas\_price\_level} 803 腿、成交额 397 万美元，但月度阶梯仅 5 个、\textbf{零分档阶梯模板}、open 腿中位点差 0.945、open 流动性仅 743 美元，故不能作合格替代，只能作同族失败对照；本期因此未接入。
@@ -865,9 +865,9 @@ python -m course_eco_service.reproduce --with-exports
 \item \textbf{第三期产物（门槛化）}：全部为\textbf{派生量}，不引入新的外部数据来源——门槛由第一、二期已入库的产物（隐含分布、β 回归、双通道分解、EIA 油价序列、公开政策档位）在已冻结快照上重算得到，脚本 \texttt{pipeline/threshold.py} 可离线复现，产物为 \texttt{data/processed/threshold\_summary.json}、\texttt{data/processed/threshold\_sweep.csv}、\texttt{tables/table6\_market\_channel\_threshold.md}。
 \end{itemize}
 \subsubsection{E. 未核实项清单}
-ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺失的 2 个月（2026-09、2026-10）与 1 个疑似假象月（2026-07）；Tierney/IPCC 碳反馈系数的具体取值（相关页面 403，改用本地回归）；EUA/EEX 拍卖价的可下载链接（当前 404，影子价格因此改用 World Bank 与 Global Carbon Council 的口径区间）；InVEST 旧版本是否存在 NPP 模型；\texttt{fidelity=60} 小时序列在已结算腿上的行为（仅单例验证，且本文不使用小时序列）；\textbf{CME 近月原油结算价的一手文件（2025–2026）尚未取得}，因此油价腿的公开序列核对仍止于基差容差，§4.7 的门槛在「合约结构不变」的条件下成立，若平台出现更细档位需重算。
+ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺失的 2 个月（2026-09、2026-10）与 1 个疑似假象月（2026-07）；Tierney/IPCC 碳反馈系数的具体取值（相关页面 403，改用本地回归）；EUA/EEX 拍卖价的可下载链接（当前 404，影子价格因此改用 World Bank 与 Global Carbon Council 的口径区间）；InVEST 旧版本是否存在 NPP 模型；\texttt{fidelity=60} 小时序列在已结算腿上的行为（仅单例验证，且本文不使用小时序列）；\textbf{本项目不使用 CME 接口（作者决定），因此油价腿的公开序列核对止于基差容差}，§4.7 的门槛在「合约结构不变」的条件下成立，若平台出现更细档位需重算。
 
-\textbf{第二期新增未核实项}：平台油价腿的\textbf{结算基准原文}（Pyth/CME 近月与 EIA 近月结算的对应关系）未能取得，2026-06 分档阶梯因此无法判定是口径差异还是结算记录问题；CME 原始结算文件需付费或申请，未纳入；ICAP EUA 拍卖数据有约 6 个月发布滞后，本文只使用 2025 年拍卖均价；NGFS 影子碳价区间为 US\$2010 口径，本文用美国 GDP 平减指数折算到 2025 年美元（因子 1.4380），该换算为假设 A12，只做了 ±20\% 的检验；CME 原始结算文件与 EIA 2024-05 之后的近月结算价仍未取得。
+\textbf{第二期新增未核实项}：平台油价腿的\textbf{结算基准原文}（Pyth/CME 近月与 EIA 近月结算的对应关系）未能取得，2026-06 分档阶梯因此无法判定是口径差异还是结算记录问题；CME 原始结算文件按作者决定不再纳入；ICAP EUA 拍卖数据有约 6 个月发布滞后，本文只使用 2025 年拍卖均价；NGFS 影子碳价区间为 US\$2010 口径，本文用美国 GDP 平减指数折算到 2025 年美元（因子 1.4380），该换算为假设 A12，只做了 ±20\% 的检验；CME 原始结算文件与 EIA 2024-05 之后的近月结算价按作者决定不再追取；这构成本文的审计性边界，而不是待补数据。
 
 \medskip
 \subsection{参考文献}

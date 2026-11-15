@@ -225,11 +225,18 @@ def collect(
     limit_events: int | None,
     fidelity: int,
     include_settled: bool = True,
+    include_clob_history: bool = False,
 ) -> Path:
     """Fetch events and price histories, then write a frozen snapshot.
 
     Settled ladders are included by default: the resolved months are the
     calibration sample, while the open ladders supply the live price series.
+
+    The per-leg price history comes from the Polymarket **CLOB** API. This
+    project does not use the CLOB API, so the history download is **off by
+    default** and has to be requested explicitly with ``--with-clob-history``.
+    A snapshot collected without it carries the event metadata only, which is
+    enough for the structural checks but not for the implied ladder prices.
     """
     events: dict[int, dict[str, Any]] = {}
     for event in fetch_public_search_events(family):
@@ -247,16 +254,22 @@ def collect(
     events = ordered
 
     histories: dict[str, list[dict[str, float]]] = {}
-    for event in events:
-        for market in event.get("markets", []):
-            token_id = yes_token_id(market)
-            if not token_id:
-                continue
-            time.sleep(PACE_SECONDS)
-            try:
-                histories[str(market["id"])] = fetch_price_history(token_id, fidelity)
-            except RuntimeError as error:
-                print(f"  ! history fetch failed for market {market.get('id')}: {error}")
+    if include_clob_history:
+        for event in events:
+            for market in event.get("markets", []):
+                token_id = yes_token_id(market)
+                if not token_id:
+                    continue
+                time.sleep(PACE_SECONDS)
+                try:
+                    histories[str(market["id"])] = fetch_price_history(token_id, fidelity)
+                except RuntimeError as error:
+                    print(f"  ! history fetch failed for market {market.get('id')}: {error}")
+    else:
+        print(
+            "  - CLOB price history skipped (this project does not use the CLOB API); "
+            "pass --with-clob-history to collect it anyway"
+        )
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     snapshot_dir = output_root / stamp
@@ -273,7 +286,8 @@ def collect(
         "family_label": family.label,
         "bucket_kind": family.bucket_kind,
         "gamma_base": GAMMA,
-        "clob_base": CLOB,
+        "clob_base": CLOB if include_clob_history else None,
+        "clob_history": include_clob_history,
         "tag_ids": family.tag_ids,
         "search_queries": family.search_queries,
         "fidelity_minutes": fidelity,
@@ -296,6 +310,12 @@ def main() -> None:
     parser.add_argument("--output-root", default="data/raw", type=Path)
     parser.add_argument("--limit-events", type=int, default=0, help="0 means all")
     parser.add_argument("--fidelity", type=int, default=1440)
+    parser.add_argument(
+        "--with-clob-history",
+        action="store_true",
+        help="also download per-leg price histories from the CLOB API (off by default: "
+        "this project does not use the CLOB API)",
+    )
     args = parser.parse_args()
 
     family = FAMILIES[args.family]
@@ -304,6 +324,7 @@ def main() -> None:
         family,
         limit_events=args.limit_events or None,
         fidelity=args.fidelity,
+        include_clob_history=args.with_clob_history,
     )
     print(f"snapshot written to {snapshot_dir}")
 

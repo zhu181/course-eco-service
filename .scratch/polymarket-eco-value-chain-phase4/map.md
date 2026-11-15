@@ -39,3 +39,8 @@ Label: wayfinder:map
 - 第四期（投稿形态精修）已完成并提交；ADR 0004 状态 accepted。
 - 交付物：`paper/latex/main.pdf`（23 页）、`paper/slides/index.html`（15 页）、`paper/submission-check.md`（ERROR=0 / WARN=0）。
 - 剩余工作（下一期，按用户确认的顺序）：① 第一方 CME 结算文件（付费/授权）到位后重做能源腿核对；② 平台数据变化时重算 §4.7 门槛。
+
+## 2026-11-15 追加决定
+
+- 本项目不使用 CME 或 Polymarket CLOB 接口；`collect.py` 的 CLOB 历史价下载默认关闭。
+- 油价腿的一手结算核对（付费 CME 文件）不再作为后续计划，相关缺口写入论文局限与未核实项。

@@ -20,7 +20,8 @@ network.
 Network stages are optional and off by default:
 
 * ``--with-collect`` re-fetches the Polymarket snapshots (needs
-  ``gamma-api.polymarket.com`` and ``clob.polymarket.com``),
+  ``gamma-api.polymarket.com``; the CLOB price-history download is off by
+  default because this project does not use the CLOB API),
 * ``--with-c3s`` re-runs the Copernicus C3S arm (needs CDS credentials in
   ``~/.cdsapirc``; the derived artefacts are committed, so the replay does
   not need it),

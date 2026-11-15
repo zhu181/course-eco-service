@@ -42,6 +42,8 @@ cd paper\latex; xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## 5. 下一期（用户已确认顺序）
 
+> **2026-11-15 追加决定**：本项目**不使用 CME 或 Polymarket CLOB 接口**。`collect.py` 的 CLOB 历史价下载已改为默认关闭（`--with-clob-history` 需显式开启），油价腿的一手结算核对不再追取。已冻结的第一期快照不受影响。
+
 1. 第一方 CME 结算文件（付费/授权）到位后，重做 2025–2026 能源腿核对；
 2. 平台数据发生实质变化时重算 §4.7 门槛；
 3. 可选：碳市场专用平减指数对照（A12 现为美国 GDP 平减指数）。
