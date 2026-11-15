@@ -1,0 +1,134 @@
+{
+  "note": "Sanitized evidence summary for research/energy-price-leg-admission.md (ticket 01). No credentials or raw dumps; all values are aggregates or quoted excerpts.",
+  "generated": "2026-11-15",
+  "polymarket_snapshot": {
+    "source": "committed first-phase snapshot research/_groups.json, research/_table.json, research/_universe.json.gz",
+    "fetch_date": "2026-11-12",
+    "re_fetch_2026_11_14_15": "IMPOSSIBLE: gamma-api.polymarket.com / clob.polymarket.com / data-api.polymarket.com all returned HTTP 000 or timeout (DNS fake-IP 2001::1f0d:5f22); proxies allorigins/codetabs 522, r.jina.ai 000. No retry loop performed."
+  },
+  "oil_price_level": {
+    "legs": 2688,
+    "distinct_event_titles": 368,
+    "price_ladder_template_events": 353,
+    "volume_usd": 326948828,
+    "liquidity_usd": 1108467,
+    "open_legs": 74,
+    "open_event_titles": 12,
+    "open_volume_usd": 7533394,
+    "open_liquidity_usd": 1107283,
+    "closed_legs": 2614,
+    "earliest_start": "2023-10-13T19:45:57.869Z",
+    "latest_start": "2026-11-12T13:01:26Z",
+    "spread": {
+      "all": {"n": 2688, "median": 0.001, "p90": 0.001, "max": 1.0, "gt_0_03": 47},
+      "open": {"n": 74, "median": 0.04, "p90": 0.94, "max": 1.0, "gt_0_03": 42},
+      "closed": {"n": 2614, "median": 0.001, "gt_0_03": 5},
+      "source_fields": "bestBid, bestAsk"
+    },
+    "history_depth": {
+      "family_med_hist_days": 31.0,
+      "top20_by_volume_hist_n": [6, 13, 15, 16, 16, 17, 22, 22, 22, 25, 26, 27, 31, 31, 32, 34, 34, 97, 130, 152],
+      "top20_median": 25.5,
+      "earliest_hist": "2025-11-06",
+      "earliest_hist_belongs_to": "non-price Hormuz leg",
+      "longest_price_leg": {"slug": "cl-hit-high-200-by-end-of-june-677", "n": 97, "first": "2026-03-04", "last": "2026-07-01"}
+    },
+    "basis_by_rules_text": {"Pyth/ICE": 2507, "CME": 116, "no_price_source": 65},
+    "resolutionSource_field_counts": {
+      "pythdata.app/explore?search=WTI": 1704,
+      "app.pyth.com/explore?search=CLL": 718,
+      "empty": 81,
+      "null": 22,
+      "pythdata.app/explore": 59,
+      "cmegroup.com/.../light-sweet-crude.settlements.html": 48,
+      "pythdata.app/explore/Commodities.WTIK6%2FUSD": 23,
+      "eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCSSTUS1&f=W": 16,
+      "opec.org": 7,
+      "portwatch.imf.org": 7,
+      "cmegroup_quotes": 3
+    },
+    "template_split": [
+      {"template": "WTI_month_touch", "events": 8, "legs": 263, "volume_usd": 155878067, "partition": false, "basis": "Pyth (Apr-Sep: Pyth WTI = CME CL active month; Oct-Nov: Pyth CLL = ICE Europe WTI)"},
+      {"template": "CL_month_end_touch", "events": 2, "legs": 68, "volume_usd": 118506094, "partition": false, "basis": "CME settlement"},
+      {"template": "WTI_daily_close_strike", "events": 143, "legs": 1573, "volume_usd": 6961557, "partition": false},
+      {"template": "WTI_daily_direction", "events": 161, "legs": 161, "volume_usd": 7281313, "partition": false},
+      {"template": "WTI_week_touch", "events": 33, "legs": 507, "volume_usd": 3316376, "partition": false},
+      {"template": "CL_settle_bracket", "events": 2, "legs": 16, "volume_usd": 1877051, "partition": true, "negRisk": true, "basis": "CME settlement"},
+      {"template": "CL_daily_direction/CL_week_touch/other", "events": 4, "legs": 28, "volume_usd": 524435, "partition": false}
+    ],
+    "end_month_counts": {"2023-12": 2, "2026-03": 65, "2026-04": 235, "2026-05": 294, "2026-06": 401, "2026-07": 340, "2026-08": 347, "2026-09": 359, "2026-10": 400, "2026-11": 199, "2026-12": 34, "2027-01": 3, "2027-02": 3, "2027-03": 5, "2027-04": 1},
+    "distinct_end_months": 15,
+    "no_monthly_price_ladder_in": ["2024", "2025"],
+    "settled_leg_price_sums": {
+      "CL_settle_2026-03": {"legs": 8, "n_yes": 1, "sum": 1.0, "negRisk": true},
+      "CL_settle_2026-06": {"legs": 8, "n_yes": 1, "sum": 1.0, "negRisk": true},
+      "CL_touch_2026-03": {"legs": 29, "n_yes": 11, "sum": 11.0, "negRisk": false, "interpretation": "structural nesting, NOT a cost wedge"},
+      "CL_touch_2026-06": {"legs": 39, "n_yes": 17, "sum": 17.0, "negRisk": false},
+      "WTI_monthly": {"Apr": 19.0, "May": 13.0, "Jun": 6.0, "Jul": 13.0, "Aug": 8.0, "Sep": 18.0, "Oct": 15.0, "Nov": 9.9685}
+    },
+    "book_sums_overround": {
+      "CL_settle_2026-03": {"sum_bestBid": 0.999, "sum_bestAsk": 1.007},
+      "CL_settle_2026-06": {"sum_bestBid": 0.999, "sum_bestAsk": 1.007},
+      "snapshot_overround": 0.007,
+      "note": "snapshot 2026-11-12; live CLOB prices-history unreachable so pre-settlement overround cannot be reconstructed"
+    },
+    "audit": {
+      "window_aligned_reproducibility": {"total": 330, "reproduced": 302, "discrepant": 28, "skipped": 1, "agreement_pct": 91.5, "CL_touch_pct": 95.6, "WTI_monthly_pct": 90.5, "max_residual_usd": 7.25},
+      "mechanism": "spot-vs-active-month-futures basis + roll + 1-minute-candle High/Low vs daily spot close",
+      "worked_examples": {
+        "2026-03_bracket": {"winner": "$90+", "fred_2026-03-31": 102.86, "fred_march_max": 104.69, "verdict": "consistent but non-discriminating (open-ended bucket)"},
+        "2026-06_bracket": {"winner": "$63-$70", "fred_2026-06-30": 70.56, "fred_june_min": 70.30, "eia_rwtc_june": 84.81, "implied_basis_usd": 0.56, "verdict": "public series outside winning bracket; not confirmable without CME page"},
+        "2026-03_CL_touch": {"implied_max_range": [100, 110], "fred_march_max": 104.69, "implied_min_range": "(80,85]", "fred_march_min": 71.13, "verdict": "max consistent, min off by >6.9 USD"},
+        "2026-06_CL_touch": {"implied_max_range": [75, 80], "fred_june_max": 99.76, "verdict": "spot >20 USD above implied max"},
+        "2026-04_WTI_touch": {"implied_max_range": [110, 115], "fred_april_max": 114.58, "fred_april_min": 85.91, "residual_usd": [0.91, 5.91], "verdict": "max consistent, min residual"}
+      },
+      "caveat": "an existing repo check (research/raw/oil_audit_output.txt) reports '9 of 20 sub-checks inconsistent'; it mixes creation batches within one event, where the same strike can resolve Yes in one batch and No in another. Batch-aligned figures above are the reproducible ones."
+    }
+  },
+  "gas_price_level": {
+    "legs": 803,
+    "volume_usd": 3973138,
+    "liquidity_usd": 2608,
+    "open_legs": 18,
+    "open_volume_usd": 4378,
+    "open_liquidity_usd": 743,
+    "spread_open": {"median": 0.945, "p90": 0.98, "max": 0.989, "gt_0_03": 17},
+    "med_hist_days": 35.0,
+    "earliest_hist": "2024-01-20",
+    "end_years": [2022, 2024, 2026],
+    "monthly_ladder_events": 5,
+    "monthly_ladder_titles": ["April 2026", "May 2026", "June 2026", "July 2026", "August 2026"],
+    "all_monthly_ladders_closed": true,
+    "partition_templates_present": false,
+    "cme_sourced_legs": 9
+  },
+  "public_series": {
+    "working": [
+      {"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO&cosd=2023-01-01&coed=2026-11-14", "fetch_date": "2026-11-14", "status": 200, "artifact": "research/raw/fred_dcoilwtico_daily.csv", "note": "963 data rows, last 2026-11-11 89.62; 2026-11-15 refetch timed out"},
+      {"url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=M", "fetch_date": "2026-11-14", "status": 200, "artifact": "research/raw/eia_rwtc_monthly.html", "title": "Cushing, OK WTI Spot Price FOB (Dollars per Barrel)", "release_date": "11/12/2026"},
+      {"url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M", "fetch_date": "2026-11-14", "status": 200, "artifact": "research/raw/eia_rbrte_monthly.html"},
+      {"url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCLC1&f=D", "fetch_date": "2026-11-15", "status": 200, "bytes": 475469, "finding": "front-month CL futures; last week row '2024 Apr- 1 to Apr- 5' -> series ENDS 2024-04-05, nothing for 2025-2026"},
+      {"url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCLC1&f=M", "fetch_date": "2026-11-15", "status": 200, "bytes": 20942, "finding": "monthly view stops at 2024-04 (2024 row has Jan-Apr only)"}
+    ],
+    "blocked": [
+      {"url": "https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/Settlements/425/FUT?tradeDate=06/30/2026&strategy=DEFAULT&pageSize=500", "error": "URLError(TimeoutError(10060))", "attempts": ["2026-11-14", "2026-11-15"]},
+      {"url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html", "error": "URLError(TimeoutError(10060))", "attempts": ["2026-11-14", "2026-11-15"]},
+      {"url": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F", "error": "HTTP 403", "attempts": ["2026-11-14", "2026-11-15"]},
+      {"url": "https://www.nasdaq.com/market-activity/commodities/cl:nmx/historical", "error": "HTTP 403 / DNS failure"},
+      {"url": "https://stooq.com/pl/?i=cl.f", "error": "JS proof-of-work gate"},
+      {"url": "https://www.investing.com/commodities/crude-oil-historical-data", "error": "HTTP 403"},
+      {"url": "https://www.barchart.com/futures/quotes/CL*0/historical-download", "error": "HTTP 403"}
+    ]
+  },
+  "admission_rules": {
+    "R1_volume_ge_1m": {"observed": 326948828, "pass": true, "note": "single smallest partition event cl-settle-jun-2026 = 385640"},
+    "R2_ge6_same_resolutionSource": {"observed": {"CME_rules_text": 116, "Pyth": 2507, "eia_field": 16}, "pass": true},
+    "R3_history_ge_90d": {"observed_median_days": 25.5, "pass": false},
+    "R4_span_ge_24m": {"observed_months": 15, "pass": false, "note": "no 2024 or 2025 monthly price ladder"},
+    "R5_open_median_spread_le_0_03": {"observed": 0.04, "pass": false, "note": "42/74 open legs > 0.03; 0.001 headline is a settled-book artifact"},
+    "R6_family_ge24_monthly_ladders_same_source": {"CME_events": 4, "CME_distinct_months": 2, "Pyth_events": 8, "pass": false},
+    "R7_auditability_free_public_primary_series": {"pass": false, "reason": "no free, public, machine-checkable series on the same axis covering 2026; EIA RCLC1 ends 2024-04-05"},
+    "R8_partition_ladder_exists": {"events": 2, "legs": 16, "pass": false}
+  },
+  "verdict": "NOT ADMITTED as policy/energy-transition scenario carrier; admitted only as internal consistency check + negative evidence."
+}

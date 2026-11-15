@@ -1,0 +1,54 @@
+{
+  "note": "Sanitized evidence extract: EIA near-month CL futures series (RCLC1) coverage check. Fetched 2026-11-15.",
+  "fetch_date": "2026-11-15",
+  "series_title": "Cushing, OK Crude Oil Future Contract 1  (Dollars per Barrel)",
+  "requests": [
+    {
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCLC1&f=D",
+      "http_status": 200,
+      "bytes": 475469,
+      "parsed_shape": "weekly rows, columns Mon..Fri (5 cells per week)",
+      "n_week_rows": 2140,
+      "first_week_row": "1983 Apr- 4 to Apr- 8",
+      "last_week_row": "2024 Apr- 1 to Apr- 5",
+      "last_week_values": ["83.71", "85.15", "85.43", "86.59", "86.91"],
+      "finding": "Series ENDS 2024-04-05; no observations for 2024-05 onward and none for 2025-2026."
+    },
+    {
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCLC1&f=M",
+      "http_status": 200,
+      "bytes": 20942,
+      "parsed_shape": "year rows Jan..Dec",
+      "year_rows_tail": {
+        "2023": ["78.16", "76.86", "73.37", "79.44", "71.62", "70.27", "76.03", "81.32", "89.43", "85.47", "77.38", "72.12"],
+        "2024": ["73.86", "76.61", "80.41", "85.56"]
+      },
+      "finding": "Monthly view likewise stops at 2024-04; 2024 has only Jan-Apr."
+    }
+  ],
+  "consequence": "The only free public EIA series whose object is the front-month CL futures price cannot cross-check the 2026-03 / 2026-06 settle-bracket ladders, because it carries no data after 2024-04. Public data that does cover 2026 (EIA RWTC monthly, FRED DCOILWTICO daily) is the Cushing WTI SPOT series, a different object from the CME active-month official settlement.",
+  "companion_public_series_2026": {
+    "eia_rwtc_monthly": {
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=M",
+      "fetch_date": "2026-11-14",
+      "http_status": 200,
+      "bytes": 20494,
+      "release_date": "11/12/2026",
+      "2026_row": ["60.04", "64.51", "91.38", "100.32", "102.13", "84.81", "80.46", "83.90", "97.31", "102.07"]
+    },
+    "fred_dcoilwtico_daily": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO&cosd=2023-01-01&coed=2026-11-14",
+      "fetch_date": "2026-11-14",
+      "http_status": 200,
+      "n_data_rows": 963,
+      "header": "observation_date,DCOILWTICO",
+      "first_row": "2023-01-03,76.87",
+      "last_rows": ["2026-11-09,90.40", "2026-11-10,89.62", "2026-11-11,89.62"]
+    }
+  },
+  "blocked_probes": [
+    {"url": "https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/Settlements/425/FUT?tradeDate=06/30/2026&strategy=DEFAULT&pageSize=500", "date": "2026-11-14 and 2026-11-15", "error": "URLError(TimeoutError(10060))"},
+    {"url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html", "date": "2026-11-14 and 2026-11-15", "error": "URLError(TimeoutError(10060))"},
+    {"url": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F", "date": "2026-11-14 and 2026-11-15", "error": "HTTP 403"}
+  ]
+}
