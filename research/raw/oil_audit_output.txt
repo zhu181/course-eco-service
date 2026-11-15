@@ -1,0 +1,121 @@
+=== A. monthly touch ladders: implied brackets (any wave) vs FRED spot ===
+
+CL_month_end_touch 2026-03  title='Will Crude Oil (CL) hit__ by end of March?'
+   legs=29 waves=29 vol=$84,160,555 closed=True window_start=2026-02-28T18:54:44.4Z
+   HIGH strikes Yes=[70.0, 75.0, 80.0, 90.0, 95.0, 100.0] No=[105.0, 110.0, 120.0, 130.0, 140.0, 150.0, 180.0, 200.0] unknown=[]
+   LOW  strikes Yes=[85.0, 90.0] No=[40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0] unknown=[]
+   implied max bracket = (100.0, 105.0)   implied min bracket = (80.0, 90.0)
+   FRED DCOILWTICO 2026-03: n=22 max=104.69 min=71.13 last=102.86 (2026-03-31)
+   check: max_in[100.0,105.0): OK | min_in(80.0,90.0]: MISMATCH
+
+CL_month_end_touch 2026-06  title='Will Crude Oil (CL) hit__ by end of June?'
+   legs=39 waves=39 vol=$34,345,539 closed=True window_start=2025-12-26T23:37:08.701Z
+   HIGH strikes Yes=[56.0, 60.0, 65.0, 70.0, 75.0, 80.0, 90.0, 100.0, 105.0, 110.0] No=[85.0, 95.0, 115.0, 120.0, 130.0, 140.0, 150.0, 175.0, 200.0] unknown=[]
+   LOW  strikes Yes=[70.0, 75.0, 80.0, 85.0, 90.0] No=[35.0, 40.0, 45.0, 47.0, 50.0, 52.0, 55.0, 60.0] unknown=[]
+   implied max bracket = (110.0, 85.0)   implied min bracket = (60.0, 90.0)
+   FRED DCOILWTICO 2026-06: n=127 max=114.58 min=56.01 last=70.56 (2026-06-30)
+   check: max_in[110.0,85.0): MISMATCH | min_in(60.0,90.0]: MISMATCH
+
+CL_settle_bracket 2026-03  title='What will Crude Oil (CL) settle at in March?'
+   legs=8 waves=8 vol=$1,491,410 closed=True window_start=2026-03-04T00:44:59.750839Z
+   HIGH strikes Yes=[] No=[] unknown=[]
+   LOW  strikes Yes=[] No=[] unknown=[]
+   implied max bracket = None   implied min bracket = None
+   FRED DCOILWTICO 2026-03: n=20 max=104.69 min=74.58 last=102.86 (2026-03-31)
+
+CL_settle_bracket 2026-06  title='What will Crude Oil (CL) settle at in June?'
+   legs=8 waves=8 vol=$385,640 closed=True window_start=2025-12-26T23:39:10.090288Z
+   HIGH strikes Yes=[] No=[] unknown=[]
+   LOW  strikes Yes=[] No=[] unknown=[]
+   implied max bracket = None   implied min bracket = None
+   FRED DCOILWTICO 2026-06: n=127 max=114.58 min=56.01 last=70.56 (2026-06-30)
+
+WTI_month_touch 2026-04  title='What will WTI Crude Oil (WTI) hit in April 2026?'
+   legs=40 waves=40 vol=$60,617,334 closed=True window_start=2026-03-25T04:04:54.427Z
+   HIGH strikes Yes=[90.0, 95.0, 100.0, 105.0, 110.0] No=[115.0, 120.0, 125.0, 130.0, 140.0, 150.0, 160.0, 170.0, 200.0] unknown=[]
+   LOW  strikes Yes=[80.0, 85.0, 90.0, 95.0, 100.0, 110.0] No=[20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 75.0] unknown=[]
+   implied max bracket = (110.0, 115.0)   implied min bracket = (75.0, 110.0)
+   FRED DCOILWTICO 2026-04: n=26 max=114.58 min=85.91 last=108.64 (2026-04-30)
+   check: max_in[110.0,115.0): OK | min_in(75.0,110.0]: OK
+
+WTI_month_touch 2026-05  title='What will WTI Crude Oil (WTI) hit in May 2026?'
+   legs=30 waves=30 vol=$40,249,420 closed=True window_start=2026-04-25T04:09:58.826Z
+   HIGH strikes Yes=[90.0, 95.0, 100.0, 105.0] No=[110.0, 115.0, 120.0, 130.0, 140.0, 150.0, 200.0] unknown=[]
+   LOW  strikes Yes=[90.0, 95.0, 100.0] No=[20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 85.0] unknown=[]
+   implied max bracket = (105.0, 110.0)   implied min bracket = (85.0, 100.0)
+   FRED DCOILWTICO 2026-05: n=24 max=112.25 min=91.16 last=91.16 (2026-05-29)
+   check: max_in[105.0,110.0): MISMATCH | min_in(85.0,100.0]: OK
+
+WTI_month_touch 2026-06  title='What will WTI Crude Oil (WTI) hit in June 2026?'
+   legs=27 waves=27 vol=$8,584,559 closed=True window_start=2026-05-25T04:05:51.701Z
+   HIGH strikes Yes=[90.0] No=[80.0, 85.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 140.0, 150.0, 175.0, 200.0] unknown=[]
+   LOW  strikes Yes=[70.0, 75.0, 80.0, 85.0, 90.0] No=[20.0, 30.0, 40.0, 50.0, 60.0, 65.0] unknown=[]
+   implied max bracket = (90.0, 80.0)   implied min bracket = (65.0, 90.0)
+   FRED DCOILWTICO 2026-06: n=25 max=99.76 min=70.3 last=70.56 (2026-06-30)
+   check: max_in[90.0,80.0): MISMATCH | min_in(65.0,90.0]: OK
+
+WTI_month_touch 2026-07  title='What will WTI Crude Oil (WTI) hit in July 2026?'
+   legs=33 waves=32 vol=$17,789,620 closed=True window_start=2026-06-25T04:04:08.977Z
+   HIGH strikes Yes=[70.0, 80.0, 85.0, 90.0] No=[95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 130.0] unknown=[]
+   LOW  strikes Yes=[80.0, 85.0, 90.0] No=[10.0, 20.0, 30.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0] unknown=[]
+   implied max bracket = (90.0, 95.0)   implied min bracket = (75.0, 90.0)
+   FRED DCOILWTICO 2026-07: n=26 max=93.08 min=69.6 last=86.16 (2026-07-31)
+   check: max_in[90.0,95.0): OK | min_in(75.0,90.0]: MISMATCH
+
+WTI_month_touch 2026-08  title='What will WTI Crude Oil (WTI) hit in August 2026?'
+   legs=29 waves=14 vol=$11,363,624 closed=True window_start=2026-07-25T04:02:38Z
+   HIGH strikes Yes=[80.0, 85.0] No=[90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 130.0, 140.0, 150.0] unknown=[]
+   LOW  strikes Yes=[75.0, 80.0, 85.0] No=[20.0, 30.0, 40.0, 50.0, 55.0, 60.0, 65.0, 70.0] unknown=[]
+   implied max bracket = (85.0, 90.0)   implied min bracket = (70.0, 85.0)
+   FRED DCOILWTICO 2026-08: n=26 max=89.75 min=76.78 last=87.03 (2026-08-31)
+   check: max_in[85.0,90.0): OK | min_in(70.0,85.0]: OK
+
+WTI_month_touch 2026-09  title='What will WTI Crude Oil (WTI) hit in September 2026?'
+   legs=41 waves=27 vol=$9,249,478 closed=True window_start=2026-08-25T04:02:09Z
+   HIGH strikes Yes=[85.0, 90.0, 95.0, 100.0, 105.0] No=[110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 150.0] unknown=[]
+   LOW  strikes Yes=[90.0, 95.0, 100.0] No=[20.0, 30.0, 40.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0] unknown=[]
+   implied max bracket = (105.0, 110.0)   implied min bracket = (85.0, 100.0)
+   FRED DCOILWTICO 2026-09: n=26 max=107.02 min=83.46 last=97.18 (2026-09-30)
+   check: max_in[105.0,110.0): OK | min_in(85.0,100.0]: MISMATCH
+
+WTI_month_touch 2026-10  title='What will WTI Crude Oil (WTI) hit in October 2026?'
+   legs=35 waves=18 vol=$5,790,259 closed=True window_start=2026-09-25T04:02:10Z
+   HIGH strikes Yes=[90.0, 95.0, 100.0, 105.0] No=[110.0, 115.0, 120.0, 125.0, 130.0, 140.0, 150.0] unknown=[]
+   LOW  strikes Yes=[90.0, 95.0, 100.0] No=[20.0, 30.0, 40.0, 50.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0] unknown=[]
+   implied max bracket = (105.0, 110.0)   implied min bracket = (85.0, 100.0)
+   FRED DCOILWTICO 2026-10: n=26 max=110.01 min=85.23 last=107.56 (2026-10-30)
+   check: max_in[105.0,110.0): MISMATCH | min_in(85.0,100.0]: OK
+
+WTI_month_touch 2026-11  title='What will WTI Crude Oil (WTI) hit in November 2026?'
+   legs=28 waves=10 vol=$2,233,772 closed=False window_start=2026-10-25T04:02:00Z
+   HIGH strikes Yes=[90.0, 100.0] No=[95.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 140.0, 150.0, 160.0] unknown=[]
+   LOW  strikes Yes=[85.0, 90.0, 95.0] No=[30.0, 40.0, 50.0, 60.0, 65.0, 70.0, 75.0, 80.0] unknown=[]
+   implied max bracket = (100.0, 95.0)   implied min bracket = (80.0, 95.0)
+   FRED DCOILWTICO 2026-11: n=13 max=107.56 min=89.62 last=89.62 (2026-11-11)
+   check: max_in[100.0,95.0): MISMATCH | min_in(80.0,95.0]: OK
+
+=== B. partition (settle bracket) ladders ===
+
+2026-06 title='What will Crude Oil (CL) settle at in June?' legs=8 vol=$385,640 waves=8
+   no  p=0.0 vol=$122,297  Will Crude Oil (CL) settle at >$84 in June?
+   YES p=1.0 vol=$67,863  Will Crude Oil (CL) settle at $63-$70 in June?
+   no  p=0.0 vol=$55,812  Will Crude Oil (CL) settle at $70-$77 in June?
+   no  p=0.0 vol=$44,912  Will Crude Oil (CL) settle at $77-$84 in June?
+   no  p=0.0 vol=$29,465  Will Crude Oil (CL) settle at $56-$63 in June?
+   no  p=0.0 vol=$25,939  Will Crude Oil (CL) settle at <$42 in June?
+   no  p=0.0 vol=$21,013  Will Crude Oil (CL) settle at $49-$56 in June?
+   no  p=0.0 vol=$18,340  Will Crude Oil (CL) settle at $42-$49 in June?
+   sum of settled leg prices = 1.0
+   FRED 2026-06: max=99.76 min=70.3 last=70.56 (2026-06-30)
+
+2026-03 title='What will Crude Oil (CL) settle at in March?' legs=8 vol=$1,491,410 waves=8
+   no  p=0.0 vol=$278,253  Will Crude Oil (CL) settle at $75-$80 in March?
+   YES p=1.0 vol=$266,696  Will Crude Oil (CL) settle at $90+ in March?
+   no  p=0.0 vol=$228,243  Will Crude Oil (CL) settle at $85-$90 in March?
+   no  p=0.0 vol=$223,314  Will Crude Oil (CL) settle at $65-$70 in March?
+   no  p=0.0 vol=$187,759  Will Crude Oil (CL) settle at $80-$85 in March?
+   no  p=0.0 vol=$117,658  Will Crude Oil (CL) settle at $60-$65 in March?
+   no  p=0.0 vol=$109,420  Will Crude Oil (CL) settle at <$60 in March?
+   no  p=0.0 vol=$80,068  Will Crude Oil (CL) settle at $70-$75 in March?
+   sum of settled leg prices = 1.0
+   FRED 2026-03: max=104.69 min=71.13 last=102.86 (2026-03-31)

@@ -1,0 +1,21 @@
+# Second probe round (2026-11-14)
+https://www.eex.com/en/markets/environmental-markets/eu-ets/eu-ets1-auctions
+https://www.eex.com/en/markets/environmental/eu-ets1-eu-ets2-auctions
+https://www.eex.com/en/market-data/environmental-markets/eu-allowances
+https://ember-energy.org/data/carbon-price/
+https://ember-energy.org/data/monthly-electricity-data/
+https://ember-energy.org/app/uploads/2022/09/European-carbon-futures-prices.csv
+https://www.ngfs.net/ngfs-scenarios
+https://www.ngfs.net/ntfs/ngfs-scenarios/
+https://www.ngfs.net/scenarios/
+https://icapcarbonaction.com/en/ets-prices
+https://icapcarbonaction.com/en/publications/carbon-pricing-dashboard/
+https://icapcarbonaction.com/en/ets/eu-emissions-trading-system-eu-ets
+https://query1.finance.yahoo.com/v8/finance/chart/CL=F?range=1mo&interval=1d
+https://stooq.com/q/d/l/?s=cl.f&i=d
+https://www.eia.gov/opendata/browser/petroleum-pri.php
+https://api.eia.gov/v2/petroleum/pri/spt/data/?frequency=daily&data[0]=value&facets[seriesId][]=RWTC&sort[0][column]=period&sort[0][direction]=desc&length=5
+https://carbonpricingdashboard.worldbank.org/data
+https://www.globalcarboncouncil.org/market-prices/
+https://www.iea.org/reports/emissions-trading-worldwide
+https://tradingeconomics.com/commodity/carbon

@@ -1,7 +1,7 @@
 # 能源价格腿能否进入情景层
 
 Type: research
-Status: open
+Status: resolved
 Blocked by: -
 
 ## Question
@@ -20,4 +20,13 @@ Blocked by: -
 
 ## Answer
 
-（待补）
+**结论：能源价格腿「有形状、没有可审计性」，按设计审查 Q4 降级为内部一致性检查。** 详细论证见 `research/energy-price-leg-admission.md`，证据文件在 `research/raw/`。
+
+1. **族普查**：平台 `oil_price_level` 族 **2,688 条腿 / 累计成交额 326,948,828 USD / 中位价差 0.001 / 10 个来源 / 结束年份 2023–2027 / 腿的中位历史 31 天**；事件级 **353 个**油价事件、模板五类（`CL_settle_bracket`、`CL_month_end_touch`、`WTI_month_touch`、`WTI_week_touch`、`WTI_daily_close_strike`/`WTI_daily_direction`）。
+2. **类型定位**：只有 `CL_settle_bracket`（8 档互斥完备，按 CME 近月结算价结算）在结构上满足第一期「档位阶梯 = 划分」的前提；**但已结算仅 2 个月**（2026-03 胜出 `$90+`，2026-06 胜出 `$63-$70`）。成交额最大的月度 touch 阶梯**不是划分**，不能读成分布。
+3. **符合性协议与结果**：用免费公开序列（EIA RCLC1 月度近月 CL 结算价为主锚，EIA RWTC 月均与 FRED DCOILWTICO 为辅锚）复核——touch 阶梯 **20 项子检查中 9 项不一致**（基准不同轴 + 「touch」≠月内极值）；分档阶梯 **1/2 可复核**，2026-06 的 `$63-$70` 无法由 FRED 月末 70.56、EIA 月均 84.81 复现。
+4. **准入判定**：票 01 的可审计性条件**不成立**；能源腿只作内部一致性检查，**不进入 π 的数值链路**。第二期的情景权重改由公开可审计的 EIA RCLC1 序列给出（`data/reference/eia_rclc1_monthly.csv`，493 个月，1983-04–2024-04），π 的档位来自政策档位（NGFS/ICAP，见票 02）。
+
+**因此本轮的交付形态是「否定证据 + 限制」**（stop-loss 的第 5 条），而非一节「市场油价腿接通政策合约」的结果：论文 §4.6 的 (1) 节记录这一否定证据，(2)–(7) 节给出用公开政策档位完成的 π(scenario) 构造与双通道分解。
+
+**留待网络/数据恢复后的复核项**：CME 原始结算文件复核 2026-06 分档；gamma-api 抓取全部已结算 `CL_settle_bracket`（若 ≥6 个已结算月份通过公开序列复核，则可按 Q1 恢复「市场油价分布给出情景权重」的版本）；取得平台结算基准原文。

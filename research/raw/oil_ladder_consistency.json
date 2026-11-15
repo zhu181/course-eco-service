@@ -1,0 +1,47 @@
+{
+ "scope": "settled partition ladders only (CL active-month settlement brackets)",
+ "n_settled_partition_ladders": 2,
+ "n_consistent_with_public_series": 1,
+ "checks": [
+  {
+   "month": "2026-03",
+   "title": "What will Crude Oil (CL) settle at in March?",
+   "winning_bracket": "$90+",
+   "references": [
+    {
+     "series": "FRED DCOILWTICO (WTI Cushing spot, last close of the month)",
+     "value_usd_per_bbl": 102.86,
+     "in_bracket": true
+    },
+    {
+     "series": "EIA RWTC monthly average spot price",
+     "value_usd_per_bbl": 91.38,
+     "in_bracket": true
+    }
+   ],
+   "consistent": true,
+   "source_of_truth": "oil_audit_output.txt (censusing run 2026-11-14)"
+  },
+  {
+   "month": "2026-06",
+   "title": "What will Crude Oil (CL) settle at in June?",
+   "winning_bracket": "$63-$70",
+   "references": [
+    {
+     "series": "FRED DCOILWTICO (WTI Cushing spot, last close of the month)",
+     "value_usd_per_bbl": 70.56,
+     "in_bracket": false
+    },
+    {
+     "series": "EIA RWTC monthly average spot price",
+     "value_usd_per_bbl": 84.81,
+     "in_bracket": false
+    }
+   ],
+   "consistent": false,
+   "source_of_truth": "oil_audit_output.txt (censusing run 2026-11-14)"
+  }
+ ],
+ "touch_ladder_note": "The monthly 'touch' ladders are not partitions of the price space and failed 7 of 12 spot-series checks in oil_audit_output.txt, because their reference series (Pyth/CME active month) differs from the public spot series and 'touch' is not the same as 'monthly max/min'.",
+ "verdict": "The market-implied oil ladder cannot be audited against a free public series with the evidence available: one of the two settled partition brackets (2026-06) is not reproducible from public spot data, and the touch ladders fail systematically. The oil leg is therefore used as an internal-consistency check only, and the scenario weights in phase 2 come from the public EIA RCLC1 settlement series."
+}

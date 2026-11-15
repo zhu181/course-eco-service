@@ -1,0 +1,2566 @@
+### https://pure.iiasa.ac.at/id/eprint/21047/1/NGFS%20scenarios%20narratives%20and%20key%20findings_0_pdf.pdf | pages=74 | chars=178775
+          
+Network for Greening the Financial System 
+NGFS long-term scenarios, 
+narratives and key findings: 
+Net Zero 2050, 
+Current Policies 
+and Fragmented World
+November 2025
+NGFS REPORT
+2
+Authors list
+Léa Hayez1, Fabrice Lécuyer1, Mel George2, Yiyi Ju3, Meghal Arora4, Miodrag Stevanović1, Jacob Anz5, Christoph Bertram2, 1, 
+Jae Edmonds2, *, Allen Fawcett2, *, Jay Fuhrman2, *, Gunnar Luderer1, 6, Franziska Piontek1, Carl-Friedrich Schleussner3, 5,  
+Bas van Ruijven3, Anne Zimmer5, Elmar Kriegler1, 7.
+1 Potsdam Institute for Climate Impact Research (PIK), member of the Leibniz Association, Potsdam, Germany.
+2 Center for Global Sustainability, School of Public Policy, University of Maryland, College Park, Maryland, USA.
+3 International Institute for Applied Systems Analysis (IIASA), Laxenburg, Austria.
+4 Office of the Superintendent of Financial Institutions, Canada.
+5 Climate Analytics, Berlin, Germany.
+6 Global Energy Systems Analysis, Technische Universität Berlin, Berlin, Germany.
+7 Faculty of Economics and Social Sciences, University of Potsdam, Potsdam, Germany
+*  J.E., A.F., and J.F., are also affiliated with Pacific Northwest National Laboratory, which did not provide specific support 
+for this report.
+Acknowledgements: The note is a collaborative effort of the members of the Workstream on Scenarios Design and Analysis 
+and was prepared under the auspices of Livio Stracca (European Central Bank), Chair of the Workstream with support 
+from the NGFS Secretariat. The NGFS Workstream on Scenarios Design and Analysis has been working in partnership 
+with an academic consortium from the Potsdam Institute for Climate Impact Research (PIK), International Institute 
+for Applied Systems Analysis (IIASA), University of Maryland (UMD), Climate Analytics (CA) and the National Institute 
+of Economic and Social Research (NIESR). Special thanks are given to: Mario Morelli, Agnieszka Trzcinska, Lucy Hager,  
+Tina Emambakhsh, Benedikt Scheid (European Central Bank, Chair’s team), Paul Champey, Léopold Gosset, Tess Teuliere, 
+Léa Grisey, Laurent Carlino, Charles Grison, Hadrien Marquant (Banque de France, NGFS Secretariat), Helena Herber 
+(Deutsche Bundesbank, NGFS Secretariat), Lukasz Krebel (Bank of England), Sha Yu (International Monetary Fund).
+Suggested citation: Hayez, L., Lécuyer, F., George, M., Ju, Y., Arora, M., Stevanović, M., Anz, J., Bertram, C., Edmonds, J., Fawcett, A., 
+Fuhrman, J., Luderer, G., Piontek, F., Schleussner, C., van Ruijven, B., Zimmer, A., Kriegler, E. (2025). NGFS long-term scenarios, 
+narratives and key findings: Net Zero 2050, Current Policies and Fragmented World. Network for Greening the Financial System. 
+https://www.ngfs.net/en/publications-and-statistics/publications/explanatory-notes-ngfs-long-term-climate-scenarios.
+NGFS REPORT 3
+Notice to readers on physical risk estimates in Phase V of NGFS long-term scenarios
+The NGFS long-term climate scenarios are a set of forward-looking pathways designed to explore how the global 
+economy and financial system might evolve under different levels of climate policy ambition and physical climate 
+impacts over the rest of the 21st century. They were developed by the Network for Greening the Financial System (NGFS) 
+to provide a consistent analytical basis for assessing climate-related financial risks and opportunities. The academic 
+paper underpinning the physical risk estimates in Phase V of NGFS long-term scenarios (released in November 2024), 
+Kotz et al. (2024), has received academic critiques (see first and second Matters Arising) as part of the post-publication 
+review process at Nature.
+Therefore, users should be aware of this academic debate pertaining specifically to the Phase V physical risk methodology 
+when interpreting and applying Phase V results, alongside the broader limitations of physical risk estimates already 
+detailed in NGFS documentation. 
+It should be noted that the long-term scenarios outputs which do not incorporate physical loss estimates from  
+Kotz et al. (2024) remain unaffected.1 Also, the outputs of NGFS short-term scenarios are not impacted, as they do not 
+rely on the Kotz et al. (2024) paper. 
+It cannot be excluded that the economic effects of climate change might turn out to be more severe than anticipated in the  
+NGFS scenarios, for instance, if certain tipping points are reached. Thus, users should also take into account the tail 
+risks of climate change, along with other risks such as nature-related ones, which are not necessarily captured by 
+these scenarios.
+The NGFS is constantly working to further improve the scenarios, including with regard to physical risks. Users are 
+reminded that neither the NGFS, nor its member institutions, nor any person acting on their behalf, is responsible or 
+liable for any reliance on, or for any use of the NGFS scenarios and/or supplementary documentation. This also applies 
+to the use of the data produced under the scenarios – see section 5 in https://data.ene.iiasa.ac.at/ngfs/#/license .  
+Thus, while the NGFS climate scenarios are certainly a helpful tool, they do not alleviate the responsibility of users, 
+including banks and other (financial) organisations, to design and implement their own risk management frameworks.
+1  The affected variables are those reflecting physical loss estimates from Kotz et al. (2024) in Phase V of NGFS long-term scenarios.  
+This includes: all outputs of “Integrated Physical Damages” scenarios by REMIND-MAgPIE, all “physical” and “combined” (i.e. combined physical 
+and transition damages) outputs by NiGEM, as well as post-processed or downscaled outputs for GDP damages from the damage function  
+(i.e. GDP change and Net GDP variables referring to “Kotz-Wenz”). All other variables from Phase V, the physical risk estimates as presented in  
+the “https://climate-impact-explorer.climateanalytics.org/” Climate Impact Explorer, as well as outputs from previous phases of NGFS long-term 
+scenarios, remain unaffected.
+NGFS REPORT4
+Table of Contents
+Authors list 2
+Executive summary 6
+1. Introduction 8
+1.1 Purpose of this report 8
+1.2  Note on physical risks and upcoming updates 9
+2. Net Zero 2050: narrative and key findings 10
+2.1  Narrative of the Net Zero 2050 scenario 10
+2.2  Narrative quantification 12
+2.3  Transition risks 13
+2.3.1  Emissions trajectory 13
+2.3.2  Primary energy mix 14
+2.3.3  Electricity and final energy mix  14
+2.3.4  Carbon sequestration  16
+2.3.5  Carbon, energy and agricultural prices  16
+2.4  Macroeconomic effects from transition risks 18
+2.4.1  GDP damages from transition risks 19
+2.4.2  Inflationary strain and unemployment 20
+2.4.3  Policy interest rates and long-term interest rates 22
+2.4.4  Equity market disruptions 23
+2.5  Key findings: transition to Net Zero 2050 23
+2.5.1  International climate policy implications and related transition risks  23
+2.5.2  Energy transition dynamics 26
+2.5.3  Role of carbon dioxide removal and carbon capture and storage 29
+2.6  Conclusions on the Net Zero 2050 scenario 33
+3. Current Policies: narrative and key findings 34
+3.1  Narrative of the Current Policies scenario 34
+3.2 Narrative quantification 35
+NGFS REPORT
+5
+3.3 Transition risks 36
+3.3.1 Emissions trajectory 36
+3.3.2 Primary energy  37
+3.3.3 Final energy and electricity mix  37
+3.3.4 Carbon storage and land use 39
+3.3.5  Carbon, energy and agricultural prices  40
+3.4 Macroeconomic effects 42
+3.5  Key findings: ineffective and unsustainable current policies 42
+3.5.1  Ineffectiveness of current policies to bend the emissions curve 42
+3.5.2  Unsustainable trends in the short- and long-term 42
+3.5.3  Near and long-term risks in a 3 °C world 45
+3.6  Conclusions on Current Policies scenario 47
+4. Fragmented World: narrative and key findings 48
+4.1  Narrative of the Fragmented World Scenario 48
+4.2 Narrative quantification 50
+4.3 Transition risks 51
+4.3.1 Emissions trajectory 51
+4.3.2 Primary energy mix 51
+4.3.3 Final energy and electricity mix 52
+4.3.4 Carbon storage and land use 53
+4.3.5  Carbon, energy and agricultural prices  54
+4.4  Macroeconomic effects from transition risks 56
+4.4.1 GDP damages from transition risks 56
+4.4.2 Inflationary strain and unemployment 58
+4.4.3  Policy interest rates and long-term interest rates 59
+4.4.4 Equity market disruptions 60
+4.5  Key findings: uncoordinated and delayed climate transition 61
+4.5.1  Effects of fragmentation: large divergence between regions in terms 
+of carbon pricing, energy and land use leads to international distortions 62
+4.5.2  Global emissions and climate change remain high  68
+4.6  Conclusions on Fragmented World 71
+Annex A: Shared socioeconomic assumptions 72
+Annex B: NiGEM neutral forecast baseline 73
+NGFS REPORT
+6
+Executive summary
+In November 2024, the Network for Greening the 
+Financial System (NGFS) published its fifth vintage of 
+long-term scenarios, providing financial institutions with 
+key information to assess and manage climate-related 
+transition and physical risks. The scenarios stem from 
+the integration of an ensemble of models including 
+three Integrated Assessment Models (REMIND-MAgPIE, 
+GCAM and MESSAGEix-GLOBIOM), the macroeconomic 
+model NIGEM and climate-impact projection tools.  
+This report provides important context to NGFS scenario 
+users for the assessment of financial and macroeconomic 
+risks associated with three of the NGFS scenarios:  
+Net Zero 2050, Current Policies and Fragmented World. 
+For these scenarios, the report describes the underlying 
+narratives and selected quantitative features, including 
+model comparison.
+1. NGFS Net Zero 2050 scenario
+Among the NGFS scenarios, the Net Zero 2050 scenario 
+showcases the benefits of an immediate transition for 
+long-term socio-economic stability and reduced damages.
+The Net Zero 2050 scenario limits global warming to 
+1.5 °C by 2100 through stringent climate policies and 
+innovation, reaching global net zero CO2 emissions around 
+2050. This scenario assumes that ambitious climate 
+policies are introduced immediately. Carbon sequestration 
+technologies are used to accelerate the decarbonisation 
+but kept limited and broadly in line with sustainable levels 
+of bioenergy production. The scenario gives at least a 50 % 
+chance of limiting global warming to below 1.5 °C by the end 
+of the century, with a temporary overshoot of up to 0.2 °C 
+around mid-century. The overshoot has increased compared 
+to previous vintages of the Net Zero 2050 scenario due to 
+continued high global emissions in recent years. Physical risks 
+are relatively low but transition risks are medium to high.
+The Net Zero 2050 scenario represents a transition 
+“as orderly as still possible”: ambitious climate 
+policies are introduced early and effectively, however 
+these are not sufficient to avoid a 0.2 °C overshoot.   
+In fact, the annual vintages of the NGFS Net Zero 2050 
+scenario from Phase I (2020) to Phase V (2024) have grown 
+less orderly, as the continued high emissions are followed 
+by ever more disruptive emissions reductions to still achieve 
+the mid-century target. In comparison, the Low Demand 
+scenario features a more orderly transition in the energy 
+sector, as a significant behavioural change in terms of 
+energy consumption alleviates the decarbonisation efforts.
+Reaching net-zero global CO 2 emissions by 2050 will 
+require an ambitious transition across all sectors of 
+the economy. In consequence, transition risks result 
+from fast technological change required to accelerate 
+the decarbonisation, steep penalties for emission intensive 
+production and resulting price increases for emission 
+intensive goods exerting inflationary pressure, and changes 
+in business and consumer preferences leading to substantial 
+shifts in investment and consumption patterns. 
+The physical risks are substantially reduced compared 
+to the Current Policies scenario thanks to the ambitious 
+mitigation strategy. However, given that global warming 
+has already progressed and emission reductions take time, 
+substantial residual risks are considered unavoidable, and 
+will require adaptation efforts. These are the main drivers 
+of climate risks in the future. 
+2. NGFS Current Policies scenario
+The Current Policies scenario demonstrates the 
+lack of stringency on a global scale of implemented 
+policies to mitigate climate change, and the associated 
+macroeconomic risks and instability. The Current Policies 
+scenario belongs to the Hot House World category of the 
+NGFS framework, assuming that only currently implemented 
+policies are preserved, leading to high physical risks.  
+CO2 emissions remain high, leading to about 3 °C of 
+warming at the of century and severe physical risks, as 
+well as irreversible biophysical changes. 
+The Current Policies scenario is the least ambitious 
+scenario of the NGFS Scenario framework. It is a valuable 
+tool for central banks and supervisors to consider the 
+long-term physical risks to the economy and financial 
+system if the World remains on the current path towards 
+a “hot house world”.
+NGFS REPORT 7
+In the Current Policies scenario, the transition is 
+limited and occurs gradually. The power sector remains 
+fossil-fuel reliant and continues to drive emissions up. 
+The integration of renewable technologies is slow, and 
+energy consumption increases. Consequently, socio-
+economic systems face relatively few short-term disruptions, 
+while the long-term economic consequences, including the 
+aggregate GDP loss driven by climate change impacts, are 
+more unprecedented.
+High long-term costs are expected, due to increasing 
+gradual climate shifts, climate-related disasters and 
+economic instability. This scenario projects increased 
+likelihood of irreversible impacts, and an increasing 
+exposure in many regions to hazards such as drought, 
+heat and heavy precipitation.
+3. NGFS Fragmented World scenario
+The Fragmented World scenario underscores the 
+systemic inefficiencies and inequities of a delayed 
+and regionally divergent climate policy action.  
+The Fragmented World scenario belongs to the  
+‘Too little, too late’ category of the NGFS Scenario Framework, 
+which encompasses scenarios with a late and globally 
+uncoordinated transition that fails to limit physical risks.
+The Fragmented World scenario assumes delayed and 
+divergent climate policy ambition globally, leading to 
+high physical and transition risks. Countries with net zero 
+targets achieve these only partially (80% of the target), 
+while the other countries follow current policies.
+The Fragmented World scenario faces both short-term 
+and long-term disruptions, due to uneven climate 
+action. Fragmented climate action is more costly, more 
+carbon-intensive, and less equitable across regions 
+than in more coordinated transitions. The delayed and 
+uncoordinated action leads to emissions lock-ins, and 
+divergent carbon and fossil fuel prices put global energy 
+security at risk.
+The lack of stringent emission reduction despite costly, 
+but ineffective climate policy action in some regions 
+results in a strong increase in physical risks in the 
+medium to long run, albeit still reduced compared to 
+a Current Policy scenario. 
+Finally, while fragmentation and lower ambition may 
+reduce policy costs, particularly in the short term, it 
+also leads to higher residual damages and therefore 
+lower benefits of climate policy. These trends underscore 
+the systemic inefficiencies and inequities of a piecemeal 
+global response. 
+NGFS REPORT
+8
+1.  Introduction
+1.1 Purpose of this report
+The Network for Greening the Financial System has 
+developed long-term climate scenarios for financial 
+institutions, aligned with latest climate impact and 
+climate transition science. The scenarios – stemming 
+from an ensemble of models including three Integrated 
+Assessment Models, the macroeconomic model NiGEM, 
+and tools for climate impact projections – provide a 
+carefully designed set of climate transition pathways 
+describing the interaction between the economy, 
+energy, land and climate systems (Box 1). With a 
+time horizon up to 2100, they allow users to analyse the 
+near-term implications of long-term climate change and 
+climate policy goals. The NGFS long-term scenarios are 
+specifically designed for central banks and supervisors 
+to assess and quantify both transition and physical risks 
+related to various climate policy ambitions 2. The risk 
+assessments can be tailored to stress-test the financial 
+system, to inform macro-economic policy and to explore 
+alignment of investment strategies with long-term climate 
+goals and climate impacts. The long-term scenarios include 
+a granular description of system transitions provided by 
+Integrated Assessment Models (IAMs). These descriptions 
+provide the backbone to bridge climate research with 
+climate impact and nature-related risk analysis as well as 
+macro-economic and finance models. They provide critical 
+information on “how energy, land-use, water and climate 
+systems could transform” and “how much climate change 
+could impact the economy” under a variety of climate policy 
+ambitions and climate change futures.
+This report aims to provide important context to 
+NGFS members and scenario users for the assessment 
+of financial and macroeconomic risks associated 
+with three of the NGFS Phase V3 scenarios: Net Zero 
+2050 (Section 2), Current Policies (Section 3) and 
+Fragmented World (Section 4). Each scenario section 
+is divided into: 1) scenario narrative, 2) narrative 
+quantification, 3) transition risks, 4) macroeconomic 
+effects, 5) key findings and 6) conclusions. The narrative 
+(Section 2.1, 3.1 and 4.1) provide a high-level description 
+of the projected world future that aims to allow users 
+to contextualise the scenario in terms of climate-
+related risks and alignment with climate policy goals.  
+The narrative quantification describes important aspects 
+on how IAMs translate qualitative scenario narratives 
+into quantitative model inputs. This is followed by a 
+description of key quantitative features of the scenario 
+that critically determine the level of transition risks 
+(Section 2.3, 3.3 and 4.3), as well as macroeconomic 
+implications for the economy and the financial sector 
+(Section 2.4, 3.4 and 4.4). The quantitative presentation 
+of key variables on transition risks is augmented by a 
+discussion around findings of particular relevance for 
+each of the analysed scenarios (Section 2.5, 3.5 and 4.5).
+2 See NGFS Guide to climate scenario analysis.
+3 NGFS Scenarios results version 5.0 were released in November 2024.
+NGFS REPORT 9
+Box 1
+NGFS Scenario framework
+The NGFS scenarios have been designed to provide a 
+common reference framework for analysing the impacts 
+of climate change on the economy and financial sector. 
+The set of seven scenarios available in the NGFS phase 5 
+are categorised in four categories: orderly transition, 
+disorderly transition, hot world and too little, too late. 
+Figure 1.1 represents a range of levels of policy ambition, 
+coordination and timeline for the policy implementation, 
+and technology choices. Read more in the NGFS Phase V 
+Technical documentation.
+Figure 1.1  Matrix of transition and physical risks in the NGFS scenario framework  
+1.2  Note on physical risks  
+and upcoming updates
+The NGFS long-term scenarios framework provides 
+estimates of physical risks from climate change and their 
+relative macroeconomic impacts. The NGFS framework 
+to assess physical risks includes: direct aggregate GDP 
+impacts assessed with econometric damage estimates, the 
+biophysical risk indicators provided in the Climate Impact 
+Explorer (CIE) and the economic assessment of selected 
+extreme events with NiGEM. 
+A key resource for analysing physical risks and climate 
+change impacts is the Climate Impact Explorer (CIE), which 
+has been updated in October 2025. The CIE explores 
+projected climate impacts across climate scenarios, and 
+in particular the NGFS scenarios. It features a large range 
+of climate and biophysical indicators on country level, 
+covering both slow-onset as well as extreme events.  
+The “report on physical risks in the updated Climate Impact 
+Explorer” is dedicated to describing the tool updates and 
+results, and thus are not discussed in details in this report. The 
+NiGEM assessment of extremes was not updated in Phase V, 
+but selected new estimates will be made available in Phase VI. 
+The NGFS informs users that the academic paper 
+underpinning the economic damage estimates 
+from physical risks in Phase V, Kotz et al. (2024), has 
+received critiques post-publication in Nature (for more detail, 
+please refer to the notice at the start of this document). 
+The next vintage of the NGFS long-term scenarios will be 
+released in 2026, as the 2-year NGFS scenario design cycle 
+allows for implementation of modelling improvements for 
+the next phases. NGFS Phase VI will include the update 
+of physical risks estimates and related macroeconomic 
+damages, as well as updated climate policy and recent 
+geopolitical developments. 
+NGFS REPORT
+10
+2. Net Zero 2050: narrative and key findings
+2.1  Narrative of the Net Zero 2050 scenario
+Short summary: The Net Zero 2050 scenario limits global warming to 1.5 °C by 2100 through stringent climate policies and 
+innovation, reaching global net zero CO 2 emissions around 2050. This scenario assumes that ambitious climate policies are 
+introduced immediately. Carbon sequestration technologies are used to accelerate the decarbonisation but kept limited and 
+broadly in line with sustainable levels of bioenergy production. The scenario gives at least a 50% chance of limiting global 
+warming to below 1.5 °C by the end of the century, with a temporary overshoot of up to 0.2 °C around mid-century. The overshoot 
+has increased compared to previous vintages of the Net Zero 2050 scenario due to continued high global emissions in recent 
+years. Physical risks are relatively low but transition risks are medium to high.
+Warming 
+at end of 
+century4
+Peak warming Policy reaction Technology 
+change
+CDR Regional policy 
+variation
+Physical risks
+1.35-1.45 °C 
+in 2100
+1.65-1.70 °C 
+in peak year 
+2040-2050
+Immediate as of 
+2025, as smooth 
+as possible 
+Fast change Medium-high 
+use
+Medium variation Substantially 
+reduced
+4  End-of-century and peak warming values represent the results range across IAMs, and the 50 th percentile of the surface temperature variation 
+(AR6 Surface Temperature (GSAT)|MAGICCv7.5.3|50.0th Percentile).
+5  Net-zero targets as published by the UNFCCC as of March 2024 for the following countries: Argentina, Australia, Brazil, Canada, Colombia, EU + UK, 
+Japan, New Zealand, South Africa, South Korea and USA in 2050; China, Indonesia and Russia in 2060; and India in 2070. Some jurisdictions such as 
+the US, EU, UK, Canada, Australia, and Japan reach net zero for all GHGs.
+6  Riahi et al., 2017, O’Neill et al., 2017.
+Climate policy ambition and action
+The Net Zero 2050 scenario assumes that ambitious 
+climate policies are introduced immediately and 
+worldwide to achieve the long-term goal of limiting 
+warming to below 1.5 °C by 2100. The transition to 
+net-zero emissions by 2050 relies on coordinated and 
+collective effort, political stability and on prioritisation 
+of the climate policies on the global and national 
+policy agendas. The Net Zero 2050 scenario describes a 
+World in which international cooperation and geopolitics 
+allows for implementation of Net Zero pledges in some 
+countries, while the level of commitment remains 
+uneven across regions. Countries that made a political 
+commitment to a net zero target (defined before end 
+of March 2024) meet this target before or after 2050 5. 
+As a result of this worldwide policy push, the scenario 
+reaches global net zero CO 2 emissions around 2050 
+and moves to net negative CO 2 emissions thereafter. 
+Existing national emission reduction targets for 2030 and 
+mid-century are also reached in the scenario. The global 
+policy push is reflected in an immediate sharp increase of 
+the carbon price (reaching globally 100-260 US$2010/t CO2  
+in 2030, and 500-1,250 US$2010/t CO 2 in 2050). The 
+carbon price serves as a proxy for the strength of a set 
+of well-balanced set technology and sector policies to 
+achieve the desired emissions reductions. Given this 
+rapid increase, the scenario provides information on the 
+economic and financial stress that would be imposed by 
+immediate global action on the long-term goal of limiting 
+warming 1.5 °C. 
+Socio-economic developments
+Like all other NGFS scenarios, the Net Zero 2050 scenario 
+assumes social, economic, and technological developments 
+that reflect trends observed during the first two decades of the  
+21st century, following the assumptions of the Shared Socio-
+economic Pathway 2 (SSP2) 6. Countries and international 
+relations are relatively stable, markets are globally connected, 
+although some barriers remain, development and economic 
+growth proceed unevenly (with a global annual average growth 
+rate of 4% for 2020-2030 and 3% for 2030-2050), and global 
+population growth is moderate and levels off at 10 billion 
+people in the second half of the 21 st century. Multilateral 
+institutions make only slow progress towards achieving 
+NGFS REPORT 11
+the sustainable development goals and environmental 
+systems continue to degrade gradually. Technological 
+development is moderate. The collective and ambitious 
+action on climate change and associated transformation of 
+energy and land use constitutes a break from these moderate 
+and uneven trends, but such trends persist in other sectors.
+Energy transition and technology trends
+Net Zero 2050 relies strongly on decarbonising the 
+electricity supply, increasing electricity use, increasing 
+energy efficiency, and developing new technologies to 
+tackle hard-to-abate emissions. Reducing dependencies 
+to fossil fuels drives the future of energy systems and 
+services in industrialised countries which have defined net 
+zero commitment. The use of carbon dioxide removal (CDR) 
+is significant, however CDR is constrained to remain broadly 
+in line with sustainable levels of bioenergy production.
+Food systems and land use transition
+Economic development and population growth are 
+transforming global food systems and land use, 
+creating complex trade-offs between nutrition, energy 
+production, and climate goals. In developed countries, 
+continuing diet patterns and trends of overconsumption 
+and food waste strain resources, while in many emerging 
+economies, rising incomes are driving higher calorie 
+consumption – especially from meat and dairy products – 
+which in turn increases demand for feed crops and 
+puts greater pressure on agricultural land. Under the 
+Net Zero 2050 scenario, arable land is also diverted to 
+bioenergy crops and afforestation for carbon removal, 
+intensifying competition between food security, energy 
+production, and carbon dioxide removal strategies. To 
+navigate these competing demands, agriculture becomes 
+more productive through sustainable intensification and 
+innovative technologies that boost yields without further  
+expanding cropland. 
+Physical risks and climate change impacts
+Most regions are projected to experience increased 
+exposure to climate hazards such as heat stress, drought 
+and heavy precipitation risks. However, the physical 
+risks and related economic climate damages remain 
+substantially reduced compared to any less ambitious 
+pathway, given the immediate and steep reduction 
+in emissions. A certain level of residual damages is already 
+locked in in the near-to-medium term and also remains in 
+the long run. This requires adaptation measures and policies 
+in parallel to mitigation efforts, which together can place 
+a burden on development. Climate impacts might also 
+affect mitigation measures, e.g. through water availability, 
+disruptions of grids from extremes or increasing energy 
+demand for cooling. Finally, the emission pathway leads to 
+a mid-century temperature peak above 1.5 °C with a decline 
+afterwards. This raises the question of reversibility of some 
+impacts after the peak, for example locked-in sea-level rise, 
+impacts in biodiversity or health.
+Economic transition
+Immediate and worldwide climate action – implemented 
+via rapidly increasing (shadow) carbon pricing – raises 
+energy costs in the short term which causes an initial 
+strain on the economy through decreased demand and 
+market losses. This is accompanied by modest increases in 
+inflation and unemployment before returning to previous 
+trends. Carbon revenue recycling can offset some of 
+the negative impacts on economic growth and reduce 
+unemployment. Inflationary pressure and employment 
+effects differ across countries. Policy interest rates spike 
+initially, and long-term interest rates tend to increase, 
+reflecting the inflationary pressure created by mitigation 
+policies. 
+A transition as orderly as still possible
+The Net Zero 2050 scenario belongs to the orderly 
+transition category in the NGFS scenario framework, 
+assuming that ambitious climate policies are 
+introduced early and effectively on a global scale 
+so that climate change and associated physical and 
+transition risks are relatively limited. The scenario 
+is characterised by medium-to-high transition risks. 
+Global greenhouse gas emissions, and in particular 
+CO2 emissions, have remained stubbornly high over 
+the past five years after rebounding from a 6% drop in 
+2020 due to the COVID-19 pandemic. As a result, the 
+annual vintages of the NGFS Net Zero 2050 scenario 
+from Phase I (2020) to Phase V (2024) have grown less 
+orderly, as the continued high emission trajectories 
+have to be followed by ever more disruptive emissions 
+reductions to still achieve the mid-century target.  
+To achieve these emission reductions, (shadow) carbon 
+prices have to reach higher levels than those projected 
+in previous vintages – especially from 2030 onwards.   
+NGFS REPORT
+12
+In consequence, this scenario shows a peak warming 
+around 1.65-1.7 °C (exceeding by 0.1 °C the peak 
+warming in the Net Zero 2050 scenario of NGFS Phase 
+IV), before returning to below 1.5 °C by the end of 
+the century. 
+A fully orderly transition is no longer available. The Net 
+Zero 2050 scenario is therefore not only relevant for the 
+assessment of policy and investment alignment, but 
+also for stress testing. In comparison, the Low Demand 
+scenario features a more orderly transition, as a significant 
+behavioural change in terms of energy consumption 
+alleviates the decarbonisation efforts.
+2.2  Narrative quantification
+Robust SSP and scenario frameworks allow the translation 
+of the qualitative narrative into quantitative assumptions to 
+the Integrated Assessments Models7. The implementation 
+of the following parameters are essential to the Net 
+Zero 2050 scenario.
+• SSP2 assumptions on population and GDP baseline 
+are reflected as exogenous parameters in IAMs.  
+The GDP then changes (semi-)endogenously when 
+affected by energy transition costs, and by integrated 
+damages when they are included. SSP2 assumptions 
+enforce moderate rates of socio-economic development 
+on average globally, and moderate convergence 
+between low and high income countries (Annex A).
+• Policy commitments are translated into constraints 
+on the emissions and technology targets, and are 
+reflected in the shadow carbon price. A carbon budget 
+is set to reflect the policy ambition, and in the case 
+of Net Zero 2050, is aligned with the goal of limiting 
+global warming to 1.5 °C by 2100 (with 50% likelihood) 
+(Figure 2.1). 
+• Climate change directly affects physical risks and 
+impacts on natural and human systems, and therefore 
+socioeconomic developments.
+• Collaboration between countries impacts how 
+smoothly the transition can occur. The Net Zero 
+2050 scenario has moderate regional differences in 
+policy ambition, which alters the coordination, as some 
+countries will implement a faster transition (at higher 
+transition risks), and others will take less or slower 
+mitigation action (causing higher physical risks globally).
+• Ambitious assumptions on innovation together 
+with growth constraints define the technology 
+deployment: the Net Zero 2050 scenario exhibits set 
+with fast technological change (for both land use and 
+energy-related innovations). Additionally, CDR is an 
+important technology lever to reach emission goals. 
+The Net Zero 2050 allows for medium-to-high use and 
+fast deployment of CDR.
+7  Fricko et al., 2017.
+Figure 2.1  Surface Temperature Variation
+(MAGICCv7.5.3, 50.0th Percentile)
+
+NGFS REPORT 13
+However, modelling exercises show there are many ways to 
+reflect complex systems, and many strategies to implement 
+a transition. IAMs characteristics and assumptions influence 
+their future projections and pathway towards reaching 
+emission targets. Key assumptions are summarised in the 
+“NGFS Note on Key assumptions, 2025”, and more technical 
+details on the models are available in the “NGFS Technical 
+documentation, 2025”.  Where relevant, this report highlights 
+how model results compare and what drives the differences.
+2.3  Transition risks
+This section highlights key characteristics of the climate 
+transition in the Net Zero 2050 scenario, that are of particular 
+relevance for describing the scenario implications in various 
+sectors, as well as for using this scenario for risk assessments. 
+NGFS long-term scenarios offer a multi-model study that 
+is needed to derive robust insights in long-term scenarios. 
+In this section, results from the three IAMs are shown 
+and compared. Key similarities and differences between 
+IAMs are highlighted and crossed with the models own 
+characteristics and assumptions.
+2.3.1  Emissions trajectory
+With stringent and immediate policy action for climate 
+neutrality, all three models show that global CO2 emissions are 
+very quickly reduced in the first half of the century, from around 
+40Gt/year in 2020 to around 20Gt/year in 2035 (Figure 2.2). 
+The emission reduction curve and timing of reaching 
+neutral emissions varies across models: REMIND-MAgPIE 
+follows a quick plunge and reaches net-zero around 2045,  
+while MESSAGEix-GLOBIOM takes a more gradual approach 
+and reaches neutrality in 2060. A driver to this timing difference 
+is due to how models implement net-zero emission constraints, 
+and specifically the flexibility window around the target year. 
+Most CO2 emissions from the energy sector are avoided or 
+captured by 2050, and negative emissions in the AFOLU 
+sector (agriculture, forestry and other land use) compensate 
+for residual emissions after 2050. All three models assume that 
+yearly emissions will remain constant in the second half of the 
+century. Major decarbonisation efforts are implemented by 
+2050 across all energy demand and supply sectors. Sectoral 
+and regional variations are discussed further in this report 
+(Section 2.5.2), as well as the role of carbon sequestration to 
+achieve emissions reductions (Section 2.5.3).
+Figure 2.2  Yearly Net Emissions|CO2 (Mt CO2 /yr)8
+8  Gross CO2 emissions would allow for better specification of the sectoral transition, in particular to represent the share of carbon capture and storage 
+in energy and industry sectors. These variables will be reported in the next NGFS phase, following the IAM community initiative of aligning their 
+common variables definitions.
+NGFS REPORT
+14
+2.3.2  Primary energy mix
+Globally, the Net Zero 2050 scenario shows an immediate 
+and rapid decrease of fossil fuel consumption (oil, coal 
+and gas), and subsequent increase in renewable energy 
+use (mostly solar and wind resources) (Figure 2.3). 
+The  deployment of renewables and increasing 
+electrification leads to higher energy efficiency, which 
+causes a temporary decline in primary energy in the 
+near-term despite increasing GDP and service provision, 
+as reflected by all three IAMs.
+All models align on renewables becoming a dominant 
+share of the total primary energy by mid-century: the 
+combined share of solar, wind and biomass reaches 
+60-70%. The use of biomass steadily increases to 100EJ/
+year for all models 9. REMIND-MAgPIE and MESSAGEix-
+GLOBIOM project up to 50EJ/year from geothermal 
+resources in 2100, while GCAM observes a similar 
+production from nuclear energy. All models show a 
+residual use of conventional and unconventional oil 
+and gas, to the range of 30-100 EJ/year by 2050. GCAM 
+generally uses a higher amount of primary energy, due to 
+optimistic assumptions on renewable technology costs 
+and a high income elasticity.
+2.3.3  Electricity and final energy mix 
+Under the Net Zero 2050 scenario, the transformation of 
+the global electricity production system is particularly fast 
+and profound. Electrification becomes a major measure for 
+decarbonisation, as (i) electricity supply decarbonises and 
+grows considerably (multiplied by a factor 2.3 to 4 between 
+2025 and 2050, see Figure 2.4) and (ii) electricity assumes 
+the largest share of final energy by 2050 (Figure 2.5). As the 
+installation of renewable capacity accelerates globally, solar, 
+wind and hydro power technologies supply more than half 
+of the total production already by 2030. Nuclear electricity 
+remains steady, while fossil-fuel electricity generation reduces 
+dramatically by 2040. Such rapid technology shift comes with 
+transition risks, due to decreasing revenues for fossil generators, 
+a substantial reallocation of employment within the energy 
+sector and high investment needs for the transition. The impact 
+on energy prices is discussed in Section 2.3.5.
+Figure 2.3  Primary energy, World
+9  When produced in a sustainable way, biomass is renewable on a short time scale. Bioenergy accounts for zero emission because the carbon that it 
+releases has been previously absorbed during the growth of the biomass. CCS applied on bioenergy therefore leads to negative emissions.
+NGFS REPORT 15
+Figure 2.5  Final Energy per Carrier, World
+Figure 2.4  Sources of Electricity, World
+
+NGFS REPORT
+16
+2.3.4  Carbon sequestration 
+Carbon sequestration includes processes to capture CO2, 
+either at the outlet of a plant or through biomass growth, 
+and to store the CO2 into geological deposits (such as 
+in depleted oil and gas fields) or through land-based  
+sinks (such as afforestation). In the Net Zero 2050 scenario, 
+carbon capture and storage (CCS) contributes to compensate 
+for residual CO2 emissions after 2050: all three models agree 
+on a similar increase until 2040, and on a range of 2-6Gt CO2 
+per year in 2050 (Figure 2.6). From land-based sinks, models 
+project a continuous decrease in net CO2 emissions, albeit at 
+different paces. Models combine different shares of carbon 
+storage solutions to compensate for residual CO2 emissions 
+(see 3.2.1). GCAM takes more optimistic assumptions on CCS 
+deployment, while MESSAGEix-GLOBIOM tends to rather 
+compensate residual emissions with land-use carbon sinks. 
+In total, land-based and technological carbon sequestration 
+sums to around 9Gt of CO2 per year in the second half of 
+the century. This represents a medium-high use compared 
+to less ambitious NGFS scenarios (e.g. the Current Policies 
+scenario sees CCS capacities to only 0-1.2Gt CO 2 /year 
+in 2050). Section 2.5.3 of this report discusses in more 
+detail the role of carbon dioxide removal and CCS in a 
+global net zero context.
+Figure 2.6  Carbon Sequestration|CCS (left), Emissions|CO2|AFOLU (right) 
+2.3.5  Carbon, energy and agricultural prices 
+Carbon prices
+The main policy lever driving the transition is a (shadow) 
+carbon price that (i) represents the marginal cost of 
+abatement of carbon emissions and (ii) is a proxy for overall 
+climate policy ambition and effectiveness, accounting 
+for a variety of real-world climate policies (carbon tax, 
+subsidies, environmental standards, etc.). Under the Net 
+Zero scenario, the carbon prices lead to achievement 
+of climate policy goals defined in the scenario: net-zero 
+emissions for countries that have made such commitments, 
+as well as a global net-zero target around 2050. All three 
+IAMs show a sharp increase of the shadow carbon price 
+from 2025 (immediate action), reaching 100 to 250US$/t CO2  
+in 2030, and 320 to 430US$/t CO 2 in 2040 (Figure 2.7). 
+Section 2.4 and 2.5.1 of this report will explore the 
+regional differences.
+NGFS REPORT 17
+The IAMs expect a global carbon price of around 1,000 USD 
+in 2070, but the steepness of the price curve varies across 
+models. IAMs take different approaches to interpolate the 
+curve, and to consider the effects of marginal abatement 
+costs and technology changes. To reach emissions targets, 
+REMIND-MAgPIE assumes the carbon price to follow an 
+exponential growth from 2020 to the target year, and 
+increases linearly after. With MESSAGEix-GLOBIOM, once 
+net-zero targets are met, regional carbon prices tend to 
+decline (after India’s net zero target in 2070). 
+Energy prices
+Secondary energy prices represent energy costs as the gross 
+price paid by large scale consumers, such as industrial actors 
+or energy suppliers. All IAMs provide price information 
+with a 5-year timestep, indicating the trend for energy 
+prices until the end of the century. The price at the second 
+energy level (i.e. Price|Secondary Energy|Oil) includes the 
+costs of extraction, transport and transformation as well 
+as the carbon tax (applied when converting from primary 
+to secondary energy).10
+Under the Net Zero 2050 scenario, significant investments 
+must be channelled to renewable energy infrastructure to 
+decarbonise the energy system, while fossil assets phase 
+out. REMIND-MAgPIE and GCAM see the effect of such 
+investments on secondary electricity prices (Figure 2.8, left), 
+as a temporary increase until 2030. The models follow a 
+decreasing trend for electricity prices, as renewable energy 
+Figure 2.8  Secondary Electricity (left) and Oil (right) index prices
+10  Secondary energy prices provided by IAMs are based on economics fundamentals and driven by extraction costs. They may differ from prices 
+provided by the NiGEM macro-economic model (in particular in the short-term), which takes different assumptions to represent demand and supply 
+dynamics. The use of either results depends on the case study and its assumptions. More information on the market assumptions of IAMs and the 
+NiGEM model can be found in the Note on Key assumptions and in the Technical documentation.
+Figure 2.7  (Shadow) Price|Carbon in scenario Net Zero 2050
+
+NGFS REPORT
+18
+is low-carbon and has low operational costs compared 
+to fossils. MESSAGEix-GLOBIOM prices behaviour in the 
+near-term is due to its region-specific assumptions of coal 
+availability after COVID (slight revival) in 2025.
+Fossil energy price trends vary across models, as they 
+depend on fossil extraction assumptions and carbon 
+price defined by each model (Figure 2.8, right). REMIND-
+MAgPIE expects carbon-intensive energy prices (oil, coal 
+and natural gas) to increase. For instance, oil prices increase 
+by 60% between 2020 and 2050 due to carbon pricing 
+and depletion of oil fields that have lower extraction 
+cost. MESSAGEix-GLOBIOM oil prices show an increasing 
+trend in the second half of the century, due to the model’s 
+sensitivity to increasing carbon prices in the dominant  
+oil-exporting regions. 
+Agricultural prices
+As the Net Zero 2050 scenario projects non-negligeable 
+land use changes, it is important to consider the potential 
+impacts on agriculture prices. The models project notably 
+different trends in crops commodity prices (excluding 
+energy crops): REMIND-MAgPIE and MESSAGEix-GLOBIOM 
+both anticipate relatively stable prices – implying muted 
+inflationary pressure from food – whereas GCAM projects 
+the agricultural price index to roughly double in 2035 and 
+more than triple in 2050.
+In the context of the Net Zero 2050 scenario, GHG pricing 
+plays a key role in shaping the agricultural commodity prices. 
+Deforestation and related CO 2 emissions are effectively 
+prevented even through moderate GHG tax levels, which 
+restricts the further expansion of arable land. This intensifies 
+competition of existing agricultural land, which must now 
+meet growing food and feed demand while also purposing 
+carbon sequestration through afforestation and bioenergy 
+crops production. Emissions from crop production (e.g. from 
+nitrogen fertiliser use) can be reduced at relatively moderate 
+cost though improved practice of plant nitrogen uptake 
+efficiency. In contrast, non-CO 2 emissions from livestock 
+production systems (e.g. methane from enteric fermentation 
+in cattle) remain difficult and costly to mitigate amid growing 
+global (region-specific) demand for meat and dairy products. 
+To balance land constraints and rising demands, sustainable 
+investments in agricultural productivity are needed – such 
+as improving crop yield levels, expanding irrigation, and 
+enhancing agricultural management more efficiently. The 
+modeling assumptions about how these investment costs 
+are repaid (i.e. though annuity rates over time) help buffer 
+their impact on food prices, contributing to price stability 
+(c.f. Figure 2.9, REMIND-MAgPIE and MESSAGEix-GLOBIOM 
+projections). GCAM, however, assumes a direct effect of 
+emission prices onto costs for agricultural production, leading 
+to much higher projected increases in the agricultural price 
+index for crop commodities under the same scenario. 
+2.4  Macroeconomic effects 
+from transition risks
+The following section presents results and trends for key 
+macroeconomic variables from the model NIGEM. Regional 
+GDP damages from transition risks are discussed and 
+compared with other scenarios from the NGFS framework. 
+Figure 2.9  Price|Agriculture|Non-Energy Crops|Index in scenario Net 2050
+
+NGFS REPORT 19
+In the Net Zero 2050 scenario, another important component 
+of macroeconomic impacts is due to the physical damages 
+associated with the emissions trajectory and global 
+temperature rise (see Sections 1.2 and 2.2). 
+For the calibration of climate scenarios, NiGEM takes 
+inputs from different modules of the NGFS modelling 
+framework. The trends for all macroeconomic variables 
+(from NiGEM) in this section are presented relative to a 
+climate neutral forecast baseline (see Annex B). The IAMs 
+provide data for a new baseline forecast and climate 
+transition risk scenarios. 
+2.4.1  GDP damages from transition risks
+The Net Zero 2050 scenario presents relatively low 
+physical risks but medium to high transition risks as 
+compared to a disorderly transition scenario such as 
+Fragmented World11. As shown in Figure 2.10, GDP losses 
+due to transition risk are projected to be relatively higher 
+in Net Zero reaching up to -1.6% by 2050, but only remain 
+below -1% in the Fragmented World scenario.
+GDP impact across jurisdictions
+GDP impact of transition risk varies across jurisdictions 
+depending on how ambitious the climate transition 
+policy is or how stringent the carbon prices are, 
+compared to the current policy environment. Figure 2.11 
+shows carbon prices and GDP impacts from transition 
+across key regions. Across the three models, R5 OECD+EU 
+region experiences one of the steepest increases in carbon 
+prices, ranging from $450 to $1,500 per ton of CO 2 by 
+2050, while Asia, the Middle East and Africa show relatively 
+lower increases in carbon price ($450 to $1,200 per ton 
+of CO2 12). As a result, Asian economies such as China and 
+India face one of the lowest declines in GDP, ranging from 
+-0.5% to 1% across the models by 2050. While the US and 
+Europe experience a relatively higher decline with GDP 
+impacts ranging from -1% to 0.3% across the three IAMs. 
+The Middle East and Africa being net exporters of fossil fuels 
+are impacted by the decline in demand for fossil fuels, thus 
+experiencing one of the highest declines in GDP despite 
+having one of least stringent carbon prices.
+Figure 2.10  World GDP losses due to transition risks wrt baseline levels in 2050 (NiGEM output) 
+-2.0
+REMIND GCAM MESSAGE
+-1.5
+-1.0
+-0.5
+0.0
+NIGEM: World GDP (transition), % difference 
+in 2050,  2017 PPP ; US$ Bn
+Net Zero 2050 Fragmented World
+11  The Fragmented World scenario assumes delayed and divergent climate policy ambition globally, leading to high physical and transition risks. 
+Countries with net-zero targets achieve these only partially (80% of the target), while the other countries follow current policies (see Section 4).
+12  Carbon prices figures quoted in this section are IAMs outputs, and represent the range across regions and models.
+NGFS REPORT
+20
+Figure 2.11  Regional carbon prices (IAM outputs) and GDP losses from transition risks (NiGEM output)
+0
+200
+400
+600
+800
+1,000
+1,200
+1,400
+1,600
+IAM, REMIND: Price|Carbon, US$2010�t CO2
+Asia (R5)
+Latin America (R5)
+Middle East & Africa (R5)
+OECD & EU (R5)
+Reforming Economies (R5)
+World
+-15
+-13
+-11
+-9
+-7
+-5
+-3
+-1
+1
+NIGEM, REMIND: GDP (transition); % difference,  2017 PPP; US$ Bn
+Africa
+China
+Europe
+India
+Latin America
+Middle East
+United States
+World
+0
+200
+400
+600
+800
+1,000
+1,200
+1,400
+1,600
+IAM, GCAM: Price|Carbon, US$2010�t CO2
+Asia (R5)
+Middle East & Africa (R5)
+Latin America (R5)
+OECD & EU (R5)
+Reforming Economies (R5)
+World
+-15
+-13
+-11
+-9
+-7
+-5
+-3
+-1
+1
+NIGEM, GCAM: GDP (transition); % difference,  2017 PPP; US$ Bn
+Africa
+China
+Europe
+India
+Latin America
+Middle East
+United States
+World
+0
+200
+400
+600
+800
+1,000
+1,200
+1,400
+1,600
+IAM, MESSAGE: Price|Carbon, US$2010�t CO2
+Asia (R5)
+Latin America (R5)
+Middle East & Africa (R5)
+OECD & EU (R5)
+Reforming Economies (R5)
+World
+-15
+-13
+-11
+-9
+-7
+-5
+-3
+-1
+1
+NIGEM, MESSAGE: GDP (transition); % difference,  2017 PPP; US$ Bn
+Africa
+China
+Europe
+India
+Latin America
+Middle East
+United States
+World
+13 In the Net Zero scenario and other orderly scenarios, taxes are recycled and split evenly between government investment and government debt.
+2.4.2  Inflationary strain and unemployment
+Regions face an initial cost-push inflationary strain due 
+to immediate transition policy action as carbon pricing 
+raises energy costs in the short term. These inflationary 
+effects, combined with the aforementioned GDP losses, 
+are also accompanied by a rise in unemployment.  
+Inflation and unemployment trends vary across regions. 
+Inflationary pressures across regions depend on the 
+amount of carbon tax revenue collected and recycled13 
+into the economy through government investment 
+and debt. On the other hand, as final energy demand 
+declines in Net Zero (relative to current policies), this 
+could potentially offset inflationary pressures. Finally, 
+the decline in the demand for fossil fuels and energy mix 
+shifts over time cause fossil fuel primary energy prices to 
+decline in the Net Zero 2050 scenario relative to current 
+policies. For regions such as China and India that are 
+net importers of fossil fuel primary energy, this could 
+further offset inflation. Figure 2.12 shows the inflation 
+and unemployment trends across regions. The Middle 
+East faces the maximum initial spike in inflation (3 to 7pp 
+above baseline across the three IAMs in 2024, while in 
+comparison the initial spike is lower in Europe and the US 
+(0.05 to 2pp). This is primarily because the Middle East is 
+projected to experience the highest increase in carbon 
+tax revenue in 2020-2025 over current policies, while 
+the US and Europe have one of the lowest increases.  
+NGFS REPORT 21
+While India and China also have a similar increase in 
+carbon tax revenues as the Middle East, the initial 
+inflationary impact is lower for them 14. The decline in 
+fossil fuel primary energy prices offsets the inflationary 
+impact for India and China as they are net fossil fuel 
+importers. After the initial spike in 2025, even though 
+carbon tax revenues in the net zero scenario continue 
+to increase, the pace of growth slows down relative to 
+current policies. As final energy demand also continues 
+to decline, this eases inflationary pressures over time.
+Unemployment spikes in 2025 across the US, Europe and 
+key Asian economies such as India. The US faces the highest 
+spike ranging from 0.3pp to 0.7pp above the baseline 
+levels, while China sees a decline in unemployment, but 
+it increases in the medium term.
+Figure 2.12  Inflation and unemployment rates impacts due to transition risks (NiGEM output) 
+-2
+-1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+NIGEM, REMIND: Inflation rate, % (transition) - 
+Abs. difference
+Africa
+China
+Europe
+India
+Latin America
+Middle East
+United States
+World
+-0.4
+-0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+NIGEM, REMIND: Unemployment rate; % (transition) -
+Abs. difference
+China
+Europe
+India
+United States
+-2
+-1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+NIGEM, GCAM: Inflation rate, % (transition) -
+Abs. difference
+Africa
+China
+Europe
+India
+Latin America
+Middle East
+United States
+World
+-0.4
+-0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+NIGEM, GCAM: Unemployment rate; % (transition) -
+Abs. difference
+China
+Europe
+India
+United States
+-2
+-1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+NIGEM, MESSAGE: Inflation rate, % (transition) -
+Abs. difference
+Africa
+China
+Europe
+India
+Latin America
+Middle East
+United States
+World
+-0.4
+-0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+NIGEM, MESSAGE: Unemployment rate; % (transition) -
+Abs. difference
+China
+Europe
+India
+United States
+14  Under the Net Zero 2050 scenario, government tax revenue from carbon pricing increases drastically between 2020 and 2025 – by nearly 3,000% 
+in the Middle East, 2,400% in India, and 1,200% in China, compared to current policies.
+NGFS REPORT
+22
+2.4.3  Policy interest rates and long-term 
+interest rates
+Policy interest rates spike initially to curtail the sharp 
+initial inflationary pressures. The US, Middle East, Africa 
+and Latin America face the steepest spike in policy rates, 
+ranging from 0.8pp to 2.5pp above baseline levels in 2023, 
+while the spike is relatively lower across regions such as 
+Europe and India. This trend is consistent with the initial 
+inflationary spike across regions where Europe and India 
+face a relatively lower spike in inflation.
+As a result of the increase in policy interest rates, 
+long-term interest rates also rise, reflecting the 
+inflationary pressure created by shadow carbon price 
+as well as the increased investment demand that the 
+transition spurs on. As shown in the plots below, the 
+regional variation in the trends of long-term interest rates 
+is consistent with that of policy rates, with Europe and India 
+reflecting the lowest increase in policy rates.
+Figure 2.13  Long-term and policy interest rates impacts due to transition risks (NiGEM output)
+-0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2
+2.4
+NIGEM, REMIND: Central bank Intervention rate 
+(policy interest rate); % (transition) - Abs. difference
+Africa China
+Europe India
+Latin America Middle East
+United States
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+NIGEM, REMIND: Long term interest rate; 
+% (transition) - Abs. difference
+Africa China
+Europe India
+Latin America Middle East
+United States
+-0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2
+2.4
+NIGEM, GCAM: Central bank Intervention rate 
+(policy interest rate); % (transition) - Abs. difference
+Africa China
+Europe India
+Latin America Middle East
+United States
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+NIGEM, GCAM: Long term interest rate; 
+% (transition) - Abs. difference
+Africa China
+Europe India
+Latin America Middle East
+United States
+-0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2
+2.4
+NIGEM, MESSAGE: Central bank Intervention rate
+(policy interest rate); % (transition) - Abs. difference
+Africa China
+Europe India
+Latin America Middle East
+United States
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+NIGEM, MESSAGE: Long term interest rate; 
+% (transition) - Abs. difference
+Africa China
+Europe India
+Latin America Middle East
+United States
+NGFS REPORT 23
+2.4.4  Equity market disruptions
+Carbon pricing also introduces policy uncertainty, leading 
+to sudden disruptions in equity markets. This is reflected 
+in a sharp initial decline in equity prices in 2023 when carbon 
+pricing is introduced, followed by a gradual but continuous 
+decline as investors continue to form their expectations. 
+As shown in Figure 2.14, the equity market drop is more severe 
+in the US (ranging from -6% to -15% across the three models) 
+compared to China (-4% to -10%), consistent with the trend 
+of carbon prices applied in these regions. For the US, the drop 
+in equity prices is primarily driven by its heavy reliance on 
+energy. Despite becoming a net exporter of oil, the non-oil 
+producing sectors dominate, causing the US economy to 
+be heavily impacted by the reduction in overall energy use. 
+2.5  Key findings: transition  
+to Net Zero 2050
+This section provides a detailed analysis of the Net Zero 2050 
+scenario key findings using projections from three leading 
+Integrated Assessment Models (IAMs) – GCAM, MESSAGEix-
+GLOBIOM, and REMIND-MAgPIE. This scenario demonstrates 
+how reaching net-zero emissions by 2050 is possible through 
+immediate and coordinated climate action. The resulting 
+emissions trajectory limits climate change impacts on natural 
+and human systems, a necessary effort to secure liveable 
+conditions this century and for future generations.
+The Net Zero 2050 scenario projects a global response 
+to climate change with ambitious and internationally 
+coordinated action towards a low-carbon economy. The 
+transition risks associated with mitigation action include: 
+the timing and speed of policy and regulation, technological 
+development, market changes and changes in consumer 
+preferences. Transition risks affect the profitability of 
+businesses and wealth of households, creating financial 
+risks for lenders and investors. They also affect the broader 
+economy through investment, productivity, and relative price 
+channels, particularly if the transition leads to stranded assets.
+As global climate action comes with important transition risks 
+for socio-economic developments, Section 2.5.1 analyses 
+these risks by discussing impact on fossil-dependent sectors 
+and financial institutions. To reach net zero emissions, the 
+energy sector transition is characterised by an early uptake 
+of mitigation technologies. The energy and power sectors 
+undergo a deep and rapid transformation in the next 20 
+to 30 years, shifting from fossil-based to low-carbon and 
+carbon removal technologies (Section 2.5.2 and 2.5.3). 
+2.5.1  International climate policy 
+implications and related 
+transition risks 
+Global response and high transition  
+risks associated with ambitious  
+and fast policy action
+According to the UNFCCC, as of June 2024, around 
+100 countries had committed to reduce their emissions to net 
+zero by mid-century15. These long-term strategies are crucial 
+to achieve the Paris Agreement goals, and represent the most 
+ambitious international effort put in place to address climate 
+Figure 2.14  Equity prices impacts due to transition risks
+(NiGEM output)
+-17.0
+-15.0
+-13.0
+-11.0
+-9.0
+-7.0
+-5.0
+-3.0
+-1.0
+1.0
+3.0
+NIGEM, REMIND: Equity prices (transition) - 
+% difference, index; 2017=100
+China
+United States
+-17.0
+-15.0
+-13.0
+-11.0
+-9.0
+-7.0
+-5.0
+-3.0
+-1.0
+1.0
+3.0
+NIGEM, GCAM: Equity prices (transition) - 
+% difference, index; 2017=100
+China
+United States
+-17.0
+-15.0
+-13.0
+-11.0
+-9.0
+-7.0
+-5.0
+-3.0
+-1.0
+1.0
+3.0
+NIGEM, MESSAGE: Equity prices (transition) -
+% difference, index; 2017=100
+China
+United States
+15  https://www.un.org/en/climatechange/net-zero-coalition.
+NGFS REPORT
+24
+change mitigation16. However, these long-term strategies 
+combined with NDC 2030 targets are not sufficient to remain 
+below 1.5 °C by 2100, and more stringent climate policies are 
+needed. The Net Zero 2050 scenario limits global temperature 
+rise to 1.5 °C in 2100, by setting a global net-zero CO2 emissions 
+constraint around 2050. While the scenario ensures the 
+countries that committed to NDC 2030 targets and net-zero 
+pledges reach them timely, the scenario projects a higher 
+global ambition for climate action and innovation, in order to 
+respect the end-of-century 1.5 °C goal. Moreover, while these 
+additional policies to achieve net zero by 2050 are necessary to 
+limit temperature rise to 1.5 °C on the longer-term, they are still 
+not ambitious enough to remain strictly below the temperature 
+threshold. In fact, the Net Zero 2050 scenario expects that 
+global temperature will increase 1.7 °C (low overshoot, with 
+50% chance) by mid-century and stabilise to 1.5 °C by 2100. 
+Therefore, successful climate mitigation depends on all 
+governments, and specifically in industrialised countries, 
+and all public and private sectors reinforcing their climate 
+policy ambitious and respecting their commitment in time.
+Time-pressured transitions to low-carbon economies are 
+typically associated with high transition risks. To transition 
+to net zero in the next 25 years, all governing institutions 
+and actors need to take legal, market and technological 
+risks due to the deep policy changes that are required. 
+As this immediate action is possible with cost-effective 
+policies such as carbon taxes, the carbon price 17 is a key 
+IAM indicator to analyse policy transition risks. A high and 
+fast-increasing carbon price means stringent and robust 
+climate mitigation policies and socio-economic changes 
+must be in place. The Net Zero 2050 scenario pictures a 
+steep increase of carbon prices in all regions (see Figure 2.11 
+in Section 2.4.1), which acts as an immediate strong signal 
+to the entire economy, in particular through energy prices. 
+Due to slow implementation of climate policies in recent 
+years, global emissions remain high, which has increased 
+pressure on countries to reach their climate commitments 
+for mid-century. This pressure translates into higher carbon 
+prices compared to previous NGFS phases, as progress in 
+emission reduction has not been sufficient. To avoid further 
+challenges in achieving net-zero pledges and fulfilling the 
+Paris Agreement goals, global collaboration and immediate 
+coordinated action must be taken with a long-term vision. 
+Moderate regional differences 
+in policy action 
+In all R5 regions, the pattern of shadow carbon prices 
+projected by all three IAMs (GCAM, MESSAGEix-GLOBIOM, 
+and REMIND-MAgPIE) reflects a consistent and significant 
+mitigation effort, as it reaches at least 150$US/t CO 2 by 
+2030 and 450$US/t CO2 by 2050, with a continued increase 
+afterwards (see Figure 2.11 in Section 2.4.1). GCAM’s regional 
+difference in carbon prices in 2050 reflects how some regions 
+are further from their emission goals than others. For instance, 
+the R5 OECD+EU region (reaching 1,500$US/t CO 2 in 2050) 
+encompasses GHG-intensive industrialised countries, some of 
+which had committed to net-zero emissions as of March 2024  
+(e.g, Australia, Canada, EU28, USA, Japan, New Zealand). While 
+carbon price differences between R5 regions are small, national 
+differences are expected due to the ambition gap between 
+countries that are only following their NDC targets, and those 
+with additional net-zero pledges. These variations may cause 
+inequality in mitigation costs and market distortions.
+Transition risks for the fossil fuel  
+and power sector
+A major consequence of international mitigation actions 
+towards a low-carbon global economy is the reduction 
+of fossil fuel use, which puts the fossil fuel investments 
+and fossil-dependent end-sectors at risk. Technological 
+shifts towards renewable energy production and increasing 
+carbon prices will inevitably affect the role of fossil resources 
+and assets for the global economy. In the Net Zero 2050 
+scenario, all three IAMs foresee a strong reduction of coal, oil 
+and gas use by 2050 (Figure 2.15), enabled by carbon pricing, 
+regulation measures and consumer behaviour change. Coal 
+sees the strongest declining trend, and only minor use after 
+2050. Oil and gas are likely to still play a two-fold role: in 
+hard-to-abate sub-sectors of industry and transportation 
+(see section 2.5.2), and in developing economies for which 
+total final energy demand (Figure2.16) is expected to keep 
+increasing (mostly gas, in Asia, Latin America, Middle East and 
+Africa). As fuel demand decreases, the fossil fuel sector will see 
+its investments put at risk and revenues become uncertain. 
+Industries must therefore decarbonise their operations, invest 
+in clean technologies, and adopt circular economy practices.
+16  As the NGFS Nationally Determined Contributions (NDC) 2030 scenario has shown, NDC targets are not sufficient to mitigate climate change, 
+and lead to 2.3 °C temperature rise at the end of the 21st century. https://www.ngfs.net/ngfs-scenarios-portal/explore.
+17  In the NGFS scenarios, the main policy lever driving the transition is a (shadow) carbon price that (i) represents the marginal cost of abatement 
+of carbon emissions and (ii) is a proxy for overall climate policy ambition and effectiveness, accounting for a variety of real-world climate policies 
+(carbon tax, subsidies, environmental standards, etc.).
+NGFS REPORT 25
+Mitigation ambition consistent with Net Zero 2050 results 
+in an accelerated decarbonisation of electricity production, 
+characterised by a rapid ramping-up of renewable 
+power (mostly from solar and wind, see section 2.3.3), 
+combined with a rapid phase-out of fossil fuels. As fossil 
+power generation becomes increasingly less competitive 
+in electricity markets with a high carbon price and high 
+renewable energy penetration, this transition poses 
+significant transition risks to the producers of coal and 
+gas, as well as the fossil power generation assets. At the 
+same time, the power sector faces a rapid transformation 
+and significant technology change. Therefore, to enable 
+a smooth transition, the renewable electricity transition 
+needs sufficient capital investments, and the challenge of 
+resource scarcity for the production of renewable assets 
+must be sustainably addressed. 
+Figure 2.15  Primary Energy|Coal (left), Oil (center) and Gas (right)
+Figure 2.16  Final Energy per region in the Net zero 2050 scenario
+
+NGFS REPORT
+26
+In the section on the energy transition dynamics (2.5.1), 
+the use of the non-abated fossil fuel in different end-use 
+sectors will be discussed. An in-depth analysis into the 
+required energy investments of the Net Zero 2050 scenario 
+is provided in the NGFS Report on Energy investments.
+Economic transition: near-term economic 
+adjustments, for long-term stability
+As climate action advances and carbon prices increase, 
+all actors of the economy must collectively adapt: 
+governments implement robust policies and clean 
+investments, industries decarbonise and contribute 
+to a sustainable and circular economy, consumers 
+prefer more sustainable consumption, and financial 
+institutions redirect investment to sustainable projects. 
+In their strategic planning and risks management, financial 
+organisations should consider both near-term and long-term 
+transition risks and opportunities. Transition risks can be 
+analysed through the effect of the steep increase of carbon 
+price of the Net Zero 2050 scenario, which may cause 
+rising energy and food prices, inflationary pressure, and 
+increases in long-term interest rates. Long-term shifts in 
+demand and cost structure of assets in all economic sectors 
+will require a redirection of investments and change in 
+capital management. Adopting a forward-looking approach 
+would enable financial organisations to avoid losses and 
+to take a key role in facilitating the transition by scaling up 
+low-carbon technologies and innovations. 
+2.5.2  Energy transition dynamics
+The Net Zero 2050 scenario depicts an ambitious mitigation 
+pathway of rapid and deep decarbonisation. Achieving 
+carbon neutrality requires transformations towards 
+low-carbon and efficient technologies in all sectors, ranging 
+from production and conversion of energy to end-uses 
+in industry, transportation and buildings. Transitioning 
+towards net zero also requires a fundamental re-alignment 
+of investments18. The Net Zero 2050 pathways harness the 
+potential of increasingly cheap renewable energy and 
+electrification, in particular in land transport. Mitigation 
+challenges are dominated by the decarbonisation of 
+non-electric energy demands for aviation, shipping and 
+base material industries, as well as the scale-up of carbon 
+dioxide removal.
+Decarbonisation in all sectors
+Emission reduction is steep in energy supply largely 
+due to a switch from coal and gas power plants to 
+variable renewable energy (VRE, see Section 2.3.3). In the 
+Net Zero 2050 scenario, all models reach zero net CO 2 
+emissions globally between 2040 and 2060 (Section 2.3.1). 
+As the main contributor to current emissions, the energy 
+sector experiences a fast decline in emissions. The fastest 
+transformation happens on the supply side (which includes 
+power generation and other energy supply), with yearly 
+emissions dropping from 14-17 Gt to 2-4 Gt over a fifteen 
+year period (2025-2040). These numbers and the chart below 
+represent gross fossil emissions; they do not include the 
+negative emissions achieved from BECCS, the combination 
+of bioenergy with carbon capture and storage (CCS). Such 
+negative emissions of the energy supply together with 
+CDR and AFOLU (Section 2.5.3) compensate for remaining 
+emissions in the demand sectors.
+Decarbonisation patterns differ between end-use sectors, 
+with a full decarbonisation in buildings, residual emissions 
+in transportation, and more uncertainty in industry. 
+Residential and Commercial buildings are only responsible for 
+3 Gt in 2020, an amount that steadily diminishes until 2050 to 
+reach 544 Mt in MESSAGEix-GLOBIOM and as low as 80-90 Mt 
+in the other models. The trajectory of industry emissions from 
+9-12 Gt in 2020 to 1-4 Gt in 2050 differs more across models: 
+direct emissions (like fossil combustion for heat) and process 
+emissions (like cement calcination) depend on material 
+demand and the carbon intensity of production, the evolution 
+of which remains highly uncertain. The transportation sector 
+follows a more consensual trajectory from 7-8 Gt in 2020 
+to 1-2 Gt in 2050 with residual fossil use in international 
+aviation and shipping.
+Uncertainty for future demand in materials  
+and energy services
+Two factors determine final energy demand: the consumption 
+of materials and energy services, and the energy intensity 
+of these activities. The demand per capita shows different 
+patterns in different sub-sectors, and the global population 
+increases slightly throughout the century. As many regions 
+reach a saturation of infrastructure, per-capita demand 
+decreases for materials (like steel and cement) but keeps 
+18  Investments in the energy transition for the Net Zero 2050 scenario are extensively discussed in the dedicated Report on Investments, 2025.
+NGFS REPORT 27
+Figure 2.18 Per capita demand and energy intensity of materials and energy service provision, World
+(index with reference 2020 =1, note that the impact of the pandemic is limited since the model year 2020 represents a five-year time span)
+Figure 2.17 CO 2 Emissions in energy sectors
+increasing for other energy services (such as floor space 
+and passenger transport). Cement is an important source 
+of CO2 emissions; mitigation efforts and increasing material 
+efficiency reduce the per-capita demand in 2050 by 9% 
+relative to 2020 values for MESSAGEix-GLOBIOM and by 
+50-60% for the other models. Improving living standards 
+lead to an increase in per-capita floor space by 14-30% and 
+travelled distance by 11-27%. The final energy required 
+to provide the service or produce the material generally 
+reduces over time (due to electrification and other efficiency 
+gains), with the exception of cement where it decreases 
+by 37% in REMIND-MAgPIE but increases by 6-21% in the 
+other models.
+NGFS REPORT
+28
+Low-carbon electrification  
+and fuel substitution
+Three complementary steps are necessary to reach 
+net-zero CO2 emissions: decarbonising electricity, 
+electrifying end uses, and replacing fossil fuels in 
+other carriers. Following a trend that started in the 2010s, 
+solar and wind power play an increasingly dominant role 
+in electricity production, reaching 45-54% in 2030 on 
+their way to 83-89% in 2050. Other decarbonised sources 
+like hydro-, nuclear and geothermal power cover the rest 
+of the mix (Section 2.3.3), but their contribution remains 
+close to current levels because of limited potential or high 
+cost. This fast first step decarbonises the energy supply 
+and facilitates a second step: the electrification of end 
+uses. The remaining non-electric final energy relies on 
+other carriers: solid, liquid or gaseous hydrocarbons, heat 
+or hydrogen (Section 2.3.3). While most of these currently 
+stem from fossil hydrocarbons, they can in principle 
+be substituted with biomass, hydrogen, hydrogen-
+based electrofuels (produced from captured carbon 
+and hydrogen from electrolysis), or renewable heat (e.g. 
+from geothermal sources). The third step entails a partial 
+replacement of fossil fuels with these alternative fuels, as 
+they account for minimal CO2 emissions if the biomass 
+is produced in a sustainable way (not aggravating 
+deforestation) and if carbon-free electricity is available 
+for the electrolysis.
+The trade-off between electrification and fuel 
+substitution is still subject to a large uncertainty. Models 
+diverge in their preference for step two or three: from the 
+20-21% of electrification in 2020, they offer a range of 
+pathways leading to 50-73%. In consequence, the non-fossil 
+share in other carriers, representing 7-12% in 2020, is as 
+diverse as 27-50%. GCAM shows high electrification and 
+low fuel replacement; the opposite happens in REMIND-
+MAgPIE and MESSAGEix-GLOBIOM. The lower electrification 
+in MESSAGEix-GLOBIOM explains its higher remaining 
+emissions in 2050. These differences partly originate from 
+variation in model assumptions, such as the availability of 
+biomass or the costs, efficiency and upscaling of emerging 
+technologies like carbon capture and large-scale electrolysis. 
+They also reflect real-world uncertainties around the 
+scale-up and commercial viability of these technologies. 
+Electrification plays a key role in all end-use sectors 
+but substantial uncertainty remains around the share 
+of electricity in final energy since some sub-sectors are 
+hard to electrify. All sectors undergo a deep electrification, 
+but the shares in 2050 reflect model differences and 
+real-world uncertainty. The residential and commercial 
+sector is relatively easy to electrify: electric heat pumps can 
+provide inexpensive heating and cooling, and most home 
+appliances use electricity. The rate is already 36-38% in 2020 
+and reaches 72-88% in 2050. In the industry, electricity can 
+provide mechanical work and low- to medium-temperature 
+Figure 2.19 Share of VRE, electricity and non-fossil fuels, World
+(non-electric carriers are solid, liquid and gaseous hydrocarbon fuels, heat and hydrogen)
+
+NGFS REPORT 29
+Figure 2.20 Electrification of final energy in demand sectors, World
+heat, but its use for high-temperature heat is more uncertain. 
+Besides, electricity cannot replace hydrocarbons used as 
+feedstock in materials like plastic, steel or fertilisers. Models 
+describe an industry electrification of 20-23% in 2020 and a 
+wide range of 41-69% in 2050. The same diversity arises in 
+transportation: electrification is only 1% in 2020 as electric 
+vehicles are just phasing in, but the models project 32-60% 
+in 2050 for the Net Zero scenario, subject to assumptions 
+and uncertainty around future battery costs and autonomy, 
+feasibility of electric trucks, fleet lifetime etc.
+2.5.3  Role of carbon dioxide removal  
+and carbon capture and storage
+Carbon dioxide removal has an important role to reach 
+emission reduction goals in ambitious climate mitigation 
+scenarios. The energy demand and agricultural sectors are 
+responsible for the majority of GHG emissions, despite the 
+technological shifts and drastic reduction of fossil fuels. 
+As described in Section 2.3.5, the Net Zero 2050 scenario 
+projects around 10 Gt CO 2 per year to be sequestrated in 
+the second half of the century to avoid further emissions 
+and to compensate for residual CO 2 emissions that are not 
+abated. Diverse natural and technology-based solutions 
+exist, though at various stages of maturity, and they are 
+central to the achievement of a global net-zero emissions 
+target (see Figure 2.21, UNEP Emission Gap  Report 2017).
+It is important to distinguish emissions that are effectively 
+removed from the atmosphere – therefore contributing to 
+negative emissions -, and those that are emitted but not 
+released in the atmosphere. Carbon dioxide removal (CDR)19 
+refers to a wide set of solutions that aim at removing CO2 
+from the atmosphere, and storing it durably in geological, 
+terrestrial or ocean reservoirs. Carbon capture and storage 
+(CCS) and usage (CCU) refer to technologies capturing 
+emissions at their source (e.g., at the outlet of a power plant) 
+and are either i) stored permanently, or ii) used in a different 
+process and released at a later stage. Carbon capture and 
+storage (CCS) and usage (CCU) are not considered CDR 
+methods, unless a net-positive amount of CO 2 has been 
+removed from the atmosphere, for instance through  
+direct air capture (DACCS) or biomass growth (BECCS, 
+bioenergy CCS).
+Fitting energy generation and industrial facilities 
+(e.g., cement manufacturing) with Carbon Capture and 
+Storage (CCS) can help avoid a substantial portion of their 
+CO₂ emissions. In contrast, Carbon Dioxide Removal (CDR) 
+technologies (several of which are underpinned by CCS) 
+can compensate for emissions from hard-to-abate sectors 
+such as aviation and shipping by removing carbon from 
+the atmosphere and locking it into storages (e.g. forests, 
+rocks, geological reservoirs). Current technologies have 
+varying degrees of maturity and face several hurdles 
+19  Carbon dioxide removal (CDR) is defined by the IPCC AR6 WGIII as: “anthropogenic activities removing carbon dioxide from the atmosphere and durably 
+storing it in geological, terrestrial, or ocean reservoirs, or in products. It includes existing and potential anthropogenic enhancement of biological or 
+geochemical CO2 sinks and direct air carbon dioxide capture and storage (DACCS), but excludes natural CO2 uptake not directly caused by human activities”.
+NGFS REPORT
+30
+(e.g. public acceptance and policy support), so their 
+deployment at scale remains subject to uncertainties. 
+Therefore, DACCS (direct air carbon capture and storage) 
+and enhanced weathering of rocks were switched off in 
+the NGFS scenarios.
+Land-based CDR
+The AFOLU sector (agriculture, forestry and other land 
+use) accounts for more than 20% of total anthropogenic 
+greenhouse gas emissions presently. The largest component of 
+carbon emissions comes from land clearing and deforestation. 
+In a Net Zero world, IAMs estimate the role of the AFOLU 
+sector to absorb 1500-6000 Mt of CO2 per year by the end of 
+the century (see Section 2.3.5), and the sector to become net 
+zero before 2045. Therefore, reversing the global deforestation 
+trend and increasing forest cover is essential to meet net-zero 
+targets. Moreover, to effectively compensate for residual 
+emissions from other sectors, land-based sinks (e.g., forests, 
+wetlands) need to be protected and restored to be able to play 
+their key natural roles of atmospheric carbon sequestration.
+Adopting sustainable land management practices that 
+ensure both food security and emissions reduction is of 
+paramount importance. To avoid further releasing fossil 
+carbon dioxide into the atmosphere, using biomass as fuel 
+enables remaining within a faster, biogenic carbon cycle. 
+The carbon emitted in the atmosphere should either be 
+reabsorbed by land-based sinks (through afforestation) or 
+technologically captured and stored (with bioenergy carbon 
+capture and storage, BECCS). The use of bioenergy is expected 
+to increase significantly (tripling globally, Figure 2.23), which 
+puts additional pressure on availability of land for ecosystems 
+and food production. Although this is not considered in this 
+scenario, shifting towards ecological agricultural practices 
+and reduction of meat and dairy consumption is also key to 
+lower human pressure on ecosystems and limit trade-offs 
+in the land use sector.
+Figure 2.21 Major strategies for negative emission technologies
+(UNEP Emissions Gap report, 201720)
+20  The Emissions Gap Report 2017. United Nations Environment Programme (UNEP), Nairobi http://uneplive.unep.org/theme/index/13#egr.
+NGFS REPORT 31
+Figure 2.23 Primary Energy|Biomass|Modernin Net Zero 2050 scenario
+Figure 2.22  Land cover|Forest change in Net Zero 2050 scenario
+
+NGFS REPORT
+32
+CDR and CCS technologies
+In the Net Zero 2050 scenario, CCS technologies scale-up in 
+sectors that cannot be decarbonised otherwise. In addition 
+to BECCS, IAMs expect an important role of CCS in the fossil 
+and bioenergy-powered sectors, and industrial processes 
+(Figure 2.24). In ambitious scenarios, CCS technologies allow 
+for carbon-intensive industrial processes to remain powered 
+by fossil fuels while limiting their CO2 emissions. Retrofitting 
+of cement and steel factories are the most common in 
+mitigation scenarios, due to their energy intensive nature.
+IAMs show different pathways for which primary energy type 
+CCS will play the largest role (Figure 2.25). Because of the 
+coal phase out, GCAM expects an increasing role for gas-CCS. 
+CCS retrofits in REMIND-MAgPIE rather help capturing 
+emissions from biomass fuels, while MESSAGEix-GLOBIOM 
+rather serve the coal-powered plants. Proportionally to 
+total primary energy, CCS retrofits are limited to specific 
+applications, as these technologies remain expensive and 
+energy intensive.
+Figure 2.24 Carbon Sequestration|CCS per carrier, World
+Figure 2.25 Primary Energy with CCS, World
+
+NGFS REPORT 33
+2.6  Conclusions on the Net Zero  
+2050 scenario
+In the Net Zero 2050 scenario, climate action is 
+immediate as of 2025, ambitious and globally-
+coordinated, and breaks from the current mixed trends 
+in socio-economic development. Due to continued high 
+emissions until 2025, even the immediate and cost-effective 
+implementation of measures to limit warming to below 
+1.5 °C by 2100 is no longer a fully orderly transition. 
+Climate ambition increases sharply until 2030, and keeps 
+its momentum thereafter. This stringency is reflected in 
+steeply increasing shadow carbon prices, causing rising 
+energy prices, inflationary pressure, and resulting increases 
+in long-term interest rates. 
+The global transition towards a net-zero economy is only 
+possible with coordinated effort and immediate action 
+to accelerate technology change and adjust investment 
+flows for the transition. There is a rapid transformation 
+of energy and land use systems and a substantial role 
+for new technologies and markets that remove carbon 
+dioxide from the atmosphere. However, the future use 
+of bioenergy and land-based CDR solutions is uncertain, 
+puts pressure on ecosystems and areas available for food 
+production. Reducing these risks could be achieved with 
+additional behavioural changes, both on food and energy 
+consumption. Fossil fuel sectors are at risk as demand 
+falls dramatically, in reaction to robust climate policy 
+implementation, leading to higher economic risks for 
+fossil-dependent industries and for countries with a high 
+share of fossil-fuel dependent income.
+Physical risks are strongly reduced under the Net 
+Zero 2050 scenario, but remain a major component of 
+the unavoidable GDP losses. Major adaptation efforts 
+would still be needed to address these risks. An updated 
+quantification of these impact and damage estimates will 
+be available in NGFS Phase VI, 2026.
+Finally, physical and transition risks might be underestimated 
+as some compounding socio-economic factors are not 
+considered. This includes geopolitical and political economy 
+factors and socio-economic disruptions in the medium-to 
+long term (shocks to GDP, the labor force, and consumption). 
+An exception to these caveats is energy demand, which is 
+reduced substantially in response to climate policy in the 
+Net Zero 2050 scenario. 
+NGFS REPORT
+34
+3. Current Policies: narrative and key findings
+3.1  Narrative of the Current Policies scenario
+Short summary: The Current Policies scenario assumes that only currently implemented policies are preserved, leading to high 
+physical risks. CO2 emissions remain high, leading to about 3 °C of warming and severe physical risks, as well as irreversible 
+changes. This scenario can help central banks and supervisors consider the long-term physical risks to the economy and financial 
+system if we continue on our current path to a “hot house world”.
+Warming at end  
+of century21
+Policy reaction Technology change CDR Regional policy 
+variation
+Physical risks
+2.75-3 °C in 2100 None – current policies Slow change Low use Low variation High
+Climate policy ambition and action 
+The Current Policies scenario assumes that only 
+currently implemented policies are preserved, 
+which leads to high physical risks and to a non-linear 
+increase in severe and irreversible climate impact. 
+The Current Policies scenario draws a world in which 
+climate policy action is not prioritised, despite the 
+experience and predictions of climate impacts on 
+society. While many countries have started to introduce 
+climate policies, they are not yet sufficient to achieve 
+official commitments and targets. Under the NGFS 
+Current Policies Scenario, global warming of 1.5 °C could 
+be reached around 2030, 2 °C around 2050 and 3 °C 
+around 2100. Such global warming is projected to lead 
+to a non-linear increase in severe and irreversible climate 
+impacts. This would likely result in deteriorating living 
+conditions in many parts of the world and lead to some 
+irreversible impacts22. This policy strategy leads to high 
+physical risks, while transition risks are low. The shadow 
+carbon price – which serves as a proxy for the various 
+policy instruments for emissions reduction – only sees 
+a slight increase globally until 2100 (up to 10 US$2010/t 
+CO2 by 2030, and 28 US$2010/t CO 2 by 2100), which 
+explains the low transition risks of this scenario.
+Socio-economic developments
+Like all other NGFS scenarios, the Current Policies 
+scenario assumes social, economic, and technological 
+developments that reflect trends observed during 
+the first two decades of the 21 st century, following the 
+assumptions of the Shared Socio-economic Pathway 2 
+(SSP2)23. Countries and international relations are relatively 
+stable, markets are globally connected, although some 
+barriers remain, development and economic growth 
+proceed unevenly (with a global annual average growth 
+rate of 4% for 2020-2030 and 3% for 2030-2050), and global 
+population growth is moderate and levels off at 10 billion 
+people in the second half of the 21st century. Multilateral 
+institutions make only slow progress towards achieving 
+the sustainable development goals and environmental 
+systems continue to degrade gradually. Technological 
+development is moderate. 
+Energy transition and technology trends
+Current policies and investments lead to a continued fossil 
+fuel reliance. Renewables continue to be scaled up, but 
+only fast enough to cover the growth in global demand 
+and not cutting decisively into fossil fuel use at the 
+global level. The use of CDR technologies remains low, as  
+the current policy strategies do not promote such 
+mitigation measures. 
+21  End-of-century and peak warming values represent the results range across IAMs, and the 50 th percentile of the surface temperature variation  
+(AR6 Surface Temperature (GSAT)|MAGICCv7.5.3|50.0th Percentile).
+ 22  Irreversible changes may include higher sea level rise, which are not yet included in the NGFS scenarios (see Tipping Points note, report on physical 
+risks in the updated Climate Impact Explorer).
+23 Riahi et al., 2017, O’Neill et al., 2017.
+NGFS REPORT 35
+Food systems and land-use transition
+In the Current Policies scenario, global food systems 
+and land use continue to shift in response to growing 
+populations and GDP – but without additional policy 
+measures to guide these transitions toward sustainability.  
+In developed countries, persistent trends of overconsumption 
+and food waste remain, while in the emerging economics 
+higher incomes drive increased consumption of animal-based 
+products – intensifying demand for feed crops and expanding 
+pressure on agricultural land expansion. With no incentives 
+for bioenergy crop production, no afforestation targets for 
+carbon removal and no land-use mitigation goals in NDCs, 
+land-use change remains driven solely by food demand, 
+missing critical opportunities for climate mitigation and 
+ecosystem restoration. 
+Physical risks and climate change impacts
+Most regions are projected to experience increased 
+exposure to climate hazards such as heat stress, drought 
+and heavy precipitation risks. Physical risks to the 
+economy increase steadily with advancing climate change.  
+A 3 °C World will significantly impact key driving forces 
+of economic growth, including impacts on land and 
+agricultural productivity, labor productivity and destruction 
+of capital and infrastructure. While not quantified in 
+this analysis, it will see increasing impacts of sea-level 
+rise, on biodiversity and ecosystems or health systems.  
+The changing frequency and strength in extreme events 
+might push societies beyond their limits of adaptive 
+capacity, unprecedented event cascades might lead to 
+larger socioeconomic disruptions which cannot be captured 
+with current modeling approaches. Unabated climate 
+change will furthermore set in motion shifts which may 
+not be reversible at all or not for long time scales, including 
+the risk of tipping points. 
+Economic transition
+As there is no new climate policy change, no economic 
+impact is accounted for due to the transition. Policy and 
+long-term interest rates are assumed to not experience 
+any changes compared to baseline trends. All GDP and 
+unemployment losses are stemming from physical risks. 
+A low-ambition, Hot House World scenario
+The Current Policies scenario belongs to the Hot House 
+World category of the NGFS framework (see Box 1). Hot 
+House World scenarios assume that some climate policies 
+are implemented in some jurisdictions, but global 
+efforts are insufficient to halt significant global warming.  
+By definition, the transition risks associated with this scenario 
+are low, and in consequence to climate inaction, the physical 
+risks are high. The Current Policies scenario is the least 
+ambitious scenario of the NGFS Scenario framework, 
+reaching 3 °C of warming at the end of century.  
+It could be taken as a reference point to analyse the effect 
+of different climate action strategies with respect to both 
+physical risk and transition risk. However, it does not 
+necessarily mean it is the most likely scenario, as continued 
+development of climate policies can be expected, both 
+due to evolving technology opportunities, but also due to 
+pressure from experiencing increasing impacts. The Current 
+Policy scenario is a policy baseline scenario that slightly 
+deviates from a “no policy” baseline by taking into account 
+currently legislated policies. 
+3.2 Narrative quantification
+Robust SSP and scenario frameworks allow the translation 
+of the qualitative narrative into quantitative assumptions to 
+the Integrated Assessments Models24. The implementation 
+of the following parameters are essential to the Current 
+Policies scenario.
+• SSP2 assumptions on population and GDP baseline 
+are reflected as exogenous parameters in IAMs.   
+The GDP then changes semi-endogenously when 
+affected by energy transition costs, and by integrated 
+damages when they are included. SSP2 assumptions 
+enforce moderate rates of socio-economic development 
+on average globally, and moderate convergence between 
+low and high income countries (see Annex A).
+• Policy commitments are translated into constraints on 
+the emissions or technology targets and are reflected 
+in the shadow carbon price. In the Current Policies 
+scenario no additional policies or carbon budgets are 
+implemented, leading to 3 °C of warming at the end of 
+century (Figure 3.1).
+24 Fricko et al., 2017.
+NGFS REPORT
+36
+• Climate change directly affects physical risks and 
+impacts on natural and human systems, and therefore 
+socioeconomic developments.
+• Collaboration between countries impacts how 
+smoothly the transition can occur. The Current Policies 
+scenario has low regional differences, as policy ambitions 
+are low across the board. 
+• Current Policies scenario takes moderate assumptions 
+on innovation and growth constraints, which only 
+allow for slow technology change and deployment. 
+Specifically, only low use of CDR is applied in this scenario.
+However, modelling exercises show there are many ways to 
+reflect complex systems, and many strategies to implement 
+a transition. IAMs characteristics and assumptions influence 
+their future projections and pathway towards reaching 
+emission targets. Key assumptions are summarised in 
+the “NGFS Note on Key assumptions, 2025”, and more 
+technical details on the models are available in the  
+“NGFS Technical documentation, 2025”. When relevant, 
+this report will highlight how model results compare and 
+the drivers behind potential differences.
+3.3 Transition risks
+This section highlights key characteristics of the climate 
+transition in the Current Policies scenario, that are of 
+particular relevance for describing the scenario implications 
+in various sectors, as well as for using this scenario for 
+risk assessments. NGFS long-term scenarios offer a multi-
+model study that is needed to derive robust insights 
+in long-term scenarios. In this section, results from the 
+three IAMs are shown and compared. Key similarities and 
+differences between models are highlighted and crossed 
+with characteristics and assumptions of IAMs.
+3.3.1 Emissions trajectory
+Under current policies, the yearly global CO2 emissions show 
+a constant trend around 40Gt/year for all three models. 
+However, how emissions would evolve without new 
+legislation is uncertain, as the dynamics of technologies 
+deployments are uncertain (Figure 3.2). For example, 
+REMIND-MAgPIE sees decreasing emissions in the power 
+energy sector, while they continue to increase in the other 
+models. Further discussion in Section 3.5 of this report.
+Figure 3.1  Surface Temperature Variation 
+(MAGICCv7.5.3, 50.0th Percentile)
+
+NGFS REPORT 37
+25  Differences in emissions accounting, especially in the AFOLU sector, can cause discrepancies across models. Gross CO 2 emissions data would also 
+allow for better specification of the sectoral transition, in particular to represent the share of carbon capture and storage in energy and industry 
+sectors. Additional emissions variables will be reported in the next NGFS phase, following the IAM community initiative of aligning their common 
+variables definitions.
+Figure 3.2  Yearly Net Emissions|CO2 25
+(Mt CO2 /yr)
+3.3.2 Primary energy 
+If all regions were to follow their current climate policies 
+without introducing new ones, the IAMs expect the global 
+primary energy use to keep increasing by around 20% 
+by 2050 compared to 2025. All models expect a steady 
+reliance on fossil fuels, with even some increase of gas 
+resources according to GCAM and MESSAGE. The share 
+of renewable resources (solar, wind, hydro and biomass) 
+gradually increases to around 25-30% in 2050 for all models.
+3.3.3 Final energy and electricity mix 
+Electrification follows the growth in energy demand that 
+characterises the Current Policies scenario. Renewable 
+electricity outcompetes carbon-intensive technologies 
+by mid-century. In consequence to the absence of 
+technology shift in the end-use-sectors, the transition 
+risks are low.
+NGFS REPORT
+38
+Figure 3.3  Primary energy, World
+Figure 3.4  Sources of Electricity, World
+
+NGFS REPORT 39
+3.3.4 Carbon storage and land use
+Carbon sequestration includes processes to capture CO2, 
+either at the outlet of a plant or through biomass growth, 
+and to store the CO2 into geological deposits (such as in 
+depleted oil and gas fields) or through land-based sinks 
+(such as afforestation). In the Current Policies scenario,  
+CDR availability is constrained to low use, given the 
+challenges associated with deployment of these technologies.  
+The projection of carbon sequestration potentials remain 
+different across models, as they take different assumptions 
+on carbon capture and storage (CCS) costs and adoption 
+assumptions. While REMIND-MAgPIE and MESSAGEix-
+GLOBIOM don’t consider CCS to ramp-up in the Current 
+Policies scenario, GCAM takes more optimistic assumptions 
+and CCS allows for some minimal emission reduction.  
+In the AFOLU sector (agriculture, forestry and other land 
+use) REMIND-MAgPIE and GCAM expect little changes while 
+MESSAGEix-GLOBIOM expects its net emissions to become 
+negative in the second half of the century.
+Figure 3.5  Final Energy, World
+Figure 3.6  Carbon Sequestration|CCS (left), Emissions|CO2|AFOLU (right), World 
+AFOLU C02 Emissions 
+in scenario Current policies 
+World 
+6000 
+4000 
+i2000 
+0 
+0 0 0 0 0 
+N '<t CO CO 0 
+0 0 0 0 
+N N N N N 
+NGFS REPORT
+40
+26  GCAM’s current policy carbon price acts as a reference for the other scenarios. GCAM has a non-zero carbon price in some regions for calibration 
+purposes, and thus reports the difference to that carbon price for all scenarios as the scenario carbon price (resulting in a zero carbon price in 
+Current Policies).
+27  Secondary energy prices provided by IAMs are based on economics fundamentals and driven by extraction costs. They may differ from prices 
+provided by the NiGEM macro-economic model (in particular in the short-term), which takes different assumptions to represent demand and supply 
+dynamics. The use of either results depends on the case study and its assumptions. More information on the IAM and NiGEM models can be found 
+in the Note on Key assumptions and Technical documentation.
+3.3.5  Carbon, energy 
+and agricultural prices 
+Shadow carbon price 
+The main policy lever driving the transition is a (shadow) 
+carbon price that (i) represents the marginal cost of 
+abatement of carbon emissions and (ii) is a proxy for overall 
+climate policy ambition and effectiveness, accounting for a 
+variety of real-world climate policies (carbon tax, subsidies, 
+environmental standards, etc.). In the Current Policies 
+narrative, REMIND-MAgPIE, MESSAGEix-GLOBIOM and 
+GCAM models consider the most important climate policies 
+that have been listed as binding legislation and backed 
+with instruments. All three models assume the carbon 
+price remains low across the century, relatively to orderly 
+scenarios. This approach translates the insufficient action 
+to address climate risks, and the low transition risks in the 
+Current Policies scenario. REMIND-MAgPIE assumes a global 
+convergence of the carbon price to 25US$/t CO 2, while 
+GCAM translates that no additional policies are considered 
+by keeping the carbon price to 0US$/t CO2 26. Section 3.4 of 
+this report will explore the important regional differences.
+Figure 3.7  (Shadow) Price|Carbon, World 
+Energy prices
+Secondary energy prices represent energy costs as 
+the gross price paid by large scale consumers, such as 
+industrial actors or energy suppliers. All IAMs provide 
+price information with a 5-year timestep, indicating 
+the trend for energy prices until the end of the century.  
+ The price at the second energy level (i.e. Price|Secondary 
+Energy|Oil) includes the costs of extraction, transport and 
+transformation as well as the carbon tax (applied when 
+converting from primary to secondary energy).27
+Under the Current Policies scenario, the transition towards 
+low-carbon energy supply and investments is slow and 
+dependence on fossil fuels remains. A slow gradual 
+decrease of the secondary electricity price is expected 
+until the end of the century, as renewable energy is less 
+subject to carbon tax and has low operational costs 
+compared to fossil fuels. MESSAGEix-GLOBIOM prices 
+behaviour in the near-term is due to its region-specific 
+assumptions of coal availability after COVID (slight revival) 
+in 2025.
+NGFS REPORT 41
+Fossil energy price trends vary across models, as they depend 
+on fossil extraction assumptions and carbon price trends 
+defined by each model. According to REMIND-MAgPIE, as 
+the oil supply is modelled via supply-cost curves, carbon-
+intensive secondary energy prices (oil, coal and natural 
+gas) are expected to increase until 2050 up to 2.2 times 
+its value in 2020. This is due to both remaining high 
+demand, increasing costs of extraction and carbon taxes. 
+Agricultural prices
+The Current Policy scenario assumes a continuation of 
+existing agricultural practices without introducing additional 
+measures to halt deforestation or promote afforestation. 
+Under these conditions, there is limited pressure to expand 
+arable land, as food and feed demands are also met through 
+intensification and improved productivity. This dynamic is 
+reflected in the global projections of all IAMs, which show 
+a stable agricultural price index over time in this scenario.
+Such price stability carries important implications 
+for both economic performance and food security.  
+From an economic perspective, stable food prices contribute 
+to macroeconomic stability and foster investment.  
+Price volatility, by contrast, tends to harm the most 
+vulnerable populations – especially low-income consumers 
+who spend a large share of their income on food.  
+However, it is important to note that the IAM’s transition 
+scenarios projections do not account for the potential 
+effects of climate change and extreme weather events 
+on crop yields, or impacts from broader land degradation 
+processes. These factors could significantly disrupt the 
+projected stability in agricultural prices and pose serious risks 
+to food systems and economic resilience (see Section 3.4).
+Figure 3.8 Secondary Electricity and Oil index prices, World
+(USD$2010/tCO2)
+Figure 3.9  Price | Agriculture | Non-Energy Crops | Index in scenario Current policies
+
+NGFS REPORT
+42
+3.4 Macroeconomic effects
+The macroeconomic model NiGEM is used in the NGFS 
+framework to derive impacts from transition and physical 
+risks at the economic and financial level. Unlike the other 
+NGFS scenarios, the Current Policies scenario assumes 
+countries do not implement any new policies and carbon 
+prices remain subdued. Therefore, this scenario does 
+not result in any transition impacts to GDP, inflation, or 
+interest rates in NiGEM. In the Current Policies scenario, the 
+main component of macroeconomic effects is due to the 
+physical damages associated with the emissions trajectory 
+and global temperature rise (see Section 1.2 and 3.2).  
+The estimates for both aggregate GDP damages and impact 
+from climate extremes will be updated in the sixth phase 
+of the NGFS scenarios in 2026. 
+More on macroeconomic effects from transition risks  
+can be explored in the case of the Net Zero 2050 (Section 2.4) 
+and Fragmented World scenarios (Section 4.4).
+3.5  Key findings: ineffective and 
+unsustainable current policies
+This section provides a detailed analysis of the Current 
+Policies scenario key findings using projections from three 
+leading Integrated Assessment Models (IAMs) – GCAM, 
+MESSAGEix-GLOBIOM, and REMIND-MAgPIE. This scenario 
+demonstrates how current policies are insufficient to limit 
+climate change impacts on natural and human systems, 
+as the conditions for their liveability is jeopardised by the 
+trajectory of greenhouse gas emissions.
+Below, Section 3.5.1 describes the ineffectiveness of current 
+policies to mitigate greenhouse gas emissions. Section 3.5.2 
+demonstrates the slowness of technology shifts, as a cause 
+of projected emissions: renewables are expected to become 
+ever more competitive, while the preserved role of fossil 
+fuels in all sectors will lock emissions for decades to come.
+3.5.1  Ineffectiveness of current policies 
+to bend the emissions curve
+The near-term CO2 projections suggest that current 
+policies are still not sufficient to bend the global 
+emission curve. Near-term CO2 emissions from fossil fuels 
+and industry (CO2-FFI) under Current Policies (shown in 
+Figure 3.10) provide a realistic picture of where the world 
+is headed without additional action, making them a crucial 
+benchmark for assessing ambition gaps. Unlike total CO2, 
+which includes land-use change and may be influenced 
+by relatively higher long-term uncertainties, CO 2-FFI is 
+more directly tied to energy infrastructure, making it a 
+more reliable indicator of near-term risks. High CO 2-FFI 
+emissions in the near term can lock in long-term warming 
+and significantly increase the difficulty of meeting global 
+climate targets. All three IAMs show that the world 2025 
+level may keep around 38 Mt CO2-FFI/yr in 2025, though they 
+show different expectations on near-term green recovery 
+(trend from 2020 to 2025, REMIND-MAgPIE increasing, 
+GCAM and MESSAGEix-GLOBIOM decreasing). 
+The 2025-2035 emissions are higher than in previous NGFS 
+phases (e.g. NGFS phase II or III), reflecting the fact that 
+emissions have remained high despite the climate policies 
+being implemented. It is also notable that, all models 
+assume that once a policy is implemented, it remains in 
+place indefinitely, although in reality climate policies can be 
+weakened or even backslide. Therefore, the CO2 emissions 
+levels in IAMs could be underestimated, considering 
+enacted policies lose strength over time, even under a 
+scenario without stringent climate policies.
+3.5.2  Unsustainable trends 
+in the short- and long-term
+Slow technology shift: supply-side
+Looking at both the energy supply side and demand 
+side gives a full system perspective of what lies behind 
+the near-term and long-term CO 2 emission trajectories. 
+Figure 3.10  Emissions | CO2 | Energy and Industrial 
+Processes in scenario Current Policies, 
+World 
+
+NGFS REPORT 43
+Figure 3.11 illustrates the global power generation under 
+the Current Policy scenario across models. All three models 
+project a steady increase in total electricity generation from 
+2020 to 2040, highlighting a rising demand for electricity 
+that aligns with trends such as population growth, economic 
+growth, and electrification of end-use sectors. 
+Even without stringent climate policy goals, these 
+near-term trends show that low-carbon electricity 
+generation becomes cost-competitive and experiences 
+a significant scale-up (most fast growth in REMIND-
+MAgPIE, medium in GCAM, slow but steady growth in 
+MESSAGEix-GLOBIOM). The substantial growth in the power 
+generation from renewable energy technologies is a key 
+observation. Specifically, solar technologies ramp up at 
+a fast rate (although not as fast as under an ambitious 
+mitigation scenario). Similar trends can be observed in the 
+wind power sector (particularly offshore wind), reflecting 
+current expectations of improved cost competitiveness 
+in renewables. 
+However, despite the progress in renewables 
+deployment, fossil fuel-based power generation 
+continues to dominate a large share of the mix through 
+2040 in all three models. Coal and gas without carbon 
+capture and storage (CCS) retain significant capacities and 
+contribute heavily to power output. Fossil fuel capacities 
+do not experience early retirement. Therefore, the energy 
+transition driven by current policies would only be 
+partial and gradual.
+The future of fossil fuels in the power generation mix 
+varies across IAMs. These differences highlight the 
+large uncertainties of where the current policies may 
+lead the world to. While the overall share of fossil fuels 
+in the power generation mix remains high across all three 
+models, their trajectories diverge significantly. In GCAM, 
+total fossil-based power generation remains relatively 
+stable from 2020 to 2040. Although renewables grow 
+substantially, they largely meet the increase in electricity 
+demand rather than displacing existing fossil capacity. 
+In contrast, MESSAGEix-GLOBIOM shows a revival of 
+fossil generation, particularly in gas-fired power, over the 
+same period. This trend suggests a reliance on fossil fuels, 
+potentially as a backup to intermittent renewables, given 
+the slower progress in clean energy deployment under 
+current policy assumptions. On the other hand, REMIND-
+MAgPIE projects a clear decline in total fossil generation, 
+especially in unabated coal, by 2040. The renewables will not 
+only meet demand growth but also actively displace fossil 
+power, signaling a faster technology diffusion compared 
+to the other two models. 
+Figure 3.11  Slow technology shift in Current Policy scenarios: share of fossil fuels in power generation mix
+GCAM 6.0 NGFS MESSAGEix−GLOBIOM 2.0 REMIND−MAgPIE 3.3−4.8
+2020 2025 2030 2035 2040 2020 2025 2030 2035 2040 2020 2025 2030 2035 2040
+0
+50
+100
+150Unit: EJ/yr
+Variable
+Wind|Offshore
+Wind|Onshore
+Solar|PV
+Solar|CSP
+Biomass|w/o CCS
+Biomass|w/ CCS
+Nuclear
+Hydro
+Geothermal
+Gas|w/o CCS
+Gas|w/ CCS
+Coal|w/o CCS
+Coal|w/ CCS
+Variable: Secondary Energy|Electricity|technology
+NGFS REPORT
+44
+Finally, it is worth noting that fossil fuel investments 
+remain high in all models, and two of the three models 
+exhibit higher near-term fossil power investments 
+(2016-2030). This suggests a high probability of fossil 
+lock-in under the current policy scenario. This continued 
+financial commitment to fossil fuel capacities in the 
+near term (2016-2030) highlights the unsustainable 
+incomplete nature of current policy frameworks.  
+Such an inertia standing in the way of the decarbonisation 
+transition might be driven by multiple factors: a renewed 
+prioritisation of energy security, the current context of a 
+polycrisis28, and financial strategies of fossil fuel investors. 
+The relative investments are discussed in detail in the Report 
+on energy investments (2025).
+Slow technology shift: demand-side
+Demand-side mitigation options, such as electrification, 
+are also essential, as the mild clean transition in the 
+energy supply cannot compensate for unchecked 
+growth in consumption. However, electrification 
+can only contribute to emission reductions if the 
+electricity used is generated from low-carbon sources. 
+Figure 3.12 shows the structure of final energy in industry, 
+transportation, and buildings (A), as well as the shares of 
+electricity and fossil fuels there (B). The electricity share 
+(in yellow) grows slowly and unevenly across sectors and 
+models, with buildings again showing the most visible 
+shift, but still leaving fossil fuels (dark brown) with a large 
+Figure 3.12  Slow technology shift : electrification rate in end-use sectors 
+GCAM 6.0 NGFS MESSAGEix−GLOBIOM 2.0 REMIND−MAgPIE 3.3−4.8
+BuildingIndustryTransportation
+2020 2025 2030 2035 20402020 2025 2030 2035 20402020 2025 2030 2035 2040
+0%
+25%
+50%
+75%
+100%
+0%
+25%
+50%
+75%
+100%
+0%
+25%
+50%
+75%
+100%
+(A)
+Share (%)
+Type
+Electricity
+Hydrogen
+Heat
+Biomass
+Fossil
+Variable: Final Energy|sector|type
+28   IMF. (2023). Gardes-Landolfini, C., Grippa, P., Oman, W., & Yu, S. Energy transition and geoeconomic fragmentation: implications for climate scenario 
+design. International Monetary Fund, 2023, https://doi.org/10.5089/9798400258220.066.
+NGFS REPORT 45
+Figure 3.13  Share of electricity and fossil fuels 
+Electricity Fossil
+2020 2025 2030 2035 20402020 2025 2030 2035 2040
+0.00
+0.25
+0.50
+0.75
+1.00100%
+Sector
+Building
+Industry
+Transportation
+Model
+GCAM 6.0 NGFS
+MESSAGEix−GLOBIOM 2.0
+REMIND−MAgPIE 3.3−4.8
+Variable: Final Energy|sector|type on Final Energy|sector
+Slow technology shift: electrification rate in end−use sectors
+share of the energy mix in 2040. Industrial energy remains 
+heavily fossil-based, with only minor contributions from 
+electricity, biomass, or heat. Transportation shows the 
+slowest transformation, with fossil fuels overwhelmingly 
+dominant in all three models and minimal penetration of 
+alternative energy sources. 
+Decarbonising end-use sectors requires stronger 
+demand-side policy intervention, as well as the fast 
+scaling-up of low-carbon demand-side technologies.  
+A modest rise in electricity share can be observed across 
+all sectors, particularly in buildings where electrification 
+increases to just above 50% by 2040 across most models. 
+In contrast, the electrification rate in industries only 
+increases by about 4% between 2020 and 2040. Up to 12% 
+of the transportation sector could be electrified by 2040.  
+Fossil fuel reliance remains dominant in transportation, 
+staying above 95% in 2030 and declining only marginally 
+by 2040. In the industrial sector, fossil fuel use stays above 
+68% even in 2030 and remains the primary energy source 
+across all scenarios. 
+3.5.3  Near and long-term risks 
+in a 3 °C world
+Transition risks: manageable  
+but non-negligeable 
+Low carbon prices are characteristic of low transition 
+risk scenarios: the change in carbon price is negligible 
+as current policies continue without upgrading their 
+ambition. Figure 3.14 shows the carbon price trajectory 
+and primary energy price index under the Current Policy 
+scenario. In the near term, transition risks associated with 
+fluctuations in primary energy use remain relatively modest. 
+Coal price shows minimal variation, reflecting its continued 
+role in the energy mix under current policy trajectories.  
+For gas and oil, the transition risk index increases up to 
+1.4 in 2040 (Figure 3.15), with the rise driven mostly by 
+extraction costs rather than carbon pricing, suggesting that 
+changes may be underway but are not being disruptive.  
+All these indicate a slow and incremental shift in the energy 
+system, with short-term risks appearing manageable in the 
+absence of stringent policy interventions.
+NGFS REPORT
+46
+29 Explore climate impacts under NGFS scenarios on the Climate Impact Explorer: https://climate-impact-explorer.climateanalytics.org/.
+30  World Meteorological Organization https://wmo.int/news/media-centre/greenhouse-gas-concentrations-surge-again-new-record-2023,  
+Royal Society https://royalsociety.org/news-resources/projects/climate-change-evidence-causes/question-7/.
+However, the longer-term economic consequences are 
+more concerning. The further increase of fossil primary 
+energy signals an economic strain, and emphasises the 
+urgency of measures on both energy supply side and 
+demand side. Under a Current Policy scenario, the most 
+serious longer-term economic effects stem from increasing 
+physical risks due to high global warming, which are 
+explored in the next section.
+Physical risks 
+The Current Policies scenario shows much higher levels of 
+climate impacts, illustrating the severe consequences of 
+delayed or insufficient mitigation. For example, high heat 
+risk days over Western Europe may be three times more 
+frequent by the end of the century than in a Net Zero 2050 
+scenario29. 
+Societies already today experience an increase in the 
+frequency and intensity of climate extremes, such as heat 
+waves. While “median” projections for climate impacts for 
+the near-term may appear small at first sight, one needs 
+to be aware that the world at atmospheric greenhouse 
+gas concentration levels that are unprecedented in 
+human history30, and under the Current Policies Scenario 
+emission levels would continue to rise steeply, pushing 
+the world further into unknown territory. The response 
+of our climate system to this is subject to considerable 
+Figure 3.14  Near-term and long-term transition risk: carbon price 
+0
+300
+600
+900
+2020 2040 2060 2080 2100
+(A)
+Uni: US$2010/t CO2
+Model
+GCAM 6.0 NGFS
+MESSAGEix−GLOBIOM 2.0
+REMIND−MAgPIE 3.3−4.8
+Scenario
+Current policies
+Net zero
+Figure 3.15  Near-term and long-term transition risk: primary energy price index 
+1.00
+1.25
+1.50
+1.75
+2.00
+2020 2030 2040 2050 2060
+(B)
+Uni: US$2010/t CO2
+Variable
+Price|Primary Energy|Coal|Index
+Price|Primary Energy|Gas|Index
+Price|Primary Energy|Oil|Index
+Scenario
+Current policies
+NGFS REPORT 47
+uncertainty. These large uncertainty ranges are especially  
+relevant for projections on tail risks, i.e. rare high impact 
+extreme events. 
+The Climate Impact Explorer features a wide range 
+of indicators for both slow-onset and extreme events. 
+Additionally, the report on physical risks in the updated 
+Climate Impact Explorer, 2025, provides a detailed overview 
+of the projected changes in exposure and intensity for 
+drought, heat and extreme precipitation. It moreover 
+explores the questions how projected impacts change when 
+our climate system responds more strongly to greenhouse 
+gas emissions than currently assumed. 
+3.6  Conclusions  
+on Current Policies scenario
+In the Current Policy scenario, the world is assumed to 
+keep its current level of policy action for addressing climate 
+change. The scenario results depict an unsustainable 
+and uncertain future: the current policies are shown 
+to be insufficient to limit global warming, and energy 
+consumption trends and investments in fossil fuels are a 
+promise for further pollution for several decades. Regarding 
+the emissions and temperature outcomes, the uncertainty 
+range is large but is definitely disastrous (from 2 °C to 4.4 °C 
+in 2100). Due to this lack of mitigation effort, societies 
+will experience economic instability and unprecedented 
+physical impacts in the long-term. 
+Further deprioritisation of the climate agenda would have 
+clear negative consequences globally. Past emissions have 
+locked societies to already experience a 1.3 °C World today, 
+with increased frequency and severity of climate extremes. 
+Near-term emissions are decisive for the long-term 
+temperature increase: if they are not mitigated, they will 
+impact ecosystems and livelihood of present and future 
+generations dramatically.
+For the financial sector, these scenario findings reveal 
+that the Current Policies scenario leads to the global 
+temperature increase and highest physical risks relative 
+to the other NGFS scenarios. An updated quantification 
+of these impact and damage estimates will be available 
+in NGFS Phase 6, 2026. In case of policy backsliding, these 
+impacts may become greater. The financial sector can 
+support the transition to a greener economy globally 
+by incorporating the long-term costs of inaction in risk 
+management decisions.
+NGFS REPORT
+48
+ 4. Fragmented World: narrative and key findings
+4.1  Narrative of the Fragmented World Scenario
+Short summary: The Fragmented World scenario assumes delayed and divergent climate policy ambition globally, leading 
+to high physical and transition risks. Countries with net zero targets achieve these only partially (80% of the target), while the 
+other countries follow current policies.
+Warming at end  
+of century31
+Policy reaction Technology 
+change
+CDR Regional policy 
+variation
+Physical risks
+2.1-2.4 °C in 2100 Delayed to 2030, 
+fragmented
+Slow until 2030,  
+then fragmented
+Low-medium use High variation High in medium-term, 
+increased in the long-term
+Climate policy ambition and action
+Fragmented World assumes a delayed and divergent 
+climate policy response among countries globally, 
+and a weak international cooperation, leading to 
+heterogeneous pathways across regions. Countries 
+with net zero targets 32 achieve these only partially 
+(80% of the target), while the other countries follow 
+current policies. As some countries will move towards 
+net-zero emissions with decarbonisation, others will 
+remain dependent on traditional fossil fuels use. This 
+lac

@@ -1,0 +1,77 @@
+{
+  "note": "Sanitized evidence extract for phase-2 ticket 02 (oil->carbon price mapping). Fetch date for every URL: 2026-11-14.",
+  "fetch_date": "2026-11-14",
+  "repo_anchors": {
+    "carbon_price_range_usd_per_t": [15.0, 45.0],
+    "carbon_price_range_source": "src/course_eco_service/pipeline/carbon_chain.py:54",
+    "draw": "uniform (carbon_chain.py:336)",
+    "shadow_price_role": "external input, invariant to market scenarios (paper/draft.md:258); 99.2% of value variance (paper/draft.md:246,254)"
+  },
+  "market_levels_eua": {
+    "icap_2025_auction_avg_eur": 73.43,
+    "icap_2025_auction_avg_usd": 82.97,
+    "icap_2025_secondary_avg_eur": 74.35,
+    "icap_2025_secondary_avg_usd": 84.01,
+    "ec_avg_2022_2023_eur": 80,
+    "ec_avg_2024_eur": 65,
+    "ec_2025_range_eur": [60, 80],
+    "ec_futures_dec2026_delta_eur": 2,
+    "ec_futures_dec2027_delta_eur": 4,
+    "ets2_msr_trigger_eur_2020prices": 45,
+    "ets2_msr_trigger_eur_2027prices": 58,
+    "ets2_2030_ec2021b_eur_2015prices": 48,
+    "ets2_2030_eur_2027prices": 69,
+    "ets2_2027_ee_eur": 46,
+    "urls": [
+      "https://icapcarbonaction.com/en/ets/eu-emissions-trading-system-eu-ets",
+      "https://economy-finance.ec.europa.eu/trends-carbon-intensity-and-macroeconomic-role-eu-emissions-trading-system_en"
+    ]
+  },
+  "ngfs": {
+    "net_zero_2050_global_2030_usd2010": [100, 260],
+    "net_zero_2050_global_2050_usd2010": [500, 1250],
+    "net_zero_iam_2030_usd": [100, 250],
+    "net_zero_iam_2040_usd": [320, 430],
+    "r5_oecd_eu_2050_usd": [450, 1500],
+    "current_policies_2030_usd": 10,
+    "current_policies_2100_usd": 28,
+    "current_policies_remind_convergence_usd": 25,
+    "current_policies_gcam_usd": 0,
+    "delayed_transition": "unverified",
+    "urls": [
+      "https://www.ngfs.net/ngfs-scenarios-portal/data-resources/",
+      "https://data.ene.iiasa.ac.at/ngfs/",
+      "https://pure.iiasa.ac.at/id/eprint/21047/1/NGFS%20scenarios%20narratives%20and%20key%20findings_0_pdf.pdf",
+      "https://www.nature.com/articles/s41586-025-09320-4.epdf"
+    ]
+  },
+  "elasticities": [
+    {"study": "Lutz, Pigorsch & Rotfuss (2013), Energy Economics 40:222-232, doi 10.1016/j.eneco.2013.05.022", "sample": "daily 2008-01-01..2012-12-31, n=1286", "beta_oil": 0.0946, "se": 0.0318, "mrs_beta_oil": [0.0846, 0.1205], "url": "https://www.zew.de/fileadmin/FTP/dp/dp13001.pdf"},
+    {"study": "Ma, Yan, Wu & Li (2021), Front. Energy Res. 9:735665, doi 10.3389/fenrg.2021.735665", "sample": "weekly 2018-01-08..2020-05-27, n=1993", "beta_oil_linear": 0.02879, "p_linear": 0.0538, "beta_nonlinear": 0.23918, "p_nonlinear": 0.0001, "reverse_gamma": 232.00853, "url": "https://www.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2021.735665/full"},
+    {"study": "Moulim, Soumbara & El Ghini (2025), AIMS Environ. Sci. 12(1):165-192, doi 10.3934/environsci.2025008", "sample": "monthly 2015-2023", "long_run_beta_oil": 0.5834, "se": 0.1043, "t": 5.5952, "short_run_beta_oil": 1.0238, "se_short": 0.0149, "r2": 0.9721, "corr_pco2_poil": 0.99, "oil_share_pct": [83, 90], "url": "https://www.aimspress.com/aimspress-data/aimses/2025/1/PDF/Environ-12-01-008.pdf"},
+    {"study": "Maxand (2024), European carbon pricing in boom and bust times", "sample": "monthly 2006M9-2023M2, ST-SVAR", "finding": "oil shock -> carbon positive in recessions, negative in expansions; corr 0.33 with Kanzig (2023) carbon shock", "url": "https://smaxand.github.io/maxand_EUcprice.pdf"}
+  ],
+  "endpoints": {
+    "eua_icap_explorer": {"url": "https://icapcarbonaction.com/en/ets-prices", "status": 200, "note": "quarterly manual update; downloadable series = ICE weekly average from 2019 with 6-month lag; EEX spot/auction not downloadable; non-commercial use needs ICAP permission"},
+    "eua_icap_terms": "https://icapcarbonaction.com/en/terms-use-and-documentation-notes-allowance-price-explorer",
+    "ember_tracker": {"url": "https://ember-energy.org/data/carbon-price-tracker/", "status": 403},
+    "worldbank_cpd": {"url": "https://carbonpricingdashboard.worldbank.org/", "status": 403},
+    "worldbank_state_trends": {"url": "https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing", "status": 200},
+    "eia_wti_spot_daily": {"url": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm", "status": 200},
+    "eia_wti_spot_monthly_xls": {"url": "https://www.eia.gov/dnav/pet/hist_xls/RWTCm.xls", "status": 200},
+    "eia_cl_front_month_monthly": {"url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rclc1&f=m", "status": 200, "series": "Cushing, OK Crude Oil Future Contract 1 (Dollars per Barrel), from 1983"},
+    "eia_cl_front_month_daily": {"url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rclc1&f=d", "status": 200},
+    "yahoo_cl_f": {"url": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F", "status": 403},
+    "cme": {"url": "https://www.cmegroup.com", "status": "timeout"}
+  },
+  "unverified": [
+    "Polymarket oil-ladder resolution wording / settlement definition (polymarket.com and gamma-api timed out)",
+    "Friedrich et al. (2020) nonlinear oil-carbon model coefficients",
+    "Koch et al. (2014) Energy Policy 73:676-685; Koch et al. (2015) JEEM 78:121-139 coefficients",
+    "de Salles & Lima (2024) doi 10.2478/ngoe-2024-0001 coefficients (PDF HTTP 500)",
+    "NGFS Delayed Transition carbon price values",
+    "Ember / World Bank CPD download files and licence terms",
+    "EIA RCLC1 official methodological note",
+    "Applied Energy 2022 'The determinants of CO2 prices in the EU ETS' (S0306261921012162, 403)"
+  ]
+}

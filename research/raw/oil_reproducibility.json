@@ -1,0 +1,78 @@
+{
+ "total": 330,
+ "reproduced": 302,
+ "discrepant": 28,
+ "skipped": 1,
+ "per_event": [
+  {
+   "kind": "CL_month_end_touch",
+   "ym": "2026-03",
+   "ok": 29,
+   "bad": 0,
+   "legs": 29
+  },
+  {
+   "kind": "CL_month_end_touch",
+   "ym": "2026-06",
+   "ok": 36,
+   "bad": 3,
+   "legs": 39
+  },
+  {
+   "kind": "WTI_month_touch",
+   "ym": "2026-04",
+   "ok": 37,
+   "bad": 2,
+   "legs": 40
+  },
+  {
+   "kind": "WTI_month_touch",
+   "ym": "2026-05",
+   "ok": 26,
+   "bad": 4,
+   "legs": 30
+  },
+  {
+   "kind": "WTI_month_touch",
+   "ym": "2026-06",
+   "ok": 25,
+   "bad": 2,
+   "legs": 27
+  },
+  {
+   "kind": "WTI_month_touch",
+   "ym": "2026-07",
+   "ok": 32,
+   "bad": 1,
+   "legs": 33
+  },
+  {
+   "kind": "WTI_month_touch",
+   "ym": "2026-08",
+   "ok": 26,
+   "bad": 3,
+   "legs": 29
+  },
+  {
+   "kind": "WTI_month_touch",
+   "ym": "2026-09",
+   "ok": 39,
+   "bad": 2,
+   "legs": 41
+  },
+  {
+   "kind": "WTI_month_touch",
+   "ym": "2026-10",
+   "ok": 28,
+   "bad": 7,
+   "legs": 35
+  },
+  {
+   "kind": "WTI_month_touch",
+   "ym": "2026-11",
+   "ok": 24,
+   "bad": 4,
+   "legs": 28
+  }
+ ]
+}

@@ -1,0 +1,1738 @@
+{
+ "oil_price_level": {
+  "family": "oil_price_level",
+  "legs": 2688,
+  "table": {
+   "n": 2688,
+   "volume": 326948828,
+   "liquidity": 1108467,
+   "open_mk": 74,
+   "closed_mk": 2614,
+   "open_volume": 7533394,
+   "open_liquidity": 1107283,
+   "med_spread": 0.001,
+   "distinct_sources": 10,
+   "sources": {
+    "(empty)": 103,
+    "https://www.opec.org/monthly-oil-market-report.html": 7,
+    "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730": 2,
+    "https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c": 5,
+    "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.quotes.html": 3,
+    "https://app.pyth.com/explore": 718,
+    "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html": 48,
+    "https://pythdata.app/explore/Commodities.WTIK6%2FUSD": 23,
+    "https://pythdata.app/explore": 1763,
+    "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx": 16
+   },
+   "end_years": [
+    "2023",
+    "2026",
+    "2027"
+   ],
+   "med_hist_days": 31.0,
+   "earliest_hist": "2025-11-06",
+   "top": [
+    {
+     "slug": "will-crude-oil-cl-hit-high-100-by-end-of-march-658-396-769-9",
+     "title": "Will Crude Oil (CL) hit__ by end of March?",
+     "closed": true,
+     "vol": 16595338,
+     "hist": {
+      "n": 31,
+      "first": "2026-03-01",
+      "last": "2026-03-31",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 30.0
+     }
+    },
+    {
+     "slug": "will-crude-oil-cl-hit-high-200-by-end-of-march-926",
+     "title": "Will Crude Oil (CL) hit__ by end of March?",
+     "closed": true,
+     "vol": 12487119,
+     "hist": {
+      "n": 26,
+      "first": "2026-03-07",
+      "last": "2026-04-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 25.0
+     }
+    },
+    {
+     "slug": "will-crude-oil-cl-hit-high-150-by-end-of-march-138-937-747",
+     "title": "Will Crude Oil (CL) hit__ by end of March?",
+     "closed": true,
+     "vol": 9471175,
+     "hist": {
+      "n": 22,
+      "first": "2026-03-02",
+      "last": "2026-03-27",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 25.0
+     }
+    },
+    {
+     "slug": "will-crude-oil-cl-hit-high-110-by-end-of-march-732-945-787-5",
+     "title": "Will Crude Oil (CL) hit__ by end of March?",
+     "closed": true,
+     "vol": 8009443,
+     "hist": {
+      "n": 27,
+      "first": "2026-03-01",
+      "last": "2026-03-28",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 27.0
+     }
+    },
+    {
+     "slug": "will-crude-oil-cl-hit-high-120-by-end-of-march-766-813-597",
+     "title": "Will Crude Oil (CL) hit__ by end of March?",
+     "closed": true,
+     "vol": 7966559,
+     "hist": {
+      "n": 31,
+      "first": "2026-03-01",
+      "last": "2026-04-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 31.0
+     }
+    },
+    {
+     "slug": "will-wti-crude-oil-wti-hit-high-200-in-april",
+     "title": "What will WTI Crude Oil (WTI) hit in April 2026?",
+     "closed": true,
+     "vol": 6989384,
+     "hist": {
+      "n": 13,
+      "first": "2026-04-02",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 29.0
+     }
+    },
+    {
+     "slug": "will-crude-oil-cl-hit-high-105-by-end-of-march-881",
+     "title": "Will Crude Oil (CL) hit__ by end of March?",
+     "closed": true,
+     "vol": 6711632,
+     "hist": {
+      "n": 25,
+      "first": "2026-03-07",
+      "last": "2026-04-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 25.0
+     }
+    },
+    {
+     "slug": "will-wti-crude-oil-wti-hit-high-120-in-april",
+     "title": "What will WTI Crude Oil (WTI) hit in April 2026?",
+     "closed": true,
+     "vol": 6705468,
+     "hist": {
+      "n": 16,
+      "first": "2026-03-26",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.1,
+      "days": 36.0
+     }
+    },
+    {
+     "slug": "will-crude-oil-cl-hit-high-200-by-end-of-june-677",
+     "title": "Will Crude Oil (CL) hit__ by end of June?",
+     "closed": true,
+     "vol": 6109865,
+     "hist": {
+      "n": 97,
+      "first": "2026-03-04",
+      "last": "2026-07-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 119.0
+     }
+    },
+    {
+     "slug": "will-iran-close-the-strait-of-hormuz-by-2027-969-911-654-431",
+     "title": "Will Iran close the Strait of Hormuz by...?",
+     "closed": true,
+     "vol": 5478819,
+     "hist": {
+      "n": 130,
+      "first": "2025-11-06",
+      "last": "2026-03-14",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 128.0
+     }
+    },
+    {
+     "slug": "will-wti-crude-oil-wti-hit-low-85-in-may-266-388-493-155-935",
+     "title": "What will WTI Crude Oil (WTI) hit in May 2026?",
+     "closed": true,
+     "vol": 5463338,
+     "hist": {
+      "n": 32,
+      "first": "2026-05-02",
+      "last": "2026-06-02",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 31.0
+     }
+    },
+    {
+     "slug": "will-crude-oil-cl-hit-high-180-by-end-of-march-692",
+     "title": "Will Crude Oil (CL) hit__ by end of March?",
+     "closed": true,
+     "vol": 5006155,
+     "hist": {
+      "n": 22,
+      "first": "2026-03-07",
+      "last": "2026-03-29",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 22.0
+     }
+    },
+    {
+     "slug": "will-wti-reach-110-in-may-2026-116-472",
+     "title": "What will WTI Crude Oil (WTI) hit in May 2026?",
+     "closed": true,
+     "vol": 4491901,
+     "hist": {
+      "n": 34,
+      "first": "2026-04-26",
+      "last": "2026-05-29",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 33.0
+     }
+    },
+    {
+     "slug": "will-wti-crude-oil-wti-hit-low-80-in-april-167-519-314-426-9",
+     "title": "What will WTI Crude Oil (WTI) hit in April 2026?",
+     "closed": true,
+     "vol": 4348788,
+     "hist": {
+      "n": 6,
+      "first": "2026-03-26",
+      "last": "2026-04-12",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 4319.7,
+      "days": 17.0
+     }
+    },
+    {
+     "slug": "will-wti-crude-oil-wti-hit-high-150-in-april",
+     "title": "What will WTI Crude Oil (WTI) hit in April 2026?",
+     "closed": true,
+     "vol": 4255275,
+     "hist": {
+      "n": 17,
+      "first": "2026-03-26",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.1,
+      "days": 36.0
+     }
+    },
+    {
+     "slug": "bab-el-mandeb-strait-effectively-closed-by-september-30-999-",
+     "title": "Bab el-Mandeb Strait effectively closed by...?",
+     "closed": true,
+     "vol": 4249240,
+     "hist": {
+      "n": 152,
+      "first": "2026-05-07",
+      "last": "2026-10-06",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 152.0
+     }
+    },
+    {
+     "slug": "will-wti-crude-oil-wti-hit-high-140-in-april",
+     "title": "What will WTI Crude Oil (WTI) hit in April 2026?",
+     "closed": true,
+     "vol": 4107274,
+     "hist": {
+      "n": 16,
+      "first": "2026-03-26",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 36.0
+     }
+    },
+    {
+     "slug": "will-wti-reach-150-in-may-2026-196-364",
+     "title": "What will WTI Crude Oil (WTI) hit in May 2026?",
+     "closed": true,
+     "vol": 4096045,
+     "hist": {
+      "n": 34,
+      "first": "2026-04-26",
+      "last": "2026-05-29",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 33.0
+     }
+    },
+    {
+     "slug": "will-crude-oil-cl-hit-high-130-by-end-of-march-366-294",
+     "title": "Will Crude Oil (CL) hit__ by end of March?",
+     "closed": true,
+     "vol": 4069785,
+     "hist": {
+      "n": 22,
+      "first": "2026-03-07",
+      "last": "2026-03-29",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 22.0
+     }
+    },
+    {
+     "slug": "will-wti-crude-oil-wti-hit-high-130-in-april",
+     "title": "What will WTI Crude Oil (WTI) hit in April 2026?",
+     "closed": true,
+     "vol": 4034672,
+     "hist": {
+      "n": 15,
+      "first": "2026-03-26",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.1,
+      "days": 36.0
+     }
+    }
+   ]
+  },
+  "by_template": {
+   "other": 277,
+   "monthly_hit": 263,
+   "weekly_hit": 507,
+   "daily_close_above": 1573,
+   "monthly_end_touch": 68
+  },
+  "template_stats": {
+   "other": {
+    "legs": 277,
+    "open": 16,
+    "closed": 261,
+    "volume": 42286733.0,
+    "median_spread": 0.001,
+    "distinct_titles": 182,
+    "sources": {
+     "(empty)": 74,
+     "https://www.opec.org/monthly-oil-market-report.html": 7,
+     "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730": 2,
+     "https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c": 5,
+     "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.quotes.html": 3,
+     "https://app.pyth.com/explore?search=CLL": 42,
+     "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html": 9,
+     "https://pythdata.app/explore/Commodities.WTIK6%2FUSD": 9,
+     "https://pythdata.app/explore": 5,
+     "https://pythdata.app/explore?search=WTI": 105,
+     "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCSSTUS1&f=W": 16
+    }
+   },
+   "monthly_hit": {
+    "legs": 263,
+    "open": 22,
+    "closed": 241,
+    "volume": 155878067.21,
+    "median_spread": 0.001,
+    "distinct_titles": 8,
+    "sources": {
+     "https://app.pyth.com/explore?search=CLL": 71,
+     "https://pythdata.app/explore": 40,
+     "https://pythdata.app/explore?search=WTI": 152
+    }
+   },
+   "weekly_hit": {
+    "legs": 507,
+    "open": 14,
+    "closed": 493,
+    "volume": 3316376.18,
+    "median_spread": 0.001,
+    "distinct_titles": 33,
+    "sources": {
+     "https://app.pyth.com/explore?search=CLL": 143,
+     "https://pythdata.app/explore": 14,
+     "https://pythdata.app/explore/Commodities.WTIK6%2FUSD": 14,
+     "https://pythdata.app/explore?search=WTI": 336
+    }
+   },
+   "daily_close_above": {
+    "legs": 1573,
+    "open": 22,
+    "closed": 1551,
+    "volume": 6961557.34,
+    "median_spread": 0.001,
+    "distinct_titles": 143,
+    "sources": {
+     "https://app.pyth.com/explore?search=CLL": 462,
+     "https://pythdata.app/explore?search=WTI": 1111
+    }
+   },
+   "monthly_end_touch": {
+    "legs": 68,
+    "open": 0,
+    "closed": 68,
+    "volume": 118506093.91,
+    "median_spread": 0.001,
+    "distinct_titles": 2,
+    "sources": {
+     "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html": 39,
+     "(empty)": 29
+    }
+   }
+  },
+  "monthly_events": [
+   {
+    "title": "What will WTI Crude Oil (WTI) hit in April 2026?",
+    "end": "2026-04-30",
+    "legs": 40,
+    "closed": 39,
+    "volume": 60617334.29,
+    "strikes": [
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     70.0,
+     75.0,
+     80.0,
+     80.0,
+     85.0,
+     85.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     95.0,
+     95.0,
+     95.0,
+     95.0,
+     95.0,
+     95.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     105.0,
+     105.0,
+     110.0,
+     110.0,
+     110.0,
+     115.0,
+     120.0,
+     125.0,
+     130.0,
+     140.0,
+     150.0,
+     160.0,
+     170.0,
+     200.0
+    ],
+    "strike_min": 20.0,
+    "strike_max": 200.0,
+    "sum_bid": 18.103,
+    "sum_ask": 20.02,
+    "sources": [
+     "https://pythdata.app/explore"
+    ]
+   },
+   {
+    "title": "What will WTI Crude Oil (WTI) hit in August 2026?",
+    "end": "2026-09-01",
+    "legs": 29,
+    "closed": 29,
+    "volume": 11363623.97,
+    "strikes": [
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     55.0,
+     60.0,
+     65.0,
+     70.0,
+     75.0,
+     75.0,
+     75.0,
+     80.0,
+     80.0,
+     80.0,
+     80.0,
+     85.0,
+     85.0,
+     85.0,
+     85.0,
+     90.0,
+     95.0,
+     100.0,
+     105.0,
+     110.0,
+     115.0,
+     120.0,
+     130.0,
+     140.0,
+     150.0
+    ],
+    "strike_min": 20.0,
+    "strike_max": 150.0,
+    "sum_bid": 7.992,
+    "sum_ask": 8.021,
+    "sources": [
+     "https://pythdata.app/explore?search=WTI"
+    ]
+   },
+   {
+    "title": "What will WTI Crude Oil (WTI) hit in July 2026?",
+    "end": "2026-08-01",
+    "legs": 33,
+    "closed": 33,
+    "volume": 17789620.33,
+    "strikes": [
+     10.0,
+     20.0,
+     30.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0,
+     65.0,
+     70.0,
+     70.0,
+     75.0,
+     80.0,
+     80.0,
+     80.0,
+     80.0,
+     85.0,
+     85.0,
+     85.0,
+     85.0,
+     85.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     95.0,
+     100.0,
+     105.0,
+     110.0,
+     115.0,
+     120.0,
+     130.0
+    ],
+    "strike_min": 10.0,
+    "strike_max": 130.0,
+    "sum_bid": 12.987,
+    "sum_ask": 13.02,
+    "sources": [
+     "https://pythdata.app/explore?search=WTI"
+    ]
+   },
+   {
+    "title": "What will WTI Crude Oil (WTI) hit in June 2026?",
+    "end": "2026-07-01",
+    "legs": 27,
+    "closed": 27,
+    "volume": 8584559.21,
+    "strikes": [
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     65.0,
+     70.0,
+     75.0,
+     80.0,
+     80.0,
+     85.0,
+     85.0,
+     90.0,
+     90.0,
+     90.0,
+     95.0,
+     100.0,
+     105.0,
+     110.0,
+     115.0,
+     120.0,
+     125.0,
+     130.0,
+     140.0,
+     150.0,
+     175.0,
+     200.0
+    ],
+    "strike_min": 20.0,
+    "strike_max": 200.0,
+    "sum_bid": 5.994,
+    "sum_ask": 6.021,
+    "sources": [
+     "https://pythdata.app/explore?search=WTI"
+    ]
+   },
+   {
+    "title": "What will WTI Crude Oil (WTI) hit in May 2026?",
+    "end": "2026-06-01",
+    "legs": 30,
+    "closed": 30,
+    "volume": 40249419.95,
+    "strikes": [
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     70.0,
+     80.0,
+     85.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     95.0,
+     95.0,
+     95.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     105.0,
+     105.0,
+     105.0,
+     110.0,
+     115.0,
+     120.0,
+     130.0,
+     140.0,
+     150.0,
+     200.0
+    ],
+    "strike_min": 20.0,
+    "strike_max": 200.0,
+    "sum_bid": 12.987,
+    "sum_ask": 13.018,
+    "sources": [
+     "https://pythdata.app/explore?search=WTI"
+    ]
+   },
+   {
+    "title": "What will WTI Crude Oil (WTI) hit in November 2026?",
+    "end": "2026-12-01",
+    "legs": 28,
+    "closed": 7,
+    "volume": 2233772.49,
+    "strikes": [
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     65.0,
+     70.0,
+     75.0,
+     80.0,
+     85.0,
+     85.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     95.0,
+     95.0,
+     100.0,
+     100.0,
+     105.0,
+     110.0,
+     115.0,
+     120.0,
+     125.0,
+     130.0,
+     140.0,
+     150.0,
+     160.0
+    ],
+    "strike_min": 30.0,
+    "strike_max": 160.0,
+    "sum_bid": 9.773,
+    "sum_ask": 10.157,
+    "sources": [
+     "https://app.pyth.com/explore?search=CLL"
+    ]
+   },
+   {
+    "title": "What will WTI Crude Oil (WTI) hit in October 2026?",
+    "end": "2026-11-01",
+    "legs": 35,
+    "closed": 35,
+    "volume": 5790259.35,
+    "strikes": [
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     65.0,
+     70.0,
+     75.0,
+     80.0,
+     85.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     95.0,
+     95.0,
+     95.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     105.0,
+     110.0,
+     115.0,
+     120.0,
+     125.0,
+     130.0,
+     140.0,
+     150.0
+    ],
+    "strike_min": 20.0,
+    "strike_max": 150.0,
+    "sum_bid": 14.98,
+    "sum_ask": 15.021,
+    "sources": [
+     "https://app.pyth.com/explore?search=CLL"
+    ]
+   },
+   {
+    "title": "What will WTI Crude Oil (WTI) hit in September 2026?",
+    "end": "2026-10-01",
+    "legs": 41,
+    "closed": 41,
+    "volume": 9249477.63,
+    "strikes": [
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     55.0,
+     60.0,
+     65.0,
+     70.0,
+     75.0,
+     80.0,
+     85.0,
+     85.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     95.0,
+     95.0,
+     95.0,
+     95.0,
+     95.0,
+     95.0,
+     95.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     105.0,
+     105.0,
+     110.0,
+     115.0,
+     120.0,
+     125.0,
+     130.0,
+     135.0,
+     140.0,
+     150.0
+    ],
+    "strike_min": 20.0,
+    "strike_max": 150.0,
+    "sum_bid": 17.982,
+    "sum_ask": 18.023,
+    "sources": [
+     "https://app.pyth.com/explore?search=CLL",
+     "https://pythdata.app/explore?search=WTI"
+    ]
+   }
+  ],
+  "n_monthly_events": 8,
+  "distinct_month_labels": [
+   "April 2026?",
+   "August 2026?",
+   "July 2026?",
+   "June 2026?",
+   "May 2026?",
+   "November 2026?",
+   "October 2026?",
+   "September 2026?"
+  ]
+ },
+ "gas_price_level": {
+  "family": "gas_price_level",
+  "legs": 803,
+  "table": {
+   "n": 803,
+   "volume": 3973138,
+   "liquidity": 2608,
+   "open_mk": 18,
+   "closed_mk": 785,
+   "open_volume": 4378,
+   "open_liquidity": 743,
+   "med_spread": 0.001,
+   "distinct_sources": 6,
+   "sources": {
+    "(empty)": 14,
+    "https://pythdata.app/explore": 540,
+    "https://app.pyth.com/explore": 218,
+    "https://pythdata.app/explore/Commodities.NGDK6%2FUSD": 21,
+    "https://www.cmegroup.com/markets/energy/natural-gas/natural-gas.settlements.html": 9,
+    "https://finance.yahoo.com/quote/NG%3DF/history": 1
+   },
+   "end_years": [
+    "2022",
+    "2024",
+    "2026"
+   ],
+   "med_hist_days": 35.0,
+   "earliest_hist": "2024-01-20",
+   "top": [
+    {
+     "slug": "will-natural-gas-ng-hit-high-3pt40-in-may",
+     "title": "What will Natural Gas (NG) hit in May 2026?",
+     "closed": true,
+     "vol": 166210,
+     "hist": {
+      "n": 35,
+      "first": "2026-04-26",
+      "last": "2026-05-30",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 34.0
+     }
+    },
+    {
+     "slug": "will-ng-reach-3-40-in-june-2026",
+     "title": "What will Natural Gas (NG) hit in June 2026?",
+     "closed": true,
+     "vol": 125782,
+     "hist": {
+      "n": 36,
+      "first": "2026-05-26",
+      "last": "2026-06-30",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 35.0
+     }
+    },
+    {
+     "slug": "will-natural-gas-ng-hit-high-3pt20-in-may",
+     "title": "What will Natural Gas (NG) hit in May 2026?",
+     "closed": true,
+     "vol": 120611,
+     "hist": {
+      "n": 33,
+      "first": "2026-04-26",
+      "last": "2026-05-28",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 32.0
+     }
+    },
+    {
+     "slug": "will-ng-dip-to-2-50-by-april-20-2026",
+     "title": "What will Natural Gas (NG) hit Week of April 20 2026?",
+     "closed": true,
+     "vol": 105955,
+     "hist": {
+      "n": 4,
+      "first": "2026-04-22",
+      "last": "2026-04-25",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.1,
+      "days": 3.0
+     }
+    },
+    {
+     "slug": "will-ng-dip-to-3-00-in-june-2026",
+     "title": "What will Natural Gas (NG) hit in June 2026?",
+     "closed": true,
+     "vol": 100146,
+     "hist": {
+      "n": 36,
+      "first": "2026-05-26",
+      "last": "2026-06-30",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 35.0
+     }
+    },
+    {
+     "slug": "will-natural-gas-ng-hit-low-2pt60-in-may-561-919",
+     "title": "What will Natural Gas (NG) hit in May 2026?",
+     "closed": true,
+     "vol": 90446,
+     "hist": {
+      "n": 35,
+      "first": "2026-04-26",
+      "last": "2026-05-30",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 34.0
+     }
+    },
+    {
+     "slug": "will-natural-gas-ng-hit-low-2pt90-in-may",
+     "title": "What will Natural Gas (NG) hit in May 2026?",
+     "closed": true,
+     "vol": 88124,
+     "hist": {
+      "n": 11,
+      "first": "2026-05-20",
+      "last": "2026-05-30",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 10.0
+     }
+    },
+    {
+     "slug": "eip-4844-doesnt-launch-by-end-of-2024",
+     "title": "Gas price per blob 1 month after EIP-4844?",
+     "closed": true,
+     "vol": 80635,
+     "hist": {
+      "n": 54,
+      "first": "2024-01-20",
+      "last": "2024-03-13",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 53.0
+     }
+    },
+    {
+     "slug": "will-ng-reach-3-00-in-april-2026",
+     "title": "What will Natural Gas (NG) hit in April 2026?",
+     "closed": true,
+     "vol": 62623,
+     "hist": {
+      "n": 33,
+      "first": "2026-03-26",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 36.0
+     }
+    },
+    {
+     "slug": "will-the-median-gas-price-per-blob-be-between-0pt01-and-0pt1",
+     "title": "Gas price per blob 1 month after EIP-4844?",
+     "closed": true,
+     "vol": 54946,
+     "hist": {
+      "n": 91,
+      "first": "2024-01-20",
+      "last": "2024-04-19",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 90.0
+     }
+    },
+    {
+     "slug": "will-ng-reach-3-20-in-april-2026",
+     "title": "What will Natural Gas (NG) hit in April 2026?",
+     "closed": true,
+     "vol": 53031,
+     "hist": {
+      "n": 17,
+      "first": "2026-03-26",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.1,
+      "days": 36.0
+     }
+    },
+    {
+     "slug": "will-natural-gas-ng-hit-high-3pt00-in-may",
+     "title": "What will Natural Gas (NG) hit in May 2026?",
+     "closed": true,
+     "vol": 52418,
+     "hist": {
+      "n": 23,
+      "first": "2026-04-26",
+      "last": "2026-05-18",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 22.0
+     }
+    },
+    {
+     "slug": "will-ng-reach-3-30-by-may-18-2026",
+     "title": "What will Natural Gas (NG) hit Week of May 18 2026?",
+     "closed": true,
+     "vol": 51875,
+     "hist": {
+      "n": 8,
+      "first": "2026-05-16",
+      "last": "2026-05-23",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 7.0
+     }
+    },
+    {
+     "slug": "will-the-median-gas-price-per-blob-be-between-0pt001-and-0pt",
+     "title": "Gas price per blob 1 month after EIP-4844?",
+     "closed": true,
+     "vol": 51101,
+     "hist": {
+      "n": 91,
+      "first": "2024-01-20",
+      "last": "2024-04-19",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 90.0
+     }
+    },
+    {
+     "slug": "will-ng-dip-to-2-60-in-july-2026",
+     "title": "What will Natural Gas (NG) hit in July 2026?",
+     "closed": true,
+     "vol": 50552,
+     "hist": {
+      "n": 35,
+      "first": "2026-06-26",
+      "last": "2026-07-31",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 35.0
+     }
+    },
+    {
+     "slug": "will-the-median-gas-price-per-blob-be-0pt0001-eth-one-month-",
+     "title": "Gas price per blob 1 month after EIP-4844?",
+     "closed": true,
+     "vol": 49401,
+     "hist": {
+      "n": 91,
+      "first": "2024-01-20",
+      "last": "2024-04-19",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 90.0
+     }
+    },
+    {
+     "slug": "will-ng-dip-to-2-80-in-june-2026",
+     "title": "What will Natural Gas (NG) hit in June 2026?",
+     "closed": true,
+     "vol": 48508,
+     "hist": {
+      "n": 36,
+      "first": "2026-05-26",
+      "last": "2026-06-30",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 35.0
+     }
+    },
+    {
+     "slug": "will-ng-dip-to-2-40-in-april-2026",
+     "title": "What will Natural Gas (NG) hit in April 2026?",
+     "closed": true,
+     "vol": 48326,
+     "hist": {
+      "n": 20,
+      "first": "2026-03-26",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 36.0
+     }
+    },
+    {
+     "slug": "will-ng-reach-3-40-in-july-2026",
+     "title": "What will Natural Gas (NG) hit in July 2026?",
+     "closed": true,
+     "vol": 41745,
+     "hist": {
+      "n": 34,
+      "first": "2026-06-26",
+      "last": "2026-07-31",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 35.0
+     }
+    },
+    {
+     "slug": "will-ng-reach-3-00-in-august-2026",
+     "title": "What will Natural Gas (NG) hit in August 2026?",
+     "closed": true,
+     "vol": 37870,
+     "hist": {
+      "n": 37,
+      "first": "2026-07-26",
+      "last": "2026-08-31",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 36.0
+     }
+    }
+   ]
+  },
+  "by_template": {
+   "other": 185,
+   "weekly_hit": 543,
+   "monthly_hit": 75
+  },
+  "template_stats": {
+   "other": {
+    "legs": 185,
+    "open": 4,
+    "closed": 181,
+    "volume": 1247898.06,
+    "median_spread": 0.001,
+    "distinct_titles": 174,
+    "sources": {
+     "(empty)": 14,
+     "https://pythdata.app/explore": 7,
+     "https://app.pyth.com/explore?search=Commodities.HN": 42,
+     "https://pythdata.app/explore/Commodities.NGDK6%2FUSD": 7,
+     "https://pythdata.app/explore?search=NGD": 105,
+     "https://www.cmegroup.com/markets/energy/natural-gas/natural-gas.settlements.html": 9,
+     "https://finance.yahoo.com/quote/NG%3DF/history": 1
+    }
+   },
+   "weekly_hit": {
+    "legs": 543,
+    "open": 14,
+    "closed": 529,
+    "volume": 985415.69,
+    "median_spread": 0.001,
+    "distinct_titles": 33,
+    "sources": {
+     "https://app.pyth.com/explore?search=Commodities.HN": 176,
+     "https://pythdata.app/explore": 14,
+     "https://pythdata.app/explore/Commodities.NGDK6%2FUSD": 14,
+     "https://pythdata.app/explore?search=ngd": 14,
+     "https://pythdata.app/explore?search=NGD": 325
+    }
+   },
+   "monthly_hit": {
+    "legs": 75,
+    "open": 0,
+    "closed": 75,
+    "volume": 1739824.29,
+    "median_spread": 0.001,
+    "distinct_titles": 5,
+    "sources": {
+     "https://pythdata.app/explore": 14,
+     "https://pythdata.app/explore?search=NGD": 61
+    }
+   }
+  },
+  "monthly_events": [
+   {
+    "title": "What will Natural Gas (NG) hit in April 2026?",
+    "end": "2026-05-01",
+    "legs": 14,
+    "closed": 14,
+    "volume": 366631.99,
+    "strikes": [
+     0.0,
+     0.0,
+     0.0,
+     20.0,
+     20.0,
+     20.0,
+     40.0,
+     40.0,
+     60.0,
+     60.0,
+     60.0,
+     80.0,
+     80.0,
+     80.0
+    ],
+    "strike_min": 0.0,
+    "strike_max": 80.0,
+    "sum_bid": 1.998,
+    "sum_ask": 2.012,
+    "sources": [
+     "https://pythdata.app/explore"
+    ]
+   },
+   {
+    "title": "What will Natural Gas (NG) hit in August 2026?",
+    "end": "2026-09-01",
+    "legs": 15,
+    "closed": 15,
+    "volume": 116695.52,
+    "strikes": [
+     0.0,
+     0.0,
+     0.0,
+     20.0,
+     20.0,
+     20.0,
+     40.0,
+     40.0,
+     60.0,
+     60.0,
+     60.0,
+     80.0,
+     80.0,
+     80.0,
+     80.0
+    ],
+    "strike_min": 0.0,
+    "strike_max": 80.0,
+    "sum_bid": 0.999,
+    "sum_ask": 1.014,
+    "sources": [
+     "https://pythdata.app/explore?search=NGD"
+    ]
+   },
+   {
+    "title": "What will Natural Gas (NG) hit in July 2026?",
+    "end": "2026-08-01",
+    "legs": 14,
+    "closed": 14,
+    "volume": 250788.04,
+    "strikes": [
+     0.0,
+     0.0,
+     0.0,
+     20.0,
+     20.0,
+     20.0,
+     40.0,
+     40.0,
+     40.0,
+     60.0,
+     60.0,
+     60.0,
+     80.0,
+     80.0
+    ],
+    "strike_min": 0.0,
+    "strike_max": 80.0,
+    "sum_bid": 2.997,
+    "sum_ask": 3.011,
+    "sources": [
+     "https://pythdata.app/explore?search=NGD"
+    ]
+   },
+   {
+    "title": "What will Natural Gas (NG) hit in June 2026?",
+    "end": "2026-07-01",
+    "legs": 14,
+    "closed": 14,
+    "volume": 378055.02,
+    "strikes": [
+     0.0,
+     0.0,
+     0.0,
+     20.0,
+     20.0,
+     20.0,
+     40.0,
+     40.0,
+     40.0,
+     60.0,
+     60.0,
+     80.0,
+     80.0,
+     80.0
+    ],
+    "strike_min": 0.0,
+    "strike_max": 80.0,
+    "sum_bid": 0.999,
+    "sum_ask": 1.013,
+    "sources": [
+     "https://pythdata.app/explore?search=NGD"
+    ]
+   },
+   {
+    "title": "What will Natural Gas (NG) hit in May 2026?",
+    "end": "2026-06-01",
+    "legs": 18,
+    "closed": 18,
+    "volume": 627653.71,
+    "strikes": [
+     0.0,
+     0.0,
+     3.0,
+     3.0,
+     3.0,
+     20.0,
+     20.0,
+     40.0,
+     50.0,
+     60.0,
+     60.0,
+     60.0,
+     70.0,
+     80.0,
+     80.0,
+     80.0,
+     80.0,
+     90.0
+    ],
+    "strike_min": 0.0,
+    "strike_max": 90.0,
+    "sum_bid": 2.997,
+    "sum_ask": 3.025,
+    "sources": [
+     "https://pythdata.app/explore?search=NGD"
+    ]
+   }
+  ],
+  "n_monthly_events": 5,
+  "distinct_month_labels": [
+   "What will Natural Gas (NG) hit in April 2026?",
+   "What will Natural Gas (NG) hit in August 2026?",
+   "What will Natural Gas (NG) hit in July 2026?",
+   "What will Natural Gas (NG) hit in June 2026?",
+   "What will Natural Gas (NG) hit in May 2026?"
+  ]
+ },
+ "oil_geo": {
+  "family": "oil_geo",
+  "legs": 1349,
+  "table": {
+   "n": 1349,
+   "volume": 499364847,
+   "liquidity": 2647895,
+   "open_mk": 165,
+   "closed_mk": 1184,
+   "open_volume": 40615261,
+   "open_liquidity": 2647895,
+   "med_spread": 0.007,
+   "distinct_sources": 10,
+   "sources": {
+    "(empty)": 777,
+    "https://www.reuters.com/markets/commodities/uae-says-it-quits-opec-opec-statement-2026-04-28/": 1,
+    "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730": 124,
+    "https://thehill.com/policy/energy-environment/5957647-iran-oil-sanctions-waiver-strait-of-hormuz/": 6,
+    "https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c": 90,
+    "https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_oilm__custom_22993801/default/table": 24,
+    "https://gasprices.aaa.com/": 301,
+    "IMF PortWatch": 20,
+    "https://www.congress.gov/bill/119th-congress/house-bill/22": 1,
+    "https://www.ukmto.org/recent-incidents": 5
+   },
+   "end_years": [
+    "2023",
+    "2025",
+    "2026",
+    "2027",
+    "2028"
+   ],
+   "med_hist_days": 54.0,
+   "earliest_hist": "2026-03-10",
+   "top": [
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-end-of-june",
+     "title": "Strait of Hormuz traffic returns to normal by end of June?",
+     "closed": true,
+     "vol": 44111325,
+     "hist": {
+      "n": 77,
+      "first": "2026-04-22",
+      "last": "2026-07-07",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 76.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-april-30",
+     "title": "Strait of Hormuz traffic returns to normal by end of April?",
+     "closed": true,
+     "vol": 38005859,
+     "hist": {
+      "n": 43,
+      "first": "2026-03-10",
+      "last": "2026-05-12",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 63.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-end-of-may",
+     "title": "Strait of Hormuz traffic returns to normal by end of May?",
+     "closed": true,
+     "vol": 34564222,
+     "hist": {
+      "n": 44,
+      "first": "2026-04-09",
+      "last": "2026-06-02",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 54.0
+     }
+    },
+    {
+     "slug": "qatarenergy-announcesresumes-lng-production-in-qatar-by-apri",
+     "title": "QatarEnergy announces/resumes LNG production in Qatar by April 30",
+     "closed": true,
+     "vol": 25495051,
+     "hist": {
+      "n": 18,
+      "first": "2026-04-05",
+      "last": "2026-05-05",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 30.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-july-31",
+     "title": "Strait of Hormuz traffic returns to normal by July 31?",
+     "closed": true,
+     "vol": 24291658,
+     "hist": {
+      "n": 85,
+      "first": "2026-05-12",
+      "last": "2026-08-04",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 84.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-august-31-2026",
+     "title": "Strait of Hormuz traffic returns to normal by...?",
+     "closed": true,
+     "vol": 18063387,
+     "hist": {
+      "n": 68,
+      "first": "2026-07-03",
+      "last": "2026-09-09",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 68.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-may-15",
+     "title": "Strait of Hormuz traffic returns to normal by May 15?",
+     "closed": true,
+     "vol": 17940559,
+     "hist": {
+      "n": 27,
+      "first": "2026-04-23",
+      "last": "2026-05-19",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 26.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-december-31",
+     "title": "Strait of Hormuz traffic returns to normal by December 31?",
+     "closed": false,
+     "vol": 17754927,
+     "hist": {
+      "n": 180,
+      "first": "2026-05-12",
+      "last": "2026-11-12",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 184.6
+     }
+    },
+    {
+     "slug": "kharg-island-no-longer-under-iranian-control-by-april-30-912",
+     "title": "Kharg Island no longer under Iranian control by...?",
+     "closed": true,
+     "vol": 17372089,
+     "hist": {
+      "n": 26,
+      "first": "2026-03-17",
+      "last": "2026-05-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 45.0
+     }
+    },
+    {
+     "slug": "kharg-island-no-longer-under-iranian-control-by-june-30-561-",
+     "title": "Kharg Island no longer under Iranian control by...?",
+     "closed": true,
+     "vol": 13456217,
+     "hist": {
+      "n": 79,
+      "first": "2026-03-25",
+      "last": "2026-07-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 98.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-september-30-2",
+     "title": "Strait of Hormuz traffic returns to normal by September 30?",
+     "closed": true,
+     "vol": 12299801,
+     "hist": {
+      "n": 95,
+      "first": "2026-07-03",
+      "last": "2026-10-06",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 95.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-june-15",
+     "title": "Strait of Hormuz traffic returns to normal by June 15?",
+     "closed": true,
+     "vol": 12147873,
+     "hist": {
+      "n": 28,
+      "first": "2026-05-27",
+      "last": "2026-06-23",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 27.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-july-15",
+     "title": "Strait of Hormuz traffic returns to normal by July 15?",
+     "closed": true,
+     "vol": 11792334,
+     "hist": {
+      "n": 38,
+      "first": "2026-06-14",
+      "last": "2026-07-21",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 37.0
+     }
+    },
+    {
+     "slug": "kharg-island-no-longer-under-iranian-control-by-may-31-689",
+     "title": "Kharg Island no longer under Iranian control by...?",
+     "closed": true,
+     "vol": 11190578,
+     "hist": {
+      "n": 47,
+      "first": "2026-03-25",
+      "last": "2026-06-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 68.0
+     }
+    },
+    {
+     "slug": "kharg-island-no-longer-under-iranian-control-by-april-15",
+     "title": "Kharg Island no longer under Iranian control by...?",
+     "closed": true,
+     "vol": 8447703,
+     "hist": {
+      "n": 3,
+      "first": "2026-04-05",
+      "last": "2026-04-12",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 5760.4,
+      "days": 7.0
+     }
+    },
+    {
+     "slug": "kharg-island-no-longer-under-iranian-control-by-march-31",
+     "title": "Kharg Island no longer under Iranian control by...?",
+     "closed": true,
+     "vol": 7792978,
+     "hist": {
+      "n": 17,
+      "first": "2026-03-15",
+      "last": "2026-04-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 17.0
+     }
+    },
+    {
+     "slug": "strait-of-hormuz-traffic-returns-to-normal-by-august-15-2026",
+     "title": "Strait of Hormuz traffic returns to normal by...?",
+     "closed": true,
+     "vol": 7192395,
+     "hist": {
+      "n": 21,
+      "first": "2026-07-28",
+      "last": "2026-08-18",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 21.0
+     }
+    },
+    {
+     "slug": "us-announces-end-of-iranian-blockade-by-october-31-2026-2026",
+     "title": "US announces end of Iranian blockade by...?",
+     "closed": true,
+     "vol": 6991042,
+     "hist": {
+      "n": 91,
+      "first": "2026-07-28",
+      "last": "2026-11-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 96.0
+     }
+    },
+    {
+     "slug": "will-trump-agree-to-withdraw-troops-from-the-iranian-region-",
+     "title": "What Iranian demands will Trump agree to by June 30?",
+     "closed": true,
+     "vol": 6557781,
+     "hist": {
+      "n": 25,
+      "first": "2026-05-29",
+      "last": "2026-06-22",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 24.0
+     }
+    },
+    {
+     "slug": "kharg-island-no-longer-under-iranian-control-by-july-31",
+     "title": "Kharg Island no longer under Iranian control by...?",
+     "closed": true,
+     "vol": 6273479,
+     "hist": {
+      "n": 50,
+      "first": "2026-06-12",
+      "last": "2026-08-01",
+      "interval": "max",
+      "fidelity": 1440,
+      "med_step_min": 1440.0,
+      "days": 50.0
+     }
+    }
+   ]
+  },
+  "by_template": {
+   "other": 1349
+  },
+  "template_stats": {
+   "other": {
+    "legs": 1349,
+    "open": 165,
+    "closed": 1184,
+    "volume": 499364846.6,
+    "median_spread": 0.001,
+    "distinct_titles": 213,
+    "sources": {
+     "(empty)": 777,
+     "https://www.reuters.com/markets/commodities/uae-says-it-quits-opec-opec-statement-2026-04-28/": 1,
+     "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730": 124,
+     "https://thehill.com/policy/energy-environment/5957647-iran-oil-sanctions-waiver-strait-of-hormuz/": 6,
+     "https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c": 90,
+     "https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_oilm__custom_22993801/default/table": 24,
+     "https://gasprices.aaa.com/": 301,
+     "IMF PortWatch": 20,
+     "https://www.congress.gov/bill/119th-congress/house-bill/22": 1,
+     "https://www.ukmto.org/recent-incidents": 5
+    }
+   }
+  },
+  "monthly_events": [],
+  "n_monthly_events": 0,
+  "distinct_month_labels": []
+ }
+}

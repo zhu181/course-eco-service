@@ -1,0 +1,312 @@
+{
+ "oil_reference": {
+  "definition": "terciles of the realised monthly EIA RCLC1 front-month settlement distribution",
+  "sample": {
+   "first_month": "1983-04",
+   "last_month": "2024-04",
+   "n_months": 493,
+   "mean_usd_per_bbl": 45.96,
+   "min_usd_per_bbl": 11.31,
+   "max_usd_per_bbl": 134.02
+  },
+  "thresholds_usd_per_bbl": {
+   "low_oil_max": 24.7,
+   "mid_oil_max": 57.53
+  },
+  "weights": {
+   "low_oil": 0.3347,
+   "mid_oil": 0.3327,
+   "high_oil": 0.3327
+  },
+  "counts": {
+   "low_oil": 165,
+   "mid_oil": 164,
+   "high_oil": 164
+  }
+ },
+ "policy_tiers": {
+  "current_policies": {
+   "label": "Current Policies (NGFS)",
+   "pi_low_usd_per_tco2": 0.0,
+   "pi_high_usd_per_tco2": 28.0,
+   "vintage": "US$2010/tCO2",
+   "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100."
+  },
+  "observed_policy_price": {
+   "label": "Observed policy price today (EU ETS auction average)",
+   "pi_low_usd_per_tco2": 75.0,
+   "pi_high_usd_per_tco2": 90.0,
+   "vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
+   "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35."
+  },
+  "net_zero_2050": {
+   "label": "Net Zero 2050 (NGFS)",
+   "pi_low_usd_per_tco2": 100.0,
+   "pi_high_usd_per_tco2": 260.0,
+   "vintage": "US$2010/tCO2",
+   "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050)."
+  }
+ },
+ "assumption": {
+  "id": "A11",
+  "statement": "The oil price level indexes policy ambition: the higher the oil price scenario, the lower the shadow carbon price band. The correspondence is an assumption, not an identified relation; the opposite sign is reported as a sensitivity.",
+  "sign_sensitivity": "reversed_sign"
+ },
+ "variants": {
+  "baseline": {
+   "rows": [
+    {
+     "scenario": "low_oil",
+     "label": "low oil (transition-friendly)",
+     "weight": 0.3347,
+     "policy_tier": "net_zero_2050",
+     "policy_tier_label": "Net Zero 2050 (NGFS)",
+     "pi_low_usd_per_tco2": 100.0,
+     "pi_high_usd_per_tco2": 260.0,
+     "pi_mid_usd_per_tco2": 180.0,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
+     "scenario_index_z": -1.2106
+    },
+    {
+     "scenario": "mid_oil",
+     "label": "mid oil",
+     "weight": 0.3327,
+     "policy_tier": "observed_policy_price",
+     "policy_tier_label": "Observed policy price today (EU ETS auction average)",
+     "pi_low_usd_per_tco2": 75.0,
+     "pi_high_usd_per_tco2": 90.0,
+     "pi_mid_usd_per_tco2": 82.5,
+     "price_vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
+     "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35.",
+     "scenario_index_z": -0.0279
+    },
+    {
+     "scenario": "high_oil",
+     "label": "high oil (supply pressure)",
+     "weight": 0.3327,
+     "policy_tier": "current_policies",
+     "policy_tier_label": "Current Policies (NGFS)",
+     "pi_low_usd_per_tco2": 0.0,
+     "pi_high_usd_per_tco2": 28.0,
+     "pi_mid_usd_per_tco2": 14.0,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
+     "scenario_index_z": 1.2384
+    }
+   ],
+   "summary": {
+    "expected_pi_usd_per_tco2": 92.35,
+    "expected_pi_band_usd_per_tco2": [
+     58.42,
+     126.28
+    ],
+    "scenario_dispersion_sd_usd_per_tco2": 68.16
+   }
+  },
+  "reversed_sign": {
+   "rows": [
+    {
+     "scenario": "low_oil",
+     "label": "low oil (transition-friendly)",
+     "weight": 0.3347,
+     "policy_tier": "current_policies",
+     "policy_tier_label": "Current Policies (NGFS)",
+     "pi_low_usd_per_tco2": 0.0,
+     "pi_high_usd_per_tco2": 28.0,
+     "pi_mid_usd_per_tco2": 14.0,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
+     "scenario_index_z": -1.2106
+    },
+    {
+     "scenario": "mid_oil",
+     "label": "mid oil",
+     "weight": 0.3327,
+     "policy_tier": "observed_policy_price",
+     "policy_tier_label": "Observed policy price today (EU ETS auction average)",
+     "pi_low_usd_per_tco2": 75.0,
+     "pi_high_usd_per_tco2": 90.0,
+     "pi_mid_usd_per_tco2": 82.5,
+     "price_vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
+     "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35.",
+     "scenario_index_z": -0.0279
+    },
+    {
+     "scenario": "high_oil",
+     "label": "high oil (supply pressure)",
+     "weight": 0.3327,
+     "policy_tier": "net_zero_2050",
+     "policy_tier_label": "Net Zero 2050 (NGFS)",
+     "pi_low_usd_per_tco2": 100.0,
+     "pi_high_usd_per_tco2": 260.0,
+     "pi_mid_usd_per_tco2": 180.0,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
+     "scenario_index_z": 1.2384
+    }
+   ],
+   "summary": {
+    "expected_pi_usd_per_tco2": 92.02,
+    "expected_pi_band_usd_per_tco2": [
+     58.22,
+     125.82
+    ],
+    "scenario_dispersion_sd_usd_per_tco2": 68.14
+   }
+  },
+  "elasticity_0.03": {
+   "rows": [
+    {
+     "scenario": "low_oil",
+     "label": "low oil (transition-friendly)",
+     "weight": 0.3347,
+     "policy_tier": "net_zero_2050",
+     "policy_tier_label": "Net Zero 2050 (NGFS)",
+     "pi_low_usd_per_tco2": 96.37,
+     "pi_high_usd_per_tco2": 250.56,
+     "pi_mid_usd_per_tco2": 173.46,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
+     "scenario_index_z": -1.2106
+    },
+    {
+     "scenario": "mid_oil",
+     "label": "mid oil",
+     "weight": 0.3327,
+     "policy_tier": "observed_policy_price",
+     "policy_tier_label": "Observed policy price today (EU ETS auction average)",
+     "pi_low_usd_per_tco2": 74.94,
+     "pi_high_usd_per_tco2": 89.92,
+     "pi_mid_usd_per_tco2": 82.43,
+     "price_vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
+     "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35.",
+     "scenario_index_z": -0.0279
+    },
+    {
+     "scenario": "high_oil",
+     "label": "high oil (supply pressure)",
+     "weight": 0.3327,
+     "policy_tier": "current_policies",
+     "policy_tier_label": "Current Policies (NGFS)",
+     "pi_low_usd_per_tco2": 0.0,
+     "pi_high_usd_per_tco2": 29.04,
+     "pi_mid_usd_per_tco2": 14.52,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
+     "scenario_index_z": 1.2384
+    }
+   ],
+   "summary": {
+    "expected_pi_usd_per_tco2": 90.31,
+    "expected_pi_band_usd_per_tco2": [
+     57.19,
+     123.44
+    ],
+    "scenario_dispersion_sd_usd_per_tco2": 65.16
+   }
+  },
+  "elasticity_0.1": {
+   "rows": [
+    {
+     "scenario": "low_oil",
+     "label": "low oil (transition-friendly)",
+     "weight": 0.3347,
+     "policy_tier": "net_zero_2050",
+     "policy_tier_label": "Net Zero 2050 (NGFS)",
+     "pi_low_usd_per_tco2": 87.89,
+     "pi_high_usd_per_tco2": 228.52,
+     "pi_mid_usd_per_tco2": 158.21,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
+     "scenario_index_z": -1.2106
+    },
+    {
+     "scenario": "mid_oil",
+     "label": "mid oil",
+     "weight": 0.3327,
+     "policy_tier": "observed_policy_price",
+     "policy_tier_label": "Observed policy price today (EU ETS auction average)",
+     "pi_low_usd_per_tco2": 74.79,
+     "pi_high_usd_per_tco2": 89.75,
+     "pi_mid_usd_per_tco2": 82.27,
+     "price_vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
+     "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35.",
+     "scenario_index_z": -0.0279
+    },
+    {
+     "scenario": "high_oil",
+     "label": "high oil (supply pressure)",
+     "weight": 0.3327,
+     "policy_tier": "current_policies",
+     "policy_tier_label": "Current Policies (NGFS)",
+     "pi_low_usd_per_tco2": 0.0,
+     "pi_high_usd_per_tco2": 31.47,
+     "pi_mid_usd_per_tco2": 15.73,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
+     "scenario_index_z": 1.2384
+    }
+   ],
+   "summary": {
+    "expected_pi_usd_per_tco2": 85.56,
+    "expected_pi_band_usd_per_tco2": [
+     54.3,
+     116.82
+    ],
+    "scenario_dispersion_sd_usd_per_tco2": 58.24
+   }
+  },
+  "elasticity_0.58": {
+   "rows": [
+    {
+     "scenario": "low_oil",
+     "label": "low oil (transition-friendly)",
+     "weight": 0.3347,
+     "policy_tier": "net_zero_2050",
+     "policy_tier_label": "Net Zero 2050 (NGFS)",
+     "pi_low_usd_per_tco2": 29.79,
+     "pi_high_usd_per_tco2": 77.44,
+     "pi_mid_usd_per_tco2": 53.62,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
+     "scenario_index_z": -1.2106
+    },
+    {
+     "scenario": "mid_oil",
+     "label": "mid oil",
+     "weight": 0.3327,
+     "policy_tier": "observed_policy_price",
+     "policy_tier_label": "Observed policy price today (EU ETS auction average)",
+     "pi_low_usd_per_tco2": 73.79,
+     "pi_high_usd_per_tco2": 88.55,
+     "pi_mid_usd_per_tco2": 81.17,
+     "price_vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
+     "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35.",
+     "scenario_index_z": -0.0279
+    },
+    {
+     "scenario": "high_oil",
+     "label": "high oil (supply pressure)",
+     "weight": 0.3327,
+     "policy_tier": "current_policies",
+     "policy_tier_label": "Current Policies (NGFS)",
+     "pi_low_usd_per_tco2": 0.0,
+     "pi_high_usd_per_tco2": 48.11,
+     "pi_mid_usd_per_tco2": 24.06,
+     "price_vintage": "US$2010/tCO2",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
+     "scenario_index_z": 1.2384
+    }
+   ],
+   "summary": {
+    "expected_pi_usd_per_tco2": 52.96,
+    "expected_pi_band_usd_per_tco2": [
+     34.52,
+     71.39
+    ],
+    "scenario_dispersion_sd_usd_per_tco2": 23.3
+   }
+  }
+ }
+}

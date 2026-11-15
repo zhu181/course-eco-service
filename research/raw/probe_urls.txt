@@ -1,0 +1,18 @@
+# Candidate public endpoints for EUA and oil price series (probe 2026-11-14)
+https://www.eia.gov/dnav/pet/hist/RWTCD.htm
+https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls
+https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO
+https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP
+https://ember-energy.org/data/eu-carbon-price/
+https://www.eex.com/en/products/environmental/eua-primary-auction-spot-downloads
+https://www.eex.com/en/markets/environmental/eu-ets1-eu-ets2-auctions/eu-ets1-auctions
+https://icapcarbonaction.com/en/publications/carbon-pricing-dashboard
+https://carbonpricingdashboard.worldbank.org/
+https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing
+https://www.ngfs.net/ngfs-scenarios/
+https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.settlements.html
+https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.quotes.html
+https://api.worldbank.org/v2/country/WLD/indicator/EN.ATM.CO2E.PC?format=json
+https://tradingeconomics.com/commodity/carbon
+https://www.globalcarboncouncil.org/market-prices/
+https://ww2.arb.ca.gov/our-work/programs/cap-and-trade-program/auction-information/auction-notices-and-reports

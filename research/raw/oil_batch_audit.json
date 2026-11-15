@@ -1,0 +1,17 @@
+{
+ "CL_touch": {
+  "n": 68,
+  "disagree": 3,
+  "agree": 65
+ },
+ "WTI_monthly": {
+  "n": 262,
+  "agree": 237,
+  "disagree": 25
+ },
+ "CL_settle_bracket": {
+  "n": 16,
+  "agree": 10,
+  "disagree": 6
+ }
+}

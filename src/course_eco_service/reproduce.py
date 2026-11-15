@@ -94,6 +94,7 @@ def print_headlines() -> None:
     persistence = read_json("persistence_summary.json")
     chain = read_json("carbon_chain_summary.json")
     sensitivity = read_json("sensitivity_summary.json")
+    scenarios = read_json("carbon_chain_scenarios_summary.json")
 
     print("\n[reproduce] headline numbers")
     print(f"  months scored                : {calibration.get('months_scored')}")
@@ -113,6 +114,18 @@ def print_headlines() -> None:
         print(f"  variance share: market belief : {shares.get('market_belief')}")
         print(f"  variance share: beta          : {shares.get('beta_regression')}")
         print(f"  variance share: carbon price  : {shares.get('carbon_price')}")
+    if scenarios:
+        price = scenarios.get("scenario_price_summary", {})
+        dual = scenarios.get("mean_variance_shares", {})
+        print("  -- second phase: scenario-dependent shadow price")
+        print(f"  E[shadow price] (USD/tCO2)    : {price.get('expected_pi_usd_per_tco2')}")
+        print(f"  shadow price band (USD/tCO2)  : {price.get('expected_pi_band_usd_per_tco2')}")
+        print(f"  NPV, scenario price (USD)     : {scenarios.get('mean_npv_scenario_pi_usd')}")
+        print(f"  NPV, phase-1 constant price   : {scenarios.get('mean_npv_phase1_constant_pi_usd')}")
+        print(f"  level ratio (phase2/phase1)   : {scenarios.get('mean_npv_ratio_scenario_over_phase1')}")
+        print(f"  market / no-market ratio       : {scenarios.get('mean_npv_market_over_no_market')}")
+        print(f"  variance share: physical ch.  : {dual.get('physical_channel_market_belief')}")
+        print(f"  variance share: price ch.     : {dual.get('price_channel_shadow_price')}")
     print()
 
 
@@ -150,6 +163,11 @@ def main() -> None:
         "--with-storm",
         action="store_true",
         help="replay the Atlantic hurricane season extension case",
+    )
+    parser.add_argument(
+        "--without-phase2",
+        action="store_true",
+        help="skip the second-phase stages (scenario map and dual-channel decomposition)",
     )
     args = parser.parse_args()
 
@@ -207,6 +225,23 @@ def main() -> None:
             "--snapshot", snapshot_arg,
         ],
     )
+    if not args.without_phase2:
+        run_step("oil reference (EIA RCLC1 monthly)", ["course_eco_service.pipeline.oil_reference"])
+        run_step("scenario price map", ["course_eco_service.pipeline.scenario_map"])
+        run_step(
+            "scenario value chain (dual channel)",
+            [
+                "course_eco_service.pipeline.carbon_chain_scenarios",
+                "--snapshot", snapshot_arg,
+            ],
+        )
+        run_step(
+            "phase-2 sensitivity table",
+            [
+                "course_eco_service.pipeline.phase2_sensitivity",
+                "--snapshot", snapshot_arg,
+            ],
+        )
     if args.with_storm:
         storm_snapshot = resolve_snapshot(None, "storm_count")
         run_step(

@@ -1,0 +1,66 @@
+# 第二期交接：course-eco-service（影子价格情景化）
+
+日期：2026-11-15　分支：main（无远程仓库）　工作目录：`D:\source\course-eco-service`
+
+## 1. 本期做了什么（一句话）
+
+第一期自认的缺口是「**缺政策合约一环**」——外部碳影子价格 π 被当作**不随情景变化的外置常数**。第二期把 π 写成情景函数 **π(scenario)**：用公开可审计的 EIA 月度近月 CL 结算价分布切出三个油价情景、按历史频率加权，每个情景绑定一个**公开政策价格档位**（NGFS / ICAP），再把 π 代入现值框架做**双通道方差分解**。
+
+同时交付一个**否定证据**：平台自己的能源价格腿 `oil_price_level` **不可审计**（详见 §4），按设计审查的止损条款降级为内部一致性检查，不进入 π 的数值链路。
+
+## 2. 红线与不变量（务必保持）
+
+- 第一期已交付结论**一个字未改**：校准 0.296 / 0.662 / 25-of-30、四臂对照、方法四件套、§4.4 全部数字。
+- 第二期**只做加法**：新章节 §4.6、新假设 A11、新表 4/5、新图（无）、新 ADR 0002。
+- **可复现性检查**：`python -m course_eco_service.reproduce` 重跑后，第一期已入库的 `data/processed/`、`figures/`、`tables/` **逐字节不变**（`git status` 干净），新产物单独新增。
+
+## 3. 新增/改动的文件
+
+**代码（`src/course_eco_service/`）**
+- `pipeline/oil_reference.py`：抓取并解析 EIA 月度 RCLC1 页面 → 缓存 `data/reference/eia_rclc1_monthly.csv`（493 个月，1983-04–2024-04，均值 45.96 USD/bbl）。
+- `pipeline/scenario_map.py`：政策档位表 `POLICY_TIERS`、情景→档位对应（基线 A11-a / 反向 A11-b）、有界弹性扰动 `ELASTICITY_BOUNDS=(0.03,0.10,0.58)`；产出 `data/processed/scenario_price_map.json`、`tables/table4_scenario_price.{csv,md}`。
+- `pipeline/carbon_chain_scenarios.py`：π(scenario) 下的逐月现值 + **双通道方差分解**（物理通道 vs 价格通道 + 交互项）；复用第一期 `carbon_chain` 的全部助手函数；产出 `data/processed/carbon_chain_scenarios.{csv,_summary.json}`。函数化重构：`compute()` / `write_outputs()`，CLI 保留 `--reversed-sign`、`--elasticity`。
+- `pipeline/phase2_sensitivity.py`（新）：基线 / 符号相反 / 三个有界弹性变体 → `data/processed/phase2_sensitivity.csv`、`tables/table5_scenario_sensitivity.md`。
+- `reproduce.py`：新增 `--without-phase2` 开关；默认顺序 = 第一期七步 → 第二期四步（oil_reference → scenario_map → carbon_chain_scenarios → phase2_sensitivity）→ 图表；headline 打印新增第二期六行。
+
+**文档**
+- `paper/draft.md`：§3.6 新增 A11 行；§3.5 尾注指向 §4.6；**新增 §4.6**（七小节：否定证据 / π 构造 / 水平抬升 / 不变量 / 双通道 / 敏感性 / 边界声明）；§5.3 局限 8–10；§6 结论第 6 点；附录 C 第二期命令（含新表 5 的生成命令）；附录 D 新增 EIA / FRED / NGFS / ICAP 数据来源；附录 E 新增未核实项。
+- `docs/adr/0002-shadow-price-becomes-a-scenario-function.md`：proposed → **accepted**，附「定案（2026-11-15）」。
+- `GLOSSARY.md`：改写「Scenario-dependent shadow price」「Energy-price leg」「Two-channel decomposition」三条，与降级后的口径一致。
+- `research/energy-price-leg-admission.md`（新，票 01 论证）、`research/oil-to-carbon-price-mapping.md`（新，票 02 论证）、`research/raw/`（证据脚本与原始件，已入库）。
+- `.scratch/polymarket-eco-value-chain/`：票 01/02/03 全部写 `## Answer` 且 Status → resolved；`map.md` 补三条决策记录与新的「Not yet specified」。
+
+## 4. 关键数字（4,000 draws，seed 20261114，快照 data/raw/20261113T100627Z，30 个月）
+
+- 情景划分：low ≤24.70、mid ≤57.53、high >57.53 USD/bbl；权重 0.335/0.333/0.333。
+- **E[π] = 92.35 USD/tCO₂**（加权带 58.4–126.3，情景离散 sd 68.2）。
+- 价值水平：第一期常数 π（30 中值）5.78×10¹² → 第二期 1.78×10¹³ USD，**×3.08**（全部来自外部价格档位修正，因第一期 15–45 低于观察到的 EUA ≈83）。
+- **不变量**：市场/无市场 = **1.5064（+51%）**，与第一期逐位一致；30/30 月同向。
+- 双通道：物理 0.00014%–0.0052%；价格 ≥99.95%；交互 −0.08%–+0.045%。**预先承诺的 5% 改写阈值未触发**（第一期结论保持并被加强）。
+- 敏感性：符号相反 −0.4%；弹性 0.03 −2.2%、0.10 −7.4%、0.58 −42.6%（仍比第一期高 77%）。
+- **否定证据**：`oil_price_level` 族 2,688 腿 / 3.27 亿美元成交额 / 中位价差 0.001 / 353 事件；touch 阶梯**不是划分**，与公开序列 20 项子检查中 **9 项不一致**；唯一分档阶梯已结算仅 **2 个月**，其中 2026-06（`$63-$70`）无法由 FRED 月末 70.56 / EIA 月均 84.81 复现 → **不可审计，降级**。
+
+## 5. 复现方式
+
+```powershell
+.venv\Scripts\python.exe -m course_eco_service.reproduce --snapshot data/raw/20261113T100627Z
+```
+
+离线可跑（GISTEMP 与 EIA 序列均已缓存入库）；`--without-phase2` 只跑第一期；`--with-storm` / `--with-c3s` / `--with-collect` 为可选网络支路。
+
+## 6. 还没做的事（下一位接手须知）
+
+1. **数据刷新**：2026-11-14 的刷新失败（gamma-api 不可达，WinError 10060），样本仍 N=30，详见 `data/processed/refresh_log.md`。需要 Warp VPN 才能重试；刷新只纳入已结算月份。
+2. **能源腿复核**（下一张票）：需要 gamma-api 恢复 + CME 原始结算文件，复核全部已结算 `CL_settle_bracket`。若 ≥6 个已结算月份能由公开序列复现，可恢复「市场油价分布给出情景权重」的版本。
+3. **π 档位的价格年份统一**：NGFS 为 US$2010/tCO₂、ICAP 为 2025 USD，本期按各自口径引用、**未换算**；若要放进同一价格轴需另开一票（引入换算假设）。
+4. **天然气腿**（`gas_price_level`）本期未接：油价腿已降级，再接同族腿不增加审计性。
+5. **论文导出**：本期只改 Markdown 稿，尚未导出 Word/期刊版式（若需要，用 `nature-paper2word`）。
+
+## 7. 约定与禁忌
+
+- `~/.cdsapirc` 凭证**永不入库**；Polymarket 批量抓取前须人工核实条款。
+- 写代码与注释用**英文**；票、地图、论文正文可用中文。
+- 每张票一个决策；不可逆决策记 `docs/adr/`；术语记根目录 `GLOSSARY.md`。
+- 需要决策时用 `grilling` + `domain-modeling`；需要外部事实时用 `research`。
+- 网络现状：EIA 可达；gamma-api / clob **不可达**（需 Warp VPN）。
+- 已失败的端点不要重试：ember-energy.org / carbonpricingdashboard.worldbank.org / rff.org / api.eia.gov / cmegroup / Yahoo CL=F / stooq / econstor / diva-portal / MDPI / fredgraph.csv。

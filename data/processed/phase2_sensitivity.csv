@@ -1,0 +1,6 @@
+variant,expected_pi_usd_per_tco2,pi_band_low,pi_band_high,mean_npv_usd,ratio_over_phase1,market_over_no_market,share_physical,share_price,share_interaction
+baseline,92.35,58.42,126.28,17801214387853.5,3.0783,1.5064,0.0,1.0,0.0
+reversed_sign,92.02,58.22,125.82,17737604201085.9,3.0673,1.5064,0.0,1.0001,-0.0001
+elasticity_0.03,90.31,57.19,123.44,17407987778744.4,3.0103,1.5064,0.0,1.0,0.0
+elasticity_0.1,85.56,54.3,116.82,16492386605573.8,2.852,1.5064,0.0,1.0,0.0
+elasticity_0.58,52.96,34.52,71.39,10208471185497.8,1.7653,1.5064,0.0,1.0,0.0

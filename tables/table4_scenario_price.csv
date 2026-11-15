@@ -1,0 +1,4 @@
+scenario,label,weight,policy_tier,pi_low_usd_per_tco2,pi_high_usd_per_tco2,pi_mid_usd_per_tco2
+low_oil,low oil (transition-friendly),0.3347,net_zero_2050,100.0,260.0,180.0
+mid_oil,mid oil,0.3327,observed_policy_price,75.0,90.0,82.5
+high_oil,high oil (supply pressure),0.3327,current_policies,0.0,28.0,14.0

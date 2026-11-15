@@ -1,0 +1,1098 @@
+### https://www.zew.de/fileadmin/FTP/dp/dp13001.pdf | pages=31 | chars=76297
+Dis  cus  si  on Paper No. 13-001
+Nonlinearity in Cap-and-Trade Systems: 
+The EUA Price and its Fundamentals
+Benjamin Johannes Lutz , Uta Pigorsch, 
+and Waldemar Rotfuß
+Dis  cus  si  on Paper No. 13-001
+Nonlinearity in Cap-and-Trade Systems: 
+The EUA Price and its Fundamentals
+Benjamin Johannes Lutz, Uta Pigorsch, 
+and Waldemar Rotfuß 
+Current Version: April 22, 2013 
+First Version: January 2, 2013
+Download this ZEW Discussion Paper from our ftp server:
+http://ftp.zew.de/pub/zew-docs/dp/dp13001.pdf
+Die Dis  cus  si  on Pape rs die  nen einer mög  lichst schnel  len Ver  brei  tung von  
+neue  ren For  schungs  arbei  ten des ZEW. Die Bei  trä  ge lie  gen in allei  ni  ger Ver  ant  wor  tung 
+der Auto  ren und stel  len nicht not  wen  di  ger  wei  se die Mei  nung des ZEW dar.
+Dis  cus  si  on Papers are inten  ded to make results of ZEW  research prompt   ly avai   la   ble to other  
+eco  no  mists in order to encou  ra  ge dis  cus  si  on and sug  gesti  ons for revi  si  ons. The aut  hors are sole  ly 
+respon  si  ble for the con  tents which do not neces  sa  ri  ly repre  sent the opi  ni  on of the ZEW.
+Das Wichtigste in K¨urze
+Seit der Einf¨uhrung des EU-Emissionshandelssystems (EU-EHS) im Jahr 2005 ist ein neues
+Forschungsgebiet innerhalb der angewandten ¨Okonometrie entstanden, das die Preisbildung
+von EU-Emissionszertiﬁkaten (EUA) analysiert: Carbon Finance. CO2-Preise beeinﬂussen als
+Kostenfaktor das operative Gesch¨aft sowie die langfristige Planung der durch das EU-EHS reg-
+ulierten Unternehmen. Daher sind Erkenntnisse ¨uber die Dynamik der EUA-Preise f¨ur Praktiker,
+Politiker und Wissenschaftler von hoher Bedeutung. Dieses Papier leistet einen Beitrag zur Un-
+tersuchung des Zusammenhangs zwischen der Entwicklung des EUA-Preises und dessen funda-
+mentalen Determinanten, wie z.B. den Energiepreisen, der makro¨okonomischen Entwicklung und
+den Wetterbedingungen in Europa. Mit Hilfe eines Markov Regime-Switching GARCH Modells
+wird der nichtlineare Einﬂuss dieser Determinanten auf den EUA-Preis gesch¨atzt. Das Modell
+erlaubt außerdem Einblicke in die Entwicklung des Ausmaßes der Schwankungen (Volatilit¨at)
+des EUA-Preises ¨uber die Zeit.
+Br¨uche und Ver¨anderungen des Daten generierenden Prozesses, welcher der EUA-Preis-
+Zeitreihe zu Grunde liegt, sind eine Konsequenz der Ausgestaltung des EU-EHS. In einem
+Emissionshandelssystem wie dem EU-EHS ist das aggregierte Angebot an Emissionszertiﬁkaten
+ﬁx, w¨ahrend die Nachfrage zahlreichen Ver¨anderungen und Schocks unterliegt. Wenn ein Ein-
+bruch der wirtschaftlichen Aktivit¨aten zu einem starken Einbruch der Emissionen und somit zu
+einer sinkenden Nachfrage nach Zertiﬁkaten f¨uhrt, so hat dies zur Folge, dass die Unsicher-
+heit unter den Marktteilnehmern ¨uber die Knappheit an Zertiﬁkaten in der gegenw¨artigen
+Handelsphase zunimmt. Die damit verbundenen Handelsaktivit¨aten f¨uhren zu einer erh¨ohten
+Volatilit¨at des EUA-Preises und zu einem ver¨anderten Zusammenhang zwischen den funda-
+mentalen Determinanten und dem Zertiﬁkatepreis. Das empirische Modell identiﬁziert zwei
+unterschiedliche Marktzust¨ande (Regime), die den Verlauf des EUA-Preises bestimmen. Im
+Betrachtungszeitraum der durchgef¨uhrten Untersuchung von Januar 2008 bis Dezember 2012
+wechselt der Daten generierende Prozess mehrfach zwischen diesen beiden Zust¨anden. Beide
+Regime sind durch keinen klaren Preistrend charakterisiert. Jedoch weist das erste Regime hohe
+Schwankungen im EUA Preisverlauf aus. Dieser Zustand kann als eine Phase hoher Unsicherheit
+am Markt interpretiert werden. Das zweite Regime beschreibt einen Zustand, in dem der EUA-
+Preis geringeren Schwankungen unterliegt. Die Ergebnisse zeigen, dass die Energiepreise sowie
+Ver¨anderungen auf den Aktienm¨arkten in beiden Regimen wichtige EUA-Preis-Determinanten
+sind. Der Einﬂuss der EUA-Preis-Determinanten unterscheidet sich signiﬁkant zwischen den
+beiden Zust¨anden. Der Preis von Gas und ein breiter Aktienindex beeinﬂussen den EUA-Preis
+in beiden Regimen positiv, w¨ahrend die Preise von Kohle und ¨Ol jeweils einen positiven Ef-
+fekt im ersten, bzw. zweiten Regime, aufzeigen. Das Modell ordnet das erste Regime Perioden
+w¨ahrend der Rezession in den Jahren 2008 und 2009 zu, einer Phase sinkender Gesamtemis-
+sionen. W¨ahrend der anschließenden wirtschaftlichen Erholungsphase beﬁndet sich das Modell
+¨uberwiegend im zweiten Regime. Ab Juni 2011 jedoch wechselt das Modell in das erste Regime
+und verbleibt in diesem Zustand. Regulatorische Ank¨undigen und sich eintr¨ubende Konjunktur-
+erwartungen verst¨arken zu diesem Zeitpunkt die Unsicherheit, ob die gesetzte Emissionsober-
+grenze bindend ist. Bis zum Ende des Beobachtungszeitraums im Dezember 2012 weist das
+Modell daher das durch hohe Preisschwankungen gekennzeichnete erste Regime aus.
+Die Ergebnisse der empirischen Untersuchung unterst¨utzen die Hypothese, dass die Dynamik
+des EUA-Preises durch Br¨uche und Ver¨anderungen gekennzeichnet ist. Dies bezieht sich auf den
+Zusammenhang zwischen fundamentalen Determinanten und dem EUA-Preis selbst, aber auch
+auf die Entwicklung der Schwankungsbreite ¨uber den Betrachtungszeitraum hinweg.
+Nontechnical summary
+Since the introduction of the EU Emissions Trading System (EU ETS) in 2005, a new area
+of research has developed within the ﬁeld of applied econometrics: Carbon Finance. Carbon
+Finance focuses on the analysis of the price formation of emission credits and allowances. As
+driving cost factor, prices of European Union Allowances (EUAs) inﬂuence operational business
+and long-term planning of EU ETS regulated ﬁrms. Therefore, the understanding of the EUA
+price dynamics are signiﬁcant for practitioners, politicians and scientists. This paper contributes
+to the analysis of the relationship between the EUA price and its fundamentals, such as energy
+prices, indicators of the macroeconomic development and weather conditions in Europe. Based
+on a Markov regime-switching model, we estimate the nonlinear impact of these fundamentals
+on the EUA price. Further, the model allows to get insights into the development of the EUA
+price variation (volatility) over time.
+Breaks and changes in the data generating process that underlies the EUA price time series
+are a consequence of the design of the EU ETS. Emissions trading schemes are characterized
+by a ﬁxed supply of allowances, while the demand is subject to various shocks and changes.
+A sudden decline of economic activities, for example, leads to decreasing emissions and hence
+to a decreasing demand of allowances. As a consequence, this situation increases uncertainty
+among market participants about the overall stringency of the scheme. The associated trading
+leads to higher levels of EUA price volatility and to a changing relation between the EUA price
+and its fundamentals. The empirical model identiﬁes two diﬀerent market states (regimes), that
+determine the EUA price dynamics. The data generating process switches several times between
+these two regimes during the period under consideration, i.e. January 2008 to December 2012.
+Both regimes are characterized by no clear price trend. The ﬁrst regime shows high levels of
+EUA price variation. This state can also be interpreted as a market phase of high uncertainty.
+In contrast, the second regime describes a state where the variation in EUA prices is on a lower
+level. The results show, that energy prices and the stock market are important EUA price
+determinants in both regimes. The gas price and a broad European equity index aﬀect the EUA
+price positively in both regimes, while the coal price and the oil price have a signiﬁcant, but
+also positive impact only during the high and the low volatility regime, respectively. Extreme
+temperatures have no signiﬁcant inﬂuence on the EUA price. The high volatility regime is
+predominant in phases when economic activities are on a decrease or when institutional changes
+harm the conﬁdence in the stringency of the EU ETS. This holds during the recession of 2008
+and 2009, as well as during 2011 and 2012 when the debt crisis impaired the European economic
+outlook.
+The results of the empirical examination support the hypotheses, that the EUA price dy-
+namics are characterized by breaks and changes. The impact of fundamentals on the EUA price
+and the development of its variation over time are subject to this kind of nonlinearity.
+Nonlinearity in Cap-and-Trade Systems:
+The EUA Price and its Fundamentals
+Benjamin Johannes Lutz∗, Uta Pigorsch†, Waldemar Rotfuß‡
+∗Centre for European Economic Research, Mannheim, Germany
+†University of Mannheim, Mannheim, Germany
+‡Freudenberg SE, Weinheim, Germany
+Current Version: April 22, 2013 - First Version: January 2, 2013
+Abstract
+In this paper we examine the nonlinear relation between the EUA price and its
+fundamentals, such as energy prices, macroeconomic risk factors and weather con-
+ditions. By estimating a Markov regime-switching model, we ﬁnd that the relation
+between the EUA price and its fundamentals varies over time. In particular, we are
+able to identify a low and a high volatility regime, both showing a strong impact
+of the fundamentals on the EUA price. The most important EUA price drivers are
+changes on the stock market and energy prices. The gas price and a broad European
+equity index aﬀect the EUA price positively in both regimes, while the coal price
+and the oil price have a signiﬁcant, but also positive impact only during the high
+and the low volatility regime, respectively. The high volatility regime is predom-
+inant in phases when economic activities are on a decrease or when institutional
+changes harm the conﬁdence in the stringency of the EU ETS. This holds during
+the recession of 2008 and 2009, as well as during 2011 and 2012 when the debt crisis
+impaired the European economic outlook.
+Keywords: EU ETS, EUA Price Fundamentals, Markov Regime-Switching
+JEL Classiﬁcation: C22, C58, G13, Q50
+∗Corresponding author: Benjamin Johannes Lutz, Centre for European Economic Research
+(ZEW), Mannheim, P.O. Box 10 34 43, 68034 Mannheim, Germany, E-mail: lutz@zew.de; Phone:
++49/621/1235/204, Fax: +49/621/1235/226.
+†Department of Economics, University of Mannheim, L7 3-5, 68131 Mannheim, Germany, E-mail:
+uta.pigorsch@vwl.uni-mannheim.de; Phone: +49/621/181/1945.
+‡Freudenberg SE, 69465 Weinheim, Germany, E-mail: waldemar.rotfuss@freudenberg.de; Phone: +
+49/6201/80/3552.
+1 Introduction
+This paper investigates the changing nature of the relation between the European Union
+Allowance (EUA) price and its fundamentals. The EUA price dynamics and its driving
+factors have been of great importance for practitioners, politicians and scientists since
+the introduction of the European Union Emissions Trading Scheme (EU ETS) in 2005.
+The reasons for the interest are manifold. First, carbon prices introduce an additional
+cost component aﬀecting day-to-day and long-term operations of regulated installations.
+Understanding this cost component is a key strategic element for many regulated instal-
+lations to achieve long-term cost eﬃciency. Second, the scheme is a market-based policy
+instrument. Its success heavily depends on its ability to generate correct price signals
+that fully account for the underlying fundamentals. Thus, the relation between the EUA
+price and its driving factors is crucial for the understanding of the eﬀectiveness of the
+scheme.
+We argue that the varying relation between the EUA price and its fundamentals is a
+consequence of the design of the EU ETS. In cap-and-trade systems, as in the case of the
+EU ETS, the regulatory authority determines the total number of allowances for a certain
+period of time. In other words, the aggregated supply of allowances is ﬁxed and therefore
+inelastic. In contrast, the demand varies due to various shocks, for example positive
+and negative shocks to the macroeconomic activity. Such shocks shift the production
+of goods to higher or lower levels, which increases or decreases the aggregated level of
+emissions and, thus, the demand for allowances. As a result, market participants adjust
+their expectations about the overall stringency of the scheme. We hypothesize, that this
+situation translates into a higher volatility and a varying relation between the EUA price
+and its fundamentals.
+The recent literature provides empirical evidence on structural changes in the data
+generating process of the EUA prices. Alberola, Chevallier, and Ch`eze (2008), Chevallier
+(2009), Keppler and Mansanet-Bataller (2010), and Hintermann (2010) devote their re-
+search to the detection of price determinants aﬀecting the European carbon market. In
+particular, they quantify the linear impact of fundamentals such as commodity prices,
+weather conditions and economic ﬂuctuations on the EUA price. To account for poten-
+tially time-changing inﬂuences of the fundamentals they conduct an analysis over diﬀerent
+subsamples. In doing so, they assume that the timing of the structural breaks is known.
+The authors trace these structural changes back to diﬀerent factors: Alberola, Chevallier,
+and Ch`eze (2008) refer to the information disclosure on the actual emissions in 2006 as
+a reason for structural changes, whereas Chevallier (2009) sees the aftermath of the ﬁ-
+nancial crisis as a factor causing breaks. These potential sources for breaks seem to have
+1
+one characteristic in common: They alter the expectations about the overall demand
+of allowances during the prevailing compliance period and, thus, aﬀect the expectations
+about the overall stringency of the EU ETS. Therefore, these changes are inherent in the
+cap-and-trade system and should be endogenized.
+In contrast to these earlier studies, we therefore do not assume the changes in the
+regimes to be deterministic. Instead, we consider a Markov regime-switching model and
+simultaneously allow for both: time-variation in the eﬀects of the fundamentals as well as
+in the volatility of the EUA prices, as changes in expectations about the overall stringency
+of the EU ETS are likely to be associated with periods of higher uncertainty and, thus,
+with higher volatility in the EUA prices. Moreover, we focus on the short-term ﬂuctua-
+tions and consider the entire Kyoto commitment period, i.e. Phase II, which ranges from
+January 1, 2008 until December 31, 2012.
+In doing so, we contribute to the more recent literature employing nonlinear models to
+examine the relationship between the EUA price and its determinants. Recent ﬁndings of
+Chevallier (2011a), Chevallier (2011b) and Peri and Baldi (2011) support the hypothesis
+of a nonlinear relationship between the EUA price and its fundamentals. While they
+focus on the long-term equilibrium relationship, we turn our attention to the short-term
+consequences of structural changes in the data-generating process by analyzing data at
+a daily frequency. This allows for a more profound analysis of short-term ﬂuctuations in
+expectations and for a more precise estimation. Moreover, we additionally account for
+potential changes in the volatility of the EUA prices and analyze the entire Kyoto commit-
+ment period.1 Previous literature examining daily data only takes into account selected
+characteristics of the data or constrains the modeling of structural changes. Alberola,
+Chevallier, and Ch`eze (2008) and Chevallier (2009), for example, consider breaks to be
+deterministic, neglecting the permanently changing nature of the relationship between the
+EUA price and its fundamentals. Peri and Baldi (2011) consider a ﬁxed threshold that de-
+termines the changing impact of crude oil on EUA prices. Benz and Tr¨uck (2009), instead,
+also consider a Markov regime-switching model, but they do not consider the eﬀects of
+fundamentals on the EUA returns and solely focus on modeling changes in the mean and
+in the volatility of the EUA price. In this paper, instead, we conduct a combined analysis
+1The trial period, i.e. Phase I, is considered as learning period for market participants and the new
+institutions that frame the EU ETS (Ellerman, Convery, and DePerthuis 2010). The development of
+trading in Phase I was characterized by periods of low liquidity (Rotfuß 2011). Furthermore, the variation
+of the price was very low after the price breakdown in 2006. Studies on information processing and market
+eﬃciency show that the market was immature during Phase I (e.g. Montagnoli and de Vries, 2010 ). Since
+our goal is to analyze the changing nature of the EUA price formation in a mature market environment
+with well established institutions and experienced market participants, we direct our attention to Phase
+II. This period is characterized by economic and institutional developments, as for instance the European
+debt crisis, that enable new insights into the relationship between the EUA price and its fundamentals.
+2
+of the changing nature of the daily price formation process, i.e. we examine the varying
+relationship between the daily EUA price and its fundamentals and simultaneously allow
+for changes in volatility. To this end we estimate Hamilton’s (1989) very ﬂexible Markov
+regime-switching model that is extended by a GARCH structure following Gray (1996)
+and Klaassen (2002).
+In our empirical analysis we identify two volatility regimes, in which the impacts of the
+fundamentals diﬀer signiﬁcantly. Moreover, the probability that the system is in the high
+volatility regime coincides approximately with the economic recession of 2008 and 2009
+and the debt crisis that darkened the economic outlook for Europe in 2011 and 2012. In
+both periods economic perspectives and activities were on a decline, leading to a higher
+uncertainty about the overall stringency of the cap set by European regulators.
+The remainder of the paper is organized as follows. Section 2 gives a brief overview of
+the regulatory design of the EU ETS. Section 3 discusses former research on the relation
+between EUA prices and its fundamentals. Section 4 describes the data and Section 5
+provides the econometric models used in the analysis. Section 6 presents the empirical
+results, while Section 7 concludes.
+2 The European carbon market
+The EU ETS is one of the key instruments in European climate policy encompassing
+approximately 50 percent of the total European carbon dioxide emissions. Based on the
+Directive 2003/87/EC, it was launched in 2005 as the ﬁrst multinational carbon trading
+scheme (European Parliament and Council 2003). Designed as cap-and-trade system, it
+directs pollutant emissions via tradable permits in order to achieve emission reduction
+targets in a cost-eﬀective and economically eﬃcient way. The regulating institutions set
+an emission cap for a certain time period - the compliance period - and accordingly al-
+locate a ﬁxed amount of tradable permits among the market participants. Thus, the
+overall supply of permits is ﬁxed for the considered compliance period. The EU ETS is
+temporally separated by three compliance periods (Phase I: 2005-2007; Phase II: 2008-
+2012; Phase III: 2013-2020). Currently, the scheme regulates installations from the power
+sector and emission-intensive industry sectors such as oil reﬁnement, production and pro-
+cessing of ferrous metals, lime, cement, glass, ceramics, pulp and paper. In addition
+to carbon dioxide (CO2) emissions, the EU ETS covers the greenhouse gases methane
+(CH4), nitrous oxide (N2O), hydroﬂuorocarbons (HFCs), perﬂuorocarbons (PFCs) and
+sulphur hexaﬂuoride (SF6). In 2004, the EU adopted the Linking Directive 2004/101/EC
+in order to connect the EU ETS to the project-based mechanisms of the Kyoto protocol:
+3
+Joint Implementation (JI) and Clean Development Mechanism (CDM). The basic con-
+cept is to allow companies to use credits from JI as well as CDM projects, to fulﬁl their
+obligations under the EU ETS regulation. The issuance of EUAs takes place gradually,
+while monitoring, reporting and veriﬁcation of the actual emissions and the delivery of
+the equivalent amount of EUAs or credits from project-based mechanisms are executed
+annually. While the use of EUAs is restricted across compliance periods, banking and
+borrowing is in principle feasible within each compliance period. This is due to the struc-
+ture of the yearly iterative time schedule for the allocation and submission of allowances
+(Ellerman, Convery, and DePerthuis 2010). The allocation phase for each year ceases in
+the end of February, while the deadline for the submission of allowances for the previous
+year is in the end of April, i.e. ﬁrms can use permits issued in the current year to comply
+with the arisen obligations of the previous year.
+Phase I is widely seen as the pilot period for newly established institutions and market
+participants. For Phase I and Phase II the overall emission cap is deﬁned by the National
+Allocation Plans (NAPs). The NAPs are determined by each member state and deﬁne
+the national total of permits and the mode of allocation. By approving the NAPs, the
+European Commission (EC) settles the overall cap. When in April 2006 the information
+about the actual emissions was released, the market participants began to realize that
+the overall emission cap for Phase I was not restrictive. Moreover, as neither borrow-
+ing nor banking of allowances was allowed between Phase I and Phase II the price for
+EUAs issued for Phase I collapsed. The subsequent Phases II and III are connected via
+banking. Banking of spare allowances extends the time span that is considered by market
+participants when forming expectations about the overall stringency of the scheme. Thus,
+banking reduces the exposure and risk of dramatic price drops. Nevertheless, shocks still
+lead to price adjustments and aﬀect the volatility.
+During Phase I and Phase II the main allocation mechanism was ”grandfathering” -
+the allocation for free, based on historical emissions. In Phase III the EC directly ﬁxes
+the EU-wide cap without the indirect way of approving NAPs. The allocation mode
+gradually switches to auctioning as the main allocation mechanism. The cap-setting is
+stricter (the total amount of 2,04 bn tonnes of carbon dioxide equivalent in 2013 is lowered
+by 1.74 percent annually until 2020) and more sectors (e.g. production and processing
+of non-ferrous metals) are regulated from 2013 onwards. For a more detailed description
+of the changes in Phase III, refer to Directive 2009/29/EC (European Parliament and
+Council 2009).
+Since the introduction of the scheme in 2005, highly eﬃcient EUA spot and derivative
+markets have evolved. In 2011, the total transaction value in the EU ETS was EUR 122.3
+4
+0
+5
+10
+15
+20
+25
+30
+01 January 2008 01 July 2008 01 January 2009 01 July 2009 01 January 2010 01 July 2010 01 January 2011 01 July 2011 01 January 2012 01 July 2012 01 January 2013
+Pt
+Figure 1: EUA price development during Phase II.
+bn including credits from the project-based mechanisms (World Bank 2012). The market
+has been growing rapidly during the ﬁrst two commitment periods and is now the largest
+emission market in the world. Several types of transactions and trading products have
+evolved: EUAs can be traded via bilateral, over-the-counter or organized markets. In
+addition to the spot market, there is a lively exchange of futures, options and swaps be-
+tween the interest groups. Bilateral and over-the-counter transactions dominated trading
+at exchanges during the ﬁrst compliance period. Therefore liquidity at exchanges was
+low leading to a highly volatile starting of the market (Rotfuß 2011). However, volumes
+traded on exchanges increased heavily since the beginning of the Phase II. The most liquid
+derivatives market is situated at the European Climate Exchange (ICE/ECX; London)
+where approximately 90 percent of the futures contracts are traded. Before its closure in
+December 2012, the most liquid spot market was Bluenext (Paris). About 70 percent of
+the daily spot transactions were settled at this exchange.
+Figure 1 shows the EUA price development during Phase II. After increasing to a peak
+of about EUR 30 in July 2008, the EUA price fell by February 2009 to about EUR 8.
+This period was characterized by the aftermath of the Lehman Brothers collapse and the
+subsequent ﬁnancial turmoils which also caused a slow down of the economic growth in
+Europe. After a short recovery phase by April 2009, the price followed a lateral movement
+around EUR 15 until June 2011. The following decrease transitioned into a volatile lateral
+movement during 2012. During this period, again a weakening economic outlook but also
+institutional obstacles, such as expected overlapping regulation by the Energy Eﬃciency
+Directive (European Commission 2011), hampered the conﬁdence in a restrictive EU ETS
+cap.
+5
+3 Related literature
+There already exist several studies that focus on the relation between EUA prices and its
+determinants. Most of this research is primarily concerned with the existence of various
+fundamentals and their eﬀects on the EUA price, such as the eﬀects of energy prices,
+risk factors or weather conditions. Mansanet-Bataller, Pardo, and Valor (2007), Alberola,
+Chevallier, and Ch`eze (2008), and Hintermann (2010) provide evidence for a strong impact
+of energy prices and extreme temperatures, while Alberola, Chevallier, and Ch`eze (2009a)
+and Alberola, Chevallier, and Ch`eze (2009b) show that also the industrial production of
+emission intensive sectors aﬀect the EUA price development. Directing the view towards
+the inﬂuence of macroeconomic ﬂuctuations, Chevallier (2009) considers macroeconomic
+risk factors, which reﬂect short- and medium-term sentiments in the ﬁnancial markets
+about the macroeconomic development. Although macroeconomic risk factors are impor-
+tant determinants for energy commodity futures, their impact on EUA futures appears
+to be weak. Conrad, Rittler, and Rotfuß (2012) provide evidence that information shocks
+on regulatory issues and the macroeconomic activity clearly impact EUA prices. Accord-
+ing to Anger and Oberndorfer (2008), Oberndorfer and Rennings (2007), Klepper and
+Peterson (2004), and Demailly and Quirion (2008), the reverse eﬀects of the EU ETS on
+macroeconomic activity are very weak. The studies of Keppler and Mansanet-Bataller
+(2010) and Bredin and Muckley (2011) place emphasis on the causal relationships between
+EUA prices and its fundamentals or their long-term equilibrium relationship. Creti, Jou-
+vet, and Mignon (2012) also contribute to this strand of research. They show, that the
+equilibrium during Phase II is characterized by an increasing impact of fundamentals on
+the EUA price in comparison to Phase I.
+Overall, the eﬀects of the fundamentals such as energy prices, the weather, the current
+and future macroeconomic activity and selected macroeconomic risk factors on carbon
+prices are clearly evident. The extent and direction of the impact of these fundamentals
+is, however, not constant over time and highly depends on the sample under considera-
+tion. Moreover, structural changes are an important feature of the EUA price generating
+process. While Alberola, Chevallier, and Ch`eze (2008) see regulatory announcements as
+the main reason for those breaks, Chevallier (2009) argues that structural breaks are pri-
+marily due to changes in expectations. Recently, Chevallier (2011a), Chevallier (2011b)
+and Peri and Baldi (2011) adopt nonlinear models to analyze the long-term equilibrium
+relationship between the EUA price and its determinants. Their empirical evidence sug-
+gests that the European industrial production index and oil prices are likely to inﬂuence
+(eventually asymmetrically and depending on the regime) the EUA price, while reverse
+eﬀects are not present.
+6
+In contrast to Chevallier (2011a) and Chevallier (2011b) we do not rely on monthly
+data, but exploit daily data of the EUA price and its fundamentals. In doing so, we devote
+our attention to the short-term consequences of structural changes in the data-generating
+process. Furthermore, we circumvent the natural loss of information when using aggre-
+gated ﬁgures or too large intervals between time series observations in order to avoid
+higher parameter uncertainty, see e.g. Engle (2000). However, daily data exhibits addi-
+tional features that have to be taken into account, such as conditional heteroskedasticity.
+Previous studies examining daily data only consider isolated characteristics of the data
+or impose stark restrictions on structural changes in the relationship between the EUA
+return series and its fundamentals. Alberola, Chevallier, and Ch`eze (2008) or Chevallier
+(2009), for instance, carry out a comprehensive analysis of the relationship between the
+EUA price and its fundamentals, but they assume breaks to be deterministic and thus
+do not consider the permanently changing nature of the relationship under investigation.
+Endogenizing structural changes and allowing for a more ﬂexible approach shall give
+more robust results. Benz and Tr¨uck (2009) adopt such a ﬂexible model by considering
+a Markov regime-switching model, but they do not include any EUA price determinants
+into their analysis. We, thus, contribute to the existing literature by simultaneously (i)
+focusing on the short-term dynamics of the EUA price process, by (ii) modeling changes
+in the eﬀects of the EUA determinants and in the volatility of the EUA returns via a very
+ﬂexible Markov regime-switching model that is extended by a GARCH structure, and by
+(iii) analyzing the entire Kyoto commitment period, i.e. Phase II of the EU ETS.
+4 Data
+Based on the previous studies we consider several diﬀerent fundamentals of EUA prices.
+In the following we present these fundamentals, the construction of the corresponding
+series, and provide an analysis of their empirical properties.
+4.1 EUA prices and their fundamentals
+Our empirical analysis exploits data on carbon and energy commodity prices, indicators
+for macroeconomic risk as well as deviations from the mean temperature in Europe. Our
+sample period ranges from January 1, 2008 until December 31, 2012, resulting in 1286
+daily observations. To obtain a representative carbon price we follow Chevallier (2009)
+and use data from the ICE Futures/European Climate Exchange (ECX) which is the most
+liquid market for carbon derivatives in Europe. We consider annual futures, which expire
+in December, for 2008 up to 2013, and construct the EUA price series based on the daily
+7
+closing EUA futures prices (EUR/tCO2e) of the contract with the closest maturity. The
+prices are used to construct the series of daily continuously compounded returns.2 The
+same procedure is applied to energy commodity futures mentioned below. Throughout
+the paper we use continuously compounded returns expressed in percentage points.
+The link between EUA prices and prices for steam coal, gas and oil exists mainly
+because some industries covered by the EU ETS have the ability to switch among various
+fuels in their production process, see e.g. Mansanet-Bataller, Pardo, and Valor (2007), Al-
+berola, Chevallier, and Ch`eze (2008), Hintermann (2010) and Creti, Jouvet, and Mignon
+(2012). Based on diﬀerent emission and energy intensities, alterations in the price ratio
+of coal, gas and oil aﬀect the demand for EUAs and therefore their price. The fuel switch
+behavior might cause a reciprocal relationship between carbon and energy commodity
+prices. However, we assume that the inﬂuence of the regionally limited EU ETS on the
+price formation of the global market for fossil fuels is negligible. In the recent study by
+Peri and Baldi (2011), this argument ﬁnds empirical support. The most important refer-
+ence price for steam coal in Europe is the API2 index published by Argus/McCloskey’s
+Coal Price Service. For our investigations, we therefore follow Chevallier (2011b) and em-
+ploy corresponding API2 index futures prices (USD/t) of annual contracts traded at the
+European Energy Exchange (EEX). The liquidity of these futures is low due to the fact
+that a large part of the coal is directly traded via brokers whose transactions are in turn
+the basis of the API2. Nevertheless, the futures prices are representative, because they
+are calculated based on fair values enquired from trading members and brokers. Thus, we
+consider for “Gas” the gas price series (EUR/MWh) based on annual futures contracts
+traded at the European Energy Derivatives Exchange (ENDEX), which is the largest gas
+exchange in Europe. Further, we employ the closing prices of the Crude Oil-Brent Current
+Month Free On Board. Like for the steam coal futures, the price of the crude oil futures is
+quoted in USD. We use the EUR/USD reference rate published by the European Central
+Bank (ECB) to convert the coal and oil price series into EUR.
+Fama and French (1989) and Sadorsky (2002) have shown the importance of macroe-
+conomic risk factors for the formation of expectations on the equity, bond and commodity
+markets. Following Chevallier (2009) we also assume macroeconomic risk factors to in-
+ﬂuence carbon markets. We expect the EUA price to fall, when the macroeconomic risk
+measures indicate a prospective economic slow down. This relationship is based on the as-
+2This procedure of constructing a price series of a ﬁnancial asset based on futures contracts with
+closest maturity is quite common in the literature, see e.g. Bredin and Muckley (2011) and Chevallier
+(2011b) within the context of EUA prices. It is due to the fact that the contract with the closest maturity
+date is the most liquid one, such that the construction of the time series is based on the most informative
+price records.
+8
+sumption that adverse business conditions lower aggregated demand and therefore reduce
+the demand for EUAs. We therefore consider a stock index, a commodity index and a
+yield spread as measures for macroeconomic and ﬁnancial risks. The stock index measures
+the development of the ﬁnancial markets and serves as predictor for ﬂuctuations of the
+overall economic environment. Stock prices reﬂect expectations about future dividends
+and can be interpreted as leading indicators for the development of business conditions.3
+We include into our analysis the Dow Jones EURO STOXX 50 (DJES50) which represents
+a broad portfolio of 50 European companies that are leading in their industries.4 The in-
+dex covers diﬀerent branches such as energy generation, heavy industries and ﬁnancial
+institutions. We further consider an indicator capturing risk related to ﬂuctuations at
+the global commodity markets, i.e. the Thomson Reuters/Jeﬀries Commodity Research
+Bureau Index (CRBI), which reﬂects the development of a broad basket of commodities.
+It comprises energy, agricultural, metal and soft commodities. The prices of commodities
+are expected to decrease in times of lowering economic activity induced by decreasing
+aggregated demand (Chevallier 2009).
+To account for default risks in credit markets, we include the default spread deﬁned
+as the diﬀerence between two yields to maturity of two ﬁxed income portfolios which
+represents the premium required to compensate a lender for investing in the riskier asset.
+In our case, we use data of average annual yields of U.S. corporate long-term bonds rated
+AAA and BAA, that are published by Moody’s. Empirical ﬁndings by Fama and French
+(1989) provide evidence that the default spread rises in times of high economic uncertainty.
+The ﬁndings are congruent with the development of the default spread in our data set.
+Thus, we expect the EUA price to decline, when the default spread increases.
+Similar to Mansanet-Bataller, Pardo, and Valor (2007) and Hintermann (2010), we
+also include variables reﬂecting extreme weather conditions into our analysis. In partic-
+ular, we consider deviations from average temperatures. The deviation is computed as
+diﬀerence between the daily measured temperature and the mean of the monthly temper-
+ature averages over the years from 2005 up to 2012. The basis for the series, to which we
+simply refer as “Temperature”, is the Tendances Carbone European Temperature Index,
+which is obtained as the weighted average of the daily European temperatures.5 The
+3Fama and French (1987), Sadorsky (2002) and Chevallier (2009) exploit dividend yields as leading
+indicator for economic activities. Following Bredin and Muckley (2011), we consider the stock index itself
+instead of including dividend yields. Based on the dividend discount model the stock index itself can also
+be interpreted as a leading indicator.
+4Note that the empirical literature does not provide clear evidence on the lead-lag relationship of
+futures versus spot prices for the DJES50 index. Robles-Fernandez, Nieto, and Fernandez (2004), for
+example, show that the information ﬂow between the DJES50 futures and spot prices is bidirectional.
+We have therefore decided to use the spot prices as this is a highly liquid market.
+5The Tendances Carbone European Temperature Index is computed as NAP weighted average of
+9
+Table 1: Descriptive statistics.
+Variable Mean Median St. Dev. Skewness Kurtosis Min Max Jarque-Bera
+EUA -0.1132 0.0000 2.6400 -0.2414 4.8933 -11.6029 11.3659 204
+Oil 0.0155 0.0662 2.0587 -0.0473 5.6069 -8.4875 9.3543 364
+Coal -0.0136 -0.0194 1.5748 -0.3514 8.7243 -10.1216 8.5801 1782
+Gas -0.0291 -0.0255 1.4831 0.3999 6.4272 -7.4032 9.2129 663
+DJES50 -0.0407 -0.0352 1.8027 0.1061 7.3007 -8.2078 10.4376 993
+CRBI 0.0103 0.0356 0.5977 -0.7415 7.2826 -3.5645 2.3149 1101
+Default Spread -0.0123 0.0000 1.8034 -0.0557 13.2895 -13.3532 14.1078 5674
+Temperature 0.0120 0.1049 2.5507 -0.3755 3.2681 -9.7159 7.1599 34
+Reported are the descriptive statistics of the daily return series and of the daily deviations from average temperature. All returns are
+continuously compounded and expressed in percentage points. For further information on the variables and their construction we refer to
+Section 4.1. We also report the individual Jarque-Bera test statistics on normality of each series (last column). The corresponding critical
+value at the 5% signiﬁcance level is 5.99.
+Table 2: Unit root tests.
+Augmented Dickey-Fuller test Phillips-Perron test
+pt rt pt rt
+Variable test statistic p-value test statistic p-value test statistic p-value test statistic p-value
+EUA -1.550 0.5089 -33.382 0.0000 -1.462 0.5521 -33.318 0.0000
+Oil -1.102 0.7144 -36.585 0.0000 -1.088 0.7199 -36.578 0.0000
+Coal -1.724 0.4188 -24.070 0.0000 -1.818 0.3713 -32.996 0.0000
+Gas -1.343 0.6095 -23.710 0.0000 -1.353 0.6046 -31.403 0.0000
+DJES50 -3.191 0.0862 -36.797 0.0000 -3.128 0.0997 -37.043 0.0000
+CRBI -0.977 0.7614 -12.199 0.0000 -0.859 0.8011 -32.628 0.0000
+Default Spread -1.501 0.5332 -11.120 0.0000 -1.043 0.7372 -36.471 0.0000
+Temperature -11.927 0.0000 - - -11.662 0.0000 - -
+Reported are the test statistics and the corresponding p-values of the Augmented Dickey-Fuller test and the Phillips-Perron test on the null
+of a unit root in the logarithmic price series (columns 2-3 and 6-7), in the corresponding continuously compounded returns (columns 4-5 and
+8-9), as well as in the daily deviations from average temperature (last row). Note, as the null of a unit root is rejected for the deviations from
+average temperature we do not report unit root tests for the ﬁrst diﬀerences of this series. The variables are deﬁned in Section 4.1.
+weights are the shares of the NAPs in the considered countries. Extremely high or low
+temperatures increase the demand for heating or cooling and raise therefore emissions as
+well as EUA prices. For our empirical analysis we consider values of the deviations from
+average temperatures.
+4.2 Empirical analysis
+Table 1 highlights the empirical properties of the employed data by presenting the de-
+scriptive statistics of the continuously compounded return series and of the deviations
+from average temperature. Obviously, the mean and median values of all return series
+are very small. The same is true for the temperature deviations. The mean is in all cases
+the daily temperature of the Metnext Weather Indices of 4 countries (German, Italy, France and UK)
+from January 2005 to September 2009 and of temperature data of 18 countries since October 2009. The
+Metnext Weather Indices are intra-country temperature averages weighted by population. We are grateful
+to CDC Climat research, Climpact Metnext for kindly providing us with this data.
+10
+not signiﬁcantly diﬀerent from zero. All time series clearly exhibit excess kurtosis. The
+Jarque-Bera test rejects the null hypothesis of zero skewness and excess kurtosis for all
+return series as well as for the deviations from average temperature. According to the
+test statistics of the Augmented Dickey-Fuller (ADF) test and the Phillips-Perron test
+(PP), which are reported in Table 2, the logarithms of energy prices and the prices of the
+macroeconomic and ﬁnancial risk factors are nonstationary, while the test results indicate
+that the corresponding continuously compounded returns are stationary.6 Applying the
+tests to the deviations from average temperatures shows, that these are stationary and
+we therefore do not compute unit root tests on the ﬁrst diﬀerences of this series.
+In the remainder of the paper, we consider for our empirical analysis the stationary
+time series, i.e. the continuously compounded returns of futures prices and risk factors
+as well as deviations from average temperatures. Figure 2 depicts the time evolvement
+of the employed series. All return series show the well-known phenomena of volatility
+clusters. Moreover, during the ﬁnancial crisis or more precisely during the aftermath of
+the Lehman Brothers bankruptcy in September 2008 all return series exhibit high levels
+of volatility. The sample autocorrelation function of the squared EUA returns is depicted
+in Figure 3 along with the corresponding 95% Bartlett conﬁdence intervals. The sample
+autocorrelation function of the squared returns is slowly decaying, which is typical for daily
+returns exhibiting volatility clustering.7 This pattern has also already been observed for
+emission allowance returns by Paolella and Taschini (2008), and Medina and Pardo (2012).
+The presented empirical properties of EUA returns are thus in line with the stylized facts
+of ﬁnancial asset returns. This is also reported in Medina and Pardo (2012), who conduct
+a more detailed analysis of the properties of the EUA returns and ﬁnd that the EUA
+returns additionally exhibit features that are common to commodity futures.8
+5 Methodology
+We model the changing nature of the relation between the EUA return and its fundamen-
+tals via a Markov regime-switching model (Hamilton 1989). The model is very ﬂexible
+6Using prices constructed from rolling over between futures contracts may induce jumps, which in
+turn may aﬀect inference based on unit root tests. We do not explicitly account for these jumps when
+conducting the unit root tests on the price series, but we expect that the jumps do not aﬀect our results.
+The study of Medina and Pardo (2012) supports this. In particular, analyzing separately the price
+series of individual futures contracts they ﬁnd that the EUA prices are integrated of order one, which is
+consistent with our unit-root test results.
+7In the levels, the EUA returns exhibit signiﬁcant autocorrelation only at the ﬁrst lag. The ﬁrst order
+autocorrelation is 0.0706.
+8An extensive empirical analysis of our data with respect to these features is out of the scope of the
+present paper.
+11
+-15
+-10
+-5
+0
+5
+10
+15
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+-15
+-10
+-5
+0
+5
+10
+15
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+-15
+-10
+-5
+0
+5
+10
+15
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+-5
+-4
+-3
+-2
+-1
+0
+1
+2
+3
+4
+5
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+-15
+-10
+-5
+0
+5
+10
+15
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+-15
+-10
+-5
+0
+5
+10
+15
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+-15
+-10
+-5
+0
+5
+10
+15
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+-15
+-10
+-5
+0
+5
+10
+15
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+EUAt
+OiltGastCRBItTemperaturet
+CoaltDJES50tDefault Spreadt
+Figure 2: Time evolvement of the daily returns, and of the daily deviations from av-
+erage temperature (bottom right panel). All returns are continuously compounded and
+expressed in percentage points. For further information on the variables and their con-
+struction, we refer to Section 4.1.
+-0.4
+-0.2
+0.0
+0.2
+0.4
+5 10 15 20 25 30 35
+SACF of squared EUA returns
+lagrequency
+Figure 3: Sample autocorrelation function of the daily squared continuously compounded
+EUA returns (expressed in percentage points).
+12
+and, thus, able to describe quite complex dynamics of the considered time series. The
+model used in this paper is based on Gray (1996) and Klaassen (2002), who extend
+Hamilton’s original approach by including a generalized autoregressive conditional het-
+eroscedasticity (GARCH) structure into the Markov regime-switching model. The model
+thus allows for structural changes in ﬁnancial volatility, which may generate the observed
+persistence in volatility, see e.g. Diebold and Inoue (2001), Granger and Hyung (2004)
+and Mikosch and St˘aric˘a (2004). Furthermore, Paolella and Taschini (2008), Chevallier
+(2009), and Medina and Pardo (2012) ﬁnd, that EUA return series based on daily data
+show characteristics such as volatility clustering and fat tails. They therefore advocate
+the use of GARCH-type models in order to take these stylized facts of asset returns into
+account when considering EUA return series.
+The model is based on the assumption that the data generating process shifts at
+diﬀerent points of time and that these discrete aperiodic shifts between a ﬁnite number of
+states or regimes are driven by a hidden Markov chain. In the following we brieﬂy explain
+the model structure in more detail. To this end, let rt denote the daily continuously
+compounded EUA return at time period t (t = 1, 2,...,T ) and let st ∈ {0, 1} be a
+latent state-variable that governs the switch between two possible regimes. The EUA
+returns are assumed to be aﬀected by k fundamentals, which are subsumed in the vector
+x′ t = (1,x1t,x2t,...,xkt). The inﬂuence of these fundamentals on the EUA returns is
+allowed to vary over time, which is highlighted by the superscript st on the parameter
+vector γ(st). In particular, we assume that the impact depends on the current state st.
+The mean equation of our model is therefore given by
+rt = x′ tγ(st) + at. (1)
+where the parameter vector γ(st) = (γ(st) 0 ,γ(st) 1 ,γ(st) 2 ,...,γ(st) k )′ with st ∈{0, 1} measures
+the inﬂuence of the risk factors on EUA returns in the two regimes.
+To account for the possibility of structural changes in the volatility process, we follow
+Klaassen (2002) and assume that the innovation at is normally distributed with zero
+mean and variance Var(at|˜st,It−1) conditional on the regime path ˜st = (st,st−1...) and
+the information set It−1 containing the information available at time t− 1:
+at|˜st,It−1 ∼N(0,Var(at|˜st,It−1)). (2)
+The dynamics of the conditional variance Var(at|˜st,It−1) is based on a GARCH (1,1)
+model, where, however, the parameters of the conditional variance equation are also
+allowed to be state dependent, i.e. the conditional variance is given by
+Var(at|˜st,It−1) = ω(st) + α(st)a2 t−1 + β(st)E[Var(at−1|˜st−1,It−2)|˜st,It−1]. (3)
+13
+That is, in each regime the conditional variance is given by a regime-speciﬁc GARCH(1,1)
+model. Similarly to the single-regime GARCH(1,1) model, the regime-speciﬁc uncondi-
+tional variance is then given by σ2(st) = ( 1 −α(st) −β(st))−1 ω(st) for st = 0, 1.9
+The development of st and therefore the switching in regimes is governed by a homoge-
+nous ﬁrst order Markov chain and can be fully described by the transition probabilities
+p and q which refer to the probabilities of being in the same state st as in the previous
+period, i.e.
+P [st = 1|st−1 = 1] = p, P [st = 0|st−1 = 0] = q. (4)
+Within each regime the relationship between the EUA return and its fundamentals is
+linear (see equation (1)) and the state variable st, thus, governs the shift between these
+two linear relationships. The transition probabilities characterize the switching in regimes
+and therefore the evolvement of the system over time. In order to draw inference on st,
+we calculate the smoothed probabilities P [st = j|IT ], j = 0, 1 based on the algorithm
+provided by Kim (1994). The smoothed probabilities are conditional on the information
+set IT that comprises the entire information contained in the data set.
+6 Empirical results
+6.1 Non-switching GARCH model
+In accordance to former research on the relation between the EUA return and its fun-
+damentals, we begin our empirical analysis by estimating a GARCH(1,1) model without
+regime switching. This allows us to compare our empirical ﬁndings to the existing empir-
+ical literature and to highlight special features. To this end, we regress the EUA returns
+on selected energy variables, a stock index, a commodity index, a default spread and a
+temperature variable reﬂecting extreme weather conditions in Europe. The model, to
+9Note that in our empirical analysis we have also experimented with alternative lag orders of the
+GARCH(p,q) model, but the GARCH(1,1) model is preferred by both, the Akaike and the Bayesian
+information criteria. So we consider here the GARCH(1,1) model, i.e. a lag order speciﬁcation that is
+also standard in the GARCH literature, see e.g. Medina and Pardo (2012) and Paolella and Taschini
+(2008) within the context of EUA returns. The results of this preliminary analysis are available upon
+request.
+14
+Table 3: Estimation results of non-switching GARCH(1,1) model.
+Variable Parameter Std. error
+Constant −0.0235 (0.0548)
+Oil 0.0946∗∗∗ (0.0318)
+Coal 0.0739∗∗ (0.0373)
+Gas 0.3536∗∗∗ (0.0374)
+DJES50 0.2202∗∗∗ (0.0300)
+CRBI 0.2115∗∗ (0.1051)
+Default Spread 0.0068 (0.0300)
+Temperature 0.0183 (0.0205)
+ω 0.1553∗∗∗ (0.0369)
+α 0.1437∗∗∗ (0.0164)
+β 0.8365∗∗∗ (0.0169)
+The table presents the estimation results of the GARCH(1,1) model without regime switching as given in equation (5). ∗∗∗ indicates
+signiﬁcance at 1%, ∗∗ at 5%, ∗ at 10%.
+which we simply refer to as the “non-switching GARCH model”, takes the following form
+EUAt = γ0 + γ1Oilt + γ2Coalt + γ3Gast (5)
++ γ4DJES50t + γ5CRBIt + γ6Default Spreadt
++ γ7Temperaturet + at, where
+at|It−1 ∼N(0,Var(at|It−1)) and
+Var(at|It−1) = ω + αa2 t−1 + βVar(at−1|It−2),
+i.e. we account for conditional heteroscedasticity by specifying a GARCH(1,1) model.10
+We estimate this model for the data analyzed in Section 4.2. In particular we use the daily
+continuously compounded returns (expressed in percentage points) of the EUA price and
+of its fundamentals, with the exception of the extreme weather variable, which is measured
+as daily deviations from average temperature. The speciﬁc variables are explained in detail
+in Section 4.1.
+The estimation results of the non-switching GARCH(1,1) model are reported in Table
+3. With respect to the energy variables, our results are primarily in line with the existing
+literature summarized in Section 3. More speciﬁcally, just like in the existing literature
+we ﬁnd a signiﬁcant and positive impact of crude oil and natural gas on the EUA re-
+10Note that we have estimated a linear regression model without allowing for GARCH eﬀects as a
+ﬁrst step. However, the Lagrange multiplier test rejects the null hypothesis of no ARCH eﬀects in the
+innovations of this speciﬁcation. This supports once more the necessity to account for volatility clustering
+when modeling daily EUA returns, see also our results in the empirical data analysis of Section 4.2. The
+results of this preliminary analysis are available upon request.
+15
+turns. We further observe a positive and signiﬁcant eﬀect of coal, which has recently also
+been documented in Chevallier (2011b) using data on Phase I and part of Phase II. In
+contrast, Alberola, Chevallier, and Ch`eze (2008) and Aatola, Ollikainen, and Toppinen
+(2013) report a signiﬁcant, but negative inﬂuence on the EUA returns based on samples
+starting in January 2005 and lasting until December 2008, and December 2010, respec-
+tively. Focusing exclusively on Phase I, Hintermann (2010) ﬁnds no signiﬁcant eﬀect of
+coal. Thus, the empirical evidence on the eﬀect of coal on EUA returns is mixed, which
+may be due to two, potentially oﬀsetting, eﬀects that determine the relationship between
+coal and EUA prices. First, it is widely accepted that aggregated economic activity can
+drive the demand for commodities and raw materials and, thus, their prices. Increasing or
+decreasing aggregated demand might eﬀect commodity and EUA prices in the same way,
+leading to a positive relationship also in the returns. Second, some sectors might have the
+possibility to substitute coal by combusting gas or other fuels. This fuel-switch behavior
+implies that in a situation of increasing coal prices a company will ceteris paribus switch
+to less expensive and in the case of oil and gas less emission-intensive fuels, leading to a
+negative relationship between coal and EUA returns. Our ﬁnding of a signiﬁcant, positive
+eﬀect of coal suggests that the aggregated demand eﬀect overweighs the substitution eﬀect
+during Phase II.
+Our estimation results also suggest that the EUA returns are aﬀected by macroeco-
+nomic and ﬁnancial risk factors. In particluar, the stock index and the commodity index
+have a positive and signiﬁcant eﬀect at the 5% signiﬁcance level. The positive impacts of
+the stock index and the commodity index are consistent with our expectations: Market
+participants associate a positive development of stock index values or commodity prices
+with rising economic activity, which leads to increasing EUA prices. The positive impact
+of the stock index is also in line with the empirical results of Chevallier (2009) and Medina
+and Pardo (2012).11 Using a diﬀerent dataset, Hintermann (2010) ﬁnds instead no sig-
+niﬁcant impact. The insigniﬁcance of the default spread is also documented in Chevallier
+(2009).
+The coeﬃcient of the temperature variable is not statistically diﬀerent from zero. The
+parameter estimates of the volatility equation are consistent with those that are commonly
+observed when ﬁtting a GARCH(1,1) model to daily ﬁnancial return series indicating a
+highly persistent volatility of the EUA returns.
+The comparison of the results of the existing literature suggests, that the relation
+between the EUA price and its fundamentals is time-varying. Even within comparable
+11Moreover, Chevallier (2009) reports a negative impact of dividend yields on EUA prices, which is
+also in accordance with our positive impact of the stock index, as dividend yields are reciprocal to the
+values of the corresponding stock index.
+16
+Table 4: Estimation results of the Markov regime-switching GARCH model.
+Regime 1 (st = 0) Regime 2 (st = 1)
+Variable Parameter Std. error Parameter Std. error
+Constant −0.1285 (0.0934) 0.0737 (0.0632)
+Oil 0.0846∗ (0.0509) 0.1205∗∗∗ (0.0428)
+Coal 0.1645∗∗ (0.0693) −0.0955∗ (0.0514)
+Gas 0.3098∗∗∗ (0.0748) 0.3794∗∗∗ (0.0440)
+DJES50 0.2657∗∗∗ (0.0559) 0.1538∗∗∗ (0.0446)
+CRBI 0.2999 (0.1869) 0.1293 (0.1285)
+Default Spread −0.0380 (0.0511) 0.0473 (0.0345)
+Temperature 0.0243 (0.0388) 0.0122 (0.0273)
+ω 1.0923∗∗∗ (0.3221) - -
+α 0.1463∗∗∗ (0.0361) - -
+β 0.7251∗∗∗ (0.0645) - -
+Uncond. variance of EUA return shocks σ2(0)=8.4920 σ2(1)=1.1516
+Transition probabilities P[st = 0|st−1 = 0]=0.9837 P[st = 1|st−1 = 1]=0.9676
+LR testa Test statistic Crit. value
+H0: γ(0) = γ(1) H1: γ(0) ⁄= γ(1) 15.821 15.507
+The table shows the estimation results of the Markov regime-switching GARCH model. ∗∗∗ indicates signiﬁcance at 1%, ∗∗ at 5%, ∗ at 10%.
+The lower panels of the table report the estimates of the transition probabilities, the unconditional variance of the shocks to the EUA returns
+in both regimes, and the result of a Likelihood Ratio test for the H0 hypothesis, that the parameters of the mean equation are identical
+across the regimes.
+a The likelihood ratio test statistic is χ2 distributed with 8 degrees of freedom. The reported critical value corresponds to the 5% signiﬁcance
+level.
+model classes, the impacts heavily depend on the time periods considered. We there-
+fore explicitly take into account the changing nature of this relationship by estimating a
+Markov regime-switching model.
+6.2 Markov regime-switching GARCH model
+We now turn our attention to the empirical analysis of the Markov regime-switching
+model discussed in Section 5, in which, both, the eﬀects of the fundamental factors on
+EUA returns as well as the volatility dynamics are allowed to depend on two regimes.
+Preliminary estimation results of this model (not reported here), however, show that a
+GARCH(1,1) speciﬁcation is not needed in the second regime. In particular, the GARCH
+parameters α(1) and β(1) are insigniﬁcant, implying that the second regime is characterized
+by a constant volatility. We therefore exclude the GARCH(1,1) speciﬁcation from the
+second regime by restricting α(1) and β(1) to zero, such that, in the second regime, the
+unconditional variance of the shocks to the EUA returns is given by σ2(1) = ω(1). For the
+ﬁrst regime, instead, we keep the GARCH(1,1) speciﬁcation, as α(0) and β(0) are both
+signiﬁcant at the 5% signiﬁcance level. The unconditional variance of the ﬁrst regime
+is therefore still given by σ2(0) = ( 1 −α(0) −β(0))−1 ω(0).12 The estimation results of
+12The results of this preliminary analysis are available upon request.
+17
+this restricted Markov regime-switching model are presented in Table 4. The smoothed
+probabilities of being in Regime 1 are depicted in Figure 4.
+Both regimes are characterized by no clear price trend. However, the ﬁrst regime
+depicts a high unconditional variance of the shocks to the EUA returns, σ2(0), and can
+be related to phases of higher uncertainty. In both regimes, the gas and the equity index
+returns individually have a signiﬁcant impact on EUA returns, while the parameters
+associated with extreme temperatures and with the commodity index are insigniﬁcant.
+Overall, we do not observe huge diﬀerences in the estimates of the parameters in the
+mean equations of the two regimes. Thus, in order to rule out, that regime switches are
+only relevant for the volatility dynamics of EUA returns, we conduct a Likelihood-ratio
+test on the null hypothesis, that the parameters of the mean equation are identical across
+the two regimes, i.e. we test H0: γ(0) = γ(1) against the alternative H1: γ(0) ⁄= γ(1).
+According to the test statistic, which is also reported in Table 4, the null hypothesis is
+rejected at the 5% signiﬁcance level. Thus, we conclude that the impact of fundamentals
+on the EUA price is state dependent. In the ﬁrst regime, the most important drivers of
+the EUA returns are the returns of the equity index and of gas. The returns of coal have
+a weaker, but signiﬁcant, impact which is insigniﬁcant in the second regime (at the 5%
+signiﬁcance level). In the second regime, the oil and the equity index returns each have
+modest impacts on the EUA return, while the strongest impact is again observed for gas.
+The signiﬁcant eﬀects of the energy variables (coal, gas and oil) are positive. Moreover,
+the equity index has a signiﬁcant and positive impact on EUA returns in both regimes.
+These ﬁndings are in line with our results based on the non-switching GARCH model and
+with the economic intuition and the literature discussed in Section 6.1. Moreover, the
+strong impact of the equity index reﬂects its importance as a predictor for the general
+economic development and, thus, for the aggregated demand for allowances. In accordance
+with the results of Chevallier (2009), we ﬁnd no signiﬁcant impact of the commodity index
+nor of the interest rate spread on the EUA returns. The coeﬃcient of the temperature
+variable, which reﬂects extreme weather conditions, is also statistically insigniﬁcant. The
+existing literature, that studies the impact of extreme temperatures and weather events
+on EUA returns, provides mixed evidence and the results heavily depend on the consid-
+ered sample periods. E.g. while Hintermann (2010) does not ﬁnd a signiﬁcant impact of
+extreme temperatures either, Alberola, Chevallier, and Ch`eze (2008) report that extreme
+temperatures had a signiﬁcant impact during the strong winter seasons in 2006 and 2007
+depending on the underlying subsample analysis.
+Furthermore, according to the estimation results reported in Table 4, the conditional
+volatility in the ﬁrst regime is persistent, as measured by α(0) + β(0) = 0.8714, but smaller
+18
+than the estimated persistence for the non-switching GARCH model, which is 0.9802.
+This is consistent with the observation that persistence in volatility may be generated
+by less persistent processes with structural breaks or regime switches, see e.g. Chen,
+H¨ardle, and Pigorsch (2010), Diebold and Inoue (2001) and Granger and Hyung (2004).13
+Moreover, the transition probabilities from the ﬁrst to the second regime and vice versa
+are very small. In other words, switching from one regime to the other is not very likely
+and changes in the relation between the EUA returns and the considered fundamentals
+do not occur very frequently.
+Figure 4 depicts the EUA price and its continuously compounded return series along
+with the time evolvement of the conditional variance of the ﬁrst regime and the smoothed
+probabilities of being in the ﬁrst regime. The ﬁgure illustrates, that after a short consol-
+idation phase in January 2008, the carbon price series shows an upward trend during the
+ﬁrst half of the year 2008. Except for the consolidation phase, the smoothed probabilities
+presented in the bottom panel of Figure 4 indicate the system to be with high probability
+in the second regime that is characterized by a low and constant volatility. This is also
+in line with the behavior of the carbon return series during this year. The smoothed
+probabilities suggest that the occurrence of the ﬁrst regime coincides approximately with
+the economic recession of 2008 and 2009. In this period, economic activity slowed down
+and lowered the demand for commodities and EUAs. As a consequence, commodity and
+allowance prices decreased dramatically. The return series rt and the conditional volatil-
+ity Var(at|st = 0,It−1) in Figure 4 show that the uncertainty in the market increased in
+the second half of 2008 and the ﬁrst half of 2009. In the time period from early 2009 to
+August 2010, the carbon price is at a level of around EUR 15. During this phase of lateral
+movement, the smoothed probabilities still indicate that the ﬁrst regime prevails. The
+conditional volatility is still on higher levels in comparison to the phase of the upward
+trend in the ﬁrst half year of 2008. Also the second half year of 2010 is characterized by
+a lateral movement ending up in a slight upward movement during the ﬁrst half year of
+2011. The smoothed probabilities indicate the model to be in the second regime during
+this period, that coincides with a phase of economic recovery. Our results indicate, that
+the recovery after the economic cooldown stabilized the expectations about the stringency
+13Recall that based on our preliminary estimation results we model the volatility in the second regime
+as a constant. As such there is no speciﬁcation for the persistence of the volatility in this regime.
+Comparing the time evolvement of the EUA returns with the smoothed probabilities, both depicted in
+Figure 4, further indicates, that the volatility in the second regime indeed seems to stay at the same level
+and that there is no indication of volatility clustering. This is also observed for the smoothed probabilities
+of the Markov regime-switching-GARCH model without restricting the volatility of the second regime
+to be constant (the ﬁgure is not presented here, but available upon request), which is in line with the
+observation of the insigniﬁcant parameter estimates α(1) and β(1).
+19
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1
+01 January 200801 July 200801 January 200901 July 200901 January 201001 July 201001 January 201101 July 201101 January 201201 July 201201 January 2013
+-15
+-10
+-5
+0
+5
+10
+15rtP[st=0|IT]
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+0
+5
+10
+15
+20
+25
+30
+Var(at|st=0, It-1) Pt
+Figure 4: Inference about the regimes st. Depicted are the time evolvement of the EUA prices,
+Pt, the corresponding returns (continuously compounded and expressed in percentage points), rt,
+the conditional variance of the ﬁrst regime Var(at|st = 0,It−1), and the smoothed probabilities
+for being in the ﬁrst regime P [st = 0|IT ]. Further details on the construction of the price
+and return series as well as on the deﬁnitions of the conditional variance and the smoothed
+probabilities are provided in Sections 4.1 and 5, respectively.
+20
+of the EU ETS leading to slightly increasing prices and a decreasing level of uncertainty.
+In June 2011, there is a sharp drop in EUA prices, followed by a downward movement
+until early 2012. The tremendous fall in June occurred directly after the announcement
+of the Energy Eﬃciency Directive (European Commission 2011). The proposed directive
+includes energy eﬃciency goals, which imply decreasing emissions that were not taken into
+account by the cap setting of the EU ETS. From this date onwards, the smoothed prob-
+abilities suggest the ﬁrst regime to be dominant until the end of 2012 accompanied with
+high levels of volatility. There are several reasons that caused this downward movement
+and the high uncertainty in the market. First, the full extent of the economic slowdown
+due to the ﬁnancial crisis and the subsequent European debt crisis became clearer after
+the data on historic veriﬁed emissions discharged in 2010 were published in 2011. The
+data shows that the short economic recovery after the slowdown of the ﬁnancial crisis did
+not reduce the oversupply of EUAs signiﬁcantly. In contrast, the emissions data provided
+evidence that huge amounts of EUAs are banked to Phase III also due to the subsequent
+European debt crisis and the associated decrease in economic activities in Europe (World
+Bank 2012). Second, the expectation among market participants arose, that the weaken-
+ing growth outlook for the EU in the early Phase III might hamper the stringency of the
+system even further.14 Third, on the regulatory side, overlapping regulation, the lack of
+adjustment of the 20 percent reduction goal for 2020 and the weakness in international
+ambition for reducing greenhouse gases supported the expectation of the market partici-
+pants that the cap set for Phase II and Phase III will not be restrictive. During 2012, the
+price moves laterally around a level of EUR 7, while the volatility stays on high levels.
+Our ﬁndings suggest, that the strong economic slowdown during the aftermath of
+the ﬁnancial crisis, the weakening growth outlook due to the European debt crisis and
+regulatory obstacles coincide with the state at highly volatile EUA prices. In this kind
+of situation, the market participants are uncertain about the overall supply and demand
+ratio. They fear the market condition of an oversupply of allowances, where the overall
+cap for the second and third trading period is not binding anymore resulting in a sharp
+price drop. This uncertainty seems to increase in times, when the expectations about the
+general economic development deteriorates or information is released that indicates less
+stringency for the EU ETS.
+14Indicators of the current and expected economic development, e.g. the CESifo World Economic
+Survey, clearly display the weakening economic outlook back in July 2011 (Plenk, Nerb, Wohlrabe, and
+Berg 2013).
+21
+7 Conclusions
+This paper is concerned with the nonlinear relationship between the EUA price and
+its fundamentals. We argue that changes in the data generating process of the EUA
+price are a consequence of the design of the EU ETS. In particular, since the EU ETS
+runs on the basis of a cap-and-trade system, the supply of allowances is ﬁxed over a
+certain period of time, while the demand may be aﬀected by both positive and negative
+economic shocks. When negative shocks reduce current emissions and, thus, the current
+demand for allowances, uncertainty about the overall stringency of the scheme increases
+and market participants adjust their expectations. The associated EUA trading translates
+into higher volatility and a varying relation between the EUA price and its fundamentals.
+Our empirical results support such a nonlinearity in the dynamics of the EUA price. We
+estimate a Markov regime-switching GARCH model, accounting for changing states in the
+mean and variance of the EUA returns. Our nonlinear model is able to identify a low and
+a high volatility regime and shows signiﬁcant diﬀerences in the impact of the fundamentals
+across states. The high volatility regime largely coincides with phases when weakening
+economic conditions or institutional changes impair the conﬁdence in the stringency of
+the cap set in accordance with the EU emission targets. In 2008 and 2009, when the
+overall actual emissions were on a decline due to the economic recession caused by the
+ﬁnancial crisis, our model indicates the high volatility regime to be predominant. This
+also applies for the time period from July 2011 until December 2012, when the debt crisis
+weakened the economic outlook for Europe and institutional announcements hampered
+the conﬁdence in a stringent EU ETS cap.
+22
+References
+Aatola, P., M. Ollikainen, and A. Toppinen (2013): “Price determination in the
+EU ETS market: Theory and econometric analysis with market fundamentals,” Energy
+Economics, 36, 380–395.
+Alberola, E., J. Chevallier, and B. Ch`eze (2008): “Price Drivers and Structural
+Breaks in European Carbon Prices 2005 - 2007,” Energy Policy, 36, 787–797.
+(2009a): “The EU Emissions Trading Scheme: The Eﬀects of Industrial Produc-
+tion and CO2 Emissions on European Carbon Prices,” International Economics, 116,
+95–128.
+(2009b): “Emissions Compliances and Carbon Prices under the EU ETS: A
+Country Speciﬁc Analysis of Industrial Sectors,” Journal of Policy Modeling, 31, 446–
+462.
+Anger, N., and U. Oberndorfer (2008): “Firm Performance and Employment in
+the EU Emissions Trading Scheme: An Empirical Assessment for Germany,” Energy
+Policy, 36(1), 12–22.
+Benz, E., and S. Tr¨uck (2009): “Modeling the Price Dynamics of CO2 Emission
+Allowances,” Energy Economics, 31, 415.
+Bredin, D., and C. Muckley (2011): “An Emerging Equilibrium in the EU Emissions
+Trading Scheme,” Energy Economics, 33(2), 353–362.
+Chen, Y., W. K. H¨ardle, and U. Pigorsch (2010): “Localized Realized Volatility
+Modelling,” Journal of the American Statistical Association, 105, 1376–1393.
+Chevallier, J. (2009): “Carbon Futures and Macroeconomic Risk Factors: A View
+From the EU ETS,” Energy Economics, 31, 614–625.
+(2011a): “Evaluating the Carbon-Macroeconomy Relationship: Evidence from
+Threshold Vector Error-Correction and Markov-switching VAR Models,” Economic
+Modelling, 28(6), 2634–2656.
+(2011b): “A Model of Carbon Price Interactions with Macroeconomic and Energy
+Dynamics,” Energy Economics, 33(6), 1295–1312.
+Conrad, C., D. Rittler, and W. Rotfuß (2012): “Modeling and Explaining the
+Dynamics of European Union Allowance Prices at High-Frequency,” Energy Economics,
+34(1), 316–326.
+23
+Creti, A., P. Jouvet, and V. Mignon (2012): “Carbon Price Drivers: Phase I versus
+Phase II Equilibrium?,” Energy Economics, 34, 327–334.
+Demailly, D., and P. Quirion (2008): “European Emission Trading Scheme and
+Competitiveness: A Case Study on the Iron and Steel Industry,” Energy Economics,
+30(4), 2009–2027.
+Diebold, F. X., and A. Inoue (2001): “Long Memory and Regime Switching,” Journal
+of Econometrics, 105, 131–159.
+Ellerman, A., F. Convery, and C. DePerthuis (2010): Pricing Carbon. Cambridge
+University Press.
+Engle, R. (2000): “The Econometrics of Ultra-High-Frequency Data,” Econometrica,
+68(1), 1–22.
+European Commission (2011): “Proposal for a Directive on energy eﬃciency and re-
+pealing Directives 2004/8/EC and 2006/32/EC,” [COM/2011/370].
+European Parliament and Council (2003): “Directive 2003/87/EC of the European
+Parliament and of the Council of 13 October 2003,” Oﬃcial Journal of the European
+Union, L 275, 32–46.
+(2009): “Directive 2009/29/EC of the European Parliament and of the Council
+of 23 April 2009,” Oﬃcial Journal of the European Union, L 140, 63–87.
+Fama, E. F., and K. R. French (1987): “Commodity futures prices: some evidence
+on forecast power, premiums, and the theory of storage.,” The Journal of Business,
+25(1), 23–49.
+(1989): “Business Conditions and Expected Returns on Stocks and Bonds,”
+Journal of Financial Economics, 60(1), 55–73.
+Granger, C., and N. Hyung (2004): “Occasional Structural Breaks and Long Memory
+with an Application to the S&P500 Absolute Returns,” Journal of Empirical Finance,
+11, 399–421.
+Gray, S. F. (1996): “Modeling the Conditional Distribution of Interest Rates as a
+Regime-switching Process,” Journal of Financial Economics, 42(1), 27–62.
+Hamilton, J. D. (1989): “A New Approach to the Economic Analysis of Nonstationary
+Time Series and the Business Cycle,” Econometrica, 57(2), 357–384.
+24
+Hintermann, B. (2010): “Allowance Price Drivers in the First Phase of the EU ETS,”
+Journal of Environmental Economics and Management, 59, 43–56.
+Keppler, J. H., and M. Mansanet-Bataller (2010): “Causalities between CO2,
+Electricity, and Other Energy Variables During Phase I and Phase II of the EU ETS,”
+Energy Policy, 38(7), 3329–3341.
+Kim, C.-J. (1994): “Dynamic linear models with Markov-switching,” Journal of Econo-
+metrics, 60(1-2), 1–22.
+Klaassen, F. (2002): “Improving GARCH Volatility Forecasts with Regime-switching
+GARCH,” Empirical Economics, 27(2), 363–394.
+Klepper, G., and S. Peterson (2004): “The EU Emissions Trading Scheme, Al-
+lowance Prices, Trade Flows, Competitiveness Eﬀects,” European Environment, 14(4),
+201–218.
+Mansanet-Bataller, M., A. Pardo, and E. Valor (2007): “CO2 Prices, Energy
+and Weather,” Energy Journal, 28, 67–86.
+Medina, V., and A. Pardo (2012): “Is the EUA a New Asset Class?,” Quantitative
+Finance, DOI:10.1080/14697688.2012.691985.
+Mikosch, T., and C. St˘aric˘a (2004): “Non-stationarities in Financial Time Series,
+the Long Range Dependence and the IGARCH Eﬀects,” Review of Economics and
+Statistics, 86, 378–390.
+Montagnoli, A., and F. de Vries (2010): “Carbon Trading Thickness and Market
+Eﬃciency,” Energy Economics, 32(6).
+Oberndorfer, U., and K. Rennings (2007): “Costs and Competitiveness Eﬀects of
+the European Union Emissions Trading Scheme,” European Environment, 17(1), 1–17.
+Paolella, M., and L. Taschini (2008): “An Econometric Analysis of Emission Al-
+lowances Prices,” Journal of Banking and Finance, 32, 2022–2032.
+Peri, M., and L. Baldi (2011): “Nonlinear Price Dynamics between CO2 Futures and
+Brent,” Applied Economics Letters, 18(13), 1207–1211.
+Plenk, J., G. Nerb, K. Wohlrabe, and T. O. Berg (2013): “CESifo World Eco-
+nomic Survey February 2013,” CESifo World Economic Survey, 12(1), 1–25.
+25
+Robles-Fernandez, M. D., L. Nieto, and M. A. Fernandez (2004): “Nonlinear
+Intraday Dynamics in Eurostoxx50 Index Markets,” Studies in Nonlinear Dynamics&
+Econometrics, 8, Article 3.
+Rotfuß, W. (2011): “On the High-Frequency Price Reactions of European Union Al-
+lowances to News,” Ph.D. thesis, Friedrich-Alexander-Universit¨at Erlangen-N¨urnberg.
+Sadorsky, P. (2002): “Time-varying Risk Premiums in Petroleum Futures Prices,,”
+Energy Economics, 24, 539–556.
+World Bank (2012): State and Trends of the Carbon Market 2012. Carbon Finance at
+the World Bank.
+26

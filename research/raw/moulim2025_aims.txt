@@ -1,0 +1,1177 @@
+### https://www.aimspress.com/aimspress-data/aimses/2025/1/PDF/Environ-12-01-008.pdf | pages=28 | chars=79698
+https://www.aimspress.com/journal/environmental
+AIMS Environmental Science, 12(1): 165–192.
+DOI: 10.3934/environsci.2025008
+Received: 13 September 2024
+Revised: 02 January 2025
+Accepted: 20 January 2025
+Published: 20 February 2025
+Research article
+Cointegration analysis of fundamental drivers aﬀecting carbon price
+dynamics in the EU ETS
+Adnane Moulim, Sid’Ahmed Soumbara and Ahmed El Ghini*
+Laboratory of Economic Analysis and Modeling (LEAM), Faculty of Law, Economics and Social
+Sciences-Souissi, Mohammed V University in Rabat, Morocco
+* Correspondence: Email: a.elghini@um5r.ac.ma.
+Abstract: This study employed co-integration methodology to explore the fundamental drivers of
+carbon price in the European Union Emissions Trading System (EU ETS) during the transition from
+phase III to phase IV, focusing on the interactions between the carbon market, energy sector, and
+macroeconomic factors. A novel approach of bilaterally modifying dummy variables was used to
+include the impact of regulatory event announcements on the EU carbon price. Long-term analysis
+revealed that coal prices exhibited a positive but statistically insigniﬁcant impact, while natural gas and
+oil prices show substantial and signiﬁcant inﬂuences. Short-term dynamics indicated a self-adjusting
+mechanism, with gas and oil prices playing crucial roles. We found that the European stock market has
+a dampening eﬀect on short-term carbon prices, whereas the commodity market exerted a counteractive
+force. In the energy sector, variations in European gas prices and shifts in nonrenewable electricity
+generation signiﬁcantly inﬂuence short-term carbon price. Regulatory event announcements exhibited
+an overall negative and statistically signiﬁcant trend. However, the relatively small magnitude of these
+coeﬃcients underscored the modest impact of regulatory event announcements on short-term carbon
+prices within the EU ETS. Additionally, our study estimated the long-term equilibrium relationship
+between variables using ridge regression, serving as a proxy for the EU’s equilibrium carbon price. We
+examined the disparities between this equilibrium and market prices. Two distinct phases emerged
+in the analysis. Before April 2018, the market price consistently lagged behind the equilibrium,
+suggesting an overestimation of the value of carbon emission rights. Subsequently, the market price
+consistently surpassed the equilibrium. In particular, the sharp increase in carbon prices from April to
+June 2020, driven by the COVID-19 pandemic, highlighted the sensitivity of the EU carbon market to
+external shocks.
+Keywords: EU ETS; carbon price; energy prices; cointegration
+166
+1. Introduction
+Since the industrial revolution, increasing the consumption of fossil fuels has signiﬁcantly increased
+carbon dioxide emissions, amplifying the greenhouse eﬀect and triggering global warming. The
+resulting environmental challenges, including rising sea levels, food insecurity, and ecological damage,
+have compelled nations to prioritize reducing carbon emissions for environmental preservation.
+Eﬀectively addressing this imperative requires a fundamental transformation of the current industrial
+system, emphasizing the elevation of low-carbon technologies to a competitive level. This
+transformation process, akin to the concept of “creative destruction” [1], demands swift action driven
+by state policies. However, the eﬃcacy of these policies depends on the innovative capacity of
+private ﬁrms, a concern exacerbated by the growing inﬂuence of ﬁnancialization trends in advanced
+economies. To ﬁnance the transition to low-carbon economies, countries are using a burden sharing
+mechanism between current and future generations by combining carbon pricing with green bonds [2].
+Green bonds fund immediate mitigation of climate change, with future generations repaying the bonds,
+sharing the burden, and beneﬁting from reduced environmental damage.
+In recent decades, the entanglement of advanced economies with volatile ﬁnancial markets,
+prioritizing the trading of existing assets over productive investments, has resulted in recurring asset
+bubbles and subsequent deleveraging periods. This ﬁnancial focus, while crucial for industrial
+innovation, poses a threat to the necessary creative destruction of the carbon-intensive industrial
+system [3]. The emergence of carbon markets is intricately linked to the broader phenomenon of
+ﬁnancialization, which has gained momentum since the 1970s. This period witnessed the promotion
+of speculation-based hedging opportunities in an uncertain global environment [4]. Financialization
+not only exacerbated global imbalances, but also facilitated the assimilation of resources and
+enterprises in new regions by businesses seeking cost-eﬀective labor, land, and raw materials. The
+connection between ﬁnancialization and the emergence of carbon markets underscores the complex
+dynamics shaping the global response to environmental challenges, emphasizing the need for a
+comprehensive and integrated approach to address the intertwined issues of ﬁnance, innovation, and
+environmental sustainability.
+The European carbon market, formally the European Union Emissions Trading System (EU ETS),
+is a complex system closely tied to ﬁnancial trends that have been growing since the 1970s.
+It originates from the Kyoto Protocol, which mandated emission reduction targets for developed
+countries, including a 5.2% reduction from 1990 levels during 2008–2012 [5]. To fulﬁll these
+obligations, the EU adopted an emissions permit system, which forms the EU ETS. This cap-
+and-trade setup limits total emissions allowances, creating scarcity. The member states distribute
+allowances to participating plants, establishing individual emission caps. Participants trade allowances
+to meet commitments economically, and they can also use international mechanisms such as the clean
+development mechanism and joint implementation projects. Crucially, the EU ETS allows emissions
+allowances to be traded as ﬁnancial instruments, essentially turning them into commodities with de
+facto property rights over Earth’s carbon cycling capacity. Market liquidity is facilitated through
+various trading forms, such as spot, futures, forward, swap, and futures options.
+The integration of carbon derivatives into the EU ETS signiﬁes a merging of environmental
+and ﬁnancial markets, modifying uncertainties related to emissions allowances. The increasing
+ﬁnancialization adds complexity as market participants navigate both environmental and ﬁnancial
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+167
+risks. Examining carbon prices within the EU ETS is essential to understand this ﬁnancialization
+trend. Numerous studies have investigated the factors that inﬂuence the carbon market [6–8].
+The literature demonstrates the existence of interactions among the carbon market, the energy
+market, and macroeconomic factors, with varying degrees of strength [9–14]. However, existing
+research on carbon price dynamics in the EU ETS has often overlooked the integration of regulatory
+events into modeling frameworks. Our study addresses this gap by investigating the factors driving
+carbon allowance prices, focusing on ﬁnancialization patterns using monthly data from January 2015
+to June 2023. We contribute to the literature by employing a co-integration model along with an
+innovative dummy variable approach to analyze key events. Speciﬁcally, we examine the transition
+from Phase III to Phase IV of the EU ETS, a period that has received limited empirical attention, and
+assess the system’s sensitivity to the COVID-19 crisis and its impact on carbon price dynamics.
+The remainder of this paper is structured as follows. Section 2 reviews the literature on the
+dynamics and drivers of carbon prices in the EU ETS. Section 3 details our methodological approach
+for examining the factors inﬂuencing carbon allowance prices within the EU ETS. In this section, we
+introduce the theoretical model that guides our analysis and outlines the econometric methodologies
+employed. Section 4 presents the empirical ﬁndings of our analysis and discusses their relevance to
+ﬁnancialization trends in the EU ETS. Lastly, Section 5 summarizes the main conclusions drawn from
+our research.
+2. Literature review
+The existing literature on EU ETS can be divided into two main categories. The ﬁrst examines the
+impact of fundamental factors, such as fuel prices and weather ﬂuctuations, on EU allowance (EUA)
+price dynamics during the system’s early phases. The second focuses on the stochastic properties of
+EUA prices, employing term structure models and time series approaches to explain price dynamics.
+A signiﬁcant body of research investigates the key drivers that inﬂuence carbon prices and their
+dynamic interactions with energy markets. Early studies predominantly used time-series modeling
+techniques to understand carbon prices [15–17]. These studies highlighted the pivotal role of market
+fundamentals such as weather conditions, fuel prices, regulatory factors, and fuel switching. Economic
+activity, often measured through stock market indices, also emerged as a critical determinant of
+carbon prices.
+The dependency structures between EUA returns and primary energy price returns have been
+modeled using advanced methods such as conditional vine copulas [18]. Rodr´ıguez [19] applied a
+time-varying parameter model to analyze the Granger causality between the European stock market and
+the carbon market in diﬀerent phases. Furthermore, Zhao et al. [20] used a mixed decomposition and
+integrated forecasting model to reﬁne the carbon price forecasts by incorporating energy and economic
+factors. Meanwhile, Wang and Zhao [14] went into the repercussions and transmission pathways of the
+stock market and the energy market on the carbon market using a structural equation model. Research
+consistently highlights the inﬂuence of Brent oil returns on carbon prices [12], while acknowledging
+the variation between EU ETS phases.
+The time-varying relationships between carbon prices and other variables have been well
+documented. Structural break tests [11], Markov regime-switching vector autoregressive (VAR)
+models [10], and dynamic analyses during diﬀerent EU ETS phases [21] demonstrated nonlinear
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+168
+dynamics. Quantile regressions [22] and impulse response analyses [23] further explored the inﬂuence
+of energy prices on the dynamic of carbon prices.
+Recent advances include the modiﬁed decomposition of the variance of Diebold and
+Yilmaz (DY) [13] to evaluate the connectivity of ‘carbon energy ﬁnance’, predictive modeling of
+carbon prices using energy variables [24, 25], and the application of Bayesian networks [14]. Wavelet
+analyses [26] and studies on spillover risks from ﬁnancial market uncertainty [27] further enrich
+the literature.
+The role of extreme weather events on EUA prices is another focus area. Indicator variables
+for temperature deviations and interactions with fuel switching costs [11, 28] reveal signiﬁcant
+but nonlinear relationships. Electricity prices and clean spark spreads were also included [11],
+although bidirectional interactions between electricity and EUA prices raise questions about
+theoretical robustness.
+The second strand of literature examines stochastic properties such as jumps, spikes, high-volatility
+phases, and heteroscedasticity. Term structure models and autoregressive frameworks conﬁrm stylized
+facts such as excess kurtosis and variable volatility [15, 16]. Generalized autoregressive conditional
+heteroskedasticity (GARCH) models dominate this domain, oﬀering robust speciﬁcations for variance
+equations [15].
+Volatility spillover between markets has been analyzed using the dynamic conditional correlation
+threshold GARCH (DCC-TGARCH) and the Baba-Engle-Kraft-Kroner GARCH (BEKK-GARCH)
+models [29, 30], and the spillover index by Diebold and Yilmaz [25, 31]. Time-varying relationships
+were further investigated using time-varying parameter VAR models with stochastic volatility (TVP-
+VAR-SV) [32], uncovering diverse transmission dynamics between phases.
+In general, the literature consistently identiﬁes gas and oil prices as positive inﬂuences on EUA
+prices, while the role of coal remains ambiguous [28, 33]. The inﬂuence of economic activity
+and market fundamentals underscores the complexity of price dynamics, particularly under varying
+regulatory and market conditions. Despite extensive analysis, questions about nonlinear dependencies,
+market spillovers, and the impact of regulatory changes remain fertile ground for future research.
+3. Material and methods
+This section outlines our methodological approach to investigate the inﬂuencing factors of carbon
+allowance prices within the EU ETS. We begin by introducing the theoretical model that underpins
+our analysis, detailing the chosen data sources, justifying the variables incorporated. Subsequently,
+we delve into the speciﬁc methodologies employed to assess the impact of regulatory events.
+Furthermore, we present our approach to studying the intricate relationship between equilibrium price
+and market price.
+3.1. Econometric model
+Assuming that carbon price is determined by supply and demand, following the work [34], the
+relationship can be described as follows:
+PCO2 = f (Q, DCO2 ) (3.1)
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+169
+where, PCO2 represents carbon price and DCO2 signiﬁes the demand for permits, reﬂecting the overall
+emission intensity of the economy. Additionally, Q denotes the number of available permits, which
+remains constant throughout the year, calculated as the total number issued minus those distributed
+for free. Table 1 provides a detailed overview of the variables used in our analysis. The demand for
+permits is allocated between the two primary sectors, electricity and industrial, expressed as:
+DCO2 = DElec CO2 + DInd CO2 (3.2)
+Electricity is pivotal in our framework, as its generation directly contributes to CO2 emissions, largely
+inﬂuenced by fossil fuel usage. Policies promoting renewable energy integration further impact carbon
+pricing dynamics [35, 36]. The total permit demand from the electricity sector is expressed as:
+DElec CO2 = αR × DElec R + αNR × DElec NR (3.3)
+where, αR and αNR represent the CO2 emission intensities of renewable and nonrenewable energy
+sources, respectively. DElec R and DElec NR signify the total demand for renewable and nonrenewable energy
+sources for power generation. Subsequently, the total CO2 emissions from industrial production are
+represented as:
+DInd CO2 = αgaz × DInd gaz + αcoal × DInd coal + αoil × DInd oil (3.4)
+Finally, we get that the total demand for CO2 permits can be expressed as:
+DCO2 = αgaz × DInd gaz + αcoal × DInd coal + αoil × DInd oil + αR × DElec R + αNR × DElec NR (3.5)
+This model focuses on ﬁnal energy consumption, attributing positive CO2 emissions to oil, coal, natural
+gas, and electricity. It posits that the demand for any energy type is inﬂuenced by fundamental factors
+such as the economy’s production level (Y), the relative fuel price (Pi) compared to substitutes, and the
+price of CO2 permits. Additionally, ER and ENR are included to address energy production inﬂuences.
+Thus, the demand for CO2 permits can expressed as a function of these drivers:
+DCO2 = f (Y, Pgaz, Pcoal, PElec, PCO2 , ER, ENR) (3.6)
+Equation (3.6) can be linearized using log-linear approximation, where the logarithm of demand for
+CO2 permits is determined by a weighted sum of variables. Without loss of generality, the demand for
+permits price can be represented by a linear function, where the natural logarithm of demand depends
+on various factors such as the economy’s output, renewable and nonrenewable power generation,
+energy prices, and the price of CO2 permits:
+ln DCO2 =γ1 ln Y + γ2 ln ER + γ3 ln ENR + γ4 ln Pgaz
++ γ5 ln Pcoal + γ6 ln Poil + γ7 ln PElec + γ8 ln PCO2
+(3.7)
+The permit price in Eq (3.1) is then expressed as:
+ln PCO2 = ln Q + µd ln DCO2 (3.8)
+where ln Q represents the natural logarithm of real supply, constant within a year, and µd is a coeﬃcient
+reﬂecting the demand’s signiﬁcance in the price-setting function. By substituting Eq (3.7) into Eq (3.8)
+and solving for ln PCO2 , we arrive at:
+ln PCO2 =β0 ln Q + β1 ln Y + β2 ln ER + β3 ln ENR + β4 ln Pgaz
++ β5 ln Pcoal + β6 ln Poil + β7 ln PElec + ϵCO2
+(3.9)
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+170
+3.2. Data
+Due to data constraints, we utilized data from January 2015 to June 2023, covering the transition
+from Phase III to Phase IV in the EU ETS. Phase IV, in particular, has seen limited empirical analysis
+in the existing literature, prompting our investigation into later developments in the EU carbon market.
+Data limitations pose a challenge for a comprehensive analysis of carbon allowance price dynamics.
+Therefore, we employ a robust econometric methodology suitable for small sample sizes, which is
+detailed in the following section.
+Our dependent variable is the price of carbon allowances. For this analysis, we have chosen to utilize
+the settlement prices of the year-ahead EUA December futures contract, traded on the Intercontinental
+Exchange (ICE). This selection is substantiated by various factors. First, carbon futures trading
+accounts for more than 88% of the total trading volume within the market [37]. Second, futures
+prices play a critical role in price discovery, as highlighted by Rittler [38], eﬀectively encapsulating
+market participants’ price expectations and providing a comprehensive view of the determinants of
+carbon prices.
+We include several independent variables following previous studies, such as [11, 33, 39]. These
+variables comprise: The month-ahead futures contract of Brent crude oil, serving as a European oil
+price benchmark; the month-ahead futures contract of coal settled based on delivery to Rotterdam,
+The Netherlands, priced against the Argus/McCloskey’s API2 index; the month-ahead futures contract
+of natural gas at the Title Transfer Facility (TTF) in the Netherlands, a signiﬁcant gas price in
+Europe; and the monthly average of day-ahead electricity prices across European countries. For
+electricity production, we incorporate net electricity generation from nuclear, fossil fuels (adjusted for
+transmission and distribution losses) and renewable sources (including hydroelectric, solar and wind).
+Additionally, we include the stock index (STOXX) All Europe 100, a widely used benchmark reﬂecting
+stock market performance in 18 European countries and considered indicative of European economic
+activity. Following methodologies from Chevallier and Lutz et al. [40, 41], we integrate non-energy
+commodity prices measured by the Goldman Sachs Commodity Index excluding energy (GSCI),
+serving as a reliable performance benchmark for commodity market investments.
+In addition, to ensure consistency among price series, they were converted to euros using the
+daily exchange rate provided by the European Central Bank. Table 1 provides an overview of the
+variables used in our analysis, along with their respective symbols, detailed descriptions, and units
+of measurement.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+171
+Table 1. Variables description.
+Symbol Description Unit of measurement
+PCO2 Carbon Allowance Price e/ton
+POil Brent Crude Oil Futures Price e/BBL
+PCoal Rotterdam Coal Futures Price e/ton
+PGaz Dutch TTF Natural Gas Futures Price e/Therm
+PElec Electricity Price e/MWh
+ENR Net Electricity Generation from non-renewable sources MWh
+ER Net Electricity Generation from renewable sources MWh
+ENuclear Net Electricity Generation from nuclear MWh
+S STOXX EUROPE 100 Index Index Points
+C Goldman Sachs Commodity Index (Excluding Energy) Index Points
+I Industrial Production Index Index Points
+3.3. Event impact modeling with bilaterally modiﬁed dummy variables
+Traditional dummy variable modeling assigns 0 or 1 to represent the constant impact of speciﬁc
+events. In this study, we explore an alternative approach to modify the traditional dummy method to
+analyze the bilateral impact process of veriﬁed emissions announcements on carbon prices. Drawing
+on previous research [42–44], we investigate how the constant impact is established, its duration, and
+when it dissipates. By bilaterally modifying the traditional dummy variables, we aim to unveil both
+the potential ex ante impact and the lasting ex post impact of veriﬁed emissions announcements. The
+following procedure outlines the process of bilaterally modifying dummy variables. Let d(0) = (dt) =
+(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0) denote a given sequence.
+Step 1. Duplication of 1s: After the location of the element equal to 1 in d(0), we add s1 1s after the
+location of the original 1 (L designates the lag operator):
+d(1) =
+s1∑
+i=0
+Lid(0), s1 ∈ N (3.10)
+Step 2. Adjoining a geometric sequence: After 1 followed by a 0 in d(0), substitute a ﬁnite geometric
+sequence with coeﬃcient s2 to replace the 0s:
+d(2) = d(1) +
+k1∑
+i=1
+si 2Ls1+id(0) (3.11)
+where s2 ∈ [0, 1[ and k1 = min{m ≥ 1 : sm+1 2 < 0.1}.
+Step 3. Duplication of 1s: This is similar to step 1, but functions in the opposite direction; we add s3
+ones before the location of the original 1 (F designates the inverse operation of L):
+d(3) = d(2) + sign(s3)
+s3∑
+i=sign(s3)
+Fid(0), s3 ∈ N (3.12)
+where sign(s3) = 0 when s3 = 0; sign(s3) = 1 when s3 > 0.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+172
+Step 4. Adjoining a geometric sequence: Before 1 following a 0 in d(3), substitute a ﬁnite geometric
+sequence backward with the coeﬃcient s4 to replace the 0s:
+d(4) = d(3) +
+k2∑
+i=1
+si 4F s3+id(0) (3.13)
+where s4 ∈ [0, 1[ and k2 = min{m ≥ 1 : sm+1 4 < 0.1}.
+As seen, a bilaterally adjusted dummy variable d(4) depends on parameters si(i = 1, 2, 3, 4), forming
+a scenario (s1, s2, s3, s4). The outcome of modifying the sequence d(0) with the scenario
+(
+5, 1 2, 3, 2 5 ) is
+shown in Figure 1. This adjustment process extends traditional dummy modeling. When si = 0 for
+i = 1, 2, 3, 4, d(4) remains the same as d(0). The assumed impact process builds up gradually and lasts
+for some time before gradually fading, though the actual process might deviate from this pattern.
+t-9 t-6 t-3 t t+3 t+6 t+9
+0
+0.2
+0.4
+0.6
+0.8
+1
+Figure 1. The bilaterally modiﬁed dummy variable modeling process.
+The European carbon market has evolved through practical implementation, experiencing growth
+and adapting institutions and regulations to address market challenges, improve operational eﬃciency,
+and reduce information asymmetry and market distortions. Using a catalog of 126 regulatory events
+events from 2005 to 2019 compiled by Kanzig [45] in the EU ETS, including decisions by the European
+Commission, votes of the European Parliament and decisions of European courts, we update the table
+of regulatory events to 2023 using data from the research [46]. Adjusting bilaterally modiﬁed dummy
+variable variables for each event, we conduct a step-wise regression to identify the regulatory events
+signiﬁcantly impacting carbon allowance prices in the EU ETS. Table 2 displays the selected regulatory
+events with their respective variable notation.
+Table 2. Identiﬁed regulatory events.
+Notation Date Description
+b1 04/2016 Court judgment on free allocation in the EU ETS for the period 2013-2020
+b2 06/2016 Following the court judgment, the commission to modify the cross-sectoral correction factor for 2018-2020
+b3 04/2017 Climate Change Committee approves technical changes to auction rules
+b4 07/2017 Commission publishes status update for New Entrants’ Reserve
+b5 04/2019 Iceland, Liechtenstein and Norway to start auctions on the common auction platform soon
+b6 08/2019 Commission amends ETS auctioning regulation for phase 4
+b7 01/2020 Commission publishes status update for New Entrants’ Reserve
+b8 11/2020 Commission adopts the Union-wide quantity of allowances to be issued in 2021 and onwards
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+173
+3.4. Variable importance measures
+We also assess the relative importance of the potential factors that determine the carbon price
+using the Lindeman Merenda-Gold (LMG) metric and the Conditional Adaptive Ranking (CAR) score.
+The choice of these metrics is driven by signiﬁcant correlations among independent variables in our
+model. When explanatory variables are uncorrelated, conventional sensitivity indicators, such as
+the value t and the correlation coeﬃcient, can be used to analyze the importance of variables [47].
+However, analysis becomes challenging with highly correlated input variables [48]. Various metrics
+have been proposed in the literature to address correlated explanatory variables, including the partial
+correlation coeﬃcient, LMG, CAR scores, PMVD (proportional marginal variance decomposition),
+and conditional random forest [49,50]. In this study, we speciﬁcally focus on utilizing the LMG metric
+and CAR score.
+The LMG metric computes the average contribution of each variable to the overall R2 in all possible
+orderings, providing a unique decomposition of the explained variance when predictors are correlated.
+This method enables diﬀerentiation of the contribution of diﬀerent correlated predictors in a multiple
+linear regression model. The CAR score, introduced by Zuber and Strimmer [51], mitigates the
+correlation among explanatory variables by decomposing the proportion of variance [49]. These
+techniques are implemented in the R relaimpo package [52], which we employ to evaluate the
+contribution of each variable to carbon prices in the EU.
+3.5. Autoregressive distributed lag (ARDL) model
+Building upon Eq (3.6) introduced earlier in this section, we expand the functional relationship
+between carbon prices, energy prices, ﬁnancial markets, and energy production using an ARDL model.
+The ARDL model, also known as the bound testing co-integration technique, was originally introduced
+by Pesaran et al. [53, 54]. This model has the advantages that variables are not required to be in the
+same order of integration, and that problems of inadequate testing arising from a small sample size
+can be eliminated to a degree. Simultaneously, we incorporate modiﬁed dummy variables (bi) into the
+ARDL model to quantify the impact of emission announcements in the EU on carbon prices. Ensuring
+that none of the series exhibit I(2) or higher integration orders through unit root tests, the model can
+be formulated as follows.
+∆ ln PCO2,t = β0 +
+p∑
+i=1
+βi∆ ln PCO2,t−i +
+q1∑
+j=0
+δ1 j∆ ln PCoal,t− j +
+q2∑
+j=0
+δ2 j∆ ln PGaz,t− j
++
+q3∑
+j=0
+δ3 j∆ ln POil,t− j +
+q4∑
+j=0
+δ4 j∆ ln PElec,t− j +
+q5∑
+j=0
+δ5 j∆ ln S t− j +
+q6∑
+j=0
+δ6 j∆ ln Ct− j
++
+q7∑
+j=0
+δ7 j∆ ln It− j +
+q8∑
+j=0
+δ8 j∆ ln ENR,t− j +
+q9∑
+j=0
+δ9 j∆ ln ENuclear,t− j +
+q10∑
+j=0
+δ10 j∆ ln ER,t− j
++ θ0 ln PCO2,t−1 + θ1 ln PCoal,t−1 + θ2 ln PGaz,t−1 + θ3 ln POil,t−1 + θ4 ln PElec,t−1
++ θ5 ln S t−1 + θ6 ln Ct−1 + θ7 ln It−1 + θ8 ln ENR,t−1 + θ9 ln ENuclear,t−1 + θ10 ln ER,t−1
++
+k∑
+i=1
+ωibi + et.
+(3.14)
+In the ARDL bounds test proposed by Pesaran et al. [53], a crucial assumption is that the errors
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+174
+in Eq (3.14) must exhibit serial independence. The subsequent step entails conducting the bounds
+test, which includes an F-test to assess the hypothesis H0 : θ0 = θ1 = ··· = θk = 0, where k
+represents the number of explanatory variables. Unfortunately, exact critical values for the F test are
+not readily available for any combination of I(0) and I(1) variables. However, Pesaran et al. [54] oﬀer
+bounds on critical values for the asymptotic distribution of the F statistic. Assuming the bounds test
+indicates co-integration, the estimation of long-run equilibrium relationships between variables ensues.
+Furthermore, Engle and Granger [55] demonstrated that in the presence of co-integration between two
+variables, an error correction model (ECM) can eﬀectively depict their relationship. In a co-integration
+model, to ensure precise results, an error correction term must be incorporated into the stationary
+model, facilitating the derivation of short-run errors from the long-run equilibrium. Consequently, the
+ﬁnal model can be expressed as follows.
+∆ ln PCO2,t = α0 +
+p∑
+i=1
+αi∆ ln PCO2,t−i +
+q∑
+j=0
+α1 j∆ ln PCoal,t− j +
+q∑
+j=0
+α2 j∆ ln PGaz,t− j
++
+q∑
+j=0
+α3 j∆ ln POil,t− j +
+q∑
+j=0
+α4 j∆ ln PElec,t− j +
+q∑
+j=0
+α5 j∆ ln S t− j +
+q∑
+j=0
+α6 j∆ ln Ct− j
++
+q∑
+j=0
+α7 j∆ ln It− j +
+q∑
+j=0
+α8 j∆ ln ENR,t− j +
+q∑
+j=0
+α9 j∆ ln ENuclear,t− j
++
+q∑
+j=0
+α10 j∆ ln ER,t− j + Γectt−1 + µt
+(3.15)
+where µt represents a continuous independent random error term. This equation enables the capture of
+both short-run and long-run relationships among the variables. For instance, the null hypotheses to test
+the short-run and long-run relationships between explanatory and explained variables are H0 : α1 j =
+··· = α10 j = 0 and H0 : Γ = 0, respectively. The term ectt−1 corresponds to the error correction term,
+while Γ represents the speed of adjustment term, indicating how long the system would take to return
+to its long-run state following a shock.
+3.6. Ridge regression
+Co-integration between our variables means that they are linked in the long term, suggesting
+a lasting relationship. In our case, this connection acts as a stand-in for the EU’s equilibrium
+carbon price. To determine this equilibrium price and examine the disparities between the observed
+and equilibrium values, we employ a ridge regression methodology. In Eq (3.9), the use of a
+multiple linear regression model faces potential multicollinearity due to interactions between input
+variables. Multicollinearity, characterized by high correlation among predictor variables, violates
+the independence assumption crucial for unbiased ordinary least squares (OLS) estimation in linear
+regression. When terms are correlated and the columns of the matrix X are nearly linearly dependent,
+the matrix
+(
+XT X )−1 approaches singularity. As a result, the least squares estimate becomes highly
+sensitive to random errors in the observed response, leading to increased variance.
+To mitigate this problem, the ridge regression, initially proposed by Hoerl and Kennard [56],
+replaces the traditional OLS for estimation. Ridge regression addresses multicollinearity by calculating
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+175
+regression coeﬃcients using the following formula.
+ˆβ = ( XT X + kI )−1 XT y (3.16)
+k denotes the ridge parameter, where k ≥ 0, and I represents the identity matrix.
+The selection of k has a signiﬁcant inﬂuence on the quality of the solution, underscoring the
+importance of exploring a spectrum of allowed values for k. Smaller positive values of k contribute
+to better problem conditioning and a decreased variance of estimates. Despite their inherent bias,
+ridge estimates frequently yield smaller mean-square errors in comparison to least-squares estimates.
+In econometrics, there are several methodologies to determine the optimal value of the ridge
+parameter. Herein, we adopt the ridge trace plot method, widely used in the literature. Across a
+range of levels k, from zero to one, the coeﬃcients (ˆβi) are estimated. Plotting these coeﬃcients
+against the corresponding k values facilitates the identiﬁcation of the optimal point at which the
+coeﬃcients stabilize.
+4. Results and discussions
+In this section, we present the empirical results of our analysis aimed at identifying the inﬂuencing
+factors within the EU ETS. After verifying the level of stationarity of the selected variables, we assess
+the presence of long-term co-integration between them. We provide the results of both long-term and
+short-term estimations of the ARDL model and discuss their implications for the ﬁnancialization trend
+in the EU ETS. The last part of this section analyzes the disparity between the carbon equilibrium price
+determined by ridge regression and the market price.
+4.1. Preliminary analysis
+The ARDL methodology is shown to be applicable when the variables under examination exhibit
+stationarity at I(0), I(1), or a combination of both. Therefore, to determine the level of integration of
+the variables analyzed in this study, we employ the Dickey-Fuller augmented test (ADF) proposed by
+Dickey and Fuller [57] and the Perron-Phillips (PP) test introduced by Perron and Phillips [58]. The
+results of the unit root tests, as shown in Table 3, indicate that none of the variables show second-order
+integration. Consequently, we proceed with the bound test approach. We also conducted a correlation
+analysis between the selected variables. The results are presented in Table 4.
+Before estimating our ARDL model, we assess the signiﬁcance of factors inﬂuencing EU carbon
+prices. We employ the LMG metric and the CAR score, as detailed in the methodology section,
+to gauge their importance. Initially, we estimate a multiple linear regression model based on the
+speciﬁcation in Eq (3.9). Given that our variables have an integrated order of one and to avoid
+spurious regression, we diﬀerentiate the variables before estimating the model. Figure 2 illustrates the
+contributions of each variable in explaining the price variations of EUA using both metrics. Although
+the values of the LMG and CAR metrics may diﬀer, their magnitudes are comparable. Signiﬁcantly,
+both methods identify Poil as the most inﬂuential variable. The regression model explains 97.21%
+of the variations in PCO2 , with Poil accounting for 83% to 90%. The graph also illustrates that the
+key inﬂuencing factors include PElec, S , C, and PGaz, with values around 3.9%, 4.3%, 1.6%, and 1%,
+respectively. These results conﬁrm earlier studies, suggesting the pivotal role of the energy, electricity,
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+176
+stock, and commodity markets in aﬀecting carbon prices within the EU [59–61]. The inﬂuence of other
+factors was negligible, contributing less than 1%, which implies that they had an insigniﬁcant eﬀect on
+EUA dynamics throughout the study period. Consequently, the main determinants of EUA from 2015
+to 2023 were prices in the oil, gas, and electricity markets, coupled with movements in the stock and
+commodity markets.
+Table 3. Unit root test results.
+Variables ADF unit root test PP unit root test
+Statistics Probability Statistics Probability
+Level ln PCO2,t -2.360 0.398 -2.464 0.344
+ln PCoal,t -1.426 0.847 -1.594 0.787
+ln PGaz,t -2.025 0.580 -7.743 0.723
+ln POil,t -2.319 0.419 -1.966 0.611
+ln PElec,t -2.028 0.578 -2.074 0.552
+ln S t -2.819 0.194 -2.843 0.186
+ln Ct -2.328 0.414 -2.843 0.186
+ln It -3.250 0.080 -1.595 0.786
+ln ER -1.781 0.705 -3.373∗∗ 0.062
+ln ENR -1.611 0.780 -4.373∗∗∗ 0.004
+ln ENuclear -1.523 0.710 -3.677 0.051
+First Diﬀerence ln PCO2 -8.112∗∗∗ 0.000 -8.485∗∗∗ 0.000
+ln PCoal -8.155∗∗∗ 0.00 -9.190∗∗∗ 0.00
+ln PGaz -6.879∗∗∗ 0.00 -6.314∗∗∗ 0.000
+ln POil -8.086∗∗∗ 0.000 -11.622∗∗∗ 0.000
+ln PElec -9.567∗∗ 0.013 -8.888∗∗∗ 0.000
+ln S t -9.034∗∗∗ 0.000 -8.482∗∗∗ 0.000
+ln Ct -6.707∗∗∗ 0.000 -2.843 0.186
+ln It -7.687∗∗∗ 0.000 -1.595 0.786
+ln ER -8.622∗∗∗ 0.000 -9.708∗∗∗ 0.000
+ln ENR -3.924∗∗∗ 0.000 -17.131∗∗∗ 0.000
+ln ENuclear -7.612∗∗∗ 0.000 -6.413∗∗∗ 0.000
+*Source: Authors’ calculation. Note: ** and *** indicate statistical signiﬁcance at 5% and 1% levels
+respectively.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+177
+Table 4. Correlation matrix.
+PCO2 PCoal POil PElec S IP C ER ENR ENuc
+PCO2 1
+PCoal 0.63∗∗∗ 1
+POil 0.99∗∗∗ 0.64∗∗∗ 1
+PElec 0.77∗∗∗ 0.94∗∗∗ 0.78∗∗∗ 1
+S 0.86∗∗∗ 0.67∗∗∗ 0.85∗∗∗ 0.76∗∗∗ 1
+IP 0.51∗∗∗ 0.63∗∗∗ 0.5∗∗∗ 0.67∗∗∗ 0.68∗∗∗ 1
+C 0.42∗∗∗ 0.77∗∗∗ 0.44∗∗∗ 0.73∗∗∗ 0.52∗∗∗ 0.57∗∗∗ 1
+ER 0.72∗∗∗ 0.31∗∗∗ 0.72∗∗∗ 0.4 ∗∗∗ 0.62∗∗∗ 0.27∗∗∗ 0.15 1
+ENR -0.39∗∗∗ -0.018 -0.39∗∗∗ 0.0058 -0.27∗∗∗ 0.19∗∗∗ -0.022 -0.4∗∗∗ 1
+ENuclear -0.58∗∗∗ -0.49∗∗∗ -0.59∗∗∗ -0.48∗∗∗ -0.45∗∗∗ -0.17∗∗∗ -0.31∗∗∗ -0.23∗∗∗ 0.66∗∗∗ 1
+*Source: Authors’ calculation. Note: *, **, *** denote a test statistic is statistically signiﬁcant at the 10%, 5%, or
+1% level of signiﬁcance, respectively.
+4%
+1%
+1%
+83%
+4%
+2%
+1%
+0%
+1%
+0%
+2.1%
+0.33%
+0.32%
+90.74%
+2.36%
+0.6%
+0.46%
+0.16%
+0.09%
+0.05%
+C
+E NR   
+E Nuclear   
+E R   
+I
+P Coal   
+P Elec   
+P Gaz   
+P oil   
+S
+LMG CAR
+Figure 2. Relative importance of factors explaining carbon price variability using LMG
+metric and CAR score.
+The results of the ARDL bound test, presented in Table 5, strongly support co-integration. The
+value of the F statistic exceeds the critical value in the upper bound of 1%, indicating a long-term
+relationship between the estimated variables. Before delving into the short- and long-run estimation
+results, we validate the ARDL model through various statistical tests. These tests include the Breusch-
+Godfrey Lagrange Multiplier (LM) test for serial correlation, the Breusch-Pagan-Godfrey (BPG) and
+ARCH tests for heteroskedasticity, and the Jarque-Bera test (J-B) for the normality assumption in error
+terms. The results of the diagnostic check are presented in Table 6. All statistical requirements are
+satisﬁed, including the absence of heteroscedasticity, serial correlation, and the adherence to a normal
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+178
+distribution of residuals. Additionally, the Ramsey regression equation speciﬁcation error test (RESET)
+indicates the absence of speciﬁcation errors. An additional examination of the parameter stability is
+carried out using the cumulative sum (CUSUM) and cumulative sum of squares (CUSUMQ) tests [53,
+62]. As illustrated in Figure 3, the stability of the estimated parameters throughout the sample period
+is aﬃrmed, with the blue CUSUM and CUSUMQ lines remaining within the boundaries of the 5%
+critical lines, demonstrating parameter stability.
+Table 5. Results of the bound test.
+Test statistics Value
+F statistic 4.125
+Critical values
+Signiﬁcance level Lower bound I(0) Upper bound I(1)
+10% 1.76 2.77
+5% 1.98 3.04
+1% 2.41 3.61
+*Source: Authors’ calculation. Note: Critical values [54].
+Table 6. Diagnostic test results for the ARDL model.
+Diagnostic tests Coeﬃcient p-value
+LM 0.900 0.412
+B-P-G 0.602 0.950
+ARCH 0.347 0.707
+J-B 0.137 0.933
+Ramsey RESET 0.710 0.495
+*Source: Authors’ calculation.
+-30
+-20
+-10
+0
+10
+20
+30
+II III IV I II III IV I II III IV I II III IV I II III IV I II
+2018 2019 2020 2021 2022 2023
+CUSUM 5% Significance
+(a)
+-0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+II III IV I II III IV I II III IV I II III IV I II III IV I II
+2018 2019 2020 2021 2022 2023
+CUSUM of Squares 5% Significance (b)
+Figure 3. Cumulative sum of recursive and squares of recursive residuals.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+179
+4.2. The long-term impact of inﬂuencing factors
+The results of the long-term relationship estimation are presented in Table 7. The coal price
+coeﬃcient indicates a positive relationship with the carbon price, although statistically insigniﬁcant.
+This suggests that coal’s impact on carbon prices in the EU ETS might be less substantial than expected,
+despite its signiﬁcant role in greenhouse gas emissions. In contrast, both the natural gas and oil price
+coeﬃcients exhibit positive signs and statistical signiﬁcance. Our estimates reveal that an increase 10%
+in the price of oil corresponds to an average increase of 5.8% in the price of carbon within the EU ETS,
+aligning with the intensity of carbon of oil as an energy source. Elevated oil prices increase energy
+production costs, which promotes increased demand for carbon allowances in the long run [29, 39].
+Table 7. Long-term eﬀect of inﬂuencing factors.
+Variable Coeﬃcient Std. Error t-Statistic p-value
+ln PCO2,t−1 -0.5921∗∗∗ 0.1066 -5.5566 0.0000
+ln PCoal,t−1 0.0090 0.0120 0.7498 0.4563
+ln PGaz,t−1 0.0742∗∗∗ 0.0193 3.8495 0.0003
+ln POil,t−1 0.5834∗∗∗ 0.1043 5.5952 0.0000
+ln PElec,t−1 -0.1154∗∗∗ 0.0342 -3.3758 0.0013
+ln S t−1 0.1165∗∗ 0.0471 2.4739 0.0162
+ln Ct−1 -0.1255∗∗∗ 0.0310 -4.0554 0.0001
+ln It−1 0.1895∗∗ 0.0793 2.3893 0.0200
+ln ENR,t−1 -0.0505 0.0436 -1.1584 0.2512
+ln ENuclear,t−1 0.0112 0.0384 0.2920 0.7713
+ln ER,t−1 0.0955∗∗∗ 0.0352 2.7174 0.0086
+c -1.0666∗∗ 0.5172 -2.0624 0.0434
+*Source: Authors’ calculation. Note: ** and *** indicate statistical
+signiﬁcance at 5% and 1% levels respectively
+In addition, a 1% increase in natural gas prices is associated with a 0.7% increase in allowance prices
+due mainly to a substitution eﬀect. Rising natural gas prices prompt a shift to less carbon-intensive
+energy sources, reducing carbon emissions and leading to a decrease in demand for allowances.
+Consequently, the decline in demand results in increased prices of carbon allowances due to their
+relative scarcity. Our ﬁndings align with previous research presenting oil and gas prices as the main
+drivers of carbon price in the EU ETS [11, 33]. The statistically signiﬁcant coeﬃcient related to the
+price of electricity indicates an average 1.1% decrease in the price of carbon in the EU ETS for
+every 10% increase in the price of electricity. This decrease may be attributed to the growing use
+of renewable energy sources in electricity generation, which places carbon-intensive sources on the
+outskirts, reduces emissions, and decreases demand for carbon allowances, ultimately leading to lower
+allowance prices.
+In examining the inﬂuence of ﬁnancial markets on carbon prices, we identify statistically signiﬁcant
+eﬀects. The European stock market has a positive impact, with a 10% increase in the European stock
+market index corresponding to an approximate 1.2% increase in carbon prices. This underscores
+the intricate relationship between ﬁnancial markets and carbon trading, diverging from the ﬁndings
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+180
+of the Chinese ETS pilots [63]. In contrast, the commodity market indicator exhibits a statistically
+signiﬁcant negative coeﬃcient, signifying a 1.2% decrease in the price of carbon with a 10% increase
+in this indicator. This inverse connection may be attributed to resource availability and market
+dynamics. Furthermore, the coeﬃcient associated with industrial production is positive and statistically
+signiﬁcant, indicating that an increase in 10% industrial production is related to approximately an
+increase in the price of carbon 2%. highlighting the substantial impact of industrial activity on carbon
+pricing within the EU ETS.
+The absence of statistically signiﬁcant coeﬃcients related to net electricity generation from non-
+renewable and nuclear sources in the model is noteworthy within the EU ETS context. This suggests
+that these energy sources do not exert a statistically signiﬁcant inﬂuence on long-term carbon prices,
+indicating an eﬀective discouragement of carbon-intensive energy production within the EU ETS.
+Stringent emission reduction targets and an increase in the adoption of renewable energy technologies
+likely contribute to the diminished role of nonrenewable and nuclear sources in driving carbon prices.
+The prevalence of cleaner energy technologies may have displaced the demand for electricity from
+nonrenewable and nuclear sources, resulting in reduced carbon emissions and, consequently, a lower
+demand for carbon allowances. This reduction in demand oﬀers a plausible explanation for the lack
+of statistical signiﬁcance in the coeﬃcients associated with nonrenewable and nuclear sources. In
+contrast, the positive and statistically signiﬁcant coeﬃcient associated with net electricity generation
+from renewable sources indicates that a 10% increase in the share of electricity generated from
+renewable sources corresponds to a modest long-term increase in carbon prices, approximately 1%.
+This aligns with the broader objectives of the EU ETS, emphasizing the reduction of carbon pollution
+and the promotion of cleaner energy practices.
+4.3. The short-term impact of inﬂuencing factors
+The estimation results of the short-term dynamic relationship, as documented in Table 8, indicate
+a negative and statistically signiﬁcant error correction term within the short-run ARDL model,
+suggesting a self-regulating mechanism capable of mitigating short-term disturbances to maintain long-
+term equilibrium. Changes in past carbon prices signiﬁcantly aﬀect present prices, as indicated by a
+positive and statistically signiﬁcant coeﬃcient. This indicates that recent price changes inﬂuence the
+current market dynamics, leading to similar patterns in the following periods. In the short term, coal
+prices remain statistically insigniﬁcant with regard to ﬂuctuations in carbon prices, while gas and oil
+prices exhibit signiﬁcant and positive coeﬃcients, highlighting their inﬂuential role. Elevated gas and
+oil prices, both in current and previous periods, are correlated with increased carbon prices, reﬂecting
+the immediate and enduring eﬀects of the energy market dynamics on carbon pricing. The rise in fossil
+fuel prices contributes to the increase in carbon costs within the EU ETS, aligning with the broader
+objective of promoting cleaner energy practices and achieving emissions reduction.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+181
+Table 8. Short-term eﬀects of inﬂuencing factors.
+Variable Coeﬃcient Std. Error t-Statistic p-value
+∆ ln PCO2,t−1 0.2168∗∗∗ 0.0775 2.7972 0.0069
+∆ ln PCoal,t -0.0196 0.0125 -1.5672 0.1222
+∆ ln PGaz,t 0.0526∗∗∗ 0.0152 3.4644 0.0010
+∆ ln PGaz,t−1 0.0219∗ 0.0116 -1.8966 0.0626
+∆ ln POil,t 1.0238∗∗∗ 0.0149 68.5724 0.0000
+∆ ln POil,t−1 0.2047∗∗∗ 0.0792 -2.5840 0.0122
+∆ ln PElec,t -0.0473∗∗∗ 0.0171 -2.7638 0.0075
+∆ ln PElec,t−1 0.0359∗∗ 0.0146 2.4556 0.0169
+∆ ln PElec,t−2 -0.0272∗∗∗ 0.0090 -3.0167 0.0037
+∆ ln S t -0.0706∗ 0.0365 -1.9315 0.0581
+∆ ln S t−1 -0.1319∗∗∗ 0.0417 -3.1625 0.0024
+∆ ln Ct -0.0222 0.0274 -0.8091 0.4216
+∆ ln Ct−1 0.0848∗∗∗ 0.0276 3.0778 0.0031
+∆ ln Ct − 2 -0.0370∗ 0.0208 -1.7837 0.0795
+∆ ln ENR,t -0.0199 0.0160 -1.2457 0.2176
+∆ ln ENR,t−1 0.0686∗∗∗ 0.0173 3.9693 0.0002
+∆ ln ENR,t−2 0.0984∗∗∗ 0.0169 5.8066 0.0000
+∆ ln ER,t 0.0070 0.0163 0.4328 0.6667
+b1 -0.0117 0.0074 -1.5852 0.1181
+b2 -0.0135∗∗∗ 0.0037 -3.6476 0.0005
+b3 0.0003 0.0048 0.0560 0.9555
+b4 -0.0064 0.0073 -0.8739 0.3856
+b5 0.0052 0.0050 1.0405 0.3022
+b6 0.0036 0.0056 0.6309 0.5305
+b7 -0.0360∗∗∗ 0.0069 -5.2480 0.0000
+b8 0.0305∗∗∗ 0.0072 4.2275 0.0001
+ectt−1 -0.5921∗∗∗ 0.0775 -7.6439 0.0000
+*Source: Authors’ calculation. Note: ** and *** indicate statistical
+signiﬁcance at 5% and 1% levels respectively
+In the energy sector, ﬂuctuations in gas prices, particularly in liquid gas prices, directly inﬂuence
+the cost structures of industries that rely on liquid gas. In fact, the EU ETS’s deﬁnition of scope 1
+emissions emphasizes the relevance of liquid gas industries. Higher gas prices can raise production
+costs for these industries, encouraging through incentives the adoption of emission reduction measures
+and decreasing the demand for carbon allowances. Conversely, lower gas prices can make greenhouse
+gas emissions more cost-eﬀective, potentially leading to an excess of allowances and subsequent
+price reduction. Although electricity prices exhibit statistical signiﬁcance, their impact on short-
+term carbon price ﬂuctuations is limited, likely due to the transient nature of the analysis and the
+dominance of other determinants inﬂuencing short-term carbon prices. From a ﬁnancial perspective,
+the European stock market shows a signiﬁcant negative impact on current and lagged variables. This
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+182
+suggests that an upturn in stock market performance leads to lower short-term carbon prices, indicating
+that a ﬂourishing stock market diminishes the attractiveness of carbon allowances as an investment,
+contributing to a decrease in their prices. In contrast, the commodity index exerts its primary inﬂuence
+through lagged values, emphasizing the greater relevance of past commodity market ﬂuctuations than
+its current state in shaping short-term carbon prices within the EU ETS.
+Positive coeﬃcients linked to changes in net electricity generation from nonrenewable sources
+indicate a signiﬁcant inﬂuence of historical ﬂuctuations in nonrenewable electricity generation on
+short-term carbon allowance prices. Industries that rely on nonrenewable energy sources require carbon
+allowances to comply with emissions, resulting in a variable demand for allowances in response to
+past shifts in nonrenewable electricity generation. An increase in past nonrenewable generation signals
+higher carbon emissions, leading to greater demand for allowances and a subsequent uptick in short-
+term carbon prices. However, nonsigniﬁcant changes in net electricity generation from renewable
+sources suggest that recent developments in renewable energy generation do not signiﬁcantly impact
+short-term carbon prices. In addition, policy support and subsidies for renewables can mitigate their
+direct cost impact on production processes, minimizing their inﬂuence in the short term.
+Incorporating dummy variables that represent institutional decisions in the model reveals an overall
+negative and statistically signiﬁcant trend, with some exceptions showing positive coeﬃcients. The
+relatively small magnitude of these coeﬃcients emphasizes the modest impact of institutional decisions
+on short-term carbon prices within the EU ETS. Generally, such decisions exert downward pressure
+on carbon prices in the short run, aligning with the system’s goal of encouraging emission reductions
+and cleaner energy practices. Instances with positive coeﬃcients suggest that speciﬁc institutional
+choices can lead to transient increases in carbon prices, often associated with changes in regulatory
+stringency or policies that increase the demand for carbon allowances. However, these impacts are
+typically modest and coexist with the prevailing downward pressure.
+In addition, dynamic portfolio shifts can signiﬁcantly impact carbon prices by aﬀecting energy
+prices and the green transition. Semmler et al. [64] examined how the focus of investors on short-term
+gains leads to ﬂuctuating wealth allocations between fossil fuel and renewable energy assets. Their
+results showed that high discount rates and shorter decision horizons prompt investors to prioritize
+immediate returns, often at the expense of long-term investments in green technologies. As asset
+allocations adjust on the basis of new market information, energy prices shift, impacting the demand
+for both carbon-intensive and low-carbon assets. This short-term focus can slow the transition to
+renewable energy, aﬀecting the overall trajectory of carbon prices and delaying climate goals.
+4.4. Equilibrium carbon price
+The bounds test has shown the existence of a long-term association, indicative of the equilibrium
+carbon price within the European Union. We estimate this equilibrium price and undertake a
+comparative analysis of the discrepancies between it and the observed market price. The correlation
+matrix in Table 4 demonstrates notable and signiﬁcant correlations among the independent variables,
+thereby indicating potential multicollinearity issues. To mitigate these concerns, ridge regression was
+used to determine the long-term equilibrium relationship between carbon price and its determinants.
+The results of the ridge regression are presented in Table 9, where the low and near-1 values of the
+variance inﬂation factor (VIF) signify eﬀective mitigation of multicollinearity. The equilibrium and
+market prices are visualized in Figure 4, with the price deviation illustrated in Figure 5. Two distinct
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+183
+phases are observed during the study period. Initially, before April 2018, the market price consistently
+trailed below the equilibrium price, signifying an overestimation of the value of carbon emission
+rights. The deviation during this phase remained within a 33% relative error range. Subsequently,
+a change in the EU ETS occurred, marked by a market price that exceeded the estimated equilibrium
+price, thus overestimating the carbon allowance price and indicating a change in market dynamics. In
+April 2020, the relative error peaked at 88%, indicating a substantial price deviation. Throughout
+the remaining period, the relative error ﬂuctuated within the range 22%. When the carbon price
+exceeded the equilibrium price, it signiﬁed an overestimation of the value of the carbon emission rights.
+Conversely, when the carbon price fell below the equilibrium price, it indicated an underestimation of
+the value of carbon emission rights. From the ﬁgures, it becomes apparent that the underestimation
+and overestimation of the value of the carbon emission quotas alternated throughout the study period.
+Between 2015 and 2018, the EU ETS witnessed a consistent trend of market prices consistently
+falling behind the estimated equilibrium. This lag resulted from various factors. In Phase 3 (2013–
+2020), an initial surplus of approximately 2 billion tons of carbon allowances emerged, resulting from
+the aftermath of the 2008 economic downturn, increased clean development mechanism (CDM) credits
+and renewable energy policies [65]. In January 2016, the EU ETS suﬀered a major setback with the
+announcement of the UK referendum, causing CO2 prices to plummet to a three-year low below 5e/
+tons [66]. While other markets recovered, the carbon market continued its losses. The subsequent
+year, 2017, saw successive rebounds, ending with an average price of 6.2e/ton. In 2018, there was a
+signiﬁcant increase in emission allowance price, rising over threefold from 8e, to 25e/ton by year-
+end. The increase was driven by the implementation of the market stability reserve (MSR) policy.
+Agents accumulated allowances, expecting a rise in future sales prices, based on the prediction that
+Europe would increase the minimum sale price [67]. Despite price ﬂuctuations in 2019, averaging
+around 26e/ton, the policy landscape failed to realign market dynamics and prices with equilibrium.
+The economic crisis and the aftermath of the Copenhagen negotiations relegated carbon pricing to a
+lower political priority, perpetuating the gap between market and equilibrium prices [68]. External
+economic and political factors signiﬁcantly inﬂuenced allowance demand, maintaining the disparity
+between market and equilibrium prices. The perception of oversupply by market participants and
+doubts about the eﬀectiveness of the policy probably undermined conﬁdence, shaping trading behavior,
+and prolonging the delay in market prices behind the estimated equilibrium.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+184
+Table 9. Ridge regression estimators of variables (k = 0.16).
+Variables Coeﬃcient t-Statistic p-value VIF
+ln PCoal -0.0440 -1.14453 0.1516 1.0246
+ln PGaz 0.0326∗ 1.7451 0.0842 0.7667
+ln POil 0.5098∗∗∗ 28.3873 0.000 1.0773
+ln PElec 0.2435∗∗∗ 13.2885 0.000 0.7490
+ln S 1.1164∗∗∗ 8.0153 0.000 1.2344
+ln I 0.4030 -2.9824 0.2615 1.1240
+ln C -0.2338∗∗∗ 1.1296 0.0036 1.1001
+ln ER 1.0788∗∗∗ 8.0800 0.000 0.9824
+ln ENR -0.3232∗∗∗ -2.7190 0.0078 0.9193
+ln ENuc -0.5077∗∗∗ -4.0769 0.000 0.9641
+c -10.3884∗∗∗ -6.9112 0.000 —
+R2 0.8610
+Adj.R2 0.8474
+F-stat 329.0716
+p-value 0.000
+*Source: Authors’ calculation. Note: *, **, *** denote a test
+statistic that is statistically signiﬁcant at the 1%, 5%, or 10% level
+of signiﬁcance; VIF indicates Variance Inﬂation Factor.
+Figure 4. Market and estimated equilibrium prices in the EU ETS.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+185
+Figure 5. Relative error between estimated carbon equilibrium and market prices in the EU
+ETS.
+Between April 2018 and March 2023, a distinct shift occurred in the EU ETS, marked by the
+market price consistently exceeding the equilibrium price. The initiation and ﬁnalization of the Phase 4
+reforms, which span from 2015 to 2030, played a pivotal role during this period [69]. These reforms
+aimed to align the EU ETS with the 2030 EU target of reducing CO2 emissions by at least 40% below
+1990 levels. The Phase 4 reforms demonstrated a strong commitment to strict emission reduction
+targets. Accelerating the annual linear reduction factor, maintaining the MSR, and earmarking auction
+revenue for innovation and modernization funds signaled a commitment to robust climate goals. The
+reforms led to an increase in the auctioning of allowances, creating a mechanism to manage the
+supply of allowances in the market more eﬀectively. The combination of political impetus, increased
+auctioning, and the broader regulatory framework instilled conﬁdence in market participants. The
+reforms aimed to address past issues, and the market responded positively to the prospect of a more
+robust and well-regulated carbon pricing mechanism [69, 70].
+The signiﬁcant discrepancy between the two prices can be attributed to increased volatility during
+the initial half of 2020, driven by the extreme market ﬂuctuations resulting from the Covid-19
+pandemic [71]. This period saw a sharp decline in mid-March, directly in relation to the market
+response to the health crisis. Having started the year at e25 per ton of CO2, the price of CO2 allowances
+plummeted to its lowest point in March 2020, hitting 20e/ton. The negative reaction observed in
+the energy and ﬁnancial markets during this time reﬂected the anticipated forecasts of wealth loss
+and employment due to pandemic-induced containment measures. This led to a notable downturn in
+various sectors, such as a 5.6% reduction in electricity demand in Spain for 2020, contributing to a
+substantial 27.8% decrease in CO2 equivalent emissions from electricity production [72]. The ensuing
+economic uncertainty and reduced industrial activity triggered a surge in price volatility, resulting in
+a considerable increase in the volume of allowances traded on exchanges during March and April. In
+March alone, a record-breaking 677.7 million December 2020 delivery allowances changed hands at
+the Intercontinental Exchange, with total volumes slightly decreasing to 477.9 million in April [73].
+As the second and third quarters of 2020 unfolded, the carbon price rebounded. This coincided with
+several major European economies initiating the process of easing Covid-19 lockdown restrictions,
+fostering optimism due to the imminent start of vaccination campaigns to curb the pandemic. This
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+186
+positive outlook was reﬂected in the increase in prices, reaching 31.9e/ ton in December, as the market
+responded to the prospect of economic recovery and normalization. This observation shows that the EU
+carbon market, like any ﬁnancial market, can be sensitive to external shocks. The unprecedented nature
+of the COVID-19 pandemic and its impact on economic activities probably contributed to increased
+sensitivity and ﬂuctuations in carbon prices.
+5. Conclusions
+This study aims to analyze recent ﬁnancialization trends in carbon markets, with a speciﬁc focus
+on the EU ETS. We investigate the dynamics among the carbon market, the energy market, and
+macroeconomic factors. Using data spanning from January 2015 to June 2023, our research delves
+into the inﬂuencing factors of carbon allowance prices, particularly during Phase III and the ﬁrst half
+of Phase IV, which has received limited empirical analysis. To quantify the impacts of energy prices,
+stock and commodity markets, energy and industrial production, and institutional decisions within the
+EU ETS, we employ the ARDL model. In addition, we used event impact modeling with bilaterally
+modiﬁed dummy variables to incorporate institutional decisions into our analysis.
+The long-term analysis of carbon prices in the EU ETS reveals that while coal prices show a positive
+impact, their lack of statistical signiﬁcance suggests limited inﬂuence despite signiﬁcant greenhouse
+gas emissions. In contrast, natural gas and oil prices exhibit substantial and statistically signiﬁcant
+impacts, which emphasizes their pivotal role. Elevated oil prices contribute to higher energy production
+costs, fostering a higher demand for carbon allowances. Financially, the European stock market
+positively impacts carbon trading. The negative coeﬃcient of the commodity market indicator suggests
+counteractive forces on carbon prices. Industrial production signiﬁcantly inﬂuences carbon pricing,
+while the reduced inﬂuence of nonrenewable and nuclear sources aligns with emission reduction
+targets. On the ﬂip side, the positive coeﬃcient for renewable sources signals a modest long-term
+price increase, aligning with cleaner energy goals.
+In short-term dynamics, the signiﬁcant and negative error correction term indicates a self-adjusting
+mechanism for stability. Historical ﬂuctuations, especially in gas and oil prices, play a crucial role, as
+evidenced by a positive coeﬃcient for lagged changes in carbon prices. Coal prices remain statistically
+insigniﬁcant, while gas and oil prices have signiﬁcant positive coeﬃcients that inﬂuence the short-term
+dynamics. Financially, a thriving European stock market lowers short-term carbon prices, contrasting
+with the lagged inﬂuence of the commodity index.
+In the energy sector, gas price ﬂuctuations, especially in liquid gas, directly impact relevant
+industries. However, electricity prices minimally aﬀect short-term carbon ﬂuctuations, likely due to
+the transient nature of the analysis and the dominance of other determinants. Historical shifts in non-
+renewable electricity generation signiﬁcantly inﬂuence short-term carbon allowance prices, reﬂecting
+variable demand tied to past changes. However, recent developments in renewable energy have a
+nonsigniﬁcant impact, suggesting that policy support and subsidies mitigate their direct inﬂuence on
+short-term prices. The dummy variables reﬂecting institutional decisions reveal an overall negative
+trend, aligned with emission reduction goals. Instances with positive coeﬃcients indicate that speciﬁc
+institutional choices can transiently increase carbon prices, often linked to changes in regulations or
+policies that increase the demand for carbon allowances. However, these impacts are typically modest
+and coexist with the prevailing downward pressure.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+187
+Our analysis concludes by examining the market price and estimated equilibrium in the EU ETS
+carbon market. Using ridge regression to address multicollinearity, we conﬁrmed a long-term dynamic
+relationship. Two phases were evident: before April 2018, the market price was consistently lagged,
+overestimating the value of carbon emission rights. Subsequently, a shift occurred, with the market
+price surpassing the equilibrium, peaking in April 2020. From 2015 to 2018, a trend emerged as
+the market price lagged consistently. Factors included a surplus of carbon allowances, increased
+CDM credits, and renewable energy policies. Despite interventions like the MSR and backloading,
+the surplus persisted, inﬂuencing market dynamics. External economic and political factors further
+aﬀected carbon pricing, contributing to the persistent gap. Between April 2018 and March 2023, the
+market price consistently surpassed the equilibrium, marked by Phase 4 reforms aligning with the
+EU’s 2030 emission reduction target. The reforms aimed to address past issues, instill conﬁdence, and
+positively impact the market. Lastly, the sharp rise in carbon prices from April to June 2020, driven by
+the COVID-19 pandemic, saw reduced industrial production and heightened anticipation of allowance
+demand in the post-pandemic recovery, fueling the price surge.
+Although our study provides valuable information on the dynamics of carbon prices in the EU ETS,
+it has limitations. The model could be enhanced by incorporating factors such as speculative trading,
+policy uncertainty, and renewable energy penetration, which would oﬀer a more comprehensive view
+of price ﬂuctuations. Additionally, exploring nonlinear relationships, structural breaks, or alternative
+methods like machine learning could improve robustness, particularly during disruptions like the
+COVID-19 pandemic. Despite these constraints, the methodology, rooted in supply-demand dynamics
+and log-linearization, can be adapted to other ﬁnancial markets by considering their unique drivers.
+In energy markets, such as those for crude oil or liqueﬁed natural gas, price relationship modeling
+can involve incorporating production levels, alternative products, or regulatory impacts. A tailored
+event-based dummy variable approach can be employed to evaluate the eﬀects before and after
+speciﬁc announcements in these sectors, such as regulatory updates or earnings disclosures. In a
+similar vein, the fertilizer market provides another relevant case in which price dynamics can be
+assessed by integrating production levels, alternative products, and regulatory inﬂuences. Institutional
+decisions, such as imposing export restrictions on vital fertilizer ingredients or oﬀering subsidies to
+local producers, can strongly impact market pricing. Such policy changes can shift the supply-demand
+equilibrium, aﬀecting both domestic and international markets. A modiﬁed dummy variable approach
+excels in analyzing these scenarios. For example, this method can be customized to examine the
+impacts before and after a government declaration about export limitations.
+Use of AI tools declaration
+The authors declare they have not used Artiﬁcial Intelligence (AI) tools in the creation of this article.
+Conﬂict of interest
+All authors declare no conﬂict of interest in this paper.
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+188
+References
+1. Schumpeter JA (1942) Capitalism, socialism and democracy, New York: Harper & Row, 36: 132–
+145.
+2. Heine D, Semmler W, Mazzucato M, et al. (2019) Financing low-carbon transitions through carbon
+pricing and green bonds. Vierteljahrshefte Zur Wirtschaftsforschung 2: 29–49.
+3. Creti A, Nguyen DK (2015) Energy markets ﬁnancialization, risk spillovers, and pricing models.
+Energ Policy 82: 260–263. https://doi.org/10.1016/j.enpol.2015.02.007
+4. Amin A, Dogan E, Khan Z (2020) The impacts of diﬀerent proxies for ﬁnancialization
+on carbon emissions in top-ten emitter countries. Sci Total Environ 740: 140127–140127.
+https://doi.org/10.1016/j.scitotenv.2020.140127
+5. Occhipinti Z, Verona R (2020) Kyoto protocol (kp). Climate Action 605–617.
+6. Alkathery MA, Chaudhuri K (2021) Co-movement between oil price, emission, renewable energy
+and energy equities: Evidence from GCC countries. J Environ Manage 297: 113350–113350.
+http://dx.doi.org/10.1016/j.jenvman.2021.113350
+7. Boersen A, Scholtens B (2014) The relationship between European electricity markets and
+emission allowance futures prices in phase II of the EU (European Union) emission trading
+scheme. Energy 74: 585–594. http://dx.doi.org/10.1016/j.energy.2014.07.024
+8. Carnero M, Olmo J, Pascual L (2018) Modelling the dynamics of fuel and EU allowance prices
+during phase 3 of the EU ETS. Energies 11: 3148–3148. http://dx.doi.org/10.3390/en11113148
+9. Chang K, Zhang C, Wang HW (2020) Asymmetric dependence structures between emission
+allowances and energy markets: New evidence from China’s emissions trading scheme pilots.
+Environ Sci Pollut R 27: 21140–21158. http://dx.doi.org/10.1007/s11356-020-08237-x
+10. Chevallier J (2012) Time-varying correlations in oil, gas and CO2 prices: An
+application using BEKK, CCC and DCC-MGARCH models. Appl. Econ 44: 4257–4274.
+http://dx.doi.org/10.1080/00036846.2011.589809
+11. Alberola E, Chevallier J, Ch`eze B (2008) Price drivers and structural breaks in European carbon
+prices 2005–2007. Energ Policy 36: 787–797. http://dx.doi.org/10.1016/j.enpol.2007.10.029
+12. Tan XP, Wang XY (2017) Dependence changes between the carbon price and
+its fundamentals: A quantile regression approach. Appl Energ 190: 306–325.
+http://dx.doi.org/10.1016/j.apenergy.2016.12.116
+13. Tan X, Sirichand K, Vivian A, et al. (2020) How connected is the carbon market to energy and
+ﬁnancial markets? A systematic analysis of spillovers and dynamics. Energ Econ 90: 104870–
+104870. http://dx.doi.org/10.1016/j.eneco.2020.104870
+14. Wang ZJ, Zhao LT (2021) The impact of the global stock and energy market on EU
+ETS: A structural equation modelling approach. J Clean Prod 289: 125140–125140.
+http://dx.doi.org/10.1016/j.jclepro.2020.125140
+15. Paolella MS, Taschini L (2008) An econometric analysis of emission allowance prices. J Bank
+Financ 32: 2022–2032. http://dx.doi.org/10.1016/j.jbankﬁn.2007.09.024
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+189
+16. Benz E, Tr¨uck S (2009) Modeling the price dynamics of CO2 emission allowances. Energ Econ
+31: 4–15.
+17. Daskalakis G, Psychoyios D, Markellos RN (2009) Modeling CO2 emission allowance prices and
+derivatives: Evidence from the European trading scheme. J Bank Financ 33: 1230–1241.
+18. Chevallier J, Nguyen DK, Reboredo JC (2019) A conditional dependence approach to CO2-energy
+price relationships. Energ Econ 81: 812–821.
+19. Rodr´ıguez RJ (2019) What happens to the relationship between EU allowances prices and stock
+market indices in Europe? Energ Econ 81: 13–24. http://dx.doi.org/10.1016/j.eneco.2019.03.002
+20. Zhao LT, Miao J, Qu S, et al. (2021) A multi-factor integrated model for carbon price forecasting:
+Market interaction promoting carbon emission reduction. Sci Total Environ 796: 149110–149110.
+http://dx.doi.org/10.1016/j.scitotenv.2021.149110
+21. Creti A, Jouvet PA, Mignon V (2012) Carbon price drivers: Phase I versus Phase II equilibrium?
+Energ Econ 34: 327–334. http://dx.doi.org/10.1016/j.eneco.2011.11.001
+22. Hammoudeh S, Nguyen DK, Sousa RM (2014) Energy prices and CO2 emission
+allowance prices: A quantile regression approach. Energ Policy 70: 201–206.
+http://dx.doi.org/10.1016/j.enpol.2014.02.017
+23. Hammoudeh S, Nguyen DK, Sousa RM (2014) What explain the short-term dynamics of the prices
+of CO2 emissions? Energ Econ 46: 122–135. http://dx.doi.org/10.1016/j.eneco.2014.09.003
+24. Zhao X, Han M, Ding L, et al. (2018) Usefulness of economic and energy data at
+diﬀerent frequencies for carbon price forecasting in the EU ETS. Appl Energ 216: 132–141.
+http://dx.doi.org/10.1016/j.apenergy.2018.02.003
+25. Adekoya OB, Oliyide JA, Noman A (2021) The volatility connectedness of the EU
+carbon market with commodity and ﬁnancial markets in time- and frequency-domain:
+The role of the U.S. economic policy uncertainty. Resour Policy 74: 102252–102252.
+http://dx.doi.org/10.1016/j.resourpol.2021.102252
+26. Wu Y, Zhang C, Yun P, et al. (2021) Time-frequency analysis of the interaction
+mechanism between European carbon and crude oil markets. Energy Environ 32: 1331–1357.
+http://dx.doi.org/10.1177/0958305x211002457
+27. Yuan N, Yang L (2020) Asymmetric risk spillover between ﬁnancial market uncertainty and
+the carbon market: A GAS-DCS-copula approach. J Clean Prod 259: 120750–120750.
+http://dx.doi.org/10.1016/j.jclepro.2020.120750
+28. Bataller MM, Pardo A, Valor E (2007) CO2 prices, energy and weather. Energy J 28.
+http://dx.doi.org/10.5547/issn0195-6574-ej-vol28-no3-5
+29. Zhang YJ, Sun YF (2016) The dynamic volatility spillover between European
+carbon trading market and fossil energy market. J Clean Prod 112: 2654–2663.
+http://dx.doi.org/10.1016/j.jclepro.2015.09.118
+30. Dou Y, Li Y, Dong K, et al. (2022) Dynamic linkages between economic policy uncertainty and
+the carbon futures market: Does Covid-19 pandemic matter? Resour Policy 75: 102455–102455.
+http://dx.doi.org/10.1016/j.resourpol.2021.102455
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+190
+31. Wang Y, Guo Z (2018) The dynamic spillover between carbon and energy markets: New evidence.
+Energy 149: 24–33. http://dx.doi.org/10.1016/j.energy.2018.01.145
+32. Gong X, Shi R, Xu J, et al. (2021) Analyzing spillover eﬀects between carbon and
+fossil energy markets from a time-varying perspective. Appl Energ 285: 116384–116384.
+http://dx.doi.org/10.1016/j.apenergy.2020.116384
+33. Hintermann B. (2010) Allowance price drivers in the ﬁrst phase of the EU ETS. J Environ Econ
+Manag 59: 43–56. http://dx.doi.org/10.1016/j.jeem.2009.07.002
+34. Lovcha Y, Laborda AP, Sikor I (2022) The determinants of CO2 prices in the EU emission trading
+system. Appl Energ 305: 117903–117903. http://dx.doi.org/10.1016/j.apenergy.2021.117903
+35. Levinson A. (2010) Belts and suspenders: Interactions among climate policy regulations. Nation
+Bureau Econo Res. http://dx.doi.org/10.3386/w16109
+36. Gillum L (2013) Markets for pollution allowances: What are the (new) lessons? CFA Digest 43.
+http://dx.doi.org/10.2469/dig.v43.n3.7
+37. Kossoy A, Guigon P (2012) State and trends of the carbon market 2012, World Bank, Washington,
+DC. Available from: http://hdl.handle.net/10986/13336 .
+38. Rittler D (2011) Price discovery and volatility spillovers in the European Union
+emissions trading scheme: A high-frequency analysis. J Bank Financ 36: 774–785.
+https://doi.org/10.1016/j.jbankﬁn.2011.09.009
+39. Koch N, Grosjean G, Fuss S, et al. (2015) Politics matters: Regulatory events as
+catalysts for price formation under cap-and-trade. J Environ Econ Manag 78: 121–139.
+https://doi.org/10.1016/j.jeem.2016.03.004
+40. Chevallier J (2009) Carbon futures and macroeconomic risk factors: A view from the EU ETS.
+Energ Econ 31: 614–625. http://dx.doi.org/10.1016/j.eneco.2009.02.008
+41. Lutz BJ, Pigorsch U, Rotfuss W (2013) Nonlinearity in cap-and-trade systems: The EUA price
+and its fundamentals. Energ Econ 40: 222–232. https://doi.org/10.1016/j.eneco.2013.05.022
+42. Schmidbauer H, R¨osch A (2012) OPEC news announcements: Eﬀects on oil price expectation and
+volatility. Energ Econ 34: 1656–1663. http://dx.doi.org/10.1016/j.eneco.2012.01.006
+43. Jia JJ, Xu JH, Fan Y (2016) The impact of veriﬁed emissions announcements on the European
+Union emissions trading scheme: A bilaterally modiﬁed dummy variable modelling analysis. Appl
+Energy 173: 567–577. http://dx.doi.org/10.1016/j.apenergy.2016.04.027
+44. Jia J, Wu H, Zhu X, et al. (2019) Price break points and impact process evaluation in the EU ETS.
+Emerg Mark Financ Tr 56: 1691–1714. http://dx.doi.org/10.1080/1540496x.2019.1694888
+45. K¨anzig D (2023) The unequal economic consequences of carbon pricing. Nation Bureau Econ
+Res. http://dx.doi.org/10.3386/w31221
+46. European commission. (2023) Climate Action News. Available from:
+https://climate.ec.europa.eu/news-your-voice/news-en .
+47. Tian W (2013) A review of sensitivity analysis methods in building energy analysis. Renew Sust
+Energ Rev 20: 411–419. http://dx.doi.org/10.1016/j.rser.2012.12.014
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+191
+48. Li L, Lu Z (2013) Importance analysis for models with correlated variables and its sparse grid
+solution. Reliab Eng Syst Safe 119: 207–217. http://dx.doi.org/10.1016/j.ress.2013.06.036
+49. Gr¨omping U (2015) Variable importance in regression models. WIREs Comput Stat 7: 137–152.
+http://dx.doi.org/10.1002/wics.1346
+50. Bi J (2012) A review of statistical methods for determination of relative importance of
+correlated predictors and identiﬁcation of drivers of consumer liking. J Sens Stud 27: 87–101.
+http://dx.doi.org/10.1111/j.1745-459x.2012.00370.x
+51. Zuber V, Strimmer K (2011) High-dimensional regression and variable selection using CAR
+scores. Stat Appl Genet Mol 10. http://dx.doi.org/10.2202/1544-6115.1730
+52. Gr¨omping U (2006) Relative importance for linear regression in R: The package relaimpo. J Stat
+Softw 17: 1–27. http://dx.doi.org/10.18637/jss.v017.i01
+53. Pesaran MH, Pesaran B (1997) Working with Microﬁt 4.0: Interactive econometric analysis,
+Oxford University Press.
+54. Pesaran MH, Shin Y, Smith RJ (2001) Bounds testing approaches to the analysis of level
+relationships. J Appl Econ 16: 289–326. http://dx.doi.org/10.1002/jae.616
+55. Engle RF, Granger CWJ (1987) Co-integration and error correction: Representation, estimation,
+and testing. Econometrica 55: 251–276. http://dx.doi.org/10.2307/1913236
+56. Hoerl AE, Kennard RW (1970) Ridge regression: Applications to nonorthogonal problems.
+Technometrics 12: 69–82. http://dx.doi.org/10.1080/00401706.1970.10488635
+57. Dickey DA, Fuller WA (1981) Likelihood ratio statistics for autoregressive time series with a unit
+root. Econometrica 49: 1057. http://dx.doi.org/10.2307/1912517
+58. Perron P, Phillips PCB (1987) Does GNP have a unit root?: A re-evaluation. Econ Lett 23: 139–
+145. http://dx.doi.org/10.1016/0165-1765(87)90027-9
+59. Aatola P, Ollikainen M, Toppinen A (2013) Price determination in the EU ETS market:
+Theory and econometric analysis with market fundamentals. Energ Econ 36: 380–395.
+http://dx.doi.org/10.1016/j.eneco.2012.09.009
+60. Zhu B, Ye S, Han D, et al. (2019) A multiscale analysis for carbon price drivers. Energ Econo 78:
+202–216. http://dx.doi.org/10.1016/j.eneco.2018.11.007
+61. Duan K, Ren X, Shi Y, et al. (2021) The marginal impacts of energy prices on carbon price
+variations: Evidence from a quantile-on-quantile approach. Energ Econ 95: 105131–105131.
+http://dx.doi.org/10.1016/j.eneco.2021.105131
+62. Brown RL, Durbin J, Evans JM (1975) Techniques for testing the constancy of regression
+relationships over time. J Roy Stat Soc B 37: 149–163. http://dx.doi.org/10.1111/j.2517-
+6161.1975.tb01532.x
+63. Fang D, Yu B (2021) Driving mechanism and decoupling eﬀect of PM2.5 emissions:
+Empirical evidence from China’s industrial sector. Energ Policy 149: 112017–112017.
+http://dx.doi.org/10.1016/j.enpol.2020.112017
+64. Semmler W, Lessmann K, Tahri I, et al. (2022) Green transition, investment horizon, and dynamic
+portfolio decisions. Ann Oper Res 334: 265–286. http://dx.doi.org/10.1007/s10479-022-05018-2
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
+192
+65. Hu J, Graus WC, Lam L, et al. (2015) Ex-ante evaluation of EU ETS during 2013–2030: EU-
+internal abatement. Energ Policy 77: 152–163. http://dx.doi.org/10.1016/j.enpol.2014.11.023
+66. Bocse AM (2019) The UK’s decision to leave the European Union (Brexit) and
+its impact on the EU as a climate change actor. Clim Policy 20: 265–274.
+http://dx.doi.org/10.1080/14693062.2019.1701402
+67. Ye J, Xue M (2021) Inﬂuences of sentiment from news articles on EU carbon prices. Energ Econ
+101: 105393–105393. http://dx.doi.org/10.1016/j.eneco.2021.105393
+68. Low S, Boettcher M (2020) Delaying decarbonization: Climate governmentalities and
+sociotechnical strategies from Copenhagen to Paris. Earth Syst Gov 5: 100073–100073.
+http://dx.doi.org/10.1016/j.esg.2020.100073
+69. Gerlagh R, Heijmans RJRK, Rosendahl KE (2022) Shifting concerns for the EU ETS: Are carbon
+prices becoming too high? Environ Res Lett 17: 054018–054018. http://dx.doi.org/10.1088/1748-
+9326/ac63d6
+70. Beck U, Andersen PK (2020) Endogenizing the cap in a cap-and-trade system:
+Assessing the agreement on EU ETS phase 4. Environ Resource Econ 77: 781–811.
+http://dx.doi.org/10.1007/s10640-020-00518-w
+71. Rubio EV, Morales MDH, Valdivieso FG (2023) Using EGARCH models to predict volatility in
+unconsolidated ﬁnancial markets: The case of European carbon allowances. J Environ Stud Sci 13:
+500–509. http://dx.doi.org/10.1007/s13412-023-00838-5
+72. Haxhimusa A, Liebensteiner M (2021) Eﬀects of electricity demand reductions under a carbon
+pricing regime on emissions: Lessons from COVID-19. Energ Policy 156: 112392–112392.
+http://dx.doi.org/10.1016/j.enpol.2021.112392
+73. Dong H, Tan X, Cheng S, et al. (2022) COVID-19, recovery policies and the resilience of EU ETS.
+Econ Chang Restruct 56: 2965–2991. http://dx.doi.org/10.1007/s10644-021-09372-2
+© 2025 the Author(s), licensee AIMS Press. This
+is an open access article distributed under the
+terms of the Creative Commons Attribution License
+(https://creativecommons.org/licenses/by/4.0)
+AIMS Environmental Science Volume 12, Issue 1, 165–192.
