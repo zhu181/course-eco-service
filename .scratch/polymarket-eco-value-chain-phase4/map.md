@@ -42,5 +42,6 @@ Label: wayfinder:map
 
 ## 2026-11-15 追加决定
 
-- 本项目不使用 CME 或 Polymarket CLOB 接口；`collect.py` 的 CLOB 历史价下载默认关闭。
+- 数据边界按**是否需要鉴权或许可**划分：公开免鉴权的数据继续使用（Polymarket gamma-api、CLOB 公开行情端点、EIA/FRED/ICAP/NGFS）；需要付费账户或再分发许可的数据（CME 一手结算文件、实时行情）不纳入。
+- `collect.py` 的 CLOB 历史价下载恢复默认开启，`--no-clob-history` 可关闭。
 - 油价腿的一手结算核对（付费 CME 文件）不再作为后续计划，相关缺口写入论文局限与未核实项。

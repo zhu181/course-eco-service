@@ -225,18 +225,19 @@ def collect(
     limit_events: int | None,
     fidelity: int,
     include_settled: bool = True,
-    include_clob_history: bool = False,
+    include_clob_history: bool = True,
 ) -> Path:
     """Fetch events and price histories, then write a frozen snapshot.
 
     Settled ladders are included by default: the resolved months are the
     calibration sample, while the open ladders supply the live price series.
 
-    The per-leg price history comes from the Polymarket **CLOB** API. This
-    project does not use the CLOB API, so the history download is **off by
-    default** and has to be requested explicitly with ``--with-clob-history``.
-    A snapshot collected without it carries the event metadata only, which is
-    enough for the structural checks but not for the implied ladder prices.
+    The per-leg price history comes from the Polymarket **CLOB** market-data
+    endpoints (``/prices-history``), which are public and need no
+    authentication, so the download runs by default and can be switched off
+    with ``--no-clob-history``. A snapshot collected without it carries the
+    event metadata only, which is enough for the structural checks but not for
+    the implied ladder prices.
     """
     events: dict[int, dict[str, Any]] = {}
     for event in fetch_public_search_events(family):
@@ -267,8 +268,8 @@ def collect(
                     print(f"  ! history fetch failed for market {market.get('id')}: {error}")
     else:
         print(
-            "  - CLOB price history skipped (this project does not use the CLOB API); "
-            "pass --with-clob-history to collect it anyway"
+            "  - CLOB price history skipped (--no-clob-history); the snapshot then "
+            "carries event metadata only, not the implied ladder prices"
         )
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -311,10 +312,11 @@ def main() -> None:
     parser.add_argument("--limit-events", type=int, default=0, help="0 means all")
     parser.add_argument("--fidelity", type=int, default=1440)
     parser.add_argument(
-        "--with-clob-history",
+        "--no-clob-history",
         action="store_true",
-        help="also download per-leg price histories from the CLOB API (off by default: "
-        "this project does not use the CLOB API)",
+        help="skip the per-leg CLOB price-history download (the CLOB market-data "
+        "endpoints are public and need no authentication, so history is collected "
+        "by default)",
     )
     args = parser.parse_args()
 
@@ -324,7 +326,7 @@ def main() -> None:
         family,
         limit_events=args.limit_events or None,
         fidelity=args.fidelity,
-        include_clob_history=args.with_clob_history,
+        include_clob_history=not args.no_clob_history,
     )
     print(f"snapshot written to {snapshot_dir}")
 
