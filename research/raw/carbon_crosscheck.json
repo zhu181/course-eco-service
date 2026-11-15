@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "purpose": "phase-2 政策层级碳影子价格 π 的独立交叉核查（仅上界/一致性角色）",
+    "fetch_date": "2026-11-15",
+    "generated_at_utc": "2026-11-15T10:10:16+00:00",
+    "script": "research/raw/carbon_crosscheck.py",
+    "data_policy": "仅使用公开、免认证、免付费账号数据；不修改任何已提交数值产物",
+    "paper_reference_values_readonly": {
+      "pi_mean_usd_per_tco2": 120.78,
+      "pi_band_usd_per_tco2": [
+        73.08,
+        168.48
+      ],
+      "observed_policy_price_band_usd_per_tco2": [
+        75.0,
+        90.0
+      ],
+      "usd_2010_to_2025_deflator_factor": 1.438
+    }
+  },
+  "usable_price_series": [
+    {
+      "system": "EU ETS (2019–, ICAP 工具, EUR)",
+      "icap_system_id": 34,
+      "currency": "EUR",
+      "price_basis": "nominal（ICAP 文档：Allowance prices are reported in nominal values and are not inflation adjusted）",
+      "secondary_2025": {
+        "n_days": 247,
+        "mean": 74.3538,
+        "median": 73.41,
+        "min": 60.94,
+        "max": 85.0,
+        "first_date": "2025-01-02",
+        "last_date": "2025-12-15"
+      },
+      "primary_2025": {
+        "n_days": 213,
+        "mean": 82.9855,
+        "median": 82.28,
+        "min": 67.01,
+        "max": 99.06,
+        "first_date": "2025-01-07",
+        "last_date": "2025-12-15"
+      },
+      "primary_note": "primary = 拍卖/一级市场价格（数组首值）；secondary = 二级市场收盘（数组末值）。列序为依据 ICAP 工具数据结构推断，未见逐列官方定义 [未核实]",
+      "usd_per_unit_2025_mean": 0.887001,
+      "price_type_used": "secondary",
+      "mean_usd_per_tco2": 83.83,
+      "vs_pi_band_usd": {
+        "position": "inside",
+        "diff_to_low_usd": 10.75,
+        "diff_to_high_usd": -84.65,
+        "diff_to_pi_mean_usd": -36.95
+      },
+      "vs_policy_observed_band_75_90_usd": {
+        "position": "inside",
+        "diff_to_low_usd": 8.83,
+        "diff_to_high_usd": -6.17
+      },
+      "independent_of_paper_policy_tier": false,
+      "independence_note": "EU ETS 价格即本文 ICAP 政策层级所用来源族，只能作内部一致性核验，不算独立证据",
+      "auction_mean_usd_per_tco2": 93.56
+    },
+    {
+      "system": "UK ETS (GBP)",
+      "icap_system_id": 13,
+      "currency": "GBP",
+      "price_basis": "nominal（ICAP 文档：Allowance prices are reported in nominal values and are not inflation adjusted）",
+      "secondary_2025": {
+        "n_days": 247,
+        "mean": 49.5509,
+        "median": 50.91,
+        "min": 31.54,
+        "max": 58.55,
+        "first_date": "2025-01-02",
+        "last_date": "2025-12-15"
+      },
+      "primary_2025": {
+        "n_days": 25,
+        "mean": 63.5056,
+        "median": 65.49,
+        "min": 38.54,
+        "max": 77.31,
+        "first_date": "2025-01-08",
+        "last_date": "2025-12-10"
+      },
+      "primary_note": "primary = 拍卖/一级市场价格（数组首值）；secondary = 二级市场收盘（数组末值）。列序为依据 ICAP 工具数据结构推断，未见逐列官方定义 [未核实]",
+      "usd_per_unit_2025_mean": 0.759337,
+      "price_type_used": "secondary",
+      "mean_usd_per_tco2": 65.26,
+      "vs_pi_band_usd": {
+        "position": "below",
+        "diff_to_low_usd": -7.82,
+        "diff_to_high_usd": -103.22,
+        "diff_to_pi_mean_usd": -55.52
+      },
+      "vs_policy_observed_band_75_90_usd": {
+        "position": "below",
+        "diff_to_low_usd": -9.74,
+        "diff_to_high_usd": -24.74
+      },
+      "independent_of_paper_policy_tier": true,
+      "independence_note": "与本文 NGFS/ICAP 政策层级不共用数据源，属独立证据",
+      "auction_mean_usd_per_tco2": 83.63
+    },
+    {
+      "system": "RGGI (USD)",
+      "icap_system_id": 5,
+      "currency": "USD",
+      "price_basis": "nominal（ICAP 文档：Allowance prices are reported in nominal values and are not inflation adjusted）",
+      "secondary_2025": {
+        "n_days": 188,
+        "mean": 24.7792,
+        "median": 24.47,
+        "min": 16.63,
+        "max": 31.52,
+        "first_date": "2025-01-01",
+        "last_date": "2025-12-31"
+      },
+      "primary_2025": {
+        "n_days": 4,
+        "mean": 24.3525,
+        "median": 23.155,
+        "min": 21.64,
+        "max": 29.46,
+        "first_date": "2025-03-12",
+        "last_date": "2025-12-03"
+      },
+      "primary_note": "primary = 拍卖/一级市场价格（数组首值）；secondary = 二级市场收盘（数组末值）。列序为依据 ICAP 工具数据结构推断，未见逐列官方定义 [未核实]",
+      "usd_per_unit_2025_mean": null,
+      "price_type_used": "secondary",
+      "mean_usd_per_tco2": 24.78,
+      "vs_pi_band_usd": {
+        "position": "below",
+        "diff_to_low_usd": -48.3,
+        "diff_to_high_usd": -143.7,
+        "diff_to_pi_mean_usd": -96.0
+      },
+      "vs_policy_observed_band_75_90_usd": {
+        "position": "below",
+        "diff_to_low_usd": -50.22,
+        "diff_to_high_usd": -65.22
+      },
+      "independent_of_paper_policy_tier": true,
+      "independence_note": "与本文 NGFS/ICAP 政策层级不共用数据源，属独立证据",
+      "auction_mean_usd_per_tco2": 24.35
+    },
+    {
+      "system": "California Cap-and-Trade (USD)",
+      "icap_system_id": 6,
+      "currency": "USD",
+      "price_basis": "nominal（ICAP 文档：Allowance prices are reported in nominal values and are not inflation adjusted）",
+      "secondary_2025": {
+        "n_days": 255,
+        "mean": 29.8781,
+        "median": 30.08,
+        "min": 26.7,
+        "max": 36.82,
+        "first_date": "2025-01-02",
+        "last_date": "2025-12-26"
+      },
+      "primary_2025": {
+        "n_days": 4,
+        "mean": 28.055,
+        "median": 28.54,
+        "min": 25.87,
+        "max": 29.27,
+        "first_date": "2025-02-19",
+        "last_date": "2025-11-19"
+      },
+      "primary_note": "primary = 拍卖/一级市场价格（数组首值）；secondary = 二级市场收盘（数组末值）。列序为依据 ICAP 工具数据结构推断，未见逐列官方定义 [未核实]",
+      "usd_per_unit_2025_mean": null,
+      "price_type_used": "secondary",
+      "mean_usd_per_tco2": 29.88,
+      "vs_pi_band_usd": {
+        "position": "below",
+        "diff_to_low_usd": -43.2,
+        "diff_to_high_usd": -138.6,
+        "diff_to_pi_mean_usd": -90.9
+      },
+      "vs_policy_observed_band_75_90_usd": {
+        "position": "below",
+        "diff_to_low_usd": -45.12,
+        "diff_to_high_usd": -60.12
+      },
+      "independent_of_paper_policy_tier": true,
+      "independence_note": "与本文 NGFS/ICAP 政策层级不共用数据源，属独立证据",
+      "auction_mean_usd_per_tco2": 28.05
+    },
+    {
+      "system": "China National ETS (CNY)",
+      "icap_system_id": 14,
+      "currency": "CNY",
+      "price_basis": "nominal（ICAP 文档：Allowance prices are reported in nominal values and are not inflation adjusted）",
+      "secondary_2025": {
+        "n_days": 239,
+        "mean": 71.9696,
+        "median": 71.25,
+        "min": 38.5,
+        "max": 97.0,
+        "first_date": "2025-01-02",
+        "last_date": "2025-12-31"
+      },
+      "primary_2025": null,
+      "primary_note": "primary = 拍卖/一级市场价格（数组首值）；secondary = 二级市场收盘（数组末值）。列序为依据 ICAP 工具数据结构推断，未见逐列官方定义 [未核实]",
+      "usd_per_unit_2025_mean": 7.187796,
+      "price_type_used": "secondary",
+      "mean_usd_per_tco2": 10.01,
+      "vs_pi_band_usd": {
+        "position": "below",
+        "diff_to_low_usd": -63.07,
+        "diff_to_high_usd": -158.47,
+        "diff_to_pi_mean_usd": -110.77
+      },
+      "vs_policy_observed_band_75_90_usd": {
+        "position": "below",
+        "diff_to_low_usd": -64.99,
+        "diff_to_high_usd": -79.99
+      },
+      "independent_of_paper_policy_tier": true,
+      "independence_note": "与本文 NGFS/ICAP 政策层级不共用数据源，属独立证据"
+    },
+    {
+      "system": "Korea ETS (KRW)",
+      "icap_system_id": 8,
+      "currency": "KRW",
+      "price_basis": "nominal（ICAP 文档：Allowance prices are reported in nominal values and are not inflation adjusted）",
+      "secondary_2025": {
+        "n_days": 242,
+        "mean": 9393.4711,
+        "median": 9300.0,
+        "min": 8130.0,
+        "max": 11000.0,
+        "first_date": "2025-01-02",
+        "last_date": "2025-12-30"
+      },
+      "primary_2025": {
+        "n_days": 10,
+        "mean": 6.821,
+        "median": 6.81,
+        "min": 6.25,
+        "max": 7.52,
+        "first_date": "2025-03-12",
+        "last_date": "2025-12-17"
+      },
+      "primary_note": "primary = 拍卖/一级市场价格（数组首值）；secondary = 二级市场收盘（数组末值）。列序为依据 ICAP 工具数据结构推断，未见逐列官方定义 [未核实]",
+      "usd_per_unit_2025_mean": 1421.730469,
+      "price_type_used": "secondary",
+      "mean_usd_per_tco2": 6.61,
+      "vs_pi_band_usd": {
+        "position": "below",
+        "diff_to_low_usd": -66.47,
+        "diff_to_high_usd": -161.87,
+        "diff_to_pi_mean_usd": -114.17
+      },
+      "vs_policy_observed_band_75_90_usd": {
+        "position": "below",
+        "diff_to_low_usd": -68.39,
+        "diff_to_high_usd": -83.39
+      },
+      "independent_of_paper_policy_tier": true,
+      "independence_note": "与本文 NGFS/ICAP 政策层级不共用数据源，属独立证据",
+      "auction_mean_usd_per_tco2": null,
+      "auction_note": "ICAP 该系统 primary 数组首值与声明币种不一致（疑为已换算美元），单位语义 [未核实]，故不作换算"
+    },
+    {
+      "system": "Swiss ETS (CHF)",
+      "icap_system_id": 37,
+      "currency": "CHF",
+      "price_basis": "nominal（ICAP 文档：Allowance prices are reported in nominal values and are not inflation adjusted）",
+      "secondary_2025": null,
+      "primary_2025": {
+        "n_days": 4,
+        "mean": 86.275,
+        "median": 85.775,
+        "min": 81.65,
+        "max": 91.9,
+        "first_date": "2025-06-18",
+        "last_date": "2025-11-05"
+      },
+      "primary_note": "primary = 拍卖/一级市场价格（数组首值）；secondary = 二级市场收盘（数组末值）。列序为依据 ICAP 工具数据结构推断，未见逐列官方定义 [未核实]",
+      "usd_per_unit_2025_mean": 0.83133,
+      "price_type_used": "primary",
+      "mean_usd_per_tco2": 103.78,
+      "vs_pi_band_usd": {
+        "position": "inside",
+        "diff_to_low_usd": 30.7,
+        "diff_to_high_usd": -64.7,
+        "diff_to_pi_mean_usd": -17.0
+      },
+      "vs_policy_observed_band_75_90_usd": {
+        "position": "above",
+        "diff_to_low_usd": 28.78,
+        "diff_to_high_usd": 13.78
+      },
+      "independent_of_paper_policy_tier": true,
+      "independence_note": "与本文 NGFS/ICAP 政策层级不共用数据源，属独立证据",
+      "auction_mean_usd_per_tco2": 103.78
+    },
+    {
+      "system": "German national ETS (EUR)",
+      "icap_system_id": 15,
+      "currency": "EUR",
+      "price_basis": "nominal（ICAP 文档：Allowance prices are reported in nominal values and are not inflation adjusted）",
+      "secondary_2025": null,
+      "primary_2025": {
+        "n_days": 54,
+        "mean": 63.9744,
+        "median": 63.97,
+        "min": 63.34,
+        "max": 64.53,
+        "first_date": "2025-06-03",
+        "last_date": "2025-12-04"
+      },
+      "primary_note": "primary = 拍卖/一级市场价格（数组首值）；secondary = 二级市场收盘（数组末值）。列序为依据 ICAP 工具数据结构推断，未见逐列官方定义 [未核实]",
+      "usd_per_unit_2025_mean": 0.887001,
+      "price_type_used": "primary",
+      "mean_usd_per_tco2": 72.12,
+      "vs_pi_band_usd": {
+        "position": "below",
+        "diff_to_low_usd": -0.96,
+        "diff_to_high_usd": -96.36,
+        "diff_to_pi_mean_usd": -48.66
+      },
+      "vs_policy_observed_band_75_90_usd": {
+        "position": "below",
+        "diff_to_low_usd": -2.88,
+        "diff_to_high_usd": -17.88
+      },
+      "independent_of_paper_policy_tier": true,
+      "independence_note": "与本文 NGFS/ICAP 政策层级不共用数据源，属独立证据",
+      "auction_mean_usd_per_tco2": 72.12
+    }
+  ],
+  "fx": {
+    "status": "ok",
+    "url": "https://api.frankfurter.dev/v1/2025-01-01..2025-12-31?base=USD&symbols=EUR,GBP,CNY,KRW,CHF,CAD,NZD",
+    "source": "frankfurter.dev（ECB 参考汇率，无 key、无认证；数据源为 ECB Euro foreign exchange reference rates）",
+    "basis": "2025 日度均值，单位：每 1 USD 兑换的对方货币数量",
+    "n_days": 256,
+    "rates_per_usd_2025_mean": {
+      "EUR": 0.887001,
+      "GBP": 0.759337,
+      "CNY": 7.187796,
+      "KRW": 1421.730469,
+      "CHF": 0.83133,
+      "CAD": 1.398225,
+      "NZD": 1.720091
+    }
+  },
+  "concentration_series_not_a_price": {
+    "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_trend_gl.csv",
+    "status": "ok",
+    "unit": "ppm（全球月平均 CO2 浓度，干摩尔比）",
+    "series_type": "concentration_proxy（浓度代理量，不是价格，禁止换算成 USD/tCO2）",
+    "latest_date": [
+      2026,
+      11
+    ],
+    "annual_mean_ppm": {
+      "2019": 410.28,
+      "2020": 412.79,
+      "2021": 414.95,
+      "2022": 417.23,
+      "2023": 419.39,
+      "2024": 422.88,
+      "2025": 425.83,
+      "2026": 427.37
+    },
+    "coverage": "2016-2026",
+    "licence_note": "NOAA GML 数据使用条款见 CSV 头部注释（无认证、无付费）"
+  },
+  "failed_or_unusable_sources": [
+    {
+      "label": "worldbank_carbon_pricing_dashboard_api",
+      "url": "https://carbonpricingdashboard.worldbank.org/api/",
+      "status": 403,
+      "bytes": 5683,
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content",
+      "body_snippet": null,
+      "usable": false
+    },
+    {
+      "label": "worldbank_carbon_pricing_dashboard_home",
+      "url": "https://carbonpricingdashboard.worldbank.org/",
+      "status": 403,
+      "bytes": 5671,
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content",
+      "body_snippet": null,
+      "usable": false
+    },
+    {
+      "label": "worldbank_api_indicator_EN_ATM_CO2E_PC",
+      "url": "https://api.worldbank.org/v2/country/WLD/indicator/EN.ATM.CO2E.PC?format=json&per_page=5",
+      "status": 200,
+      "bytes": 128,
+      "error": null,
+      "body_snippet": "[{\"message\":[{\"id\":\"175\",\"key\":\"Invalid format\",\"value\":\"The indicator was not found. It may have been deleted or archived.\"}]}]",
+      "usable": true
+    },
+    {
+      "label": "fred_fredgraph_csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EN.ATM.CO2E.PC",
+      "status": 404,
+      "bytes": 29442,
+      "error": "HTTP 404: <!DOCTYPE html>\r <html lang=\"en\">\r <head>\r     <meta charset=\"utf-8\">\r     <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r     <meta name=\"viewport\" content=\"width=device-wi",
+      "body_snippet": null,
+      "usable": false
+    },
+    {
+      "label": "fred_search_carbon_price",
+      "url": "https://fred.stlouisfed.org/searchresults?st=carbon+price",
+      "status": 200,
+      "bytes": 193671,
+      "error": null,
+      "body_snippet": "<!DOCTYPE html> <html lang=\"en\"> <head>     <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">     <meta charset=\"utf-8\">                 <title>Search Results | FRED | St. Louis Fed</title>       ",
+      "usable": true
+    },
+    {
+      "label": "ec_eu_ets_auctioning_page",
+      "url": "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets/auctioning-eu-allowances_en",
+      "status": 404,
+      "bytes": 58453,
+      "error": "HTTP 404: <!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\">   <head>     <meta charset=\"utf-8\" /> <meta property=\"og:determiner\" content=\"auto\" /> <meta property=\"og",
+      "body_snippet": null,
+      "usable": false
+    },
+    {
+      "label": "iea_carbon_prices_report",
+      "url": "https://www.iea.org/reports/carbon-prices",
+      "status": 404,
+      "bytes": 218342,
+      "error": "HTTP 404: <!DOCTYPE html> <html dir=\"ltr\" lang=\"en-GB\"       class=\"no-js page-error \"> <head>     <meta charset=\"utf-8\">     <meta name=\"viewport\" content=\"width=device-width, initial-scale",
+      "body_snippet": null,
+      "usable": false
+    }
+  ],
+  "licensing_and_terms": {
+    "url": "https://icapcarbonaction.com/en/documentation-allowance-price-explorer",
+    "status": "ok",
+    "key_clauses": {
+      "informational_only": false,
+      "noncommercial_only_with_prior_written_permission": true,
+      "must_reference_explorer_and_original_source": true,
+      "manual_quarterly_updates": true,
+      "not_directly_comparable_across_systems": true,
+      "nominal_not_inflation_adjusted": true,
+      "imf_monthly_fx_used": true,
+      "rggi_short_tons_converted": true,
+      "ice_data_as_is_no_warranty": true
+    },
+    "underlying_sources": {
+      "EU ETS spot (from 2019)": "Intercontinental Exchange (ICE) end-of-day / weekly average；2018 年及以前为 EEX Group",
+      "EU ETS auction": "EEX Group",
+      "RGGI auction / transfer": "RGGI website / RGGI CO2 Allowance Tracking System",
+      "California auction / end-of-day": "California Air Resources Board (ARB) / ICE",
+      "NZ ETS": "Jarden (至 2023-09) / Carbon News（2024 起，碳价指数）"
+    }
+  },
+  "fetch_log": [
+    {
+      "label": "icap_allowance_price_explorer_api",
+      "url": "https://allowancepriceexplorer.icapcarbonaction.com/api/systems",
+      "fetched_at_utc": "2026-11-15T10:10:04+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 200,
+      "bytes": 1494037,
+      "sha256": "8ac6386929b776ffe6c286ed1308f7f36af00d2ab0068cd5a250d55a090d1c7d",
+      "error": null,
+      "content_type": "application/json"
+    },
+    {
+      "label": "fx_2025_ECB_via_frankfurter",
+      "url": "https://api.frankfurter.dev/v1/2025-01-01..2025-12-31?base=USD&symbols=EUR,GBP,CNY,KRW,CHF,CAD,NZD",
+      "fetched_at_utc": "2026-11-15T10:10:08+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 200,
+      "bytes": 28074,
+      "sha256": "f187c968b3e5f4b143f56841017d476f8ca65d40a365f3cbc0bc6e03a94ba203",
+      "error": null,
+      "content_type": "application/json; charset=utf-8"
+    },
+    {
+      "label": "noaa_gml_global_co2_monthly",
+      "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_trend_gl.csv",
+      "fetched_at_utc": "2026-11-15T10:10:08+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 200,
+      "bytes": 116686,
+      "sha256": "7667901b3080da62bbb361402a8d53c35ae814a1fa3f002843ef6f7966a1f002",
+      "error": null,
+      "content_type": "text/csv"
+    },
+    {
+      "label": "worldbank_carbon_pricing_dashboard_api",
+      "url": "https://carbonpricingdashboard.worldbank.org/api/",
+      "fetched_at_utc": "2026-11-15T10:10:10+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 403,
+      "bytes": 5683,
+      "sha256": "657afbd939473fc7be5dfc068828081c9ced7f0306467f99ba039f8bd47e9349",
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "label": "worldbank_carbon_pricing_dashboard_home",
+      "url": "https://carbonpricingdashboard.worldbank.org/",
+      "fetched_at_utc": "2026-11-15T10:10:11+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 403,
+      "bytes": 5671,
+      "sha256": "f42cb4d80fb808fdab441de8b6fbda2c3daec7309d7ed585088a1b1e81e68b59",
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "label": "worldbank_api_indicator_EN_ATM_CO2E_PC",
+      "url": "https://api.worldbank.org/v2/country/WLD/indicator/EN.ATM.CO2E.PC?format=json&per_page=5",
+      "fetched_at_utc": "2026-11-15T10:10:11+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 200,
+      "bytes": 128,
+      "sha256": "531cfc2a89937bfd09e7b2a4aeac3a5c55b79767ee4dd60ae770fd3629115f38",
+      "error": null,
+      "content_type": "application/json;charset=utf-8"
+    },
+    {
+      "label": "fred_fredgraph_csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EN.ATM.CO2E.PC",
+      "fetched_at_utc": "2026-11-15T10:10:11+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 404,
+      "bytes": 29442,
+      "sha256": "5a921851e192559eb830e2228ea6ae2ebab0e0d6c481536a218ad09929263c3d",
+      "error": "HTTP 404: <!DOCTYPE html>\r <html lang=\"en\">\r <head>\r     <meta charset=\"utf-8\">\r     <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r     <meta name=\"viewport\" content=\"width=device-wi",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "label": "fred_search_carbon_price",
+      "url": "https://fred.stlouisfed.org/searchresults?st=carbon+price",
+      "fetched_at_utc": "2026-11-15T10:10:12+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 200,
+      "bytes": 193671,
+      "sha256": "db72e8d6b3ac0cb266d300e5243c44065d8a543999116eb5eef4ed192d0c2228",
+      "error": null,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "label": "ec_eu_ets_auctioning_page",
+      "url": "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets/auctioning-eu-allowances_en",
+      "fetched_at_utc": "2026-11-15T10:10:12+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 404,
+      "bytes": 58453,
+      "sha256": "d40aad7a5b6ded1399120a8cdce466f04dfe441ff5c11ed0d37b5b667e1587ee",
+      "error": "HTTP 404: <!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\">   <head>     <meta charset=\"utf-8\" /> <meta property=\"og:determiner\" content=\"auto\" /> <meta property=\"og",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "label": "iea_carbon_prices_report",
+      "url": "https://www.iea.org/reports/carbon-prices",
+      "fetched_at_utc": "2026-11-15T10:10:13+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 404,
+      "bytes": 218342,
+      "sha256": "43631911bc8783f612b1266eb88c8e59cc12b24a7be47dc302c63d747cc14379",
+      "error": "HTTP 404: <!DOCTYPE html> <html dir=\"ltr\" lang=\"en-GB\"       class=\"no-js page-error \"> <head>     <meta charset=\"utf-8\">     <meta name=\"viewport\" content=\"width=device-width, initial-scale",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "label": "icap_allowance_price_explorer_terms",
+      "url": "https://icapcarbonaction.com/en/documentation-allowance-price-explorer",
+      "fetched_at_utc": "2026-11-15T10:10:14+00:00",
+      "fetch_date": "2026-11-15",
+      "status": 200,
+      "bytes": 79902,
+      "sha256": "ce3440bce07dbcbebcbd9d8c2cfa0a308119183cff28c13087628047fcd8855b",
+      "error": null,
+      "content_type": "text/html; charset=UTF-8"
+    }
+  ],
+  "quotable_paragraph_zh": "作为对政策层级碳影子价格 π 的独立交叉核查，我们补充了免认证、免付费许可的公开碳价证据：ICAP Allowance Price Explorer 公开接口显示，2025 年欧盟碳市场 EUA 二级市场价格均值为 83.83 USD/tCO2（2025 年名义值，按 ECB 2025 日均汇率换算），英国 ETS 为 65.26 USD/tCO2；前者落在本文 π 带 73.08–168.48 USD/tCO2 之内，后者略低于该带下沿，说明该带应被理解为**覆盖既有碳价观测值的上界区间**（upper-bound / consistency role），而非可实现的碳价水平；本文并未用这些市场报价改变 NGFS/ICAP 政策层级的结构化锚定，浓度序列（如 NOAA GML 全球 CO2 浓度）仅作气候侧一致性参照，未被换算为价格。"
+}

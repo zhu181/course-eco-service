@@ -1,0 +1,41 @@
+{
+ "refreshed_at": "2026-11-15",
+ "old_snapshot": "data/raw/20261113T100627Z",
+ "new_snapshot": "data/raw/20261115T095546Z",
+ "files_compared": [
+  "data/processed/panel_summary.json",
+  "data/processed/implied_counts_summary.json",
+  "data/processed/persistence_summary.json",
+  "data/processed/calibration_tests.json",
+  "data/processed/carbon_chain_summary.json",
+  "data/processed/carbon_chain_scenarios_summary.json",
+  "data/processed/phase2_sensitivity.csv",
+  "data/processed/threshold_summary.json",
+  "data/processed/scenario_price_map.json"
+ ],
+ "difference_count": 4,
+ "differences": [
+  {
+   "file": "data/processed/panel_summary.json",
+   "key": "family",
+   "committed": null,
+   "refreshed": "temperature"
+  },
+  {
+   "file": "data/processed/panel_summary.json",
+   "key": "snapshot",
+   "committed": "data\\raw\\20261113T100627Z",
+   "refreshed": "data\\raw\\20261115T095546Z"
+  },
+  {
+   "file": "data/processed/implied_counts_summary.json",
+   "status": "missing on one side"
+  },
+  {
+   "file": "data/processed/threshold_summary.json",
+   "key": "meta.snapshot",
+   "committed": "data/raw/20261113T100627Z",
+   "refreshed": "data/raw/20261115T095546Z"
+  }
+ ]
+}

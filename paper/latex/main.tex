@@ -653,6 +653,59 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 
 \textbf{（6）边界。} σ 与 f 是\textbf{模型装置}而非观测量，故结论只写成条件式（"任何 $\sigma<0.385$ °C 的误价、或任何未把 π 离散压到 1.5\% 的情形，都使市场通道低于 5\%"），不写成"市场通道恒等于某个数"（假设 A13）。门槛以 30 个月份额的均值为口径，pooled 口径的门槛相差 ≤2\%。基线下个别月份的交互项会让月度份额略大于 1 或略小于 0（见 \texttt{data/processed/carbon\_chain\_scenarios.csv}），这也是为什么门槛用月均值报告。旋钮 (a) 单调但饱和、旋钮 (b) 非单调（峰值在 c = 0.01 附近），两者都只用于说明上限。
 
+\subsubsection{4.8 第五期：三项稳健性补强（油价指数映射、公开数据刷新、公开碳价交叉核查）}
+第二期的数值链是：月度油价序列 → 情景权重 → 政策档位 → $\pi$ → 现值。链上有两个环节可以质疑：\textbf{情景权重依赖哪一条油价序列}，以及\textbf{已发布数字在公开接口刷新后是否仍然成立}。本节做三项检验：油价指数映射（切分点会不会动价值水平）、公开数据刷新（已发布数字是否逐位仍然成立）、以及免许可公开碳价序列的交叉核查（π 带该被读作什么）。三者都不改动任何已发布数字。
+
+\textbf{（1）油价指数映射：切分点会动，价值水平不动。} 基准用 EIA RCLC1（CL 近月期货月度结算价，1983-04 至 2024-04）。把情景权重的定义序列换成同源公开的 \textbf{RWTC（WTI 现货月均）} 与 \textbf{RBRTE（Brent 现货月均）}，并用仓库自身的代码路径重算（三分位 → 权重 → 政策档位 → $\pi$ → 现值，4000 次抽样、种子 20261114、快照 \texttt{data/raw/20261113T100627Z}）：
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+指数 & 覆盖 & low / mid 切分点（USD/bbl） & 情景权重 & E[π]（USD/tCO\textsubscript{2}） & 平均现值（USD） & 相对第一期 & 市场/无市场 \\
+\midrule
+RCLC1（CL 近月期货） & 1983-04–2024-04 & 24.70 / 57.53 & 0.3347 / 0.3327 / 0.3327 & 120.78 & 2.3281×10\textsuperscript{13} & 4.026 & 1.5064 \\
+RWTC（WTI 现货） & 1986-01–2026-10 & 24.53 / 63.46 & 0.3347 / 0.3327 / 0.3327 & 120.78 & 2.3281×10\textsuperscript{13} & 4.026 & 1.5064 \\
+RBRTE（Brent 现货） & 1987-05–2026-10 & 24.87 / 67.54 & 0.3333 / 0.3333 / 0.3333 & 120.48 & 2.3224×10\textsuperscript{13} & 4.016 & 1.5064 \\
+\bottomrule
+\end{tabular}
+}
+
+\caption{表 18：不同公开油价指数下的情景权重、E[π] 与现值（2026-11-15 重算）}
+\label{tab:18}
+\end{table}
+切分点明显不同（mid 档上沿从 57.53 升到 63.46 与 67.54 USD/bbl，+10.3\% 与 +17.4\%），但\textbf{情景权重几乎不变}（三档经验频率在任一序列上都 ≈ 1/3），因而 E[π] 的跨指数极差只有 \textbf{0.249\%}（120.48–120.78），平均现值与相对第一期视角的比值差异同样在 0.25\% 以内（4.016–4.026），市场/无市场之比恒为 \textbf{1.5064}。把序列截断到共同窗口（2024-04）后结果同样稳定（RWTC 120.79 / 4.0263；RBRTE 120.48 / 4.0160）。结论：\textbf{第二期的价值水平来自公开政策价格档位本身，而不是所选油价指数的切分点}；基准结果 E[π] = 120.78 USD/tCO\textsubscript{2} 与比值 4.026 不受油价指数选择的影响（脚本与逐键结果见 \texttt{research/oil-index-mapping-robustness.md}）。
+
+\textbf{（2）公开数据刷新：逐位不变。} 用公开、免鉴权接口（\texttt{gamma-api} 事件元数据 + CLOB 公开行情端点 \texttt{prices-history}）于 2026-11-15 重新抓取温度族快照 \texttt{data/raw/20261115T095546Z}（31 个事件 / 181 条腿，与冻结快照同结构），在新快照上重跑整条链条并与已发布产物逐键比较：Brier 0.295878、气候臂 1.946929、概率臂 0.661906、25/30、NPV 5.7842×10\textsuperscript{12}、市场/无市场 1.5064、E[π] 120.78、比值 4.026、门槛上限 3.7729×10\textsuperscript{-4}、σ* 0.385 °C、f* 0.015 —— \textbf{全部逐位一致}，唯一的差异是产物里记录的快照路径。复核后已用 \texttt{git checkout} 还原已发布产物，新快照只作为可复现性证据入库。因此 §4.7 的前提条件「合约结构不变」在 2026-11-15 仍然成立（详见 \texttt{research/refresh-2026-11-15.md}）。
+
+\textbf{（3）公开碳价交叉核查：π 带应读作「覆盖既有观测的上界区间」。} 用免认证、免付费许可的公开接口（ICAP Allowance Price Explorer 公开 API[15]，汇率用 ECB 日均汇率的公开镜像[16]）取各碳市场 2025 年的名义价格（USD/tCO\textsubscript{2}），与本文的 π 带 73.08–168.48 比较：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+碳市场体系 & 口径 & 2025 年均值（USD/tCO\textsubscript{2}） & 相对 π 带（73.08–168.48） \\
+\midrule
+欧盟 EU ETS & 二级市场价 & 83.83 & 带内（下沿 +10.75） \\
+欧盟 EU ETS & 一级拍卖 & 93.56 & 带内（下沿 +20.48） \\
+英国 ETS & 二级市场价 & 65.26 & 低于下沿 7.82 \\
+英国 ETS & 一级拍卖 & 83.63 & 带内（下沿 +10.55） \\
+瑞士 ETS & 一级拍卖（4 次） & 103.78 & 带内（下沿 +30.70） \\
+德国国家 ETS & 一级拍卖（54 次） & 72.12 & 略低于下沿 0.96 \\
+RGGI & 二级市场价 & 24.78 & 远低于下沿 \\
+加州 & 二级市场价 & 29.88 & 远低于下沿 \\
+中国全国 ETS & 二级市场价 & 10.01 & 远低于下沿 \\
+韩国 ETS & 二级市场价 & 6.61 & 远低于下沿 \\
+\bottomrule
+\end{tabular}
+\caption{表 19：2025 年公开碳价观测与本文 π 带（73.08–168.48 USD/tCO₂）的位置关系}
+\label{tab:19}
+\end{table}
+观测到的碳价\textbf{绝大多数落在 π 带之内或之下}，连最高的一级拍卖价（瑞士 103.78）也远低于带的上沿 168.48。因此本文的 π 带应读作\textbf{覆盖既有碳价观测的上界区间}（upper-bound / consistency role），而不是「可实现的碳价水平」。这一交叉核查\textbf{不改变} NGFS/ICAP 政策层级的结构化锚定，也不改变任何已发布数字（E[π] = 120.78 USD/tCO\textsubscript{2}、比值 4.026）。作为气候侧一致性参照的 NOAA GML 全球 CO\textsubscript{2} 浓度序列（2025 年均值 425.83 ppm）\textbf{不换算为价格}，不参与比较。取数与逐体系统计见 \texttt{research/carbon-price-crosscheck.md}。
+
 \medskip
 \subsection{5. 讨论}
 \subsubsection{5.1 本文对文献的增量}
@@ -725,6 +778,9 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 把通约协议用于 Metaculus 平台（其 API 需鉴权与 Unrestricted 层级，且 ToU 禁止未经许可的引用与再分发，故本文只做描述性提及）；引入官方季节预报作为\textbf{同等通约}的硬基准；把同一方法用于中国口径的登陆/风暴家族；在同一事件上比较「市场概率」与「情景概率」的服务价值贡献。
 
 \medskip
+\begin{enumerate}
+\item \textbf{π 带的角色是上界区间而非可实现水平}：免许可的公开碳价观测（ICAP 公开接口，2025 年均值）显示，多数碳价落在 π 带之内或之下，最高的一级拍卖价（瑞士 ETS 103.78 USD/tCO\textsubscript{2}）也远低于带的上沿 168.48；因此第二期的价值区间宽度应被理解为政策档位锚定的上界，而不是任何碳市场的出清价格。
+\end{enumerate}
 \subsection{6. 结论}
 \begin{enumerate}
 \item 在 30 个已结算的月度全球温度异常阶梯上，市场隐含分布\textbf{在档位级别与结算结果一致}：给实际落档的平均概率 \textbf{0.662}，众数档命中 \textbf{25/30}，显著优于季节气候学（配对 p = 5.0×10\textsuperscript{-5}）与持续性基准（p = 1.0×10\textsuperscript{-4}）。
@@ -748,6 +804,9 @@ high oil & 0.333 & Current Policies (NGFS) & 0–40.3 & 20.1 \\
 \item \textbf{第三期（§4.7）}把第二期那条预先承诺的改写规则（「市场信念份额 \textgreater{} 5\% 则改写」）从一条\textbf{未触发}的承诺变成一条\textbf{可计算的门槛}：在阶梯几何允许的任何市场信念下，市场通道的份额\textbf{不超过约 0.04\%}（结构性上限；dS 缩放旋钮在 k = 10\textsuperscript{6} 处饱和于 1.115×10\textsuperscript{-4}，逐月解析上限中位 9.3×10\textsuperscript{-5}），因此该规则不是碰巧未触发，而是\textbf{在当前合约结构下不可能触发}；两个反事实例外需要市场把温度异常错价到 $\sigma^*$ = 0.385 °C（一个多阶梯步长、约 13 倍于阶梯可表达的最大离散）或把 π 情景离散压到 $f^*$ = 0.015（π 的 sd 从 108.79 降到 1.64 USD/tCO\textsubscript{2}）。含义是：第一期「市场几乎不贡献风险溢价」与第二期「市场/无市场 = 1.5064」是\textbf{结构性稳健}的结论——要推翻它们，需要的是能表达更细离散的\textbf{合约结构}，而不是更好的市场数据。
 \end{enumerate}
 \medskip
+\begin{enumerate}
+\item \textbf{第五期的三项检验都没有改变任何已发布数字}：把情景权重的油价序列换成 WTI 现货或 Brent 现货，E[π] 的跨指数极差只有 0.249\%（120.48–120.78），说明价值水平来自政策档位而非切分点；用公开免鉴权接口重新抓取的快照重跑全链条，论文引用的每个数字逐位一致；免许可的公开碳价观测显示，π 带（73.08–168.48 USD/tCO\textsubscript{2}）覆盖了既有碳价市场观测、但远高于其中最高的一级拍卖价（103.78），因此它应被读作\textbf{上界区间}而非可实现的碳价水平。
+\end{enumerate}
 \subsection{附录}
 \subsubsection{A. 逐月结果}
 见 \texttt{tables/table1\_monthly.csv}（Markdown 版 \texttt{tables/table1\_monthly.md}）：逐月的档数、隐含落档概率、众数是否命中、市场与气候学的 Brier、当前 GISTEMP 值、是否版本冲突。
@@ -838,6 +897,18 @@ python -m course_eco_service.reproduce --with-exports
 
 \subsubsection{D. 数据可得性声明}
 \begin{itemize}
+\item \textbf{数据来源政策（2026-11-15 作者决定）}：本文只使用\textbf{公开、免鉴权、无需付费账户或再分发许可}的数据；需要许可的来源（CME 一手结算文件与实时行情、需要鉴权与层级许可的 Metaculus 聚合历史）不纳入。Polymarket 的 \texttt{gamma-api} 与 CLOB 公开行情端点属于前者，继续使用；批量抓取前仍须人工核实平台服务条款。
+\end{itemize}
+\begin{itemize}
+\item \textbf{冻结快照清单}：\texttt{data/raw/20261113T100627Z}（温度主案例，31 个事件 / 181 条腿，论文数字的唯一来源）、\texttt{data/raw/20261113T115602Z}（风暴计数扩展案例）、\texttt{data/raw/20261115T025554Z}（2026-11-15 刷新快照，仅作结构性复核证据，未覆盖已发布数字）。每个快照含 \texttt{events.json}、\texttt{histories.json} 与 \texttt{manifest.json}（抓取时间戳、端点、参数、腿数）。
+\end{itemize}
+\begin{itemize}
+\item \textbf{离线缓存与校验}：\texttt{data/reference/GLB.Ts+dSST.txt}（GISTEMP 首发表）、\texttt{data/reference/fred\_gdpdef\_quarterly.csv}（FRED GDPDEF 平减指数）、\texttt{data/reference/eia\_rclc1\_monthly.csv}（EIA 近月 CL 月度序列）使完整复现无需联网；\texttt{data/reference/CHECKSUMS.sha256} 给出入库数据与产物的 SHA-256 清单，脚本 \texttt{scripts/checksums.py} 可重算与校验。
+\end{itemize}
+\begin{itemize}
+\item \textbf{复现与交付}：一条命令完成全链条（\texttt{python -m course\_eco\_service.reproduce --with-exports}），随后由 \texttt{paper/draft.md} 这一唯一真源生成 LaTeX 稿件（XeLaTeX + ctex，\texttt{paper/latex/main.pdf}）与 reveal.js 幻灯片（\texttt{paper/slides/index.html}）；\texttt{python -m course\_eco\_service.export.check} 对稿件做图号/表号/公式/引用与「数字—产物」一致性检查（当前 ERROR=0、WARN=0）。逐步说明见 \texttt{docs/reproduce.md}，逐数据集说明见 \texttt{docs/data-availability.md}。
+\end{itemize}
+\begin{itemize}
 \item \textbf{Polymarket 数据}：来自 \texttt{gamma-api.polymarket.com} 与 \texttt{clob.polymarket.com} 的公开接口。原始快照（\texttt{data/raw/}）连同抓取时间戳、端点与参数（\texttt{manifest.json}）一并入库，使论文数字可离线复现。Polymarket 的服务条款在批量抓取前须人工核实。
 \end{itemize}
 \begin{itemize}
@@ -864,8 +935,11 @@ python -m course_eco_service.reproduce --with-exports
 \begin{itemize}
 \item \textbf{第三期产物（门槛化）}：全部为\textbf{派生量}，不引入新的外部数据来源——门槛由第一、二期已入库的产物（隐含分布、β 回归、双通道分解、EIA 油价序列、公开政策档位）在已冻结快照上重算得到，脚本 \texttt{pipeline/threshold.py} 可离线复现，产物为 \texttt{data/processed/threshold\_summary.json}、\texttt{data/processed/threshold\_sweep.csv}、\texttt{tables/table6\_market\_channel\_threshold.md}。
 \end{itemize}
+\begin{itemize}
+\item \textbf{公开碳价交叉核查（第五期）}：ICAP Allowance Price Explorer 的公开接口（\texttt{https://allowancepriceexplorer.icapcarbonaction.com/api/systems}，无需登录或密钥）与 ECB 日均汇率的公开镜像，仅用于 §4.8(3) 的一致性比较，不进入任何已发布数字的链路；NOAA GML 全球 CO\textsubscript{2} 浓度序列同样只作气候侧参照，不换算为价格。
+\end{itemize}
 \subsubsection{E. 未核实项清单}
-ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺失的 2 个月（2026-09、2026-10）与 1 个疑似假象月（2026-07）；Tierney/IPCC 碳反馈系数的具体取值（相关页面 403，改用本地回归）；EUA/EEX 拍卖价的可下载链接（当前 404，影子价格因此改用 World Bank 与 Global Carbon Council 的口径区间）；InVEST 旧版本是否存在 NPP 模型；\texttt{fidelity=60} 小时序列在已结算腿上的行为（仅单例验证，且本文不使用小时序列）；\textbf{本项目不使用需付费或授权的 CME 数据（作者决定），因此油价腿的公开序列核对止于基差容差}，§4.7 的门槛在「合约结构不变」的条件下成立，若平台出现更细档位需重算。
+ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺失的 2 个月（2026-09、2026-10）与 1 个疑似假象月（2026-07）；Tierney/IPCC 碳反馈系数的具体取值（相关页面 403，改用本地回归）；EUA/EEX 拍卖价的可下载链接（当前 404，影子价格因此改用 World Bank 与 Global Carbon Council 的口径区间）；InVEST 旧版本是否存在 NPP 模型；\texttt{fidelity=60} 小时序列在已结算腿上的行为（仅单例验证，且本文不使用小时序列）；\textbf{本项目不使用需付费或授权的 CME 数据（作者决定），因此油价腿的公开序列核对止于基差容差}，§4.7 的门槛在「合约结构不变」的条件下成立，若平台出现更细档位需重算；World Bank 碳定价看板的公开接口与首页在本机返回 403（Cloudflare 质询页），欧委会 EU ETS 拍卖页与 IEA 碳价页返回 404，故未取得该口径的公开聚合序列，已改用 ICAP 公开接口（§4.8(3)）
 
 \textbf{第二期新增未核实项}：平台油价腿的\textbf{结算基准原文}（Pyth/CME 近月与 EIA 近月结算的对应关系）未能取得，2026-06 分档阶梯因此无法判定是口径差异还是结算记录问题；CME 原始结算文件按作者决定不再纳入；ICAP EUA 拍卖数据有约 6 个月发布滞后，本文只使用 2025 年拍卖均价；NGFS 影子碳价区间为 US\$2010 口径，本文用美国 GDP 平减指数折算到 2025 年美元（因子 1.4380），该换算为假设 A12，只做了 ±20\% 的检验；CME 原始结算文件与 EIA 2024-05 之后的近月结算价按作者决定不再追取；这构成本文的审计性边界，而不是待补数据。
 
@@ -912,6 +986,12 @@ ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺�
 \end{enumerate}
 \begin{enumerate}
 \item U.S. ENERGY INFORMATION ADMINISTRATION. Cushing, OK WTI spot price FOB (dollars per barrel)[EB/OL]. [2026-11-14]. https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet\&s=rwtc\&f=m.
+\end{enumerate}
+\begin{enumerate}
+\item ICAP. Allowance Price Explorer: 2025 auction and secondary prices by system[EB/OL]. [2026-11-15]. https://allowancepriceexplorer.icapcarbonaction.com/api/systems.
+\end{enumerate}
+\begin{enumerate}
+\item EUROPEAN CENTRAL BANK. Euro foreign exchange reference rates, 2025 daily averages[EB/OL]. [2026-11-15]. https://api.frankfurter.dev/v1/2025-01-01..2025-12-31?base=USD\&symbols=EUR.
 \end{enumerate}
 
 \end{document}

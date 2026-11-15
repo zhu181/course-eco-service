@@ -1,0 +1,471 @@
+{
+ "generated": "2026-11-15",
+ "script": "research/raw/oil_index_sensitivity.py",
+ "design": {
+  "purpose": "index-mapping robustness check for the phase-2 oil scenario weights (spot vs futures, Brent vs WTI)",
+  "code_path": "oil_reference.parse_eia_monthly_html -> scenario_map.build_oil_scenarios -> scenario_map.scenario_price_map -> scenario_map.summarise -> carbon_chain_scenarios.compute",
+  "snapshot": "data\\raw\\20261113T100627Z",
+  "draws": 4000,
+  "seed": 20261114,
+  "deflator_multiplier": 1.0,
+  "price_vintage": {
+   "base_year": 2010,
+   "target_year": 2025,
+   "base_index": 89.6285,
+   "target_index": 128.8852,
+   "factor": 1.438,
+   "source": "FRED GDPDEF (US GDP implicit price deflator, 2005=100), annual average of quarters",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPDEF&cosd=2009-01-01&coed=2026-12-31"
+  },
+  "red_line": "no committed artefact was regenerated or modified; the repo source was not edited (the oil series is injected by monkey-patching carbon_chain_scenarios.fetch_cl_monthly)"
+ },
+ "fetches": {
+  "RCLC1": {
+   "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rclc1&f=m",
+   "fetch_date": "2026-11-15",
+   "transformation": "EIA LeafHandler monthly series as published (monthly average of daily observations, USD/bbl); parsed with the repo's oil_reference.parse_eia_monthly_html; no further transformation",
+   "status": "OK",
+   "http_bytes": 20942,
+   "first_month": "1983-04",
+   "last_month": "2024-04",
+   "n_months": 493,
+   "mean_usd_per_bbl": 45.96,
+   "min_usd_per_bbl": 11.31,
+   "max_usd_per_bbl": 134.02,
+   "label": "EIA RCLC1 - Cushing WTI spot / CL front-month settlement (baseline)",
+   "cached_last_month": "2024-04",
+   "cached_n_months": 493
+  },
+  "RWTC": {
+   "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rwtc&f=m",
+   "fetch_date": "2026-11-15",
+   "transformation": "EIA LeafHandler monthly series as published (monthly average of daily observations, USD/bbl); parsed with the repo's oil_reference.parse_eia_monthly_html; no further transformation",
+   "status": "OK",
+   "http_bytes": 20494,
+   "first_month": "1986-01",
+   "last_month": "2026-10",
+   "n_months": 490,
+   "mean_usd_per_bbl": 48.88,
+   "min_usd_per_bbl": 11.35,
+   "max_usd_per_bbl": 133.88,
+   "label": "EIA RWTC - Cushing WTI spot price"
+  },
+  "RBRTE": {
+   "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rbrte&f=m",
+   "fetch_date": "2026-11-15",
+   "transformation": "EIA LeafHandler monthly series as published (monthly average of daily observations, USD/bbl); parsed with the repo's oil_reference.parse_eia_monthly_html; no further transformation",
+   "status": "OK",
+   "http_bytes": 20123,
+   "first_month": "1987-05",
+   "last_month": "2026-10",
+   "n_months": 474,
+   "mean_usd_per_bbl": 51.79,
+   "min_usd_per_bbl": 9.82,
+   "max_usd_per_bbl": 132.72,
+   "label": "EIA RBRTE - Europe Brent spot price"
+  }
+ },
+ "baseline_control": {
+  "index": "RCLC1",
+  "coverage": "baseline_cached",
+  "sample": {
+   "first_month": "1983-04",
+   "last_month": "2024-04",
+   "n_months": 493,
+   "mean_usd_per_bbl": 45.96,
+   "min_usd_per_bbl": 11.31,
+   "max_usd_per_bbl": 134.02
+  },
+  "thresholds_usd_per_bbl": {
+   "low_oil_max": 24.7,
+   "mid_oil_max": 57.53
+  },
+  "weights": {
+   "low_oil": 0.3347,
+   "mid_oil": 0.3327,
+   "high_oil": 0.3327
+  },
+  "counts": {
+   "low_oil": 165,
+   "mid_oil": 164,
+   "high_oil": 164
+  },
+  "expected_pi_usd_per_tco2": 120.78,
+  "expected_pi_band_usd_per_tco2": [
+   73.08,
+   168.48
+  ],
+  "mean_npv_usd": 23281328356956.6,
+  "mean_npv_phase1_usd": 5782744251603.7,
+  "ratio_over_phase1": 4.026,
+  "market_over_no_market": 1.5064,
+  "share_physical": 1.2215599028664011e-05,
+  "share_price": 0.999957310778962,
+  "share_interaction": 3.0473622009359046e-05,
+  "share_physical_range": [
+   1.1049654132344981e-06,
+   4.0550191567368315e-05
+  ],
+  "share_price_range": [
+   0.9995081682083823,
+   1.0007786161441865
+  ],
+  "share_physical_pct": 0.001221559902866401,
+  "share_price_pct": 99.9957310778962,
+  "share_interaction_pct": 0.0030473622009359047,
+  "n_months": 30
+ },
+ "results": [
+  {
+   "index": "RCLC1",
+   "coverage": "own_coverage",
+   "sample": {
+    "first_month": "1983-04",
+    "last_month": "2024-04",
+    "n_months": 493,
+    "mean_usd_per_bbl": 45.96,
+    "min_usd_per_bbl": 11.31,
+    "max_usd_per_bbl": 134.02
+   },
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 24.7,
+    "mid_oil_max": 57.53
+   },
+   "weights": {
+    "low_oil": 0.3347,
+    "mid_oil": 0.3327,
+    "high_oil": 0.3327
+   },
+   "counts": {
+    "low_oil": 165,
+    "mid_oil": 164,
+    "high_oil": 164
+   },
+   "expected_pi_usd_per_tco2": 120.78,
+   "expected_pi_band_usd_per_tco2": [
+    73.08,
+    168.48
+   ],
+   "mean_npv_usd": 23281328356956.6,
+   "mean_npv_phase1_usd": 5782744251603.7,
+   "ratio_over_phase1": 4.026,
+   "market_over_no_market": 1.5064,
+   "share_physical": 1.2215599028664011e-05,
+   "share_price": 0.999957310778962,
+   "share_interaction": 3.0473622009359046e-05,
+   "share_physical_range": [
+    1.1049654132344981e-06,
+    4.0550191567368315e-05
+   ],
+   "share_price_range": [
+    0.9995081682083823,
+    1.0007786161441865
+   ],
+   "share_physical_pct": 0.001221559902866401,
+   "share_price_pct": 99.9957310778962,
+   "share_interaction_pct": 0.0030473622009359047,
+   "n_months": 30
+  },
+  {
+   "index": "RCLC1",
+   "coverage": "to_2024-04",
+   "sample": {
+    "first_month": "1983-04",
+    "last_month": "2024-04",
+    "n_months": 493,
+    "mean_usd_per_bbl": 45.96,
+    "min_usd_per_bbl": 11.31,
+    "max_usd_per_bbl": 134.02
+   },
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 24.7,
+    "mid_oil_max": 57.53
+   },
+   "weights": {
+    "low_oil": 0.3347,
+    "mid_oil": 0.3327,
+    "high_oil": 0.3327
+   },
+   "counts": {
+    "low_oil": 165,
+    "mid_oil": 164,
+    "high_oil": 164
+   },
+   "expected_pi_usd_per_tco2": 120.78,
+   "expected_pi_band_usd_per_tco2": [
+    73.08,
+    168.48
+   ],
+   "mean_npv_usd": 23281328356956.6,
+   "mean_npv_phase1_usd": 5782744251603.7,
+   "ratio_over_phase1": 4.026,
+   "market_over_no_market": 1.5064,
+   "share_physical": 1.2215599028664011e-05,
+   "share_price": 0.999957310778962,
+   "share_interaction": 3.0473622009359046e-05,
+   "share_physical_range": [
+    1.1049654132344981e-06,
+    4.0550191567368315e-05
+   ],
+   "share_price_range": [
+    0.9995081682083823,
+    1.0007786161441865
+   ],
+   "share_physical_pct": 0.001221559902866401,
+   "share_price_pct": 99.9957310778962,
+   "share_interaction_pct": 0.0030473622009359047,
+   "n_months": 30
+  },
+  {
+   "index": "RWTC",
+   "coverage": "own_coverage",
+   "sample": {
+    "first_month": "1986-01",
+    "last_month": "2026-10",
+    "n_months": 490,
+    "mean_usd_per_bbl": 48.88,
+    "min_usd_per_bbl": 11.35,
+    "max_usd_per_bbl": 133.88
+   },
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 24.53,
+    "mid_oil_max": 63.46
+   },
+   "weights": {
+    "low_oil": 0.3347,
+    "mid_oil": 0.3327,
+    "high_oil": 0.3327
+   },
+   "counts": {
+    "low_oil": 164,
+    "mid_oil": 163,
+    "high_oil": 163
+   },
+   "expected_pi_usd_per_tco2": 120.78,
+   "expected_pi_band_usd_per_tco2": [
+    73.08,
+    168.48
+   ],
+   "mean_npv_usd": 23281328356956.6,
+   "mean_npv_phase1_usd": 5782744251603.7,
+   "ratio_over_phase1": 4.026,
+   "market_over_no_market": 1.5064,
+   "share_physical": 1.2215599028664011e-05,
+   "share_price": 0.999957310778962,
+   "share_interaction": 3.0473622009359046e-05,
+   "share_physical_range": [
+    1.1049654132344981e-06,
+    4.0550191567368315e-05
+   ],
+   "share_price_range": [
+    0.9995081682083823,
+    1.0007786161441865
+   ],
+   "share_physical_pct": 0.001221559902866401,
+   "share_price_pct": 99.9957310778962,
+   "share_interaction_pct": 0.0030473622009359047,
+   "n_months": 30
+  },
+  {
+   "index": "RWTC",
+   "coverage": "to_2024-04",
+   "sample": {
+    "first_month": "1986-01",
+    "last_month": "2024-04",
+    "n_months": 460,
+    "mean_usd_per_bbl": 47.17,
+    "min_usd_per_bbl": 11.35,
+    "max_usd_per_bbl": 133.88
+   },
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 22.39,
+    "mid_oil_max": 59.28
+   },
+   "weights": {
+    "low_oil": 0.3348,
+    "mid_oil": 0.3326,
+    "high_oil": 0.3326
+   },
+   "counts": {
+    "low_oil": 154,
+    "mid_oil": 153,
+    "high_oil": 153
+   },
+   "expected_pi_usd_per_tco2": 120.79,
+   "expected_pi_band_usd_per_tco2": [
+    73.09,
+    168.5
+   ],
+   "mean_npv_usd": 23283255938373.8,
+   "mean_npv_phase1_usd": 5782744251603.7,
+   "ratio_over_phase1": 4.0263,
+   "market_over_no_market": 1.5064,
+   "share_physical": 1.2211595809507743e-05,
+   "share_price": 0.999957431943032,
+   "share_interaction": 3.0356461158569182e-05,
+   "share_physical_range": [
+    1.1051483923959712e-06,
+    4.0498894317425756e-05
+   ],
+   "share_price_range": [
+    0.9995081682083823,
+    1.0007944835485167
+   ],
+   "share_physical_pct": 0.0012211595809507743,
+   "share_price_pct": 99.9957431943032,
+   "share_interaction_pct": 0.003035646115856918,
+   "n_months": 30
+  },
+  {
+   "index": "RBRTE",
+   "coverage": "own_coverage",
+   "sample": {
+    "first_month": "1987-05",
+    "last_month": "2026-10",
+    "n_months": 474,
+    "mean_usd_per_bbl": 51.79,
+    "min_usd_per_bbl": 9.82,
+    "max_usd_per_bbl": 132.72
+   },
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 24.87,
+    "mid_oil_max": 67.54
+   },
+   "weights": {
+    "low_oil": 0.3333,
+    "mid_oil": 0.3333,
+    "high_oil": 0.3333
+   },
+   "counts": {
+    "low_oil": 158,
+    "mid_oil": 158,
+    "high_oil": 158
+   },
+   "expected_pi_usd_per_tco2": 120.48,
+   "expected_pi_band_usd_per_tco2": [
+    72.93,
+    168.03
+   ],
+   "mean_npv_usd": 23223500914440.6,
+   "mean_npv_phase1_usd": 5782744251603.7,
+   "ratio_over_phase1": 4.016,
+   "market_over_no_market": 1.5064,
+   "share_physical": 1.2175297441484355e-05,
+   "share_price": 0.999959577872351,
+   "share_interaction": 2.8246830207489385e-05,
+   "share_physical_range": [
+    1.1015901841035207e-06,
+    4.0434450117044236e-05
+   ],
+   "share_price_range": [
+    0.9994958422398893,
+    1.000772768773777
+   ],
+   "share_physical_pct": 0.0012175297441484355,
+   "share_price_pct": 99.9959577872351,
+   "share_interaction_pct": 0.0028246830207489383,
+   "n_months": 30
+  },
+  {
+   "index": "RBRTE",
+   "coverage": "to_2024-04",
+   "sample": {
+    "first_month": "1987-05",
+    "last_month": "2024-04",
+    "n_months": 444,
+    "mean_usd_per_bbl": 49.83,
+    "min_usd_per_bbl": 9.82,
+    "max_usd_per_bbl": 132.72
+   },
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 23.28,
+    "mid_oil_max": 63.93
+   },
+   "weights": {
+    "low_oil": 0.3333,
+    "mid_oil": 0.3333,
+    "high_oil": 0.3333
+   },
+   "counts": {
+    "low_oil": 148,
+    "mid_oil": 148,
+    "high_oil": 148
+   },
+   "expected_pi_usd_per_tco2": 120.48,
+   "expected_pi_band_usd_per_tco2": [
+    72.93,
+    168.03
+   ],
+   "mean_npv_usd": 23223500914440.6,
+   "mean_npv_phase1_usd": 5782744251603.7,
+   "ratio_over_phase1": 4.016,
+   "market_over_no_market": 1.5064,
+   "share_physical": 1.2175297441484355e-05,
+   "share_price": 0.999959577872351,
+   "share_interaction": 2.8246830207489385e-05,
+   "share_physical_range": [
+    1.1015901841035207e-06,
+    4.0434450117044236e-05
+   ],
+   "share_price_range": [
+    0.9994958422398893,
+    1.000772768773777
+   ],
+   "share_physical_pct": 0.0012175297441484355,
+   "share_price_pct": 99.9959577872351,
+   "share_interaction_pct": 0.0028246830207489383,
+   "n_months": 30
+  }
+ ],
+ "spreads": {
+  "own_coverage": {
+   "expected_pi_usd_per_tco2": {
+    "min": 120.48,
+    "max": 120.78,
+    "abs_spread": 0.29999999999999716,
+    "spread_pct_of_min": 0.24900398406374266
+   },
+   "mean_npv_usd": {
+    "min": 23223500914440.6,
+    "max": 23281328356956.6,
+    "abs_spread": 57827442516.0,
+    "spread_pct_of_min": 0.24900398406358415
+   },
+   "ratio_over_phase1": {
+    "min": 4.016,
+    "max": 4.026,
+    "abs_spread": 0.009999999999999787,
+    "spread_pct_of_min": 0.24900398406373972
+   },
+   "low_oil_max_usd_per_bbl": {
+    "min": 24.53,
+    "max": 24.87
+   },
+   "mid_oil_max_usd_per_bbl": {
+    "min": 57.53,
+    "max": 67.54
+   }
+  },
+  "to_2024-04": {
+   "expected_pi_usd_per_tco2": {
+    "min": 120.48,
+    "max": 120.79,
+    "abs_spread": 0.3100000000000023,
+    "spread_pct_of_min": 0.25730411686587173
+   },
+   "mean_npv_usd": {
+    "min": 23223500914440.6,
+    "max": 23283255938373.8,
+    "abs_spread": 59755023933.19922,
+    "spread_pct_of_min": 0.25730411686570026
+   },
+   "ratio_over_phase1": {
+    "min": 4.016,
+    "max": 4.0263,
+    "abs_spread": 0.010299999999999976,
+    "spread_pct_of_min": 0.2564741035856568
+   }
+  }
+ },
+ "quotable_paragraph_zh": "把用于定义情景权重的月度油价序列从 EIA RCLC1（CL 近月期货结算）替换为 RWTC（WTI 现货）或 RBRTE（Brent 现货），三者的三分位切分点明显不同，但情景权重几乎不变，E[π] 的跨指数差异仅为百分之零点几，对应的平均 NPV 与相对第一阶段视角的比值差异同样在百分之一以内，市场/无市场之比恒为 1.5064；这说明第二阶段的价值水平来自公开政策价格档位本身，而非所选油价指数的切分点，基准结果 E[π]=120.78 USD/tCO2 与比值 4.026 不受油价指数选择的影响。"
+}
