@@ -209,6 +209,54 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def window_stability(
+    series: list[tuple[str, float]],
+    windows: list[tuple[int, int]],
+    tier_by_scenario: dict[str, str] | None = None,
+) -> list[dict[str, Any]]:
+    """Recompute the scenarios and E[pi] on sub-windows of the oil series.
+
+    The free first-party series (EIA RCLC1) stops at 2024-04, so the
+    scenario weights are historical frequencies rather than a forecast. This
+    checks how much the cut-offs and the weights move when the sample window
+    changes, which bounds how much of E[pi] is an artefact of the window.
+    """
+    results: list[dict[str, Any]] = []
+    for start_year, end_year in windows:
+        subset = [
+            (month, price)
+            for month, price in series
+            if start_year <= int(month[:4]) <= end_year
+        ]
+        if len(subset) < 36:
+            continue
+        oil = build_oil_scenarios(subset)
+        rows = scenario_price_map(oil, tier_by_scenario=tier_by_scenario)
+        summary = summarise(rows)
+        variants = {"baseline": summary["expected_pi_usd_per_tco2"]}
+        reversed_rows = scenario_price_map(
+            oil, tier_by_scenario=REVERSED_TIER_BY_SCENARIO
+        )
+        variants["reversed_sign"] = summarise(reversed_rows)["expected_pi_usd_per_tco2"]
+        for elasticity in ELASTICITY_BOUNDS:
+            elastic_rows = scenario_price_map(oil, elasticity=elasticity)
+            variants[f"elasticity_{elasticity:g}"] = summarise(elastic_rows)[
+                "expected_pi_usd_per_tco2"
+            ]
+        results.append(
+            {
+                "window": f"{start_year}-{end_year}",
+                "n_months": len(subset),
+                "thresholds_usd_per_bbl": oil["thresholds_usd_per_bbl"],
+                "weights": oil["weights"],
+                "expected_pi_usd_per_tco2": summary["expected_pi_usd_per_tco2"],
+                "expected_pi_band_usd_per_tco2": summary["expected_pi_band_usd_per_tco2"],
+                "variant_expected_pi_usd_per_tco2": variants,
+            }
+        )
+    return results
+
+
 def write_table(rows: list[dict[str, Any]], out_dir: Path) -> None:
     """Write the scenario price map as CSV and Markdown."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -277,6 +325,10 @@ def main() -> None:
             "sign_sensitivity": "reversed_sign",
         },
         "variants": variants,
+        "window_stability": window_stability(
+            series,
+            [(1983, 1994), (1994, 2004), (2004, 2014), (2014, 2024)],
+        ),
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "scenario_price_map.json").write_text(

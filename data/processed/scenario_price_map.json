@@ -308,5 +308,107 @@
     "scenario_dispersion_sd_usd_per_tco2": 23.3
    }
   }
- }
+ },
+ "window_stability": [
+  {
+   "window": "1983-1994",
+   "n_months": 141,
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 18.57,
+    "mid_oil_max": 21.78
+   },
+   "weights": {
+    "low_oil": 0.3333,
+    "mid_oil": 0.3333,
+    "high_oil": 0.3333
+   },
+   "expected_pi_usd_per_tco2": 92.16,
+   "expected_pi_band_usd_per_tco2": [
+    58.33,
+    125.99
+   ],
+   "variant_expected_pi_usd_per_tco2": {
+    "baseline": 92.16,
+    "reversed_sign": 92.16,
+    "elasticity_0.03": 90.11,
+    "elasticity_0.1": 85.35,
+    "elasticity_0.58": 52.67
+   }
+  },
+  {
+   "window": "1994-2004",
+   "n_months": 132,
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 19.57,
+    "mid_oil_max": 27.28
+   },
+   "weights": {
+    "low_oil": 0.3333,
+    "mid_oil": 0.3333,
+    "high_oil": 0.3333
+   },
+   "expected_pi_usd_per_tco2": 92.16,
+   "expected_pi_band_usd_per_tco2": [
+    58.33,
+    125.99
+   ],
+   "variant_expected_pi_usd_per_tco2": {
+    "baseline": 92.16,
+    "reversed_sign": 92.16,
+    "elasticity_0.03": 90.11,
+    "elasticity_0.1": 85.35,
+    "elasticity_0.58": 52.67
+   }
+  },
+  {
+   "window": "2004-2014",
+   "n_months": 132,
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 65.55,
+    "mid_oil_max": 92.36
+   },
+   "weights": {
+    "low_oil": 0.3333,
+    "mid_oil": 0.3333,
+    "high_oil": 0.3333
+   },
+   "expected_pi_usd_per_tco2": 92.16,
+   "expected_pi_band_usd_per_tco2": [
+    58.33,
+    125.99
+   ],
+   "variant_expected_pi_usd_per_tco2": {
+    "baseline": 92.16,
+    "reversed_sign": 92.16,
+    "elasticity_0.03": 90.11,
+    "elasticity_0.1": 85.35,
+    "elasticity_0.58": 52.68
+   }
+  },
+  {
+   "window": "2014-2024",
+   "n_months": 124,
+   "thresholds_usd_per_bbl": {
+    "low_oil_max": 52.1,
+    "mid_oil_max": 71.62
+   },
+   "weights": {
+    "low_oil": 0.3387,
+    "mid_oil": 0.3306,
+    "high_oil": 0.3306
+   },
+   "expected_pi_usd_per_tco2": 92.87,
+   "expected_pi_band_usd_per_tco2": [
+    58.66,
+    127.07
+   ],
+   "variant_expected_pi_usd_per_tco2": {
+    "baseline": 92.87,
+    "reversed_sign": 91.52,
+    "elasticity_0.03": 90.79,
+    "elasticity_0.1": 85.93,
+    "elasticity_0.58": 52.62
+   }
+  }
+ ]
 }

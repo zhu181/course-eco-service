@@ -126,6 +126,12 @@ def print_headlines() -> None:
         print(f"  market / no-market ratio       : {scenarios.get('mean_npv_market_over_no_market')}")
         print(f"  variance share: physical ch.  : {dual.get('physical_channel_market_belief')}")
         print(f"  variance share: price ch.     : {dual.get('price_channel_shadow_price')}")
+    scenario_map = read_json("scenario_price_map.json")
+    stability = (scenario_map or {}).get("window_stability") or []
+    if stability:
+        values = [entry["expected_pi_usd_per_tco2"] for entry in stability]
+        print("  oil-window stability of E[pi] : "
+              f"{min(values)} - {max(values)} USD/tCO2 over {len(stability)} decade windows")
     print()
 
 
