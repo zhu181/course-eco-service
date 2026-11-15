@@ -1,0 +1,82 @@
+{
+  "summary": {
+    "events_crawled": 610,
+    "events_per_tag": {
+      "309": 604,
+      "250": 2,
+      "404": 5
+    },
+    "bracket_events": 2,
+    "bracket_months": [
+      "2026-03",
+      "2026-06"
+    ],
+    "closed_bracket_months": [
+      "2026-03",
+      "2026-06"
+    ],
+    "n_closed_bracket_months": 2,
+    "consistent": 1,
+    "consistent_within_basis": 1,
+    "inconsistent": 0,
+    "not_closed": 0
+  },
+  "brackets": [
+    {
+      "event_id": "242350",
+      "title": "What will Crude Oil (CL) settle at in March?",
+      "month": "2026-03",
+      "closed": true,
+      "winner_label": "$90+",
+      "winner_bounds": [
+        90.0,
+        1000000000.0
+      ],
+      "reference": {
+        "fred_month_avg": 91.3836,
+        "fred_month_max": 104.69,
+        "fred_month_min": 71.13,
+        "fred_month_last": 102.86,
+        "fred_n_days": 22
+      },
+      "tags": [
+        "futures",
+        "oil",
+        "finance",
+        "commodities",
+        "comex",
+        "hormuz"
+      ],
+      "inside_bracket": true,
+      "distance_to_bound": 12.86,
+      "verdict": "consistent"
+    },
+    {
+      "event_id": "125876",
+      "title": "What will Crude Oil (CL) settle at in June?",
+      "month": "2026-06",
+      "closed": true,
+      "winner_label": "$63-$70",
+      "winner_bounds": [
+        63.0,
+        70.0
+      ],
+      "reference": {
+        "fred_month_avg": 84.8071,
+        "fred_month_max": 99.76,
+        "fred_month_min": 70.3,
+        "fred_month_last": 70.56,
+        "fred_n_days": 21
+      },
+      "tags": [
+        "oil",
+        "nymex-crude-oil-futures",
+        "hide-from-new",
+        "commodities"
+      ],
+      "inside_bracket": false,
+      "distance_to_bound": 0.56,
+      "verdict": "consistent_within_basis"
+    }
+  ]
+}

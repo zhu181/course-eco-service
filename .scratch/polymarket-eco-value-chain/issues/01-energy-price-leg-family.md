@@ -20,6 +20,8 @@ Blocked by: -
 
 ## Answer
 
+> **2026-11-15 追加（穷举式复核）**：对 Gamma 的 Oil(309) / crude-oil(250) / energy(404) 三个 tag 做完整分页爬取，共 610 个事件，模板构成：月度结算分档 2、周度 hit 33、日度 close 142、月度 hit 11、日度结算 1、其余 421；标题含 settle 的事件仅 3 个。结合自由文本搜索找到的 2026-02，全平台月度结算分档阶梯最多 3 个月。**结论：R6 不通过是终局结论，「用市场油价分布作情景权重」的路线关闭**（不是检索不足，也不再是「等更多月份结算」的可执行计划）。
+
 **结论：能源价格腿「有形状、没有可审计性」，按设计审查 Q4 降级为内部一致性检查。** 详细论证见 `research/energy-price-leg-admission.md`，证据文件在 `research/raw/`。
 
 1. **族普查**：平台 `oil_price_level` 族 **2,688 条腿 / 累计成交额 326,948,828 USD / 流动性 1,108,467 USD / 结束年份 2023–2027 / 腿的中位历史 31 天**；事件级 **353 个**油价事件（368 个去重标题）、模板五类（`CL_settle_bracket`、`CL_month_end_touch`、`WTI_month_touch`、`WTI_week_touch`、`WTI_daily_close_strike`/`WTI_daily_direction`）。**点差口径修正**：族级中位 0.001 是已结算残值账的假象；**仅 open 腿中位 0.040、p90 0.94、42/74 > 0.03**。**结算源**：按规则原文 Pyth/ICE 2,507 腿、CME 116 腿（`resolutionSource` 字段系统性低报 CME：48 vs 116），族级主体不是 CME 一手。
