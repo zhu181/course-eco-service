@@ -84,7 +84,7 @@ The imputed value of a change in a non-traded ecosystem service flow, derived fr
 
 ## Scenario-dependent shadow price
 
-A shadow price that varies with an explicit policy/energy-transition scenario rather than being a fixed external constant. Introduced in the second phase: the scenario weights come from the historical frequencies of a **public, auditable** monthly oil settlement series (EIA RCLC1), and the price levels come from **published policy tiers** (NGFS scenario bands, ICAP auction records). It adds an explicit modelling assumption (A11: how the oil-price scenario indexes policy ambition) and it does **not** give market beliefs a second route into the valuation, because the platform's own energy-price ladders failed the auditability test. See "Energy-price leg" and "Two-channel decomposition".
+A shadow price that varies with an explicit policy/energy-transition scenario rather than being a fixed external constant. Introduced in the second phase: the scenario weights come from the historical frequencies of a **public, auditable** monthly oil settlement series (EIA RCLC1), and the price levels come from **published policy tiers** (NGFS scenario bands, ICAP auction records). The tiers are put on one price vintage (assumption **A12**: NGFS US$2010 bands converted to 2025 USD with the US GDP implicit price deflator, factor 1.4380, tested at ±20%). It adds an explicit modelling assumption (A11: how the oil-price scenario indexes policy ambition) and it does **not** give market beliefs a second route into the valuation, because the platform's own energy-price ladders failed the auditability test. See "Energy-price leg" and "Two-channel decomposition".
 
 ## Energy-price leg
 

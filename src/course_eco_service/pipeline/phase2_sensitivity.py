@@ -32,22 +32,30 @@ from course_eco_service.pipeline.scenario_map import ELASTICITY_BOUNDS, REVERSED
 REPO = Path(__file__).resolve().parents[3]
 
 
-def variant_specs() -> list[tuple[str, dict[str, str] | None, float | None]]:
-    """The (name, tier map, elasticity) triples of the sensitivity table."""
-    specs: list[tuple[str, dict[str, str] | None, float | None]] = [
-        ("baseline", None, None),
-        ("reversed_sign", REVERSED_TIER_BY_SCENARIO, None),
+def variant_specs() -> list[tuple[str, dict[str, str] | None, float | None, float]]:
+    """The (name, tier map, elasticity, deflator multiplier) rows of the table."""
+    specs: list[tuple[str, dict[str, str] | None, float | None, float]] = [
+        ("baseline", None, None, 1.0),
+        ("reversed_sign", REVERSED_TIER_BY_SCENARIO, None, 1.0),
     ]
     for elasticity in ELASTICITY_BOUNDS:
-        specs.append((f"elasticity_{elasticity:g}", None, elasticity))
+        specs.append((f"elasticity_{elasticity:g}", None, elasticity, 1.0))
+    for multiplier in (0.8, 1.2):
+        specs.append((f"deflator_{multiplier:g}", None, None, multiplier))
     return specs
 
 
 def collect(snapshot: Path, draws: int) -> list[dict[str, Any]]:
     """Run every variant and collect one summary row each."""
     rows: list[dict[str, Any]] = []
-    for name, tier_map, elasticity in variant_specs():
-        _, summary = compute(snapshot=snapshot, draws=draws, tier_map=tier_map, elasticity=elasticity)
+    for name, tier_map, elasticity, deflator in variant_specs():
+        _, summary = compute(
+            snapshot=snapshot,
+            draws=draws,
+            tier_map=tier_map,
+            elasticity=elasticity,
+            deflator_multiplier=deflator,
+        )
         price = summary["scenario_price_summary"]
         shares = summary["mean_variance_shares"]
         band = price["expected_pi_band_usd_per_tco2"]

@@ -88,12 +88,14 @@ def compute(
     draws: int = 4000,
     tier_map: dict[str, str] | None = None,
     elasticity: float | None = None,
+    deflator_multiplier: float = 1.0,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Compute the per-month values and the summary for one price variant.
 
     ``tier_map`` selects the policy tier per oil scenario (the reversed-sign
     sensitivity passes the reversed map); ``elasticity`` applies the bounded
-    elasticity perturbation.
+    elasticity perturbation; ``deflator_multiplier`` scales the price-vintage
+    conversion of the NGFS bands (assumption A12).
     """
     events = json.loads((snapshot / "events.json").read_text(encoding="utf-8"))
     histories = json.loads((snapshot / "histories.json").read_text(encoding="utf-8"))
@@ -114,7 +116,12 @@ def compute(
     beta_pgc = slope_mean * PPM_TO_PGC
 
     oil = build_oil_scenarios(fetch_cl_monthly())
-    price_rows = scenario_price_map(oil, tier_by_scenario=tier_map, elasticity=elasticity)
+    price_rows = scenario_price_map(
+        oil,
+        tier_by_scenario=tier_map,
+        elasticity=elasticity,
+        deflator_multiplier=deflator_multiplier,
+    )
     price_summary = summarise(price_rows)
     factor = annuity() * PGC_TO_TCO2
 

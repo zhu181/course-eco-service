@@ -35,33 +35,64 @@ from course_eco_service.pipeline.oil_reference import fetch_cl_monthly
 
 REPO = Path(__file__).resolve().parents[3]
 
+# Price-vintage conversion (2026-11-15): the NGFS bands are quoted in
+# US$2010/tCO2 while the observed EU ETS auction average is a 2025 USD figure.
+# The two are put on one vintage with the US GDP implicit price deflator
+# (FRED GDPDEF, 2005=100), annual average of quarters, 2010 -> 2025.
+#
+# This is an explicit assumption (A12): the deflator is the deflator of the
+# whole US economy, not of the carbon market, so the conversion carries a
+# +/-20% sensitivity.
+def _deflator_factor() -> dict[str, Any]:
+    try:
+        from course_eco_service.pipeline.us_deflator import deflator_factor, fetch_gdpdef
+
+        return deflator_factor(fetch_gdpdef(), 2010, 2025)
+    except Exception:  # pragma: no cover - offline fallback keeps the pipeline runnable
+        return {
+            "base_year": 2010,
+            "target_year": 2025,
+            "base_index": 89.6285,
+            "target_index": 128.8852,
+            "factor": 1.4381,
+            "source": "FRED GDPDEF (US GDP implicit price deflator, 2005=100), annual average of quarters",
+            "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPDEF",
+        }
+
+
+PRICE_VINTAGE = _deflator_factor()
+
 # Policy tiers: published shadow carbon price bands, used as the only
 # admissible price levels. Every band carries its source so that the paper
-# can cite it. Price vintages differ between sources and are NOT converted
-# here; the bands are indicative order-of-magnitude bounds.
+# can cite it. NGFS bands are quoted in US$2010/tCO2 and are converted to the
+# 2025 USD vintage of the observed policy price with PRICE_VINTAGE; the
+# conversion factor is reported in the artefacts and tested at +/-20%.
 POLICY_TIERS: dict[str, dict[str, Any]] = {
     "current_policies": {
         "label": "Current Policies (NGFS)",
-        "pi_low_usd_per_tco2": 0.0,
-        "pi_high_usd_per_tco2": 28.0,
-        "vintage": "US$2010/tCO2",
+        "pi_low_usd_2010_per_tco2": 0.0,
+        "pi_high_usd_2010_per_tco2": 28.0,
+        "vintage": "US$2010/tCO2 (source vintage), converted to 2025 USD",
         "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
     },
     "observed_policy_price": {
         "label": "Observed policy price today (EU ETS auction average)",
-        "pi_low_usd_per_tco2": 75.0,
-        "pi_high_usd_per_tco2": 90.0,
+        "pi_low_usd_2010_per_tco2": 75.0,
+        "pi_high_usd_2010_per_tco2": 90.0,
         "vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
         "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35.",
     },
     "net_zero_2050": {
         "label": "Net Zero 2050 (NGFS)",
-        "pi_low_usd_per_tco2": 100.0,
-        "pi_high_usd_per_tco2": 260.0,
-        "vintage": "US$2010/tCO2",
+        "pi_low_usd_2010_per_tco2": 100.0,
+        "pi_high_usd_2010_per_tco2": 260.0,
+        "vintage": "US$2010/tCO2 (source vintage), converted to 2025 USD",
         "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
     },
 }
+
+# The observed tier is already a 2025 USD figure and is not converted.
+_TIERS_NOT_CONVERTED = {"observed_policy_price"}
 
 # Baseline correspondence (assumption A11-a): a high oil price raises the
 # energy-security burden and weakens policy ambition, so the carbon shadow
@@ -146,12 +177,17 @@ def scenario_price_map(
     oil: dict[str, Any],
     tier_by_scenario: dict[str, str] | None = None,
     elasticity: float | None = None,
+    deflator_multiplier: float = 1.0,
 ) -> list[dict[str, Any]]:
     """Map oil scenarios to shadow-price bands.
 
     ``elasticity`` applies a bounded perturbation ``pi * (1 + beta * z)``
     where ``z`` is the standardised scenario index; it is a bound, not an
     estimated transmission.
+
+    ``deflator_multiplier`` scales the price-vintage conversion of the NGFS
+    bands (1.0 = the FRED GDPDEF 2010->2025 factor); the paper reports the
+    result at 0.8 and 1.2 as a sensitivity of assumption A12.
     """
     tier_by_scenario = tier_by_scenario or BASELINE_TIER_BY_SCENARIO
     thresholds = oil["thresholds_usd_per_bbl"]
@@ -168,8 +204,20 @@ def scenario_price_map(
         tier = tier_by_scenario[name]
         band = POLICY_TIERS[tier]
         z = (means[name] - mean_value) / sd
-        low = band["pi_low_usd_per_tco2"]
-        high = band["pi_high_usd_per_tco2"]
+        low_2010 = band["pi_low_usd_2010_per_tco2"]
+        high_2010 = band["pi_high_usd_2010_per_tco2"]
+        if tier in _TIERS_NOT_CONVERTED:
+            low = low_2010
+            high = high_2010
+            vintage = band["vintage"]
+        else:
+            factor = PRICE_VINTAGE["factor"] * deflator_multiplier
+            low = low_2010 * factor
+            high = high_2010 * factor
+            vintage = (
+                "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, "
+                f"factor {factor:.4f})"
+            )
         if elasticity:
             factor_low = 1 + elasticity * z
             factor_high = 1 + elasticity * z
@@ -185,7 +233,7 @@ def scenario_price_map(
                 "pi_low_usd_per_tco2": round(low, 2),
                 "pi_high_usd_per_tco2": round(high, 2),
                 "pi_mid_usd_per_tco2": round((low + high) / 2, 2),
-                "price_vintage": band["vintage"],
+                "price_vintage": vintage,
                 "source": band["source"],
                 "scenario_index_z": round(z, 4),
             }
@@ -288,8 +336,12 @@ def write_table(rows: list[dict[str, Any]], out_dir: Path) -> None:
             "{pi_high_usd_per_tco2:.0f} | {pi_mid_usd_per_tco2:.0f} |".format(**row)
         )
     lines.append("")
-    lines.append("Note: pi bands are external policy tiers (NGFS, ICAP), not market prices;")
-    lines.append("price vintages differ between sources and are not converted.")
+    lines.append(
+        "Note: pi bands are external policy tiers (NGFS, ICAP), not market prices. "
+        "NGFS bands are quoted in US$2010/tCO2 and are converted to 2025 USD with "
+        f"the US GDP deflator (factor {PRICE_VINTAGE['factor']:.4f}, FRED GDPDEF), "
+        "assumption A12; the conversion is tested at +/-20%."
+    )
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -310,10 +362,24 @@ def main() -> None:
     for elasticity in ELASTICITY_BOUNDS:
         rows = scenario_price_map(oil, elasticity=elasticity)
         variants[f"elasticity_{elasticity:g}"] = {"rows": rows, "summary": summarise(rows)}
+    for multiplier in (0.8, 1.2):
+        rows = scenario_price_map(oil, deflator_multiplier=multiplier)
+        variants[f"deflator_{multiplier:g}"] = {"rows": rows, "summary": summarise(rows)}
 
     payload = {
         "oil_reference": oil,
         "policy_tiers": POLICY_TIERS,
+        "price_vintage": {
+            "assumption": "A12",
+            "statement": (
+                "NGFS shadow-price bands (US$2010/tCO2) are converted to the "
+                "2025 USD vintage of the observed EU ETS auction average with the "
+                "US GDP implicit price deflator (FRED GDPDEF). The deflator is "
+                "the deflator of the whole US economy, not of the carbon market; "
+                "the conversion is therefore tested at +/-20%."
+            ),
+            **PRICE_VINTAGE,
+        },
         "assumption": {
             "id": "A11",
             "statement": (

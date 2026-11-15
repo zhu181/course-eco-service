@@ -27,25 +27,36 @@
  "policy_tiers": {
   "current_policies": {
    "label": "Current Policies (NGFS)",
-   "pi_low_usd_per_tco2": 0.0,
-   "pi_high_usd_per_tco2": 28.0,
-   "vintage": "US$2010/tCO2",
+   "pi_low_usd_2010_per_tco2": 0.0,
+   "pi_high_usd_2010_per_tco2": 28.0,
+   "vintage": "US$2010/tCO2 (source vintage), converted to 2025 USD",
    "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100."
   },
   "observed_policy_price": {
    "label": "Observed policy price today (EU ETS auction average)",
-   "pi_low_usd_per_tco2": 75.0,
-   "pi_high_usd_per_tco2": 90.0,
+   "pi_low_usd_2010_per_tco2": 75.0,
+   "pi_high_usd_2010_per_tco2": 90.0,
    "vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
    "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35."
   },
   "net_zero_2050": {
    "label": "Net Zero 2050 (NGFS)",
-   "pi_low_usd_per_tco2": 100.0,
-   "pi_high_usd_per_tco2": 260.0,
-   "vintage": "US$2010/tCO2",
+   "pi_low_usd_2010_per_tco2": 100.0,
+   "pi_high_usd_2010_per_tco2": 260.0,
+   "vintage": "US$2010/tCO2 (source vintage), converted to 2025 USD",
    "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050)."
   }
+ },
+ "price_vintage": {
+  "assumption": "A12",
+  "statement": "NGFS shadow-price bands (US$2010/tCO2) are converted to the 2025 USD vintage of the observed EU ETS auction average with the US GDP implicit price deflator (FRED GDPDEF). The deflator is the deflator of the whole US economy, not of the carbon market; the conversion is therefore tested at +/-20%.",
+  "base_year": 2010,
+  "target_year": 2025,
+  "base_index": 89.6285,
+  "target_index": 128.8852,
+  "factor": 1.438,
+  "source": "FRED GDPDEF (US GDP implicit price deflator, 2005=100), annual average of quarters",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPDEF&cosd=2009-01-01&coed=2026-12-31"
  },
  "assumption": {
   "id": "A11",
@@ -61,10 +72,10 @@
      "weight": 0.3347,
      "policy_tier": "net_zero_2050",
      "policy_tier_label": "Net Zero 2050 (NGFS)",
-     "pi_low_usd_per_tco2": 100.0,
-     "pi_high_usd_per_tco2": 260.0,
-     "pi_mid_usd_per_tco2": 180.0,
-     "price_vintage": "US$2010/tCO2",
+     "pi_low_usd_per_tco2": 143.8,
+     "pi_high_usd_per_tco2": 373.88,
+     "pi_mid_usd_per_tco2": 258.84,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
      "scenario_index_z": -1.2106
     },
@@ -88,20 +99,20 @@
      "policy_tier": "current_policies",
      "policy_tier_label": "Current Policies (NGFS)",
      "pi_low_usd_per_tco2": 0.0,
-     "pi_high_usd_per_tco2": 28.0,
-     "pi_mid_usd_per_tco2": 14.0,
-     "price_vintage": "US$2010/tCO2",
+     "pi_high_usd_per_tco2": 40.26,
+     "pi_mid_usd_per_tco2": 20.13,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
      "scenario_index_z": 1.2384
     }
    ],
    "summary": {
-    "expected_pi_usd_per_tco2": 92.35,
+    "expected_pi_usd_per_tco2": 120.78,
     "expected_pi_band_usd_per_tco2": [
-     58.42,
-     126.28
+     73.08,
+     168.48
     ],
-    "scenario_dispersion_sd_usd_per_tco2": 68.16
+    "scenario_dispersion_sd_usd_per_tco2": 101.18
    }
   },
   "reversed_sign": {
@@ -113,9 +124,9 @@
      "policy_tier": "current_policies",
      "policy_tier_label": "Current Policies (NGFS)",
      "pi_low_usd_per_tco2": 0.0,
-     "pi_high_usd_per_tco2": 28.0,
-     "pi_mid_usd_per_tco2": 14.0,
-     "price_vintage": "US$2010/tCO2",
+     "pi_high_usd_per_tco2": 40.26,
+     "pi_mid_usd_per_tco2": 20.13,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
      "scenario_index_z": -1.2106
     },
@@ -138,21 +149,21 @@
      "weight": 0.3327,
      "policy_tier": "net_zero_2050",
      "policy_tier_label": "Net Zero 2050 (NGFS)",
-     "pi_low_usd_per_tco2": 100.0,
-     "pi_high_usd_per_tco2": 260.0,
-     "pi_mid_usd_per_tco2": 180.0,
-     "price_vintage": "US$2010/tCO2",
+     "pi_low_usd_per_tco2": 143.8,
+     "pi_high_usd_per_tco2": 373.88,
+     "pi_mid_usd_per_tco2": 258.84,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
      "scenario_index_z": 1.2384
     }
    ],
    "summary": {
-    "expected_pi_usd_per_tco2": 92.02,
+    "expected_pi_usd_per_tco2": 120.3,
     "expected_pi_band_usd_per_tco2": [
-     58.22,
-     125.82
+     72.79,
+     167.81
     ],
-    "scenario_dispersion_sd_usd_per_tco2": 68.14
+    "scenario_dispersion_sd_usd_per_tco2": 101.09
    }
   },
   "elasticity_0.03": {
@@ -163,10 +174,10 @@
      "weight": 0.3347,
      "policy_tier": "net_zero_2050",
      "policy_tier_label": "Net Zero 2050 (NGFS)",
-     "pi_low_usd_per_tco2": 96.37,
-     "pi_high_usd_per_tco2": 250.56,
-     "pi_mid_usd_per_tco2": 173.46,
-     "price_vintage": "US$2010/tCO2",
+     "pi_low_usd_per_tco2": 138.58,
+     "pi_high_usd_per_tco2": 360.3,
+     "pi_mid_usd_per_tco2": 249.44,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
      "scenario_index_z": -1.2106
     },
@@ -190,20 +201,20 @@
      "policy_tier": "current_policies",
      "policy_tier_label": "Current Policies (NGFS)",
      "pi_low_usd_per_tco2": 0.0,
-     "pi_high_usd_per_tco2": 29.04,
-     "pi_mid_usd_per_tco2": 14.52,
-     "price_vintage": "US$2010/tCO2",
+     "pi_high_usd_per_tco2": 41.76,
+     "pi_mid_usd_per_tco2": 20.88,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
      "scenario_index_z": 1.2384
     }
    ],
    "summary": {
-    "expected_pi_usd_per_tco2": 90.31,
+    "expected_pi_usd_per_tco2": 117.86,
     "expected_pi_band_usd_per_tco2": [
-     57.19,
-     123.44
+     71.32,
+     164.4
     ],
-    "scenario_dispersion_sd_usd_per_tco2": 65.16
+    "scenario_dispersion_sd_usd_per_tco2": 96.65
    }
   },
   "elasticity_0.1": {
@@ -214,10 +225,10 @@
      "weight": 0.3347,
      "policy_tier": "net_zero_2050",
      "policy_tier_label": "Net Zero 2050 (NGFS)",
-     "pi_low_usd_per_tco2": 87.89,
-     "pi_high_usd_per_tco2": 228.52,
-     "pi_mid_usd_per_tco2": 158.21,
-     "price_vintage": "US$2010/tCO2",
+     "pi_low_usd_per_tco2": 126.39,
+     "pi_high_usd_per_tco2": 328.62,
+     "pi_mid_usd_per_tco2": 227.51,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
      "scenario_index_z": -1.2106
     },
@@ -241,20 +252,20 @@
      "policy_tier": "current_policies",
      "policy_tier_label": "Current Policies (NGFS)",
      "pi_low_usd_per_tco2": 0.0,
-     "pi_high_usd_per_tco2": 31.47,
-     "pi_mid_usd_per_tco2": 15.73,
-     "price_vintage": "US$2010/tCO2",
+     "pi_high_usd_per_tco2": 45.25,
+     "pi_mid_usd_per_tco2": 22.63,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
      "scenario_index_z": 1.2384
     }
    ],
    "summary": {
-    "expected_pi_usd_per_tco2": 85.56,
+    "expected_pi_usd_per_tco2": 111.05,
     "expected_pi_band_usd_per_tco2": [
-     54.3,
-     116.82
+     67.19,
+     154.9
     ],
-    "scenario_dispersion_sd_usd_per_tco2": 58.24
+    "scenario_dispersion_sd_usd_per_tco2": 86.12
    }
   },
   "elasticity_0.58": {
@@ -265,10 +276,10 @@
      "weight": 0.3347,
      "policy_tier": "net_zero_2050",
      "policy_tier_label": "Net Zero 2050 (NGFS)",
-     "pi_low_usd_per_tco2": 29.79,
-     "pi_high_usd_per_tco2": 77.44,
-     "pi_mid_usd_per_tco2": 53.62,
-     "price_vintage": "US$2010/tCO2",
+     "pi_low_usd_per_tco2": 42.83,
+     "pi_high_usd_per_tco2": 111.37,
+     "pi_mid_usd_per_tco2": 77.1,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
      "scenario_index_z": -1.2106
     },
@@ -292,20 +303,122 @@
      "policy_tier": "current_policies",
      "policy_tier_label": "Current Policies (NGFS)",
      "pi_low_usd_per_tco2": 0.0,
-     "pi_high_usd_per_tco2": 48.11,
-     "pi_mid_usd_per_tco2": 24.06,
-     "price_vintage": "US$2010/tCO2",
+     "pi_high_usd_per_tco2": 69.19,
+     "pi_mid_usd_per_tco2": 34.59,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
      "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
      "scenario_index_z": 1.2384
     }
    ],
    "summary": {
-    "expected_pi_usd_per_tco2": 52.96,
+    "expected_pi_usd_per_tco2": 64.32,
     "expected_pi_band_usd_per_tco2": [
-     34.52,
-     71.39
+     38.89,
+     89.76
     ],
-    "scenario_dispersion_sd_usd_per_tco2": 23.3
+    "scenario_dispersion_sd_usd_per_tco2": 21.05
+   }
+  },
+  "deflator_0.8": {
+   "rows": [
+    {
+     "scenario": "low_oil",
+     "label": "low oil (transition-friendly)",
+     "weight": 0.3347,
+     "policy_tier": "net_zero_2050",
+     "policy_tier_label": "Net Zero 2050 (NGFS)",
+     "pi_low_usd_per_tco2": 115.04,
+     "pi_high_usd_per_tco2": 299.1,
+     "pi_mid_usd_per_tco2": 207.07,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.1504)",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
+     "scenario_index_z": -1.2106
+    },
+    {
+     "scenario": "mid_oil",
+     "label": "mid oil",
+     "weight": 0.3327,
+     "policy_tier": "observed_policy_price",
+     "policy_tier_label": "Observed policy price today (EU ETS auction average)",
+     "pi_low_usd_per_tco2": 75.0,
+     "pi_high_usd_per_tco2": 90.0,
+     "pi_mid_usd_per_tco2": 82.5,
+     "price_vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
+     "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35.",
+     "scenario_index_z": -0.0279
+    },
+    {
+     "scenario": "high_oil",
+     "label": "high oil (supply pressure)",
+     "weight": 0.3327,
+     "policy_tier": "current_policies",
+     "policy_tier_label": "Current Policies (NGFS)",
+     "pi_low_usd_per_tco2": 0.0,
+     "pi_high_usd_per_tco2": 32.21,
+     "pi_mid_usd_per_tco2": 16.11,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.1504)",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
+     "scenario_index_z": 1.2384
+    }
+   ],
+   "summary": {
+    "expected_pi_usd_per_tco2": 102.11,
+    "expected_pi_band_usd_per_tco2": [
+     63.46,
+     140.77
+    ],
+    "scenario_dispersion_sd_usd_per_tco2": 79.22
+   }
+  },
+  "deflator_1.2": {
+   "rows": [
+    {
+     "scenario": "low_oil",
+     "label": "low oil (transition-friendly)",
+     "weight": 0.3347,
+     "policy_tier": "net_zero_2050",
+     "policy_tier_label": "Net Zero 2050 (NGFS)",
+     "pi_low_usd_per_tco2": 172.56,
+     "pi_high_usd_per_tco2": 448.66,
+     "pi_mid_usd_per_tco2": 310.61,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.7256)",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
+     "scenario_index_z": -1.2106
+    },
+    {
+     "scenario": "mid_oil",
+     "label": "mid oil",
+     "weight": 0.3327,
+     "policy_tier": "observed_policy_price",
+     "policy_tier_label": "Observed policy price today (EU ETS auction average)",
+     "pi_low_usd_per_tco2": 75.0,
+     "pi_high_usd_per_tco2": 90.0,
+     "pi_mid_usd_per_tco2": 82.5,
+     "price_vintage": "USD/tCO2 (2025 auction average, rounded to a USD band around EUR 73.43 at ~1.13 USD/EUR)",
+     "source": "ICAP Allowance Price Explorer: EU ETS 2025 auction average price EUR 73.43, secondary market average EUR 74.35.",
+     "scenario_index_z": -0.0279
+    },
+    {
+     "scenario": "high_oil",
+     "label": "high oil (supply pressure)",
+     "weight": 0.3327,
+     "policy_tier": "current_policies",
+     "policy_tier_label": "Current Policies (NGFS)",
+     "pi_low_usd_per_tco2": 0.0,
+     "pi_high_usd_per_tco2": 48.32,
+     "pi_mid_usd_per_tco2": 24.16,
+     "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.7256)",
+     "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
+     "scenario_index_z": 1.2384
+    }
+   ],
+   "summary": {
+    "expected_pi_usd_per_tco2": 139.45,
+    "expected_pi_band_usd_per_tco2": [
+     82.71,
+     196.19
+    ],
+    "scenario_dispersion_sd_usd_per_tco2": 123.72
    }
   }
  },
@@ -322,17 +435,17 @@
     "mid_oil": 0.3333,
     "high_oil": 0.3333
    },
-   "expected_pi_usd_per_tco2": 92.16,
+   "expected_pi_usd_per_tco2": 120.48,
    "expected_pi_band_usd_per_tco2": [
-    58.33,
-    125.99
+    72.93,
+    168.03
    ],
    "variant_expected_pi_usd_per_tco2": {
-    "baseline": 92.16,
-    "reversed_sign": 92.16,
-    "elasticity_0.03": 90.11,
-    "elasticity_0.1": 85.35,
-    "elasticity_0.58": 52.67
+    "baseline": 120.48,
+    "reversed_sign": 120.48,
+    "elasticity_0.03": 117.48,
+    "elasticity_0.1": 110.48,
+    "elasticity_0.58": 62.48
    }
   },
   {
@@ -347,17 +460,17 @@
     "mid_oil": 0.3333,
     "high_oil": 0.3333
    },
-   "expected_pi_usd_per_tco2": 92.16,
+   "expected_pi_usd_per_tco2": 120.48,
    "expected_pi_band_usd_per_tco2": [
-    58.33,
-    125.99
+    72.93,
+    168.03
    ],
    "variant_expected_pi_usd_per_tco2": {
-    "baseline": 92.16,
-    "reversed_sign": 92.16,
-    "elasticity_0.03": 90.11,
-    "elasticity_0.1": 85.35,
-    "elasticity_0.58": 52.67
+    "baseline": 120.48,
+    "reversed_sign": 120.48,
+    "elasticity_0.03": 117.51,
+    "elasticity_0.1": 110.57,
+    "elasticity_0.58": 63.01
    }
   },
   {
@@ -372,17 +485,17 @@
     "mid_oil": 0.3333,
     "high_oil": 0.3333
    },
-   "expected_pi_usd_per_tco2": 92.16,
+   "expected_pi_usd_per_tco2": 120.48,
    "expected_pi_band_usd_per_tco2": [
-    58.33,
-    125.99
+    72.93,
+    168.03
    ],
    "variant_expected_pi_usd_per_tco2": {
-    "baseline": 92.16,
-    "reversed_sign": 92.16,
-    "elasticity_0.03": 90.11,
-    "elasticity_0.1": 85.35,
-    "elasticity_0.58": 52.68
+    "baseline": 120.48,
+    "reversed_sign": 120.48,
+    "elasticity_0.03": 117.51,
+    "elasticity_0.1": 110.58,
+    "elasticity_0.58": 63.04
    }
   },
   {
@@ -397,17 +510,17 @@
     "mid_oil": 0.3306,
     "high_oil": 0.3306
    },
-   "expected_pi_usd_per_tco2": 92.87,
+   "expected_pi_usd_per_tco2": 121.6,
    "expected_pi_band_usd_per_tco2": [
-    58.66,
-    127.07
+    73.5,
+    169.7
    ],
    "variant_expected_pi_usd_per_tco2": {
-    "baseline": 92.87,
-    "reversed_sign": 91.52,
-    "elasticity_0.03": 90.79,
-    "elasticity_0.1": 85.93,
-    "elasticity_0.58": 52.62
+    "baseline": 121.6,
+    "reversed_sign": 119.67,
+    "elasticity_0.03": 118.57,
+    "elasticity_0.1": 111.5,
+    "elasticity_0.58": 63.0
    }
   }
  ]

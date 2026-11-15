@@ -42,10 +42,10 @@
    "weight": 0.3347,
    "policy_tier": "net_zero_2050",
    "policy_tier_label": "Net Zero 2050 (NGFS)",
-   "pi_low_usd_per_tco2": 100.0,
-   "pi_high_usd_per_tco2": 260.0,
-   "pi_mid_usd_per_tco2": 180.0,
-   "price_vintage": "US$2010/tCO2",
+   "pi_low_usd_per_tco2": 143.8,
+   "pi_high_usd_per_tco2": 373.88,
+   "pi_mid_usd_per_tco2": 258.84,
+   "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
    "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: 100-260 US$2010/tCO2 by 2030 (500-1250 by 2050).",
    "scenario_index_z": -1.2106
   },
@@ -69,20 +69,20 @@
    "policy_tier": "current_policies",
    "policy_tier_label": "Current Policies (NGFS)",
    "pi_low_usd_per_tco2": 0.0,
-   "pi_high_usd_per_tco2": 28.0,
-   "pi_mid_usd_per_tco2": 14.0,
-   "price_vintage": "US$2010/tCO2",
+   "pi_high_usd_per_tco2": 40.26,
+   "pi_mid_usd_per_tco2": 20.13,
+   "price_vintage": "USD/tCO2 (2025 USD; source US$2010 converted with the US GDP deflator, factor 1.4380)",
    "source": "NGFS (2023) Climate Scenarios of the IPCC AR6, Chapter 3: at most 10 US$2010/tCO2 by 2030 and 28 US$2010/tCO2 by 2100.",
    "scenario_index_z": 1.2384
   }
  ],
  "scenario_price_summary": {
-  "expected_pi_usd_per_tco2": 92.35,
+  "expected_pi_usd_per_tco2": 120.78,
   "expected_pi_band_usd_per_tco2": [
-   58.42,
-   126.28
+   73.08,
+   168.48
   ],
-  "scenario_dispersion_sd_usd_per_tco2": 68.16
+  "scenario_dispersion_sd_usd_per_tco2": 101.18
  },
  "beta_regression": {
   "slope_ppm_per_degC": 1.5837,
@@ -90,16 +90,16 @@
   "n": 46
  },
  "months": 30,
- "mean_npv_scenario_pi_usd": 17801214387853.5,
+ "mean_npv_scenario_pi_usd": 23281328356956.6,
  "mean_npv_phase1_constant_pi_usd": 5782744251603.7,
- "mean_npv_ratio_scenario_over_phase1": 3.0783,
+ "mean_npv_ratio_scenario_over_phase1": 4.026,
  "mean_npv_market_over_no_market": 1.5064,
  "mean_variance_shares": {
   "physical_channel_market_belief": 0.0,
   "price_channel_shadow_price": 1.0,
   "interaction": 0.0
  },
- "mean_interval_width_p5_p95_scenario": 44786783376688.4,
+ "mean_interval_width_p5_p95_scenario": 64403510796899.9,
  "caveats": [
   "The scenario weights are historical frequencies of a public oil series, not market beliefs about future policy.",
   "The oil-to-policy correspondence is an assumption (A11); the opposite sign is reported as a sensitivity.",
