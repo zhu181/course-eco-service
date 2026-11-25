@@ -662,7 +662,7 @@ python research/raw/third_city_probe.py
 #   research/raw/cast_developed_bmp_unit_costs.xlsx
 python research/raw/cost_side_cast.py```
 
-包内模块（新增，需 `PYTHONPATH=src`；两族尚无冻结快照，故需先采集）：
+包内模块（需 `PYTHONPATH=src`；两族已有冻结快照，见 §14）：
 
 ```bash
 # 采集（网络）
@@ -698,4 +698,76 @@ PYTHONPATH=src python -m course_eco_service.pipeline.earthquake_family --snapsho
 
 **冻结边界**：主案例路径零改动 —— `buckets.parse_bucket`、`pipeline/implied.py`、`pipeline/panel.py`、`export/check.py`、`scripts/checksums.py` 均未改；用冻结快照重跑 `pipeline.implied`，31/31 行与 `data/processed/implied_scores.csv` 逐位一致（mean_overround −0.002968、30/30 胜气候学、顶档命中 25/30、mean prob 0.661906）。新族的产物写在 `data/processed/precip_family_*.csv|json` 与 `earthquake_family_*.csv|json`，但**尚未进入 `scripts/checksums.py` 的清单**（前置条件是冻结快照入库并被论文采用）。
 
-**未做**：两族还没有冻结快照（仓库里没有对应的 `data/raw/<stamp>`），包内模块目前只做了合成快照的冒烟测试；真值侧仍留在 `research/raw/`。
+**未做（截至 §14 之前）**：两族没有冻结快照，包内模块只做了合成快照的冒烟测试；真值侧仍留在 `research/raw/`。§14 记录了两族的真实快照与包内复现结果，以及这一步纠正的四个事实：标签路由、标题空白、夏令时窗口、结算印价。
+
+---
+
+## 14. 冻结快照与包内复现（2026-11-26）
+
+两族已各自采集成冻结快照，包内模块直接读快照复现：
+
+| 族 | 快照 | 事件 | 腿 | 带成交历史的腿 |
+|---|---|---|---|---|
+| 城市月降水 | `data/raw/20261125T233014Z` | 51 | 364 | 364 |
+| 地震周计数 | `data/raw/20261125T233443Z` | 28 | 224 | 224 |
+
+### 14.1 采集这一步就纠正了两个事实
+
+1. **自由文本检索不足以定义一个族。** 只跑 public-search 的快照只有 49 个降水阶梯，缺 2025 年 12 月的纽约与西雅图两个阶梯；补上 `precipitation` 标签（tag 103041）后才是 51，与研究侧普查一致。地震族同理补上 `earthquake` 标签（tag 100184）。教训：族的定义必须同时写清标签路由与检索词，任何一条单独的路由都不完整。
+2. **四个 6.5 阶梯的标题里有两个空格**（"worldwide  September 7"）。研究脚本的正则吞掉了它们，包内模块因此一度只解析到 24 个阶梯。标题解析必须容忍空白串。
+
+### 14.2 真值窗口：夏令时不是细节
+
+研究 replay 用固定的 −4h 把合约窗口折算成 UTC。对 8–10 月的窗口这是对的，对 11 月的窗口是错的：2026 年夏令时在 11 月 1 日结束，此后 Eastern 是 EST（−5），00:00 Eastern = 05:00 UTC 而不是 04:00。包内 `window_bounds()` 在每个边界读偏移，因此与研究脚本在 11 月窗口上不同。
+
+重算 26 个已结算窗口的 USGS 计数后：**计数没有一项改变**（差异只在键上）。也就是说，五个「市场结算档 ≠ 现行目录计数」的冲突不是时区造成的，来源仍是目录事后修订（ADR-0001 的同构问题）。这次重算的价值在于排除一个替代解释，而不是改数字。
+
+### 14.3 两种估计量，必须写清
+
+同一个隐含分布可以按两种已实现事件打分：
+
+- **按市场自己的结算档**（`market_brier`）：主案例 `pipeline/implied.py` 用的就是这个（`realised = winning`），回答「市场有没有给自己的结算定价」。
+- **按观测到的真值档**（`truth_brier`）：回答「市场有没有给实际发生的事定价」。研究 replay 的 `market_brier` 其实是这一种，比包内口径更严。
+
+在真值 ≠ 结算档的窗口上两者必然不同。包内两个族模块现在同时输出两种，以及气候学基准的两种，摘要里分别是 `mean_market_brier` / `mean_truth_brier` / `mean_climatology_brier` / `mean_climatology_truth_brier`。
+
+### 14.4 结算印价污染了「结算时刻」读法
+
+降水族的 `end_date` 读法取的是合约结算时刻之前最后一条成交价 —— 但结算印价把赢家腿打成 1.0，于是价格向量里混进了结算本身的信息，而不是预测。结果：`end_date` 的自洽率（39/51）低于 `month_end`（43/51），按结算档打分的 Brier 也更差（0.133538 对 0.067538）。**月末读法才是诚实的 nowcast 读法**；地震族的 `window_end` 与 `settle` 两个读法取到同一条最后成交价、给出完全相同的数字，是同一个现象的另一种表现（结算紧接在窗口结束之后）。
+
+### 14.5 包内数字
+
+城市月降水（快照 `20261125T233014Z`；51 个合约、46 个已结算、50 个通过划分检查、30 个有真值、24 个真值落在赢家档、6 个冲突 —— 6 个冲突全部是西雅图，合约结算口径是 NOAA/NWS 的 "Seattle City Area" 区域汇总，我们手里只有机场站）：
+
+| 读法 | 自洽 | 打分 | 市场 Brier（结算档） | 市场 Brier（真值档） | 气候学 Brier | 市场胜气候学 |
+|---|---|---|---|---|---|---|
+| `month_end` | 43 | 39 | 0.067538 | 0.395437 | 0.784103 | 26 |
+| `end_date` | 39 | 35 | 0.133538 | 0.348116 | 0.806204 | 24 |
+
+地震周计数（快照 `20261125T233443Z`；28 个合约、26 个已结算、26 个有真值、21 个真值落在赢家档、5 个冲突）：
+
+| 读法 | 自洽 | 打分 | 市场 Brier（结算档） | 市场 Brier（真值档） | 气候学 Brier（真值档） | 市场胜气候学 |
+|---|---|---|---|---|---|---|
+| 窗口起点 | 23 | 21 | 0.801883 | 0.771172 | 1.586667 | 19 |
+| 窗口中点 | 24 | 22 | 0.717203 | 0.693298 | 1.612727 | 20 |
+| 窗口终点＝结算 | 26 | 24 | 0.276675 | 0.427308 | 1.662500 | 23 |
+
+地震族在真值口径下与研究 replay 完全一致（`mean_truth_brier` 0.427308 对 0.427）。「窗口前 3 天」与「开盘」两个读法没有可用价格（complete = 0）：这些阶梯在窗口开始前基本没有成交。
+
+### 14.6 复现
+
+```bash
+export HTTPS_PROXY=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890
+
+# 侧表（真值与气候学；气候学离线从缓存算，真值需要网络）
+python research/raw/precip_side_tables.py --snapshot data/raw/20261125T233014Z
+python research/raw/earthquake_truth_and_climatology.py --snapshot data/raw/20261125T233443Z
+
+# 包内两个族
+PYTHONPATH=src python -m course_eco_service.pipeline.precip_family   --snapshot data/raw/20261125T233014Z   --truth research/raw/precip_truth_table.csv   --climatology research/raw/precip_climatology.csv
+PYTHONPATH=src python -m course_eco_service.pipeline.earthquake_family   --snapshot data/raw/20261125T233443Z   --truth research/raw/earthquake_truth_table.csv   --climatology research/raw/earthquake_climatology.csv
+```
+
+### 14.7 边界没有变
+
+两个族仍然是描述性证据：样本量（§9）不允许报 p 值；降水族的服务侧结论仍然是单城结论；新族的产物虽然落在 `data/processed/`，但**仍不进入 `scripts/checksums.py` 的清单**，因为论文还没有采用它们的数字 —— 采用是进入校验清单的前置条件。

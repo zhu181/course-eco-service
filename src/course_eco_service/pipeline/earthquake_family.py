@@ -44,7 +44,10 @@ from course_eco_service.pipeline.implied import (
 )
 
 TITLE = re.compile(
-    r"How many (?P<threshold>\d+(?:\.\d+)?) or above earthquakes worldwide (?P<start>[A-Za-z]+ \d{1,2}) - (?P<end>[A-Za-z]+ \d{1,2})\?",
+    # Four of the 6.5 ladders carry a double space in the title
+    # ("worldwide  September 7"), so the separator is a whitespace run.
+    r"How many (?P<threshold>\d+(?:\.\d+)?) or above earthquakes worldwide\s+"
+    r"(?P<start>[A-Za-z]+\s+\d{1,2})\s*-\s*(?P<end>[A-Za-z]+\s+\d{1,2})\?",
     re.IGNORECASE,
 )
 MONTHS = {
@@ -113,11 +116,17 @@ def main() -> None:
     parser.add_argument("--out", default="data/processed/earthquake_family_scores.csv", type=Path)
     parser.add_argument("--summary", default="data/processed/earthquake_family_summary.json", type=Path)
     parser.add_argument("--truth", type=Path, help="CSV with columns title, count, count_source")
+    parser.add_argument(
+        "--climatology",
+        type=Path,
+        help="CSV with columns title, probs (JSON list aligned to the ladder)",
+    )
     args = parser.parse_args()
 
     events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
     truths = read_truth(args.truth)
+    climatologies = read_truth(args.climatology)
 
     rows: list[dict[str, Any]] = []
     for event in events:
@@ -203,7 +212,26 @@ def main() -> None:
                 if verdict.coherent:
                     row[f"{name}_market_brier"] = multiclass_brier(implied, winner)
                     row[f"{name}_market_log_score"] = log_score(implied, winner)
-                    row[f"{name}_market_beats_climatology"] = None
+                    if truth_bucket is not None:
+                        # Second estimand: the same distribution scored against the
+                        # catalogue count rather than against the market's own
+                        # settlement.  The two differ on the windows where the
+                        # USGS revised the catalogue after the market settled.
+                        row[f"{name}_truth_brier"] = multiclass_brier(implied, truth_bucket)
+                        row[f"{name}_truth_log_score"] = log_score(implied, truth_bucket)
+                    climate_row = climatologies.get(title)
+                    if climate_row and (climate_row.get("probs") or "").strip():
+                        probs = json.loads(climate_row["probs"])
+                        if len(probs) == len(buckets):
+                            row[f"{name}_climatology_brier"] = multiclass_brier(probs, winner)
+                            row[f"{name}_climatology_log_score"] = log_score(probs, winner)
+                            row[f"{name}_market_beats_climatology"] = (
+                                row[f"{name}_market_brier"] < row[f"{name}_climatology_brier"]
+                            )
+                            if truth_bucket is not None:
+                                row[f"{name}_climatology_truth_brier"] = multiclass_brier(
+                                    probs, truth_bucket
+                                )
         rows.append(row)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -221,9 +249,15 @@ def main() -> None:
     summary: dict[str, Any] = {
         "contracts": len(rows),
         "settled": sum(1 for r in rows if r["settled"]),
-        "truth_available": sum(1 for r in rows if r["truth_count"] is not None),
-        "truth_in_winner_bucket": sum(1 for r in rows if r["truth_in_winner_bucket"] is True),
-        "truth_conflicts": sum(1 for r in rows if r["truth_in_winner_bucket"] is False),
+        "truth_available": sum(
+            1 for r in rows if r["settled"] and r.get("truth_count") is not None
+        ),
+        "truth_in_winner_bucket": sum(
+            1 for r in rows if r["settled"] and r.get("truth_in_winner_bucket") is True
+        ),
+        "truth_conflicts": sum(
+            1 for r in rows if r["settled"] and r.get("truth_in_winner_bucket") is False
+        ),
         "readings": {},
     }
     for name in ("open", "window_start_minus_3d", "window_start", "mid_window", "window_end", "settle"):
@@ -240,6 +274,50 @@ def main() -> None:
                 sum(r[f"{name}_implied_prob_on_winner"] for r in scored) / len(scored), 6
             )
             if scored
+            else None,
+            "mean_truth_brier": round(
+                sum(r[f"{name}_truth_brier"] for r in scored if r.get(f"{name}_truth_brier") is not None)
+                / max(1, sum(1 for r in scored if r.get(f"{name}_truth_brier") is not None)),
+                6,
+            )
+            if any(r.get(f"{name}_truth_brier") is not None for r in scored)
+            else None,
+            "mean_climatology_brier": round(
+                sum(
+                    r[f"{name}_climatology_brier"]
+                    for r in scored
+                    if r.get(f"{name}_climatology_brier") is not None
+                )
+                / max(
+                    1,
+                    sum(1 for r in scored if r.get(f"{name}_climatology_brier") is not None),
+                ),
+                6,
+            )
+            if any(r.get(f"{name}_climatology_brier") is not None for r in scored)
+            else None,
+            "beats_climatology": sum(
+                1
+                for r in scored
+                if r.get(f"{name}_market_beats_climatology") is True
+            ),
+            "mean_climatology_truth_brier": round(
+                sum(
+                    r[f"{name}_climatology_truth_brier"]
+                    for r in scored
+                    if r.get(f"{name}_climatology_truth_brier") is not None
+                )
+                / max(
+                    1,
+                    sum(
+                        1
+                        for r in scored
+                        if r.get(f"{name}_climatology_truth_brier") is not None
+                    ),
+                ),
+                6,
+            )
+            if any(r.get(f"{name}_climatology_truth_brier") is not None for r in scored)
             else None,
         }
     args.summary.parent.mkdir(parents=True, exist_ok=True)

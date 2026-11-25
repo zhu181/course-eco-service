@@ -135,7 +135,10 @@ FAMILIES: dict[str, Family] = {
     "precip_city_monthly": Family(
         name="precip_city_monthly",
         title_pattern=r"^Precipitation in [A-Za-z ]+ in [A-Za-z]+\?$",
-        tag_ids=[],
+        # The public-search route alone misses the older ladders (the December
+        # 2025 New York and Seattle ladders were absent from a search-only
+        # snapshot), so the precipitation tag is collected as well.
+        tag_ids=[103041],
         search_queries=["precipitation in", "monthly precipitation", "inches of rain"],
         label="monthly city precipitation ladder",
     ),
@@ -143,7 +146,7 @@ FAMILIES: dict[str, Family] = {
     "earthquake_weekly": Family(
         name="earthquake_weekly",
         title_pattern=r"^How many \d+(\.\d+)? or above earthquakes worldwide",
-        tag_ids=[],
+        tag_ids=[100184],
         search_queries=["earthquakes worldwide", "earthquake magnitude"],
         label="weekly global earthquake count ladder",
         bucket_kind="count",
@@ -297,10 +300,10 @@ def collect(
     snapshot_dir = output_root / stamp
     snapshot_dir.mkdir(parents=True, exist_ok=True)
     (snapshot_dir / "events.json").write_text(
-        json.dumps(events, ensure_ascii=False, indent=1), encoding="utf-8"
+        json.dumps(events, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
     )
     (snapshot_dir / "histories.json").write_text(
-        json.dumps(histories, ensure_ascii=False), encoding="utf-8"
+        json.dumps(histories, ensure_ascii=False), encoding="utf-8", newline="\n"
     )
     manifest = {
         "fetched_at_utc": stamp,
@@ -321,7 +324,7 @@ def collect(
         "note": "Raw snapshot, committed to the repository. Analysis must read this directory.",
     }
     (snapshot_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
     )
     return snapshot_dir
 

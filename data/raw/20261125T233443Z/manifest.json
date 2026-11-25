@@ -1,0 +1,52 @@
+{
+ "fetched_at_utc": "20261125T233443Z",
+ "family": "earthquake_weekly",
+ "family_label": "weekly global earthquake count ladder",
+ "bucket_kind": "count",
+ "gamma_base": "https://gamma-api.polymarket.com",
+ "clob_base": "https://clob.polymarket.com",
+ "clob_history": true,
+ "tag_ids": [
+  100184
+ ],
+ "search_queries": [
+  "earthquakes worldwide",
+  "earthquake magnitude"
+ ],
+ "fidelity_minutes": 1440,
+ "interval": "max",
+ "events": 28,
+ "legs": 224,
+ "legs_with_history": 224,
+ "event_titles": [
+  "How many 5.5 or above earthquakes worldwide August 24 - August 30?",
+  "How many 5.5 or above earthquakes worldwide August 31 - September 6?",
+  "How many 5.5 or above earthquakes worldwide November 16 - November 22?",
+  "How many 5.5 or above earthquakes worldwide November 2 - November 8?",
+  "How many 5.5 or above earthquakes worldwide November 23 - November 29?",
+  "How many 5.5 or above earthquakes worldwide November 9 - November 15?",
+  "How many 5.5 or above earthquakes worldwide October 12 - October 18?",
+  "How many 5.5 or above earthquakes worldwide October 19 - October 25?",
+  "How many 5.5 or above earthquakes worldwide October 26 - November 1?",
+  "How many 5.5 or above earthquakes worldwide October 5 - October 11?",
+  "How many 5.5 or above earthquakes worldwide September 14 - September 20?",
+  "How many 5.5 or above earthquakes worldwide September 21 - September 27?",
+  "How many 5.5 or above earthquakes worldwide September 28 - October 4?",
+  "How many 5.5 or above earthquakes worldwide September 7 - September 13?",
+  "How many 6.5 or above earthquakes worldwide  September 14 - September 20?",
+  "How many 6.5 or above earthquakes worldwide  September 21 - September 27?",
+  "How many 6.5 or above earthquakes worldwide  September 28 - October 4?",
+  "How many 6.5 or above earthquakes worldwide  September 7 - September 13?",
+  "How many 6.5 or above earthquakes worldwide August 24 - August 30?",
+  "How many 6.5 or above earthquakes worldwide August 31 - September 6?",
+  "How many 6.5 or above earthquakes worldwide November 16 - November 22?",
+  "How many 6.5 or above earthquakes worldwide November 2 - November 8?",
+  "How many 6.5 or above earthquakes worldwide November 23 - November 29?",
+  "How many 6.5 or above earthquakes worldwide November 9 - November 15?",
+  "How many 6.5 or above earthquakes worldwide October 12 - October 18?",
+  "How many 6.5 or above earthquakes worldwide October 19 - October 25?",
+  "How many 6.5 or above earthquakes worldwide October 26 - November 1?",
+  "How many 6.5 or above earthquakes worldwide October 5 - October 11?"
+ ],
+ "note": "Raw snapshot, committed to the repository. Analysis must read this directory."
+}

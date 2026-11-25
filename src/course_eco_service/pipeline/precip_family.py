@@ -245,6 +245,14 @@ def main() -> None:
                     if verdict.coherent:
                         row[f"{name}_market_brier"] = multiclass_brier(implied, winner)
                         row[f"{name}_market_log_score"] = log_score(implied, winner)
+                        if truth_bucket is not None:
+                            # Second estimand: the same distribution scored against
+                            # the observed monthly total rather than against the
+                            # market's own settlement.  The two differ on the
+                            # ladders whose settlement source could not be
+                            # matched to the contract's own station.
+                            row[f"{name}_truth_brier"] = multiclass_brier(implied, truth_bucket)
+                            row[f"{name}_truth_log_score"] = log_score(implied, truth_bucket)
                     else:
                         row[f"{name}_market_brier"] = None
                         row[f"{name}_market_log_score"] = None
@@ -254,6 +262,14 @@ def main() -> None:
                     if len(probs) == len(buckets) and winner is not None:
                         row[f"{name}_climatology_brier"] = multiclass_brier(probs, winner)
                         row[f"{name}_climatology_log_score"] = log_score(probs, winner)
+                        if truth_bucket is not None:
+                            row[f"{name}_climatology_truth_brier"] = multiclass_brier(
+                                probs, truth_bucket
+                            )
+                        row[f"{name}_market_beats_climatology"] = (
+                            row[f"{name}_market_brier"] is not None
+                            and row[f"{name}_market_brier"] < row[f"{name}_climatology_brier"]
+                        )
         rows.append(row)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -289,6 +305,17 @@ def main() -> None:
             "scored": len(subset),
             "mean_market_brier": round(sum(r[f"{prefix}_market_brier"] for r in subset) / len(subset), 6)
             if subset
+            else None,
+            "mean_truth_brier": round(
+                sum(
+                    r[f"{prefix}_truth_brier"]
+                    for r in subset
+                    if r.get(f"{prefix}_truth_brier") is not None
+                )
+                / max(1, sum(1 for r in subset if r.get(f"{prefix}_truth_brier") is not None)),
+                6,
+            )
+            if any(r.get(f"{prefix}_truth_brier") is not None for r in subset)
             else None,
             "mean_climatology_brier": round(
                 sum(r[f"{prefix}_climatology_brier"] for r in subset if r.get(f"{prefix}_climatology_brier") is not None)
