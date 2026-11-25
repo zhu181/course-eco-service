@@ -18,7 +18,8 @@
 * **新增前置决策票 02：灾害族要不要进 `src/course_eco_service/pipeline/`。** 理由：本轮已出现两套并存的估计器写法（`drought_market_scoring.py` 把 coherence gate 当准入，`precip_city_panel.py` 当标记），且 `pipeline/implied.py` 与 `implied_counts.py` 已经把「最后成交价 → 分布 → Brier」写了两遍；再进两族就是四遍。这个决定牵动票 01、03、10。
 * **Seattle 的 6 个真值冲突不是市场判错，是结算口径替代。** 合约结算口径为 NOAA/NWS “Seattle City Area” 区域月度汇总，ACIS 只有机场站；已在产物里用 `truth_kind="substituted"` 区分，不计入市场判错。
 * **「服务定价合约 0 候选」是负面结果，必须写进论文而不是略过。** 24 词 / 384 事件 / $351,788,809 成交，命中全为噪声（Gemini Carbon、Nottingham Forest FC、Credit One 网球赛、Oscar 电影榜、Joe Rogan 播客、SpaceX IPO、Intuit 财报）。它是 Identifiability of WTP 不可从市场侧绕过的直接证据，也是两通道分解的存在理由。
-* **湖库族与野火族暂不入主线。** 湖库：六个结算源逐个实测不可机器复核（USBR 连接关闭、GSL nwis/dv 参数 400、Pegelonline 自签证书、多瑙河 JS 前端）。野火：全为单次事件 containment 合约，无强度序列源。
+* **湖库族与野火族暂不入主线（2026-11-26 修正）**：水位族已重测（票 06 resolved）——GSL 全通（`parameterCd=62614` + `format=rdb`，328 个发布日，最低 4189.4 ft @ 2026-10-10，与市场最看好的档一致，腿价和 1.0185 自洽），莱茵河 REST API 可读但**只保留 30 天**（首次 ≥77 cm 穿越 2026-11-17T23:00 柏林；只有 10-30 创建那组的 5 腿在保留窗内且全部一致），多瑙河与 Lake Powell 仍不可达。→ 水位族从「整族阻塞」降级为**口径样板**（规则 → 可执行真值查询 + 有限保留的降级判定），不进评分链路；野火族维持不变（全为单次事件 containment 合约，无强度序列源）。
+* **真值可达性要拆成两个性质：reachability 与 reconstructability。** 理由：莱茵河两者都满足但只对最近 30 天，GSL 两者都满足，多瑙与鲍威尔两者都不满足。只报「可复核 / 不可复核」会同时掩盖「源坏了」与「源有保留期」两种完全不同的问题；判定也必须分三档（`consistent` / `consistent_but_partial` / `unverifiable`）。
 
 ## Fog
 
@@ -30,6 +31,9 @@
 * 「月内事件聚合」层的具体形式未定：是把一个月内的洪涝事件按事件期降水加权汇总成月降水，还是先把事件损失聚到月再回归？前者保留了事件级弹性，后者直接损失了 27 个事件换来的样本量。两者的偏差方向未测。
 * 损失报告率的差异（NYC 2.2% vs Seattle 81.8%）有多少来自报告习惯、多少来自真实的损失强度分布？未查。
 * 非美城市的等价损失源（英国保险行业协会、香港水务署、韩国行政安全部）是否存在可机器读取的公开数据——未查（票 05 待补第 4 点）。
+* 莱茵河 30 天保留窗之外的读数能否从别的镜像取回（WSV 官方历史导出、Waterways Ireland /Pegel 的多年归档、德国 BfG 的 ELW 归档）？未查。
+* Lake Powell 的 USBR 点数据服务能否绕过 F5 ASM（EnergyStream、单站 CSV、`data.usbr.gov` 的 item API）？未查。
+* 多瑙河 DanubeHIS 前端背后的 XHR 端点（脚本里用的相对路径未穷举）？未查。
 
 ## Decisions still open
 

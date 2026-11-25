@@ -1,0 +1,364 @@
+{
+ "generated_at": "2026-11-26",
+ "proxy": "http://127.0.0.1:7890",
+ "note": "Reachability probe for the water-level contract family truth sources.",
+ "probes": [
+  {
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=10010000&parameterCd=626&startDT=2026-01-01&endDT=2026-12-31",
+   "tls_verified": true,
+   "status": 400,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 0,
+   "snippet": "",
+   "machine_readable": false,
+   "family": "gsl",
+   "label": "nwis_dv_626_window",
+   "note": "parameter 626 with an explicit window"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=10010000&parameterCd=626",
+   "tls_verified": true,
+   "status": 400,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 0,
+   "snippet": "",
+   "machine_readable": false,
+   "family": "gsl",
+   "label": "nwis_dv_626_nowindow",
+   "note": "parameter 626 without a window"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=10010000&startDT=2026-01-01&endDT=2026-12-31",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 27507,
+   "snippet": "{\"name\":\"ns1:timeSeriesResponseType\",\"declaredType\":\"org.cuahsi.waterml.TimeSeriesResponseType\",\"scope\":\"javax.xml.bind.JAXBElement$GlobalScope\",\"value\":{\"queryInfo\":{\"queryURL\":\"http://waterservices.usgs.gov/nwis/dv/format=json&sites=10010000&startDT=2026-01-01&endDT=2026-12-31\",\"criteria\":{\"locationParam\":\"[ALL:10010000]\",\"variableParam\":\"ALL\",\"timeParam\":{\"beginDateTime\":\"2026-01-01T00:00:00.00",
+   "machine_readable": true,
+   "family": "gsl",
+   "label": "nwis_dv_nowidth_626",
+   "note": "site only, all parameters"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=10010000&parameterCd=626&startDT=2026-01-01&endDT=2026-12-31",
+   "tls_verified": true,
+   "status": 400,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 0,
+   "snippet": "",
+   "machine_readable": false,
+   "family": "gsl",
+   "label": "nwis_iv_626",
+   "note": "instantaneous values instead of daily"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=rdb&sites=10010000&parameterCd=626&startDT=2026-01-01&endDT=2026-12-31",
+   "tls_verified": true,
+   "status": 400,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 0,
+   "snippet": "",
+   "machine_readable": false,
+   "family": "gsl",
+   "label": "nwis_dv_rdb",
+   "note": "rdb instead of json"
+  },
+  {
+   "url": "https://www.waterdata.usgs.gov/nwis/inventory?site_no=10010000",
+   "tls_verified": true,
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)>",
+   "machine_readable": false,
+   "family": "gsl",
+   "label": "gslaquo",
+   "note": "NWIS inventory page for the lake site"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/gw/?format=json&sites=10010000",
+   "tls_verified": true,
+   "status": 404,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 0,
+   "snippet": "",
+   "machine_readable": false,
+   "family": "gsl",
+   "label": "nwis_gw",
+   "note": "groundwater service for the same site"
+  },
+  {
+   "url": "https://data.usbr.gov/catalog/item/508",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "text/html; charset=iso-8859-1",
+   "bytes": 188,
+   "snippet": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.<br><br>Your support ID is: 3659341896143006571</body></html>",
+   "machine_readable": false,
+   "family": "powell",
+   "label": "usbr_catalog_item",
+   "note": "the published resolution source"
+  },
+  {
+   "url": "https://data.usbr.gov/api/item/508",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "text/html; charset=iso-8859-1",
+   "bytes": 188,
+   "snippet": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.<br><br>Your support ID is: 3659341896142889721</body></html>",
+   "machine_readable": false,
+   "family": "usbr",
+   "label": "usbr_api_item",
+   "note": "USBR catalogue API"
+  },
+  {
+   "url": "https://data.usbr.gov/api/items?query=lake%20powell%20elevation",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "text/html; charset=iso-8859-1",
+   "bytes": 188,
+   "snippet": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.<br><br>Your support ID is: 3659341896143006875</body></html>",
+   "machine_readable": false,
+   "family": "usbr",
+   "label": "usbr_api_items",
+   "note": "USBR catalogue search API"
+  },
+  {
+   "url": "https://www.usbr.gov/lp/ltp/riverops/ltppubs/",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "text/html; charset=iso-8859-1",
+   "bytes": 189,
+   "snippet": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.<br><br>Your support ID is: 17718193500320810473</body></html>",
+   "machine_readable": false,
+   "family": "usbr",
+   "label": "usbr_ltp_riverops",
+   "note": "Lower Colorado River water operations"
+  },
+  {
+   "url": "https://www.coloradoriverdatasystem.com/",
+   "tls_verified": true,
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)>",
+   "machine_readable": false,
+   "family": "usbr",
+   "label": "crdp_home",
+   "note": "Colorado River Data Project (USBR/CRDP)"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=09280000&parameterCd=00065&startDT=2026-01-01&endDT=2026-12-31",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 1135,
+   "snippet": "{\"name\":\"ns1:timeSeriesResponseType\",\"declaredType\":\"org.cuahsi.waterml.TimeSeriesResponseType\",\"scope\":\"javax.xml.bind.JAXBElement$GlobalScope\",\"value\":{\"queryInfo\":{\"queryURL\":\"http://waterservices.usgs.gov/nwis/dv/format=json&sites=09280000&parameterCd=00065&startDT=2026-01-01&endDT=2026-12-31\",\"criteria\":{\"locationParam\":\"[ALL:09280000]\",\"variableParam\":\"[00065]\",\"timeParam\":{\"beginDateTime\":\"",
+   "machine_readable": true,
+   "family": "usgs",
+   "label": "nwis_09280000_65",
+   "note": "Colorado River below Flaming Gorge, daily gage height"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=09295000&parameterCd=00065&startDT=2026-01-01&endDT=2026-12-31",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 1135,
+   "snippet": "{\"name\":\"ns1:timeSeriesResponseType\",\"declaredType\":\"org.cuahsi.waterml.TimeSeriesResponseType\",\"scope\":\"javax.xml.bind.JAXBElement$GlobalScope\",\"value\":{\"queryInfo\":{\"queryURL\":\"http://waterservices.usgs.gov/nwis/dv/format=json&sites=09295000&parameterCd=00065&startDT=2026-01-01&endDT=2026-12-31\",\"criteria\":{\"locationParam\":\"[ALL:09295000]\",\"variableParam\":\"[00065]\",\"timeParam\":{\"beginDateTime\":\"",
+   "machine_readable": true,
+   "family": "usgs",
+   "label": "nwis_09295000_65",
+   "note": "Colorado River below Glen Canyon Dam, daily gage height"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=09380000&parameterCd=00065&startDT=2026-01-01&endDT=2026-12-31",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 1135,
+   "snippet": "{\"name\":\"ns1:timeSeriesResponseType\",\"declaredType\":\"org.cuahsi.waterml.TimeSeriesResponseType\",\"scope\":\"javax.xml.bind.JAXBElement$GlobalScope\",\"value\":{\"queryInfo\":{\"queryURL\":\"http://waterservices.usgs.gov/nwis/dv/format=json&sites=09380000&parameterCd=00065&startDT=2026-01-01&endDT=2026-12-31\",\"criteria\":{\"locationParam\":\"[ALL:09380000]\",\"variableParam\":\"[00065]\",\"timeParam\":{\"beginDateTime\":\"",
+   "machine_readable": true,
+   "family": "usgs",
+   "label": "nwis_09380000_65",
+   "note": "Colorado River at Lees Ferry, daily gage height"
+  },
+  {
+   "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/25700100/W/measurements.json",
+   "tls_verified": false,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 70763,
+   "snippet": "[\n  {\n    \"timestamp\": \"2026-11-15T18:00:00+01:00\",\n    \"value\": 60.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T18:15:00+01:00\",\n    \"value\": 61.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T18:30:00+01:00\",\n    \"value\": 60.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T18:45:00+01:00\",\n    \"value\": 61.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T19:00:00+01:00\",\n    \"value\": 60.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T",
+   "machine_readable": true,
+   "family": "rhine",
+   "label": "pegel_restapi",
+   "note": "WSV REST API (self-signed certificate)"
+  },
+  {
+   "url": "http://pegelonline.wsv.de/webservices/rest-api/v2/stations/25700100/W/measurements.json",
+   "tls_verified": false,
+   "status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 70763,
+   "snippet": "[\n  {\n    \"timestamp\": \"2026-11-15T18:00:00+01:00\",\n    \"value\": 60.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T18:15:00+01:00\",\n    \"value\": 61.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T18:30:00+01:00\",\n    \"value\": 60.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T18:45:00+01:00\",\n    \"value\": 61.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T19:00:00+01:00\",\n    \"value\": 60.0\n  },\n  {\n    \"timestamp\": \"2026-11-15T",
+   "machine_readable": true,
+   "family": "rhine",
+   "label": "pegel_restapi_http",
+   "note": "same over plain http"
+  },
+  {
+   "url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+   "tls_verified": false,
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 25077,
+   "snippet": "\r\n\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\r\n<html>\r\n\r\n<head>\r\n\t\r\n\r\n\r\n\n\n\n\n    \n    \n    \n        <meta name=\"robots\" content=\"all\">\n    \n    \n\n\r\n\r\n<link rel=\"canonical\" href=\"https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100\">\r\n\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n<meta http-equiv=\"content-",
+   "machine_readable": false,
+   "family": "rhine",
+   "label": "pegel_stammdaten",
+   "note": "the published resolution source"
+  },
+  {
+   "url": "https://www.elwis.de/",
+   "tls_verified": false,
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 73844,
+   "snippet": "<!doctype html>\n<html lang=\"de\">\n  <head>\n     <base href=\"https://www.elwis.de\"/>\n     <meta charset=\"UTF-8\"/>\n     <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n     <title>ELWIS  -       ELWIS   </title>\n     <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=1\"/>\n     <meta name=\"generator\" content=\"Government Site Builder\"/>",
+   "machine_readable": false,
+   "family": "rhine",
+   "label": "elwis_kunstwerke",
+   "note": "ELWIS: German/Dutch water level archive"
+  },
+  {
+   "url": "https://edo.eea.europa.eu/",
+   "tls_verified": true,
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)>",
+   "machine_readable": false,
+   "family": "rhine",
+   "label": "edo_rhine",
+   "note": "European Drought Observatory"
+  },
+  {
+   "url": "https://danubehis.org/results/HU442027_HYDRO",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 400000,
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n  <head>\n    <meta charset=\"utf-8\" />\n<link rel=\"shortcut icon\" href=\"https://www.danubehis.org/favicon.ico\" type=\"image/vnd.microsoft.icon\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<link rel=\"canonical\" href=\"https://www.danubehis.org/results/HU442027_HYDRO\" />\n    <title>Station HU442027_HYDRO: Budapest | DanubeHIS</titl",
+   "machine_readable": false,
+   "family": "danube",
+   "label": "danubehis_page",
+   "note": "the published resolution source (JS front end)"
+  },
+  {
+   "url": "https://danubehis.org/api/results/HU442027_HYDRO",
+   "tls_verified": true,
+   "status": 404,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 0,
+   "snippet": "Not Found",
+   "machine_readable": false,
+   "family": "danube",
+   "label": "danubehis_api_guess",
+   "note": "assumed JSON endpoint behind the front end"
+  },
+  {
+   "url": "https://danubehis.org/api/v1/stations/HU442027",
+   "tls_verified": true,
+   "status": 404,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 0,
+   "snippet": "Not Found",
+   "machine_readable": false,
+   "family": "danube",
+   "label": "danubehis_api_guess2",
+   "note": "second assumed endpoint shape"
+  },
+  {
+   "url": "https://danube-watch.icpdr.org/",
+   "tls_verified": true,
+   "status": null,
+   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1147)>",
+   "machine_readable": false,
+   "family": "danube",
+   "label": "danube_watch",
+   "note": "DanubeWatch hydro-meteorological information system"
+  },
+  {
+   "url": "https://www.icpdr.org/EN/danube-data.asp",
+   "tls_verified": true,
+   "status": 403,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 0,
+   "snippet": "Forbidden",
+   "machine_readable": false,
+   "family": "danube",
+   "label": "icpdr_data",
+   "note": "ICPDR Danube data page"
+  },
+  {
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=rdb&sites=10010000&startDT=2026-11-01&endDT=2026-11-25",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "text/plain;charset=UTF-8",
+   "bytes": 2549,
+   "snippet": "# ---------------------------------- WARNING ----------------------------------------\n# Some of the data that you have obtained from this U.S. Geological Survey database may not \n# have received Director's approval.  Any such data values are qualified as provisional and \n# are subject to revision.  Provisional data are released on the condition that neither the \n# USGS nor the United States Govern",
+   "machine_readable": true,
+   "family": "global",
+   "label": "nwis_rdb_fmt",
+   "note": "rdb format on the lake site"
+  },
+  {
+   "url": "https://cds.climate.copernicus.eu/api/catalogue/v1/collections",
+   "tls_verified": true,
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 400000,
+   "snippet": "{\"collections\":[{\"type\":\"Collection\",\"id\":\"reanalysis-era5-land\",\"stac_version\":\"1.1.0\",\"title\":\"ERA5-Land hourly data from 1950 to present\",\"description\":\"ERA5-Land is a reanalysis dataset providing a consistent view of the evolution of land variables over several decades at an enhanced resolution compared to ERA5. ERA5-Land has been produced by replaying the land component of the ECMWF ERA5 clim",
+   "machine_readable": true,
+   "family": "global",
+   "label": "copernicus_cds",
+   "note": "Copernicus CDS catalogue (ERA5 land) as a general hydrology route"
+  }
+ ],
+ "danubehis_front_end": {
+  "https://danubehis.org/": {
+   "status": 200,
+   "bytes": 45635,
+   "scripts": [
+    "https://www.danubehis.org/files/js/js_qcuQasNlfIq7236oVf0NRWYeUUrasWXW4qABbJzWJEo.js",
+    "https://www.danubehis.org/files/js/js_LOV9yz_adgaXyAZ8NzhfiBLAqFWfQpPBd_CsKmBUv0M.js",
+    "https://www.danubehis.org/files/js/js_RbDqZG9Srs3u_nd2GpcphgU1ZGdNN1v26o1VT6lsuo8.js",
+    "https://www.danubehis.org/files/js/js_kojF6w9Jq79MIdSwyt0e_tfbLiqcdtSGYO2OoMMvSTI.js"
+   ],
+   "api_like_strings": [
+    ",function(e,t,n){var r,i,o,a=!1!==e.jsonp&&(Zt.test(e.url)?",
+    "===e.dataTypes[0])return r=e.jsonpCallback=v(e.jsonpCallback)?e.jsonpCallback():e.jsonpCallback,a?e[a]=e[a].replace(Zt,",
+    "+r):!1!==e.jsonp&&(e.url+=(At.test(e.url)?",
+    ")+e.jsonp+",
+    ",i=ie[r],ie[r]=function(){o=arguments},n.always(function(){void 0===i?ce(ie).removeProp(r):ie[r]=i,e[r]&&(e.jsonpCallback=t.jsonpCallback,Kt.push(r)),o&&v(i)&&i(o[0]),o=i=void 0}),"
+   ]
+  },
+  "https://danubehis.org/results/HU442027_HYDRO": {
+   "status": 200,
+   "bytes": 400000,
+   "scripts": [
+    "https://www.danubehis.org/files/js/js_qcuQasNlfIq7236oVf0NRWYeUUrasWXW4qABbJzWJEo.js",
+    "https://www.danubehis.org/files/js/js_SfiEpTfQ7ewEOaMiRit1h4O5Ox6GjFnr50S_Z-rK-Eg.js",
+    "https://www.danubehis.org/files/js/js_z68GC3Tk5qrwx4Hil888vepBQC5JVVRoFxpplnRlJhM.js",
+    "https://www.danubehis.org/files/js/js_ami_khCguou_ZgfipazSq5Pk53rlYUxxXB1wih256yQ.js",
+    "https://www.danubehis.org/./libraries/leaflet-minimap/dist/Control.MiniMap.min.js?aefc8361",
+    "https://www.danubehis.org/files/js/js_XGK0twPRUl051N6oqQC88j5gbYRDBNdg9h-qZ8JMEn0.js",
+    "https://www.danubehis.org/files/js/js_kojF6w9Jq79MIdSwyt0e_tfbLiqcdtSGYO2OoMMvSTI.js",
+    "https://www.danubehis.org/files/js/js_icGRS31fwe7Gaj9Gz_b9694POaWByEC2bBNvkXuPYjQ.js"
+   ],
+   "api_like_strings": [
+    ",function(e,t,n){var r,i,o,a=!1!==e.jsonp&&(Zt.test(e.url)?",
+    "===e.dataTypes[0])return r=e.jsonpCallback=v(e.jsonpCallback)?e.jsonpCallback():e.jsonpCallback,a?e[a]=e[a].replace(Zt,",
+    "+r):!1!==e.jsonp&&(e.url+=(At.test(e.url)?",
+    ")+e.jsonp+",
+    ",i=ie[r],ie[r]=function(){o=arguments},n.always(function(){void 0===i?ce(ie).removeProp(r):ie[r]=i,e[r]&&(e.jsonpCallback=t.jsonpCallback,Kt.push(r)),o&&v(i)&&i(o[0]),o=i=void 0}),",
+    ":\n          lFeature = Backdrop.leaflet.create_json(feature.json, lMap);\n          break;\n        case "
+   ]
+  }
+ }
+}

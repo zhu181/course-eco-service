@@ -19,12 +19,15 @@
 | `earthquake_weekly_replay.py` | 地震周计数阶梯：ET 窗口 + 结算档 + USGS 真值 + Brier | `earthquake_weekly_replay.csv`、`earthquake_weekly_replay_summary.json`、`earthquake_truth_cache.json` |
 | `earthquake_revision_probe.py` | 地震真值冲突是否由目录事后修订解释 | `earthquake_revision_probe.json` |
 | `service_contract_scan.py` | 平台上是否存在「服务定价」合约（正面进攻 WTP 不可识别性） | `service_contract_scan_20261126.json` |
+| `water_level_probe.py` / `water_level_truth_probe.py` | 水位族结算源的可达性普查与序列提取试探 | `water_level_probe.json`、`water_level_truth_probe.json` |
+| `water_level_contracts.py` | 抓取 6 个水位事件的规则正文与每腿价格/结算时间 | `water_level_contracts.json` |
+| `water_level_truth_replay.py` | 水位族真值回放（可达性 / 可重建性 / 一致性三分类） | `water_level_truth_replay.csv`、`water_level_truth_replay_summary.json` |
 
 ---
 
 ## 0. 一句话结论
 
-在可自动复核真值的四个灾害族里，**只有「城市月降水」与「地震周计数」两族同时具备可成面板的结构和可读的价格**；**「干旱」族真值 100% 可复现但价格不构成分布**（36 个事件里只有 3 个价格集合自洽），**「湖库水位」族结算源今天不可机器复核**。因此切中生态系统服务主题的研究路径只有两条能进入主线（城市降水 → 雨洪调蓄服务；地震计数 → 坡地保护服务），另有一条只能作数据源不作市场腿（干旱 → 供水与牧草服务），以及一条必须作为负面证据保留的路径（服务定价合约 → Identifiability of WTP，实测 0 候选）。
+在可自动复核真值的四个灾害族里，**只有「城市月降水」与「地震周计数」两族同时具备可成面板的结构和可读的价格**；**「干旱」族真值 100% 可复现但价格不构成分布**（36 个事件里只有 3 个价格集合自洽）；**「湖库水位」族一半可复核（Great Salt Lake 全通、莱茵河只有保留期内的 5 腿）、一半不可复核（多瑙河、Lake Powell）**，因此降级为「结算口径 → 真值重放」的样板而非主线。所以切中生态系统服务主题的研究路径只有两条能进入主线（城市降水 → 雨洪调蓄服务；地震计数 → 坡地保护服务），另有一条只能作数据源不作市场腿（干旱 → 供水与牧草服务），一条作口径样板（水位 → 供水与基流），以及一条必须作为负面证据保留的路径（服务定价合约 → Identifiability of WTP，实测 0 候选）。
 
 ---
 
@@ -233,20 +236,45 @@ market_beats_climatology 20
 
 水量就是服务流量本身：水库最低水位阶梯（Lake Powell，成交 64,243 / 45,743；档位如 "Above 3,510 ft"、"3,500–3,510 ft"）、Great Salt Lake 2026 最低水位（档 "4,189.3 or 4,189.4 ft"，成交 21,486）、莱茵河恢复正常水位（84,445 / 76,532）、多瑙河（`danubehis.org`）。这直接对应**供给服务**（供水、灌溉）与**支持服务**（生态基流）。
 
-### 5.2 阻塞：结算源今天不可机器复核
+### 5.2 口径：水位族是四个灾害族里口径最清楚的一族
 
-逐个实测（均经 7890 代理）：
+四类合约的规则文本自带站点 ID、参数码、基准面、触发阈值、时区与截止时刻（本轮实测存档于 `research/raw/water_level_contracts.json`）：
 
-| 合约 | 结算源 | 实测结果 |
+| 合约 | 口径（规则原文要点） | 结算源 |
 |---|---|---|
-| Lake Powell 最低水位 | `data.usbr.gov/catalog/2362/item/508` | 连接被关闭 |
-| Great Salt Lake 最低水位 | `waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=626` | 参数组合 400 |
-| 莱茵河 Pegelonline | `pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100` | 自签证书校验失败 |
-| 多瑙河 | `danubehis.org/results/HU442027_HYDRO` | 200 但是 JS 前端，无可直接解析的数据表 |
+| Great Salt Lake 2026 最低水位 | 站点 10010000、参数码 62614、基准面 NGVD 1929、单位 ft、区间 2026-01-01 → 2026-12-31 | `waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&...&format=rdb` |
+| 莱茵河（Kaub）恢复正常 | 站 25700100 首次读到 **≥ 77 cm**（GlW，低于此值莱茵航运结构性受阻），柏林时间，单次读数即触发 | `pegelonline.wsv.de` |
+| 多瑙河（布达佩斯） | 站 HU442027 首次读到 **≥ 93 cm**（ICPDR 官方低水位） | `danubehis.org` |
+| Lake Powell 最低水位 | 2026-08-17 合约创建起至 2027-03-31 的日最低库水位，USBR 公布；备用源 `lakepowell.water-data.com`，冲突时以 USBR 为准；**以 2027-04-15 时点的 USBR 数据为准** | `data.usbr.gov/catalog/2362/item/508` |
 
-（另：`hazards.fema.gov` NRI 与 `dewatering.ioapi.usgs.gov` 在代理下 SSL EOF；`data.usgs.gov/nwis` 404；`data.usbr.gov` 连接关闭。）
+### 5.3 真值可达性重测结果（`water_level_truth_replay_summary.json`）
 
-**结论**：湖库族目前**不能进入评分链路**，因为真值不可复核。这是与「中国登陆阶梯结算源 HTTP 468」同类的阻塞（见 `.scratch/disaster-contract-startpoint/issues/02-china-landfall-resolution-source.md`），处理方式也相同：先解决真值可达性，再谈价格。
+| 族 | 腿数 | 真值可达 | 真值可重建 | 判定 |
+|---|---|---|---|---|
+| GSL 最低水位 | 4 | ✅ | ✅ | 与市场最看好的档一致（腿价和 1.0185 自洽） |
+| 莱茵河 Kaub | 14 | ✅ | 5/14（仅最近 30 天） | 最新事件的 5 腿全部一致；早期 9 腿部分可核或不可核 |
+| 多瑙河 | 5 | ❌ | ❌ | JS 前端，找不到 JSON 端点 |
+| Lake Powell | 4 | ❌ | ❌ | USBR WAF 全路径拦截，备用源是 JS 应用 |
+
+具体：
+
+- **GSL 破解**：先前 400 是因为 `parameterCd=626` 是截断码；用契约自带的 `parameterCd=62614&format=rdb` 即通，2026 年有 **328 个发布日**，最低值 **4189.4 ft（2026-10-10）**，落在市场最看好的档「4,189.3 or 4,189.4 ft」（Yes 0.9805）。但事件到 2027-01-02 才结束，**这是「迄今最低」的暂定真值**，不是结算真值。
+- **莱茵河可达但不可重建**：WSV 的 REST API（`/webservices/rest-api/v2/stations/25700100/W/measurements.json`）返回 15 分钟水位 JSON，但**只保留约 30 天**（给更早的 `start` 也只回 30 天，`/mean.json` 404）。实测首次 ≥ 77 cm 的穿越发生在 **2026-11-17T23:00（柏林）**。因此：10 月 30 日创建、11 月 18 日结算的第三个事件 **5 腿全部一致**；8–9 月结算的两个事件，8 月那一组 5 腿**完全不可核**（区间整体早于保留窗），9 月那一组 3 腿不可核 + 2 腿部分可核。TLS 为自签证书，取数须关闭校验并在结果里标注 `tls_unverified`。
+- **多瑙河**：页面 762KB 是 JS 外壳；对 14 个 script grep 请求路径、`/api/*` 猜测、ICPDR 页（403）、DanubeWatch（自签证书，路径全 404）均未找到机器可读端点。
+- **Lake Powell**：契约自己写明备用源 `https://lakepowell.water-data.com/`，实测是 JS 应用（`/` 空体、`/data/` 403）；USGS 科罗拉多河各站均无 62614 湖泊高程序列，**没有 USGS 替代源**。
+
+### 5.4 结论：路径 D 从「整族阻塞」改为「两族可测、两族不可测」
+
+而且新增了两个必须分开记录的性质：
+
+- **reachability**：今天能不能取到真值（GSL ✅、莱茵 ✅、多瑙 ❌、鲍威尔 ❌）；
+- **reconstructability**：结算当时可见的真值今天还能不能重建（GSL ✅、莱茵只有最近 30 天 ✅）。
+
+价格自洽性也顺带得到：GSL 事件腿价和 **1.0185**、Powell **1.0035**，两个都自洽（与干旱族 3/36 自洽形成对照）。
+
+**路径 D 的定位因此改变**：它不是一个可成面板的族（GSL 只有 1 个事件 4 腿、莱茵 3 个事件 14 腿且多数不可重建），而是**「结算口径 → 真值重放」的程序样板**——它演示了如何把契约文本翻译成可执行的真值查询，以及在源本身只保留有限历史时如何诚实降级（`consistent` / `consistent_but_partial` / `unverifiable`）。真正的服务侧接口（供水、灌溉、生态基流）仍需另接水量—服务映射，本轮未做。
+
+**遗留**：Lake Powell 与多瑙河仍不可复核，与「中国登陆阶梯结算源 HTTP 468」同类；若要启用这两族，须先解决真值可达性（可考虑 EnergyStream / USBR 点数据服务 / ICPDR 官方数据门户）。
 
 ---
 
@@ -283,7 +311,7 @@ service_priced_candidates = 0
 | A 城市月降水 | 雨洪调蓄（调节） | 51 阶梯 / 46 已结算 | **exact 2 城**（NYC、London）；Seattle 替代口径 | 35/46（≤0.15） | 30/30 有基线的可评分阶梯 | **主线候选**；损失端事件级已在一城可估（Seattle 弹性 ≈ 2.3），但市场腿（月）与损失腿（事件）尚未接上 |
 | B 干旱 D4 / 作物 | 供水、牧草（供给） | 36 已结算 | **36/36** | **3/36** | 仅 2 个可评分事件 | **数据源**，非市场腿 |
 | C 地震周计数 | 坡地保护（调节） | 28 阶梯 / 26 已结算 | 21/26（5 冲突全归因修订） | **24/26** | 20/24 | **主线候选**，服务侧待接 |
-| D 湖库水位 | 供水、基流（供给） | 6+ 阶梯 | **0（源不可达）** | — | — | 阻塞 |
+| D 湖库水位 | 供水、基流（供给） | 6 事件 / 27 腿 | **GSL 4/4 可重建；莱茵 14 腿仅 5 可重建；多瑙、鲍威尔不可达** | GSL 1.0185、Powell 1.0035 | 不适用（未评分） | **降级为口径样板**：真值查询可执行，但样本量不足以成面板 |
 | E 野火强度 | 碳库、土壤保持 | 单次事件 | 源全空 | — | — | 需改造为强度族 |
 | F 服务定价合约 | 全服务 | — | — | — | — | **负面证据（0 候选）** |
 
@@ -319,6 +347,9 @@ service_priced_candidates = 0
 * 不能声称 USGS 目录可以按结算时点重放（已实测不可行）。
 * 不能把 Seattle 的事件级损失弹性当作「市场隐含分布可以用于估值」的证据——两者尚未接上。
 * 不能把 Seattle 的损失报告率 81.8% 当作损失完整性；未登记损失的事件仍存在。
+* 不能把 GSL 的「迄今最低 4189.4」当作结算真值（事件 2027-01-02 才结束）。
+* 不能说莱茵河事件「已全部复核」：只有 2026-10-30 创建的那一组 5 腿在保留窗内，早期两组多数不可核。
+* 不能说 Lake Powell 与多瑙河「不可达是因为源不存在」——只能说我方环境取不到。
 
 ## 12. 复现方式
 
@@ -334,6 +365,10 @@ python research/raw/drought_market_scoring.py
 python research/raw/earthquake_weekly_replay.py
 python research/raw/earthquake_revision_probe.py
 python research/raw/service_contract_scan.py
+python research/raw/water_level_probe.py
+python research/raw/water_level_truth_probe.py
+python research/raw/water_level_contracts.py
+python research/raw/water_level_truth_replay.py
 ```
 
 `research/raw/` 产物不在 `scripts/checksums.py` 的校验范围（该脚本只覆盖 `data/raw`、`data/reference`、`figures`、`tables` 与 `data/processed/` 的 11 个固定文件），因此新增产物不需要更新 `CHECKSUMS.sha256`。
