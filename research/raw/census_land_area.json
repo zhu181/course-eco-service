@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-26T01:50:54",
+  "source": "US Census QuickFacts land area, transcribed because the Census API answers 403 here",
+  "probe": {
+    "url": "https://api.census.gov/data/2023/acs/acs5?get=NAME,ALAND&for=county:*&in=state:53",
+    "fetched": false,
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "counties": {
+    "King": {
+      "fips": "033",
+      "name": "King County, Washington",
+      "land_area_km2": 5494.06,
+      "land_area_acres": 1357609.6963,
+      "source": "US Census QuickFacts (transcribed; API blocked)"
+    },
+    "Pierce": {
+      "fips": "059",
+      "name": "Pierce County, Washington",
+      "land_area_km2": 1866.03,
+      "land_area_acres": 461105.34315,
+      "source": "US Census QuickFacts (transcribed; API blocked)"
+    },
+    "Snohomish": {
+      "fips": "061",
+      "name": "Snohomish County, Washington",
+      "land_area_km2": 4839.88,
+      "land_area_acres": 1195958.5474,
+      "source": "US Census QuickFacts (transcribed; API blocked)"
+    }
+  },
+  "total_land_area_acres": 3014673.58685
+}

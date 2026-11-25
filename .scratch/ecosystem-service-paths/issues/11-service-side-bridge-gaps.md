@@ -1,7 +1,7 @@
 # 服务侧链条的三个口子：成本侧、预报读法、第三城
 
 Type: research
-Status: claimed
+Status: resolved
 
 ## Question
 
@@ -18,7 +18,35 @@ Status: claimed
 * 与票 01/03（入库）的关系：第 2 点若结论是「所有族都是 nowcast」，则入库时估计器应显式支持多读法（open / month_start / month_end / settle），而不是只保留结算前最后一次价格。
 * 成本侧不要用「粗略的每加仑成本」式数字；宁可判定不可估，也不要写一个没有出处的造价。
 
-## Answer（第 2 点已答；第 1、3 点进行中）
+## Answer（三点已答）
+
+### 第 1 点：成本侧 —— 服务流现值不可估（路径 A 的终止条件）
+
+`research/raw/cost_side_cast.py` → `cost_side_cast.csv`、`cost_side_cast_summary.json`、`cast_cost_summary_2018.csv`、`cast_practice_annual_cost.csv`、`census_land_area.json`（探测：`cost_source_probe.py`、`cost_source_probe2.py`）。
+
+**造价源确实存在且机器可读**：Chesapeake Bay Program 的 CAST《Developed BMP Unit Costs》工作簿（2018 年美元，xlsx → `cast_developed_bmp_unit_costs.xlsx`，54 个工作表，用 zipfile + ElementTree 解析，stdlib 足够）。工作簿给出每个做法的资本成本、使用年限、运维成本与年化总成本；Assumptions 表给出年化率 5%、已实施面积↔不可硬化面积换算（湿塘 25:1、干式滞蓄池 10:1）、每英亩不可硬化面每英寸滞蓄 3,630 ft³、2018 年 CCI 11,062。EPA 国家雨水计算器成本文件亦可达（DOI 10.23719/1510483）；FEMA P-2181 / haz_cost、Seattle DPD、加州水板 PDF 在本环境 403；data.gov CKAN API 404。**教训**：第一轮按猜测 URL 探测几乎全 404，必须先检索真实端点。
+
+**换算（2018 美元／每英亩不可硬化面／年，新建口径中位数）**：干式滞蓄池 $63.05（年化 $630.50／已实施英亩÷10）；湿塘与湿塘湿地 $84.99（$2,124.71÷25）。工作簿平均值口径对应 $140.41 与 $117.18。
+
+**面积口径**：api.census.gov 与 www2.census.gov 在本环境均 403（代理与直连都试过）→ 改用 Census QuickFacts 转录值（King 5,494.06 / Pierce 1,866.03 / Snohomish 4,839.88 km² = 3,014,674 英亩），并在 `census_land_area.json` 的 `probe` 字段记录 `fetched:false` 与 403 原文。
+
+**对照（Seattle，1 inch 滞蓄）**：
+
+| 流量口径 | 毛避免损失 USD/年 | 买得起的不可硬化面积（ED $63.05 / 湿塘 $84.99） | 占三县土地 3.01M 英亩 |
+|---|---|---|---|
+| 事件级损失模型（1996–2022，年化） | $32,617 | 517 / 384 英亩 | 0.017% |
+| 市场隐含（6 个自洽月，未年化） | $350,578 | 5,560 / 4,125 英亩 | 0.185% / 0.137% |
+| 市场隐含（×2 年化） | $701,155 | 11,121 / 8,250 英亩 | 0.369% / 0.274% |
+
+**判定：服务流现值不可估**，三条独立理由：
+
+1. **分母未定义**：成本侧按每英亩计价，服务侧是全市流量；「服务面积」从未定义，跨算需要本仓库数据范围之外的面积假设。
+2. **流量买不动资产**：在损失函数自身的口径（全市）下，最宽松组合也只覆盖 0.37% 的土地面积；保守口径 0.017%。
+3. **流量本身是上界且对损失设定高度敏感**：月级损失函数把「1 英寸滞蓄」当成「月降水减少 1 英寸」，有限滞蓄设施做不到；同一蓄深在事件级与市场隐含两种口径下相差约 20 倍（$32,617 vs $701,155）。
+
+补充：公开年化口径本身差约一个数量级（CAST 湿塘 $330／英亩／年 对 UMCES $3,071），即使面积被定义，成本侧仍带一个数量级不确定度。
+
+**→ 终止条件（非待办）**：路径 A 的合法产出 = 市场隐含的月度降水分布 + 现在预报读法上的信息优势 + 毛避免损失的上界。要走到服务估值还需要三样本仓库范围之外的东西：服务面积（分母）、事件级滞蓄性能模型、可辩护的本地造价。
 
 ### 第 2 点：预报读法在别的族里是否存在 —— 已答
 
@@ -45,5 +73,11 @@ Status: claimed
 
 **对方法学的影响**：估计器应显式支持多读法（open / window_start / mid_window / settle），而不是只保留结算前最后一次价格；并把「自洽率」与「相对气候学的信息量」作为两个独立指标分别报告（这与 §1 的「结算可复现性 ≠ 价格信息性」是同一类区分）。
 
-**注**：第 1 点（成本侧）与第 3 点（第三城）尚未作答。
+### 第 3 点：第三城 —— 不存在（约束在市场侧，不在损失侧）
+
+`research/raw/third_city_probe.py` → `research/raw/third_city_probe.json`、`research/raw/third_city_loss_events.csv`。gamma public-search 12 词 × 10 候选城（Chicago、Houston、Miami、Boston、Los Angeles、Dallas、San Francisco、Atlanta、Philadelphia、Phoenix）：**平台上 51 条月降水阶梯全部属于已有的 5 城，10 个候选城阶梯数为 0**。
+
+而损失侧数据并不缺：Chicago 299 episodes / 57 有损失 / 19 年 / $1.63B；Los Angeles 685 / 322 / 30 年 / $0.56B；Houston 249 / 171 / 30 年 / $35.53B；Philadelphia 377 / 51 / 21 年 / $0.48B；Dallas 312 / 133 / 29；Boston 269 / 120 / 23；Miami 251 / 81 / 28；Atlanta 115 / 60 / 22；Phoenix 740 事件；San Francisco 109 / 27 / 13；New York 182 / 4 / 4 年（报告率 2.2%）；Seattle 33 / 27 / 17。
+
+**→ 结论**：跨城可比面板不是被损失侧数据排除，而是**在市场侧根本不存在**；路径 A 的服务侧结果是**单城结论**。
 
