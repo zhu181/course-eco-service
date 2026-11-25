@@ -43,6 +43,11 @@
 * **第三城不存在，约束在市场侧而不在损失侧（2026-11-26，票 11 第 3 点）。** 理由：gamma public-search 12 词 × 10 候选美国城市，平台月降水阶梯为 0（51 条全属已有 5 城）；而损失侧数据并不缺（Chicago 299 episodes/57 有损失/19 年，LA 685/322/30 年，Houston 249/171/30 年）。→ 路径 A 的服务侧结果是**单城结论**；「跨城可比面板」被市场侧排除，不是被损失数据排除。
 * **造价数据源必须先检索再探测。** 第一轮按猜测 URL 探测 15 个端点几乎全 404；换成检索得到的真实端点后命中 CAST 工作簿与 EPA 文件。FEMA / Seattle DPD / 加州水板的 PDF 在本环境 403，Census API 403（面积改用 QuickFacts 转录）。
 
+* **灾害族进管线，但只进「市场侧」；估计器只留一份；闸门进估计器层；新族数字暂不进论文正文（2026-11-26，票 02）。** 落地：新增 `pipeline/coherence.py`（闸门唯一实现，`research/raw/price_coherence.py` 改为 re-export）、`pipeline/contract_time.py`（城市时区与本地日历月，无 tzdata 手写夏令时）、`pipeline/precip_family.py`、`pipeline/earthquake_family.py`；`collect.py` 新增 `precip_city_monthly` 与 `earthquake_weekly` 两个 Family；`reproduce.py` 新增两个**默认关闭**的开关。温度主案例路径零改动（冻结回归：31/31 行逐位一致）。
+* **档位解析用「剥单位 + 复用原解析器」，不改 `parse_bucket`（2026-11-26，票 01 第 2 点）。** `buckets.parse_measure_bucket` 先剥 `"`/`mm`/`inch` 再调原函数；`parse_bucket` 一字未动 → 温度标签解析零风险。
+* **结算读法与月末读法必须都记（2026-11-26，票 01 第 4 点）。** 延后 8 天结算的三个合约里这是两个不同的信息集；只留一个会把现在预报与结算前混同。
+* **跨族条件一致性检验在本项目不可行，这是结论不是待办（2026-11-26，票 10）。** 年尺度独立观测数：温度 ≈25、城市降水 = 1（横向复制）、地震 ≈8–13、干旱 ≈3–4、飓风季 = 4；灾害族一律只做描述性对照、不报 p 值，与 §4.5 的既有口径一致。
+
 ## Fog
 
 * 地震族「按结算时点重放 USGS 目录」是否真不可行——Wayback 的 `earthquakes/search/` 快照是 JS 外壳，但归档系统可能存有它背后的 XHR 响应（JSON）？未查证。
@@ -60,8 +65,18 @@
 
 ## Decisions still open
 
-* 地震族与城市降水族是并入 `src/course_eco_service/pipeline/` 成为正式采集器，还是留在 `research/` 作一次性分析？（= 新增票 02；影响票 01、03 的做法。）
-* 论文正文里，灾害族以「并置检验」还是「独立小节」呈现，取决于样本量测算（票 10）的结果。
+* 地震族与城市降水族是否并入 `src/course_eco_service/pipeline/`。—— **2026-11-26 已决策（票 02 resolved）**：并入，但只进市场侧；真值侧暂留 `research/`；闸门与估计器统一；新族数字不进论文正文。
+* 论文正文里，灾害族以「并置检验」还是「独立小节」呈现。—— **2026-11-26 已决（票 10 resolved）**：只做描述性对照，不报 p 值，不开温度族没有的口子。
 * 是否在 `GLOSSARY.md` 新增「价格自洽闸门」「结算落档真值」「服务定价合约」「事件级去重」四个词条（票 09）—— **2026-11-26 已完成**（29 → 28 词条，重复的 Shadow price 已合并）。
 * 服务侧链条的三件待办（= 新增票 11 `issues/11-service-side-bridge-gaps.md`：成本侧、预报读法、第三城）：成本侧数据从哪来、预报读法在别的族里是否存在、第三城能否同时满足「合约口径真值 + 可估损失函数」。—— **2026-11-26 全部作答（票 11 resolved）**：成本侧 → 服务流现值不可估（终止条件）；预报读法 → 有信息读法都是 nowcast；第三城 → 市场侧不存在，单城结论。
 * 野火 containment 合约若要成为强度阶梯的已结算样本，需要一个**自足的口径定义**（数据源 + “contained” 阈值 + 报告频率）；平台不提供，只能新造合约（本仓库只能造研究用清单）。
+
+## In-repo modules (2026-11-26)
+
+* `src/course_eco_service/pipeline/coherence.py` — 价格自洽闸门（唯一实现；`research/raw/price_coherence.py` re-export 它）。
+* `src/course_eco_service/pipeline/contract_time.py` — 城市时区、夏令时、本地日历月、合约月解析。
+* `src/course_eco_service/pipeline/precip_family.py` — 城市月降水族（两个截止口径 × 闸门 × 真值 join）。
+* `src/course_eco_service/pipeline/earthquake_family.py` — 地震周计数族（ET 窗口 × 六个读法 × 闸门）。
+* `collect.py` 新增 Family：`precip_city_monthly`、`earthquake_weekly`。
+* `reproduce.py` 新增开关（默认关闭）：`--with-precip-family`、`--with-earthquake-family`。
+* 未做：两族尚无冻结快照（仓库里没有 `precip_city_monthly` / `earthquake_weekly` 的 `data/raw/<stamp>`），因此新模块只做了合成快照冒烟测试；真值侧仍在 `research/raw/`，包内模块以 `--truth` CSV 接受外部真值表。

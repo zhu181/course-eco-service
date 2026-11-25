@@ -1,7 +1,7 @@
 # 灾害族要不要进 `src/course_eco_service/pipeline/`（前置决策）
 
 Type: grilling
-Status: open
+Status: resolved
 
 ## Question
 
@@ -24,4 +24,16 @@ Status: open
 
 ## Answer
 
-（待填）
+决策（2026-11-26）：**灾害族进管线，但只进「市场侧」；真值侧暂留 research/；估计器只有一份；闸门在估计器层；新族的数字暂不进论文正文。**
+
+1. **入管线的门槛**：族适配层 + 同一套估计器核心（`pipeline/implied.py` 的 `last_price_before` / `bucket_index` / `multiclass_brier` / `log_score` / `outcome_price_yes`）。新模块 `pipeline/precip_family.py` 与 `pipeline/earthquake_family.py` 只做**适配**（标题解析、档位解析、日历月与 ET 窗口口径、多读法截止时刻）；「最后成交价 → 乘性归一化 → 打分」不再复制第三、第四份。
+
+2. **闸门在估计器层**：新增 `pipeline/coherence.py` 是**唯一定义**（`DEFAULT_TOLERANCE = 0.15`、`SENSITIVITY_THRESHOLDS = (0.05, 0.15, 0.30)`、`coherence()` / `coherence_from_sum()` / `admits()` / `sensitivity()` / `family_summary()`）。不通过闸门的合约**不产出分数**，但仍留在诊断表里（`coherent=False`）。`research/raw/price_coherence.py` 已改为 re-export 包内实现，研究层与论文层不可能漂移。此前两个脚本的两种做法（干旱「不通过不产出分数」vs 降水「照样产出 + 标记」）在此收敛为一种。
+
+3. **产物落点**：新族写 `data/processed/precip_family_scores.csv` / `earthquake_family_scores.csv` 与同名 `_summary.json`，但**本次不扩 `scripts/checksums.py` 的清单、不加 `export/check.py` 规则** —— 前置条件是「冻结快照入库并被论文采用」。当前论文数字仍全部来自温度主案例的 11 个 `_summary.json`，未被触碰。
+
+4. **冻结边界**：主案例路径零改动（`parse_bucket`、`implied.py`、`panel.py`、`export/check.py`、`scripts/checksums.py` 均未改）。`reproduce.py` 只增加两个**默认关闭**的开关 `--with-precip-family` / `--with-earthquake-family`，不进入默认串联。
+
+5. **负样本的处置**：干旱族留在 `research/`，但闸门本身进管线 —— 它因此成为「闸门会拒绝什么」的可引用证据（36 个事件只有 3 个自洽），且用的是包内同一份实现。
+
+**代价与未做**：真值侧（ACIS / Met Office / USGS / USDM 的取数与重建）仍是网络绑定、逐族不同的代码，暂留 `research/raw/`；包内模块以 `--truth` CSV 接受外部真值表。若论文以后采用新族的数字，需再开一票把真值侧搬进包内并补校验规则。

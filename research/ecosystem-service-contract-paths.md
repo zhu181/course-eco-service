@@ -660,9 +660,42 @@ python research/raw/cost_source_probe2.py
 python research/raw/third_city_probe.py
 # cost_side_cast.py 需要先下载 CAST 造价工作簿（URL 见脚本 docstring）：
 #   research/raw/cast_developed_bmp_unit_costs.xlsx
-python research/raw/cost_side_cast.py
+python research/raw/cost_side_cast.py```
+
+包内模块（新增，需 `PYTHONPATH=src`；两族尚无冻结快照，故需先采集）：
+
+```bash
+# 采集（网络）
+PYTHONPATH=src python -m course_eco_service.pipeline.collect --family precip_city_monthly
+PYTHONPATH=src python -m course_eco_service.pipeline.collect --family earthquake_weekly
+
+# 市场侧：两个截止口径 / 六个读法，均过价格自洽闸门后才打分
+PYTHONPATH=src python -m course_eco_service.pipeline.precip_family --snapshot data/raw/<stamp>
+PYTHONPATH=src python -m course_eco_service.pipeline.earthquake_family --snapshot data/raw/<stamp>
 ```
+
 
 注：`research/raw/precip_truth_cache.json`、`research/raw/drought_truth_cache.json`、`research/raw/acis_daily_cache.json`、`research/raw/third_city_probe_cache.json` 等缓存可删除后重跑（会显著变慢）；`research/raw/*.xlsx` 是外部工作簿副本，重跑前需手动下载。
 
 `research/raw/` 产物不在 `scripts/checksums.py` 的校验范围（该脚本只覆盖 `data/raw`、`data/reference`、`figures`、`tables` 与 `data/processed/` 的 11 个固定文件），因此新增产物不需要更新 `CHECKSUMS.sha256`。
+
+真值侧（ACIS / Met Office / USGS / USDM）的取数与重建仍是网络绑定、逐族不同的代码，暂留 `research/raw/`；包内模块以 `--truth` CSV 接受外部真值表（降水：`city,month,truth_value,truth_kind,truth_source`；地震：`title,count,count_source`）。价格自洽闸门的唯一定义在 `src/course_eco_service/pipeline/coherence.py`，`research/raw/price_coherence.py` 改为 re-export 它。
+
+---
+
+## 13. 已入库的模块（2026-11-26）
+
+灾害族已并入 `src/course_eco_service/pipeline/`，但**只进市场侧**：估计器核心（`pipeline/implied.py`）与价格自洽闸门（`pipeline/coherence.py`）只有一份，族模块只做适配（标题与档位解析、日历月与 ET 窗口、多个读法的截止时刻）。
+
+| 模块 | 作用 |
+|---|---|
+| `pipeline/coherence.py` | 价格自洽闸门（唯一实现；`research/raw/price_coherence.py` re-export 它） |
+| `pipeline/contract_time.py` | 城市时区与夏令时（手写，无 tzdata 依赖）、本地日历月、合约月解析 |
+| `pipeline/precip_family.py` | 城市月降水族：`month_end` 与 `end_date` 两个截止口径、各自过闸门、真值 join（`truth_kind` 三态） |
+| `pipeline/earthquake_family.py` | 地震周计数族：ET 窗口、六个读法（open / 窗口前 3 天 / 窗口起点 / 窗口中点 / 窗口终点 / 结算）、闸门与打分 |
+| `collect.py` | 新增 `precip_city_monthly`、`earthquake_weekly` 两个 Family（自由文本检索，无标签） |
+| `reproduce.py` | 新增 `--with-precip-family`、`--with-earthquake-family`（默认关闭，不进默认串联） |
+
+**冻结边界**：主案例路径零改动 —— `buckets.parse_bucket`、`pipeline/implied.py`、`pipeline/panel.py`、`export/check.py`、`scripts/checksums.py` 均未改；用冻结快照重跑 `pipeline.implied`，31/31 行与 `data/processed/implied_scores.csv` 逐位一致（mean_overround −0.002968、30/30 胜气候学、顶档命中 25/30、mean prob 0.661906）。新族的产物写在 `data/processed/precip_family_*.csv|json` 与 `earthquake_family_*.csv|json`，但**尚未进入 `scripts/checksums.py` 的清单**（前置条件是冻结快照入库并被论文采用）。
+
+**未做**：两族还没有冻结快照（仓库里没有对应的 `data/raw/<stamp>`），包内模块目前只做了合成快照的冒烟测试；真值侧仍留在 `research/raw/`。

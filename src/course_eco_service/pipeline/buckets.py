@@ -28,6 +28,36 @@ _LESS_THAN_WORDS = re.compile(r"(?:less|fewer) than\s*{_NUMBER}")
 _MORE_THAN_WORDS = re.compile(r"more than\s*{_NUMBER}".replace("{_NUMBER}", _NUMBER))
 _BARE_NUMBER = re.compile(rf"^\s*{_NUMBER}\s*$")
 
+# Measurement ladders (monthly precipitation) carry their unit in the label:
+# '<2"', '3-4 inches', '<5mm', '190mm+'.  The unit is stripped before the
+# bounds are parsed; the shared ``parse_bucket`` is left untouched so the
+# frozen temperature ladder keeps its exact behaviour.
+_UNIT = re.compile(r"(?<=[\d\s\"])(mm|cm|inches|inch|in)\b", re.IGNORECASE)
+_QUOTE = re.compile(r"\"")
+
+
+def strip_measure_unit(label: str) -> str:
+    """Remove a trailing measurement unit from a bracket label.
+
+    Handles ``'<2"'`` (inch, written with a quote sign), ``'3-4 inches'`` and
+    ``'190mm+'``.  The unit may sit before a plus sign, so it is removed
+    anywhere it directly follows a digit, a space or a quote.
+    """
+    text = _QUOTE.sub(" ", label)
+    text = _UNIT.sub(" ", text)
+    return text.replace("ºC", "").replace("°C", "").strip()
+
+
+def parse_measure_bucket(label: str, kind: str = "continuous") -> tuple[float | None, float | None]:
+    """Parse a measurement bracket label into (lower, upper).
+
+    Same contract as :func:`parse_bucket`, but units are stripped first, so
+    ``'<5mm'``, ``'190mm+'`` and ``'3-4 inches'`` parse like their bare
+    counterparts.  ``kind='count'`` keeps the integer convention.
+    """
+    return parse_bucket(strip_measure_unit(label), kind=kind)
+
+
 
 def parse_bucket(label: str, kind: str = "continuous") -> tuple[float | None, float | None]:
     """Parse a bracket label into (lower, upper); None means open-ended.

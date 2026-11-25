@@ -127,6 +127,27 @@ FAMILIES: dict[str, Family] = {
         label="China tropical cyclone landfall count ladder",
         bucket_kind="count",
     ),
+    # Monthly precipitation ladders for five settlement cities
+    # (research/ecosystem-service-contract-paths.md §2).  They are found by
+    # free-text search only; no tag carries them.  The title is deliberately
+    # strict so that other precipitation quantities in the same cities
+    # (snowfall, daily maximum temperature, "will it rain tomorrow") stay out.
+    "precip_city_monthly": Family(
+        name="precip_city_monthly",
+        title_pattern=r"^Precipitation in [A-Za-z ]+ in [A-Za-z]+\?$",
+        tag_ids=[],
+        search_queries=["precipitation in", "monthly precipitation", "inches of rain"],
+        label="monthly city precipitation ladder",
+    ),
+    # Weekly global earthquake count ladders (research/ecosystem-service-contract-paths.md §4).
+    "earthquake_weekly": Family(
+        name="earthquake_weekly",
+        title_pattern=r"^How many \d+(\.\d+)? or above earthquakes worldwide",
+        tag_ids=[],
+        search_queries=["earthquakes worldwide", "earthquake magnitude"],
+        label="weekly global earthquake count ladder",
+        bucket_kind="count",
+    ),
 }
 
 
