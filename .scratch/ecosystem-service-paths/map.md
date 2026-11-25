@@ -24,6 +24,11 @@
 * **有簿腿数只能按「当前快照」口径读。** 它反映阶梯今天还挂不挂得起来，不是结算时点簿深；已结算阶梯今天往往停挂，因此只能当流动性上限的代理。温度与降水族尚未测（产物缺腿 token id）。
 * **真值可达性要拆成两个性质：reachability 与 reconstructability。** 理由：莱茵河两者都满足但只对最近 30 天，GSL 两者都满足，多瑙与鲍威尔两者都不满足。只报「可复核 / 不可复核」会同时掩盖「源坏了」与「源有保留期」两种完全不同的问题；判定也必须分三档（`consistent` / `consistent_but_partial` / `unverifiable`）。
 
+* **负面证据加上召回边界与阳性对照（2026-11-26，票 08 resolved）。** 理由：原扫描只看标题，而 gamma 检索结果自带描述；描述级全量审计（400 个去重事件、撤掉成交门槛）后仍为 0 个真实服务定价环境合约，同时平台确实存在价格阶梯（蛋价族，单事件成交逾 $32 万）→ 零结果归因于「环境服务没有被定价」，而不是平台能力限制。结论按「Polymarket + 24 词 + 2026-11-26 语料」限定范围，并给出四条可证伪边界。
+* **术语入库（2026-11-26，票 09 resolved）。** GLOSSARY 补 Price-coherence gate / Settlement-time truth / Service-priced contract / Event-level deduplication 四条，并合并重复的 Shadow price（29 → 28 词条）。新增术语不新造同义词，直接沿用既有词（如 Settlement-time truth 指向 ADR-0001，Event-level deduplication 指向 Damage function (DDF)）。
+* **结构性发现：有些阶梯不是互斥划分（2026-11-26）。** St. Johns 河面高程与蛋价族的规则写明「each bracket includes both of its listed bounds」，相邻档在边界值上重叠 → 腿价之和是概率和的上界，价格自洽闸门在这类阶梯上会误判。已把「档位是否重叠」写成结构检查（`disaster_tail_bundles.py` 的 `brackets_overlap`）。
+* **第四种合约结构：尾部/复合合约（2026-11-26）。** 成交额最高的一批灾害合约不是阶梯，而是复合事件二元（「Natural Disaster in 2026?」$255,812：Cat 5 登陆 或 10kt+ 流星 或 VEI≥6 火山 或 8.5+ 地震）、货币尾部（Climate Central 十亿美元级灾害数，年度发布口径）与非互斥强度阶梯（St. Johns 河面高程，USGS `nwis/iv` 可复核）。结论：市场为「今年会不会出大事」定价，而不为单一灾害变量定价。
+
 ## Fog
 
 * 地震族「按结算时点重放 USGS 目录」是否真不可行——Wayback 的 `earthquakes/search/` 快照是 JS 外壳，但归档系统可能存有它背后的 XHR 响应（JSON）？未查证。

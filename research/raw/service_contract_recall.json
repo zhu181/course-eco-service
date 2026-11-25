@@ -1,0 +1,932 @@
+{
+ "generated_at": "2026-11-26",
+ "proxy": "http://127.0.0.1:7890",
+ "queries": 24,
+ "per_query": [
+  {
+   "query": "carbon credit",
+   "events": 16
+  },
+  {
+   "query": "carbon offset",
+   "events": 16
+  },
+  {
+   "query": "emissions offset",
+   "events": 2
+  },
+  {
+   "query": "biodiversity credit",
+   "events": 50
+  },
+  {
+   "query": "wetland credit",
+   "events": 1
+  },
+  {
+   "query": "mangrove credit",
+   "events": 35
+  },
+  {
+   "query": "forest carbon credit",
+   "events": 50
+  },
+  {
+   "query": "soil carbon",
+   "events": 1
+  },
+  {
+   "query": "carbon market",
+   "events": 1
+  },
+  {
+   "query": "ecosystem service",
+   "events": 6
+  },
+  {
+   "query": "payments for ecosystem services",
+   "events": 16
+  },
+  {
+   "query": "environmental service",
+   "events": 2
+  },
+  {
+   "query": "conservation payment",
+   "events": 50
+  },
+  {
+   "query": "water right",
+   "events": 2
+  },
+  {
+   "query": "water rights",
+   "events": 2
+  },
+  {
+   "query": "hail insurance",
+   "events": 50
+  },
+  {
+   "query": "weather derivative",
+   "events": 50
+  },
+  {
+   "query": "emissions price",
+   "events": 2
+  },
+  {
+   "query": "carbon price",
+   "events": 1
+  },
+  {
+   "query": "carbon tax",
+   "events": 2
+  },
+  {
+   "query": "cap and trade",
+   "events": 2
+  },
+  {
+   "query": "allowance price",
+   "events": 1
+  },
+  {
+   "query": "electricity price",
+   "events": 15
+  },
+  {
+   "query": "natural gas price",
+   "events": 50
+  }
+ ],
+ "events_unique": 400,
+ "events_below_volume_1000": 17,
+ "detector_counts": {
+  "title_price_and_service": 0,
+  "description_price_and_service": 6,
+  "environmental_price": 12
+ },
+ "flagged_events": [
+  {
+   "slug": "how-many-major-space-weather-events-this-week-april-19-april-25",
+   "title": "How many major Space Weather events this week? (April 19 - April 25)",
+   "volume_usd": 104903.91951200001,
+   "tags": [
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    },
+    {
+     "id": "1325",
+     "label": "Space",
+     "slug": "space",
+     "forceShow": false,
+     "publishedAt": "2024-02-14 20:38:45.407+00",
+     "createdAt": "2024-02-14T20:38:45.417Z",
+     "updatedAt": "2026-04-17T20:21:14.178474Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "lve according to the number of geomagnetic storms, solar radiation storms, or radio blackouts with a severity level of 3 or greater which occur between April 19, 2026, 12:00AM ET and April 25, 2026, 11:59PM ET. Otherwise"
+  },
+  {
+   "slug": "will-us-student-loan-payments-resume-by-may-2-2022",
+   "title": "Will US student loan payments resume by May 2, 2022?",
+   "volume_usd": 26709.21,
+   "tags": [
+    {
+     "id": "100215",
+     "label": "All",
+     "slug": "all",
+     "forceShow": false,
+     "updatedAt": "2026-04-17T20:23:54.340488Z"
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": true,
+    "environmental_price": false
+   },
+   "description_snippet": "of the United States of America regarding student loans:   1) Loan repayments will be resumed 2) The interest rate will be above 0% 3) Collections on default loans will be resumed  The primary resolution source for this "
+  },
+  {
+   "slug": "will-us-student-loan-payments-resume-by-election-day-2022",
+   "title": "Will US student loan payments resume by Election Day, 2022?",
+   "volume_usd": 18946.72,
+   "tags": [
+    {
+     "id": "100215",
+     "label": "All",
+     "slug": "all",
+     "forceShow": false,
+     "updatedAt": "2026-04-17T20:23:54.340488Z"
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": true,
+    "environmental_price": false
+   },
+   "description_snippet": "t of the United States of America regarding student loans: 1) Loan repayments will be resumed 2) The interest rate will be above 0% 3) Collections on default loans will be resumed  The primary resolution source for this "
+  },
+  {
+   "slug": "will-stripes-valuation-hit-by-november-30-2026",
+   "title": "Will Stripe's valuation hit __ by November 30?",
+   "volume_usd": 14927.212047,
+   "tags": [
+    {
+     "id": "102611",
+     "label": "Stripe",
+     "slug": "stripe",
+     "createdAt": "2025-09-22T19:40:34.436899Z",
+     "updatedAt": "2026-04-17T20:50:04.377452Z"
+    },
+    {
+     "id": "120",
+     "label": "Finance",
+     "slug": "finance",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:22:21.615+00",
+     "createdAt": "2023-11-02T21:22:21.62Z",
+     "updatedAt": "2026-04-17T20:17:43.066649Z",
+     "isCarousel": false
+    },
+    {
+     "id": "104988",
+     "label": "Payments",
+     "slug": "payments",
+     "createdAt": "2026-05-19T03:41:36.75711Z",
+     "updatedAt": "2026-05-19T03:45:03.111644Z"
+    },
+    {
+     "id": "104970",
+     "label": "Privates",
+     "slug": "privates",
+     "forceShow": false,
+     "createdAt": "2026-05-17T15:57:40.947609Z",
+     "updatedAt": "2026-05-17T16:00:01.988356Z",
+     "isCarousel": false
+    },
+    {
+     "id": "101757",
+     "label": "Recurring",
+     "slug": "recurring",
+     "forceShow": false,
+     "createdAt": "2025-02-01T00:45:26.493838Z",
+     "updatedAt": "2026-04-17T17:25:43.117249Z"
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": true,
+    "environmental_price": false
+   },
+   "description_snippet": "This market will resolve to \"Yes\" if Stripe's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and November 30, 2026, is equal to or"
+  },
+  {
+   "slug": "major-space-weather-event-this-week-march-29-april-4",
+   "title": "Major Space Weather event this week? (March 29 - April 4)",
+   "volume_usd": 14760.399268,
+   "tags": [
+    {
+     "id": "596",
+     "label": "Culture",
+     "slug": "pop-culture",
+     "forceShow": false,
+     "publishedAt": "2023-11-29 18:40:13.013+00",
+     "createdAt": "2023-11-29T18:40:14.63Z",
+     "updatedAt": "2026-04-17T20:31:50.147585Z"
+    },
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    },
+    {
+     "id": "1325",
+     "label": "Space",
+     "slug": "space",
+     "forceShow": false,
+     "publishedAt": "2024-02-14 20:38:45.407+00",
+     "createdAt": "2024-02-14T20:38:45.417Z",
+     "updatedAt": "2026-04-17T20:21:14.178474Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "market will resolve to \"Yes\" if a geomagnetic storm, solar radiation storm, or radio blackout with a severity level of 3 or greater occurs between March 29, 2026, 12:00AM ET and April 4, 2026, 11:59PM ET. Otherwise, this"
+  },
+  {
+   "slug": "how-many-major-space-weather-events-this-week-april-26-may-2",
+   "title": "How many major Space Weather events this week? (April 26 - May 2)",
+   "volume_usd": 13636.233540000003,
+   "tags": [
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    },
+    {
+     "id": "1325",
+     "label": "Space",
+     "slug": "space",
+     "forceShow": false,
+     "publishedAt": "2024-02-14 20:38:45.407+00",
+     "createdAt": "2024-02-14T20:38:45.417Z",
+     "updatedAt": "2026-04-17T20:21:14.178474Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "lve according to the number of geomagnetic storms, solar radiation storms, or radio blackouts with a severity level of 3 or greater which occur between April 26, 2026, 12:00AM ET and May 2, 2026, 11:59PM ET. Otherwise, t"
+  },
+  {
+   "slug": "will-stripes-valuation-hit-by-august-31-20260730183942367",
+   "title": "Will Stripe's valuation hit __ by August 31?",
+   "volume_usd": 13139.632044,
+   "tags": [
+    {
+     "id": "102611",
+     "label": "Stripe",
+     "slug": "stripe",
+     "createdAt": "2025-09-22T19:40:34.436899Z",
+     "updatedAt": "2026-04-17T20:50:04.377452Z"
+    },
+    {
+     "id": "120",
+     "label": "Finance",
+     "slug": "finance",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:22:21.615+00",
+     "createdAt": "2023-11-02T21:22:21.62Z",
+     "updatedAt": "2026-04-17T20:17:43.066649Z",
+     "isCarousel": false
+    },
+    {
+     "id": "104988",
+     "label": "Payments",
+     "slug": "payments",
+     "createdAt": "2026-05-19T03:41:36.75711Z",
+     "updatedAt": "2026-05-19T03:45:03.111644Z"
+    },
+    {
+     "id": "104970",
+     "label": "Privates",
+     "slug": "privates",
+     "forceShow": false,
+     "createdAt": "2026-05-17T15:57:40.947609Z",
+     "updatedAt": "2026-05-17T16:00:01.988356Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": true,
+    "environmental_price": false
+   },
+   "description_snippet": "This market will resolve to \"Yes\" if Stripe's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and August 31, 2026, reaches or excee"
+  },
+  {
+   "slug": "how-many-major-space-weather-events-this-week-april-12-april-18",
+   "title": "How many major Space Weather events this week? (April 12 - April 18)",
+   "volume_usd": 13088.195822000003,
+   "tags": [
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    },
+    {
+     "id": "1325",
+     "label": "Space",
+     "slug": "space",
+     "forceShow": false,
+     "publishedAt": "2024-02-14 20:38:45.407+00",
+     "createdAt": "2024-02-14T20:38:45.417Z",
+     "updatedAt": "2026-04-17T20:21:14.178474Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "lve according to the number of geomagnetic storms, solar radiation storms, or radio blackouts with a severity level of 3 or greater which occur between April 12, 2026, 12:00AM ET and April 18, 2026, 11:59PM ET. Otherwise"
+  },
+  {
+   "slug": "will-stripes-valuation-hit-by-september-30-20260829005000041",
+   "title": "Will Stripe's valuation hit __ by September 30?",
+   "volume_usd": 11636.121695,
+   "tags": [
+    {
+     "id": "102611",
+     "label": "Stripe",
+     "slug": "stripe",
+     "createdAt": "2025-09-22T19:40:34.436899Z",
+     "updatedAt": "2026-04-17T20:50:04.377452Z"
+    },
+    {
+     "id": "120",
+     "label": "Finance",
+     "slug": "finance",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:22:21.615+00",
+     "createdAt": "2023-11-02T21:22:21.62Z",
+     "updatedAt": "2026-04-17T20:17:43.066649Z",
+     "isCarousel": false
+    },
+    {
+     "id": "104988",
+     "label": "Payments",
+     "slug": "payments",
+     "createdAt": "2026-05-19T03:41:36.75711Z",
+     "updatedAt": "2026-05-19T03:45:03.111644Z"
+    },
+    {
+     "id": "104970",
+     "label": "Privates",
+     "slug": "privates",
+     "forceShow": false,
+     "createdAt": "2026-05-17T15:57:40.947609Z",
+     "updatedAt": "2026-05-17T16:00:01.988356Z",
+     "isCarousel": false
+    },
+    {
+     "id": "101757",
+     "label": "Recurring",
+     "slug": "recurring",
+     "forceShow": false,
+     "createdAt": "2025-02-01T00:45:26.493838Z",
+     "updatedAt": "2026-04-17T17:25:43.117249Z"
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": true,
+    "environmental_price": false
+   },
+   "description_snippet": "This market will resolve to \"Yes\" if Stripe's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and September 30, 2026, reaches or ex"
+  },
+  {
+   "slug": "will-stripes-valuation-hit-by-october-31-2026",
+   "title": "Will Stripe's valuation hit __ by October 31?",
+   "volume_usd": 11456.617042,
+   "tags": [
+    {
+     "id": "102611",
+     "label": "Stripe",
+     "slug": "stripe",
+     "createdAt": "2025-09-22T19:40:34.436899Z",
+     "updatedAt": "2026-04-17T20:50:04.377452Z"
+    },
+    {
+     "id": "120",
+     "label": "Finance",
+     "slug": "finance",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:22:21.615+00",
+     "createdAt": "2023-11-02T21:22:21.62Z",
+     "updatedAt": "2026-04-17T20:17:43.066649Z",
+     "isCarousel": false
+    },
+    {
+     "id": "104988",
+     "label": "Payments",
+     "slug": "payments",
+     "createdAt": "2026-05-19T03:41:36.75711Z",
+     "updatedAt": "2026-05-19T03:45:03.111644Z"
+    },
+    {
+     "id": "104970",
+     "label": "Privates",
+     "slug": "privates",
+     "forceShow": false,
+     "createdAt": "2026-05-17T15:57:40.947609Z",
+     "updatedAt": "2026-05-17T16:00:01.988356Z",
+     "isCarousel": false
+    },
+    {
+     "id": "101757",
+     "label": "Recurring",
+     "slug": "recurring",
+     "forceShow": false,
+     "createdAt": "2025-02-01T00:45:26.493838Z",
+     "updatedAt": "2026-04-17T17:25:43.117249Z"
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": true,
+    "environmental_price": false
+   },
+   "description_snippet": "This market will resolve to \"Yes\" if Stripe's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and October 31, 2026, reaches or exce"
+  },
+  {
+   "slug": "how-many-major-space-weather-events-this-week-april-5-april-11",
+   "title": "How many major Space Weather events this week? (April 5 - April 11)",
+   "volume_usd": 9205.901379,
+   "tags": [
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "596",
+     "label": "Culture",
+     "slug": "pop-culture",
+     "forceShow": false,
+     "publishedAt": "2023-11-29 18:40:13.013+00",
+     "createdAt": "2023-11-29T18:40:14.63Z",
+     "updatedAt": "2026-04-17T20:31:50.147585Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    },
+    {
+     "id": "1325",
+     "label": "Space",
+     "slug": "space",
+     "forceShow": false,
+     "publishedAt": "2024-02-14 20:38:45.407+00",
+     "createdAt": "2024-02-14T20:38:45.417Z",
+     "updatedAt": "2026-04-17T20:21:14.178474Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "lve according to the number of geomagnetic storms, solar radiation storms, or radio blackouts with a severity level of 3 or greater which occur between April 5, 2026, 12:00AM ET and April 11, 2026, 11:59PM ET. Otherwise,"
+  },
+  {
+   "slug": "canada-cuts-off-or-throttles-electricity-to-the-us-by-december-31",
+   "title": "Canada cuts off or throttles electricity to the US by December 31?",
+   "volume_usd": 8434.135262,
+   "tags": [
+    {
+     "id": "245",
+     "label": "Canada",
+     "slug": "canada",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:42:24.942+00",
+     "createdAt": "2023-11-02T21:42:24.949Z",
+     "updatedAt": "2026-04-17T17:21:50.970781Z"
+    },
+    {
+     "id": "2",
+     "label": "Politics",
+     "slug": "politics",
+     "forceShow": false,
+     "publishedAt": "2023-10-25 18:55:50.674+00",
+     "updatedBy": 13,
+     "createdAt": "2023-10-25T18:55:50.681Z",
+     "updatedAt": "2026-04-17T20:39:54.201881Z",
+     "forceHide": true
+    },
+    {
+     "id": "100265",
+     "label": "Geopolitics",
+     "slug": "geopolitics",
+     "forceShow": true,
+     "createdAt": "2024-06-12T20:13:03.615956Z",
+     "updatedAt": "2026-04-17T20:49:04.209055Z"
+    },
+    {
+     "id": "102092",
+     "label": "electricity",
+     "slug": "electricity",
+     "createdAt": "2025-04-28T15:15:40.589584Z",
+     "updatedAt": "2026-04-17T20:35:35.986379Z"
+    },
+    {
+     "id": "165",
+     "label": "United States",
+     "slug": "united-states",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:29:07.547+00",
+     "createdAt": "2023-11-02T21:29:07.565Z",
+     "updatedAt": "2026-04-17T20:49:24.504438Z",
+     "isCarousel": false
+    },
+    {
+     "id": "106141",
+     "label": "US Canada Trade War",
+     "slug": "us-canada-trade-war",
+     "forceShow": false,
+     "createdAt": "2026-08-24T19:40:02.999943Z",
+     "updatedAt": "2026-08-24T19:45:07.914922Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "st restrict the volume or flow of electricity exports. The imposition of surcharges, taxes, tariffs, or other price-based measures alone will not be sufficient to qualify.  Statements that Canada or a province may take, "
+  },
+  {
+   "slug": "how-many-major-space-weather-events-this-week-may-10-may-16",
+   "title": "How many major Space Weather events this week? (May 10 - May 16)",
+   "volume_usd": 6089.160823,
+   "tags": [
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    },
+    {
+     "id": "1325",
+     "label": "Space",
+     "slug": "space",
+     "forceShow": false,
+     "publishedAt": "2024-02-14 20:38:45.407+00",
+     "createdAt": "2024-02-14T20:38:45.417Z",
+     "updatedAt": "2026-04-17T20:21:14.178474Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "lve according to the number of geomagnetic storms, solar radiation storms, or radio blackouts with a severity level of 3 or greater which occur between May 10, 2026, 12:00AM ET and May 16, 2026, 11:59PM ET. Otherwise, th"
+  },
+  {
+   "slug": "how-many-major-space-weather-events-this-week-may-3-may-9",
+   "title": "How many major Space Weather events this week? (May 3 - May 9)",
+   "volume_usd": 5899.521389,
+   "tags": [
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "63",
+     "label": "SpaceX",
+     "slug": "spacex",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:15:23.311+00",
+     "createdAt": "2023-11-02T21:15:23.316Z",
+     "updatedAt": "2026-03-09T22:33:38.558326Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "lve according to the number of geomagnetic storms, solar radiation storms, or radio blackouts with a severity level of 3 or greater which occur between May 3, 2026, 12:00AM ET and May 9, 2026, 11:59PM ET. Otherwise, this"
+  },
+  {
+   "slug": "how-many-major-space-weather-events-this-week-may-24-may-30",
+   "title": "How many major Space Weather events this week? (May 24 - May 30)",
+   "volume_usd": 3907.984984,
+   "tags": [
+    {
+     "id": "1325",
+     "label": "Space",
+     "slug": "space",
+     "forceShow": false,
+     "publishedAt": "2024-02-14 20:38:45.407+00",
+     "createdAt": "2024-02-14T20:38:45.417Z",
+     "updatedAt": "2026-04-17T20:21:14.178474Z",
+     "isCarousel": false
+    },
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "lve according to the number of geomagnetic storms, solar radiation storms, or radio blackouts with a severity level of 3 or greater which occur between May 24, 2026, 12:00AM ET and May 30, 2026, 11:59PM ET. Otherwise, th"
+  },
+  {
+   "slug": "how-many-major-space-weather-events-this-week-may-17-may-23",
+   "title": "How many major Space Weather events this week? (May 17 - May 23)",
+   "volume_usd": 3608.049453,
+   "tags": [
+    {
+     "id": "1325",
+     "label": "Space",
+     "slug": "space",
+     "forceShow": false,
+     "publishedAt": "2024-02-14 20:38:45.407+00",
+     "createdAt": "2024-02-14T20:38:45.417Z",
+     "updatedAt": "2026-04-17T20:21:14.178474Z",
+     "isCarousel": false
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    },
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "lve according to the number of geomagnetic storms, solar radiation storms, or radio blackouts with a severity level of 3 or greater which occur between May 17, 2026, 12:00AM ET and May 23, 2026, 11:59PM ET. Otherwise, th"
+  },
+  {
+   "slug": "will-the-us-break-its-record-for-billion-dollar-weather-and-climate-disasters-in-2026-1787153419673",
+   "title": "Will the US break its record for billion-dollar weather and climate disasters in 2026?",
+   "volume_usd": 3548.013364,
+   "tags": [
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "87",
+     "label": "climate",
+     "slug": "climate",
+     "publishedAt": "2023-11-02 21:17:38.407+00",
+     "createdAt": "2023-11-02T21:17:38.424Z",
+     "updatedAt": "2026-03-09T22:28:03.35922Z"
+    },
+    {
+     "id": "103037",
+     "label": "Climate & Science",
+     "slug": "climate-science",
+     "forceShow": false,
+     "createdAt": "2025-12-30T23:31:52.33537Z",
+     "updatedAt": "2026-04-17T20:18:03.05623Z",
+     "isCarousel": false
+    },
+    {
+     "id": "496",
+     "label": "Natural Disasters",
+     "slug": "natural-disasters",
+     "forceShow": false,
+     "publishedAt": "2023-11-13 16:11:46.538+00",
+     "createdAt": "2023-11-13T16:11:46.556Z",
+     "updatedAt": "2026-04-15T20:30:55.929012Z",
+     "isCarousel": false
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": " (https://www.climatecentral.org/climate-services/billion-dollar-disasters), using Climate Central's standard cost-estimation and inflation-adjustment methodology; Climate Central now stewards this NOAA/NCEI dataset unde"
+  },
+  {
+   "slug": "major-space-weather-event-this-week-march-22-28",
+   "title": "Major Space Weather event this week? (March 22-28)",
+   "volume_usd": 0.0,
+   "tags": [
+    {
+     "id": "84",
+     "label": "Weather",
+     "slug": "weather",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:17:34.81+00",
+     "createdAt": "2023-11-02T21:17:34.814Z",
+     "updatedAt": "2026-03-09T22:33:58.564774Z"
+    },
+    {
+     "id": "74",
+     "label": "Science",
+     "slug": "science",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:16:20.623+00",
+     "updatedBy": 13,
+     "createdAt": "2023-11-02T21:16:20.826Z",
+     "updatedAt": "2026-03-09T22:33:38.571503Z",
+     "forceHide": true
+    },
+    {
+     "id": "63",
+     "label": "SpaceX",
+     "slug": "spacex",
+     "forceShow": false,
+     "publishedAt": "2023-11-02 21:15:23.311+00",
+     "createdAt": "2023-11-02T21:15:23.316Z",
+     "updatedAt": "2026-03-09T22:33:38.558326Z"
+    },
+    {
+     "id": "596",
+     "label": "Culture",
+     "slug": "pop-culture",
+     "forceShow": false,
+     "publishedAt": "2023-11-29 18:40:13.013+00",
+     "createdAt": "2023-11-29T18:40:14.63Z",
+     "updatedAt": "2026-04-17T20:31:50.147585Z"
+    }
+   ],
+   "flags": {
+    "title_price_and_service": false,
+    "description_price_and_service": false,
+    "environmental_price": true
+   },
+   "description_snippet": "market will resolve to \"Yes\" if a geomagnetic storm, solar radiation storm, or radio blackout with a severity level of 3 or greater occurs between March 22, 2026, 12:00AM ET and March 28, 2026, 11:59PM ET. Otherwise, thi"
+  }
+ ],
+ "note": "Every event flagged here is listed for manual audit; the regex detectors only decide what gets read, not whether a contract prices an ecosystem service."
+}
