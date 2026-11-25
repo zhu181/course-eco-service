@@ -210,6 +210,7 @@ def settle_state(prices: list) -> str:
 def row(**kwargs) -> dict:
     base = {
         "family": "",
+        "event_id": "",
         "event": "",
         "bracket": "",
         "settled_state": "",
@@ -258,6 +259,7 @@ def main() -> None:
         rows.append(
             row(
                 family="gsl_lowest_2026",
+                event_id="lowest-great-salt-lake-elevation-in-2026",
                 event="Lowest Great Salt Lake elevation in 2026?",
                 bracket=m["group_item_title"],
                 settled_state=settle_state(m["outcome_prices"]),
@@ -332,6 +334,7 @@ def main() -> None:
             rows.append(
                 row(
                     family="rhine_kaub_return",
+                    event_id=slug,
                     event=ev["title"],
                     bracket=m["group_item_title"],
                     settled_state=settled,
@@ -366,6 +369,7 @@ def main() -> None:
         rows.append(
             row(
                 family="danube_budapest_return",
+                event_id="when-will-the-danube-river-return-to-normal-levels-20260807212534133",
                 event="When will the Danube River return to normal levels?",
                 bracket=m["group_item_title"],
                 settled_state=settle_state(m["outcome_prices"]),
@@ -389,6 +393,7 @@ def main() -> None:
         rows.append(
             row(
                 family="powell_seasonal_low",
+                event_id="how-low-will-lake-powell-drop-1786980780361",
                 event="How low will Lake Powell drop?",
                 bracket=m["group_item_title"],
                 settled_state=settle_state(m["outcome_prices"]),

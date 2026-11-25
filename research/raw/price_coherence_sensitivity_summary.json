@@ -1,0 +1,78 @@
+{
+ "generated_at": "2026-11-26",
+ "tolerances": [
+  0.05,
+  0.15,
+  0.3
+ ],
+ "working_tolerance": 0.15,
+ "families": {
+  "temperature_main_case": {
+   "contracts": 31,
+   "coherent_0.05": 24,
+   "coherent_share_0.05": 0.7742,
+   "coherent_0.15": 31,
+   "coherent_share_0.15": 1.0,
+   "coherent_0.3": 31,
+   "coherent_share_0.3": 1.0,
+   "median_deviation": 0.012,
+   "max_deviation": 0.1145
+  },
+  "precip_city_monthly": {
+   "contracts": 46,
+   "coherent_0.05": 30,
+   "coherent_share_0.05": 0.6522,
+   "coherent_0.15": 35,
+   "coherent_share_0.15": 0.7609,
+   "coherent_0.3": 41,
+   "coherent_share_0.3": 0.8913,
+   "median_deviation": 0.0218,
+   "max_deviation": 0.392,
+   "median_event_volume_usd": 38656.78
+  },
+  "drought": {
+   "contracts": 36,
+   "coherent_0.05": 3,
+   "coherent_share_0.05": 0.0833,
+   "coherent_0.15": 3,
+   "coherent_share_0.15": 0.0833,
+   "coherent_0.3": 3,
+   "coherent_share_0.3": 0.0833,
+   "median_deviation": 1.585,
+   "max_deviation": 2.31,
+   "median_legs_with_book": 1.0,
+   "median_event_volume_usd": 332.5
+  },
+  "earthquake_weekly_count": {
+   "contracts": 26,
+   "coherent_0.05": 14,
+   "coherent_share_0.05": 0.5385,
+   "coherent_0.15": 24,
+   "coherent_share_0.15": 0.9231,
+   "coherent_0.3": 24,
+   "coherent_share_0.3": 0.9231,
+   "median_deviation": 0.0423,
+   "max_deviation": 0.591,
+   "median_legs_with_book": 1.0,
+   "median_event_volume_usd": 23338.81
+  },
+  "water_level": {
+   "contracts": 6,
+   "coherent_0.05": 6,
+   "coherent_share_0.05": 1.0,
+   "coherent_0.15": 6,
+   "coherent_share_0.15": 1.0,
+   "coherent_0.3": 6,
+   "coherent_share_0.3": 1.0,
+   "median_deviation": 0.0,
+   "max_deviation": 0.0185
+  }
+ },
+ "main_case_check": {
+  "source": "data/processed/implied_scores.csv",
+  "contracts": 31,
+  "max_deviation": 0.1145,
+  "coherent_at_0.15": 31,
+  "verdict": "the published main case is unaffected by the gate"
+ }
+}
