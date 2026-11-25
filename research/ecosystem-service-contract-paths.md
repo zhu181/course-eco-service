@@ -316,7 +316,44 @@ market_beats_climatology 20
 
 单次事件合约跨事件不可比，**不能成面板**。但「燃烧面积（acres）」是一个**强度量**，与年度震级阶梯同构：若能找到一个逐事件、逐年的火灾强度序列（例如按火场逐日面积更新），就可以把 containment 合约改造为强度阶梯族。对应的生态系统服务是碳库损失、土壤保持与流域调蓄。
 
-本轮**未实测**可用的火灾强度序列源（NIFC / CAL FIRE 一类的逐日火场面积），故这条路径的状态是「结构上可行、数据未验证」。它与路径 C 属同一类工作：把单次事件合约改造成可成面板的强度族。
+### 6.1 数据侧已实测：2026 年起逐事件可读（`wildfire_intensity_probe.json`）
+
+NIFC/WFIGS ArcGIS hub（`services3.arcgis.com/T4QMspbfLg3qTGWY`，615 个要素服务）**完全机器可读**。`WFIGS_Interagency_Perimeters_Current`（FeatureServer/0，119 字段）每条记录给：
+
+`poly_GISAcres` / `attr_CalculatedAcres` / `attr_IncidentSize`（过火面积，acres）、`attr_PercentContained`、`attr_FireDiscoveryDateTime`、`attr_ContainmentDateTime`、**`attr_EstimatedCostToDate`**、`attr_EstimatedFinalCost`、`attr_POOState`、`poly_DateCurrent`（周界版本时间）。
+
+2026 年最大火灾实测：
+
+| 事件 | 面积（acres） | 控制度 | 扑救成本估计 |
+|---|---|---|---|
+| Aspen Acres (US-CO) | 102,003 | 96% | $103,600,000 |
+| GRASSHOPPER (US-OR) | 93,971 | 98% | $142,370,633 |
+| Hagen (US-OR) | 61,380 | 99% | $96,871,635 |
+| Wrights Spring (US-OR) | 55,134 | 100% | $43,418,794 |
+| TIMBER (US-CA) | 25,350 | 100% | $185,257,000 |
+
+**但合约相关的 2025 年不可达**：历史周界服务 `InterAgencyFirePerimeterHistory_2020s_Read_Only` 最新年 2024、`WFDSS_InteragencyFirePerimeterHistory_AllYears` 最新年 2023、`Historic_Geomac_Perimeters_Combined_2000_2018` 覆盖 2000–2018；当前周界服务里 Palisades / Eaton / Kenneth / Sunset **0 行**；CAL FIRE 要素服务在本环境连接重置、`www.fire.ca.gov/incidents/2026` 403；NASA FIRMS 需 API key（HTTP 400）。
+
+### 6.2 更深的卡点：合约规则不自足
+
+即使有数据也复核不了，因为平台的这批 containment 合约**描述只有一句话**（“This is a market on predicting the date when the Palisades fire will be fully contained.”，成交 $711,587；“50% contained?” 版 $275,506），`resolutionSource` 为空，**没有指定数据源、没有定义 “contained” 的操作口径、没有指定用哪套逐日报告**。
+
+因此路径 E 的卡点分成两层：
+
+* **数据层已验证**：强度阶梯所需的逐事件面积 + 控制度 + 日期，从 2026 年起机器可读 → 强度阶梯**可构造**（例如“某月内某县过火面积落在哪个区间”的 neg-risk 阶梯，与 `Highest earthquake magnitude in 2026?` 同构）；
+* **契约层未解决**：现有合约**不能**充当该阶梯的已结算样本（规则无源、口径未定），所以“新造合约”不可避免（本仓库只能造研究用清单，不能造市场）。
+
+### 6.3 服务侧接口与所需外部数据
+
+| 接口 | 映射 | 需要的外部数据 |
+|---|---|---|
+| 碳库损失 | 过火面积 × 碳密度 × 燃烧严重度 | MTBS burn severity 30 m 栅格 |
+| 土壤保持 | 过火面积 × 土壤流失系数 × 恢复年限 | BAER 土壤侵蚀/生产率（USFS） |
+| 流域调蓄 | 过火面积 × 泥沙淤积量 × 洪峰增量 | BAER / Water Resources 泥沙输移 |
+
+后两类外部数据本轮**未实测**可达性。
+
+**一条附带收获**：`attr_EstimatedCostToDate` 给出**逐事件扑救成本**（上表 4,340 万至 1.85 亿美元），这是本项目第一次拿到逐事件货币量。但必须写明：**扑救成本 ≠ 总经济损失**，不能当作服务损失使用。
 
 ---
 
@@ -378,7 +415,7 @@ service_priced_candidates = 0
 | B 干旱 D4 / 作物 | 供水、牧草（供给） | 36 已结算 | **36/36** | **3/36** | 仅 2 个可评分事件 | **数据源**，非市场腿 |
 | C 地震周计数 | 坡地保护（调节） | 28 阶梯 / 26 已结算 | 21/26（5 冲突全归因修订） | **24/26** | 20/24 | **主线候选**，服务侧待接 |
 | D 湖库水位 | 供水、基流（供给） | 6 事件 / 27 腿 | **GSL 4/4 可重建；莱茵 14 腿仅 5 可重建；多瑙、鲍威尔不可达** | GSL 1.0185、Powell 1.0035 | 不适用（未评分） | **降级为口径样板**：真值查询可执行，但样本量不足以成面板 |
-| E 野火强度 | 碳库、土壤保持 | 单次事件 | 源全空 | — | — | 需改造为强度族 |
+| E 野火强度 | 碳库、土壤保持 | 单次事件 | **数据侧 2026 年起可读**（WFIGS：面积/控制度/日期）；**合约年 2025 不可达** | — | — | 数据侧已验证，**契约侧规则不自足** → 仍不能成面板 |
 | F 服务定价合约 | 全服务 | — | — | — | — | **负面证据（0 候选，描述级复查后仍为 0）** |
 | G 尾部 / 复合合约 | 全服务（损失侧） | 复合二元 + 货币尾 + 非互斥强度阶梯 | 逐分量复核；Climate Central 年内不可复核 | 河面高程 1.0140 | 不适用 | **结构补充**：成交额最高的一类，但口径最不透明 |
 
@@ -421,6 +458,9 @@ service_priced_candidates = 0
 * 不能把 St. Johns 河面高程的 5 腿当作互斥阶梯（规则含「both bounds」，与 "Below 18.30" 重叠），也不能把其 30 天保留窗以外的时期算作已复核。
 * 不能把复合尾部合约（"Natural Disaster in 2026?"）的成交额当作灾害族「被市场定价」的证据：它的价格对应的是一个跨灾种的复合事件概率，不是任何单一生态服务。
 * 不能把 Climate Central 的十亿美元级灾害数当作年内可复核的真值（年度发布口径）。
+* 不能说野火族的真值「已解决」：WFIGS 只覆盖到 2024 年，合约年份 2025 的四个火灾在当前周界服务里 0 行，CAL FIRE 在本环境不可达。
+* 不能把野火合约当强度阶梯的已结算样本：平台那批 containment 合约的描述只有一句话、`resolutionSource` 为空，没有指定数据源与 “contained” 口径。
+* 不能把 `attr_EstimatedCostToDate`（扑救成本）当作火灾造成的经济损失，更不能当作生态系统服务损失。
 
 ## 12. 复现方式
 
@@ -443,6 +483,7 @@ python research/raw/water_level_truth_replay.py
 python research/raw/price_coherence_sensitivity.py
 python research/raw/service_contract_recall.py
 python research/raw/disaster_tail_bundles.py
+python research/raw/wildfire_intensity_probe.py
 ```
 
 `research/raw/` 产物不在 `scripts/checksums.py` 的校验范围（该脚本只覆盖 `data/raw`、`data/reference`、`figures`、`tables` 与 `data/processed/` 的 11 个固定文件），因此新增产物不需要更新 `CHECKSUMS.sha256`。
