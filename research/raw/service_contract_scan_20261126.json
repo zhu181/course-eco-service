@@ -1,0 +1,6831 @@
+{
+ "generated_at": "2026-11-25 15:33:18Z",
+ "queries": 24,
+ "events_kept": 384,
+ "service_priced_candidates": 0,
+ "total_volume_usd": 351788809.4936982,
+ "note": "Census only. A candidate is 'service priced' when the title asks for a price or level of a tradable environmental good (credit, allowance, right, payment); it still has to be checked for whether the contract resolves on a price index that is auditable and free.",
+ "records": [
+  {
+   "query": "carbon credit",
+   "slug": "next-gemini-carbon-4pt1-released-onptptpt-20261113",
+   "title": "Next Gemini Carbon (4.1+) released on...?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Gemini",
+    "google",
+    "AI Releases",
+    "Gemini Carbon",
+    "Gemini 4 Carbon"
+   ],
+   "volume": 57358.11270500001,
+   "liquidity": 121061.53964,
+   "closed": false,
+   "end_date": "2027-01-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "next-gemini-carbon-4pt1-released-byptptpt",
+   "title": "Next Gemini Carbon (4.1+) released by...?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Gemini",
+    "google",
+    "AI Releases",
+    "Gemini Carbon",
+    "Gemini 4 Carbon"
+   ],
+   "volume": 2803.605681,
+   "liquidity": 2589.0039,
+   "closed": false,
+   "end_date": "2027-03-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "gemini-carbon-released-byptptpt-20261026",
+   "title": "Gemini Carbon released by...?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Gemini",
+    "google",
+    "AI Releases",
+    "Gemini Carbon",
+    "Gemini 4 Carbon"
+   ],
+   "volume": 345757.505043,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2027-01-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "gemini-carbon-released-onptptpt-20261028",
+   "title": "Gemini Carbon released on...?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Gemini",
+    "google",
+    "AI Releases",
+    "Gemini Carbon",
+    "Gemini 4 Carbon"
+   ],
+   "volume": 251842.392174,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-12-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "gemini-carbon-hle-diamond-debut-20261028",
+   "title": "Gemini Carbon: HLE-Diamond Debut?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Gemini",
+    "google",
+    "AI Benchmarks",
+    "Gemini Carbon",
+    "Gemini 4 Carbon"
+   ],
+   "volume": 122229.08462799998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "when-will-gemini-carbon-be-released-20261027",
+   "title": "When will Gemini Carbon be released?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Gemini",
+    "google",
+    "AI Releases"
+   ],
+   "volume": 259569.801002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2027-01-04T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "will-washingtons-anti-carbon-cap-and-credit-trading-initiative-pass",
+   "title": "Will Washington's anti-carbon cap initiative pass?",
+   "tags": [
+    "deprec USA Election",
+    "Politics",
+    "proposition",
+    "referendum",
+    "ballot initiative"
+   ],
+   "volume": 10269.289117,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-11-05T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "carbon credit",
+   "slug": "best-ai-model-on-november-30",
+   "title": "Best AI model on November 30?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Recurring",
+    "AI Rankings"
+   ],
+   "volume": 11825.230578,
+   "liquidity": 13263.95227,
+   "closed": false,
+   "end_date": "2026-12-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "what-will-dow-say-during-their-next-earnings-call-20260717163814079",
+   "title": "What will Dow say during their next earnings call?",
+   "tags": [
+    "Tech",
+    "Mentions",
+    "Earnings Calls"
+   ],
+   "volume": 482822.7954099999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-23T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "canadian-election-debate-mentions-poilievre",
+   "title": "Canadian Election Debate Mentions: Poilievre",
+   "tags": [
+    "Canada",
+    "Politics",
+    "world affairs",
+    "Elections",
+    "Global Elections",
+    "World",
+    "Mentions"
+   ],
+   "volume": 318648.821783,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-17T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "canadian-election-debate-mentions-carney",
+   "title": "Canadian Election Debate Mentions: Carney",
+   "tags": [
+    "Mentions",
+    "world affairs",
+    "Elections",
+    "Politics",
+    "Global Elections",
+    "Canada",
+    "World"
+   ],
+   "volume": 98981.497669,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-17T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "what-will-trump-say-during-the-epa-announcement",
+   "title": "What will Trump say during the EPA announcement?",
+   "tags": [
+    "Mentions",
+    "Politics",
+    "Trump"
+   ],
+   "volume": 57056.164171,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-12T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "best-ai-model-on-november-23",
+   "title": "Best AI model on November 23?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Recurring",
+    "AI Rankings"
+   ],
+   "volume": 21329.937625,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-24T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon credit",
+   "slug": "best-ai-model-on-november-16",
+   "title": "Best AI model on November 16?",
+   "tags": [
+    "AI",
+    "Tech",
+    "Recurring",
+    "AI Rankings"
+   ],
+   "volume": 8864.614564,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-17T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "emissions offset",
+   "slug": "what-will-general-motors-say-during-their-next-earnings-call-20260713183530302",
+   "title": "What will General Motors say during their next earnings call?",
+   "tags": [
+    "Finance",
+    "Mentions",
+    "Earnings Calls"
+   ],
+   "volume": 20329.708073,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-21T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "emissions offset",
+   "slug": "what-will-tesla-say-during-their-next-earnings-call-20260713183304164",
+   "title": "What will Tesla say during their next earnings call?",
+   "tags": [
+    "Tesla",
+    "Finance",
+    "Mentions",
+    "Earnings Calls"
+   ],
+   "volume": 13549.902908,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-22T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "will-credit-suisse-fail-by-march-31",
+   "title": "Will Credit Suisse fail by March 31?",
+   "tags": [
+    "All"
+   ],
+   "volume": 88839.18,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2023-03-31T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "will-credit-suisse-announce-they-are-filing-for-bankruptcy-before-2023",
+   "title": "Will Credit Suisse announce they are filing for bankruptcy before 2023?",
+   "tags": [
+    "All"
+   ],
+   "volume": 6205.22,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-12-31T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-pegula-cocciar-2026-04-02",
+   "title": "Credit One Charleston Open: Jessica Pegula vs Elisabetta Cocciaretto",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 2187506.1091940007,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-09T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-pegula-putints-2026-04-01",
+   "title": "Credit One Charleston Open: Jessica Pegula vs Yulia Putintseva",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 907669.8411540065,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-pegula-shnaide-2026-04-03",
+   "title": "Credit One Charleston Open: Jessica Pegula vs Diana Shnaider",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 827304.5696489969,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-10T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-sherif-yuan-2026-03-31",
+   "title": "Credit One Charleston Open: Mayar Sherif vs Yue Yuan",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 721157.7819019991,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-07T15:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-pegula-jovic-2026-04-04",
+   "title": "Credit One Charleston Open: Jessica Pegula vs Iva Jovic",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 687360.818552998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-11T17:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-kessler-starodu-2026-04-03",
+   "title": "Credit One Charleston Open: McCartney Kessler vs Yulia Starodubtseva",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 627910.518465001,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-10T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-keys-bencic-2026-04-03",
+   "title": "Credit One Charleston Open: Madison Keys vs Belinda Bencic",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 605619.014557,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-10T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-stearns-kessler-2026-04-02",
+   "title": "Credit One Charleston Open: Peyton Stearns vs McCartney Kessler",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 499514.95554900065,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-09T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-tomljan-vekic-2026-03-30",
+   "title": "Credit One Charleston Open: Ajla Tomljanovic vs Donna Vekic",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 490594.0009549998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-keys-bondar-2026-04-02",
+   "title": "Credit One Charleston Open: Madison Keys vs Anna Bondar",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 477765.43519499974,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-09T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-kalieva-kessler-2026-03-30",
+   "title": "Credit One Charleston Open: Elvina Kalieva vs McCartney Kessler",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 474155.9424540004,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T16:30:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-lys-volynet-2026-03-30",
+   "title": "Credit One Charleston Open: Eva Lys vs Katie Volynets",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 464636.5990720005,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-pegula-starodu-2026-04-05",
+   "title": "Credit One Charleston Open: Jessica Pegula vs Yulia Starodubtseva",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 422617.46981399955,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-12T17:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-bejlek-bencic-2026-04-02",
+   "title": "Credit One Charleston Open: Sara Bejlek vs Belinda Bencic",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 414159.4628569998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-09T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-jovic-kalinsk-2026-04-03",
+   "title": "Credit One Charleston Open: Iva Jovic vs Anna Kalinskaya",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 408959.7925779998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-10T18:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-andrees-kenin-2026-04-01",
+   "title": "Credit One Charleston Open: Bianca Andreescu vs Sofia Kenin",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 408720.08674800076,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-parks-stoiana-2026-03-30",
+   "title": "Credit One Charleston Open: Alycia Parks vs Mary Stoiana",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 394443.8092360003,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T23:30:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-kuderme-oliynyk-2026-03-31",
+   "title": "Credit One Charleston Open: Polina Kudermetova vs Oleksandra Oliynykova",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 389961.4265839997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-07T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-yastrem-bencic-2026-03-31",
+   "title": "Credit One Charleston Open: Dayana Yastremska vs Belinda Bencic",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 387135.6592039999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-07T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-keys-starodu-2026-04-04",
+   "title": "Credit One Charleston Open: Madison Keys vs Yulia Starodubtseva",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 380327.56950900046,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-11T18:30:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-jovic-kenin-2026-04-02",
+   "title": "Credit One Charleston Open: Iva Jovic vs Sofia Kenin",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 374173.1894210005,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-09T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-andrees-galfi-2026-03-30",
+   "title": "Credit One Charleston Open: Bianca Andreescu vs Dalma Galfi",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 372748.7092999999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-jovic-parks-2026-04-01",
+   "title": "Credit One Charleston Open: Iva Jovic vs Alycia Parks",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 367276.7960469995,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-fernand-shnaide-2026-04-02",
+   "title": "Credit One Charleston Open: Leylah Fernandez vs Diana Shnaider",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 356121.8936069998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-09T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-tomova-brady-2026-03-30",
+   "title": "Credit One Charleston Open: Viktoriya Tomova vs Jennifer Brady",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 354581.5344819999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T18:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-stearns-krueger-2026-04-01",
+   "title": "Credit One Charleston Open: Peyton Stearns vs Ashlyn Krueger",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 347077.5577100026,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-volynet-shnaide-2026-03-31",
+   "title": "Credit One Charleston Open: Katie Volynets vs Diana Shnaider",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 342358.124475,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-07T23:30:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-vidmano-bondar-2026-03-30",
+   "title": "Credit One Charleston Open: Darja Vidmanova vs Anna Bondar",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 331420.8844600001,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T18:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-bondar-frech-2026-04-01",
+   "title": "Credit One Charleston Open: Anna Bondar vs Magdalena Frech",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 320850.8184610007,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-krueger-mcnally-2026-03-30",
+   "title": "Credit One Charleston Open: Ashlyn Krueger vs Caty McNally",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 310148.0226290002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-baptist-zarazua-2026-04-01",
+   "title": "Credit One Charleston Open: Hailey Baptiste vs Renata Zarazua",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 278222.8051919995,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-kessler-tjen-2026-04-01",
+   "title": "Credit One Charleston Open: McCartney Kessler vs Janice Tjen",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 277610.7710440001,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-bolsova-gorgodz-2026-03-28",
+   "title": "Credit One Charleston Open, Qualification: Aliona Bolsova vs Ekaterine Gorgodze",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 270338.1632179999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-04T16:30:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-bejlek-urhobo-2026-03-31",
+   "title": "Credit One Charleston Open: Sara Bejlek vs Akasha Urhobo",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 246347.8957239999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-07T19:30:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-keys-vekic-2026-04-01",
+   "title": "Credit One Charleston Open: Madison Keys vs Donna Vekic",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 239023.77691800043,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-yuan-day-2026-03-29",
+   "title": "Credit One Charleston Open, Qualification: Yue Yuan vs Kayla Day",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 237965.1730999995,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-05T18:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-yuan-cocciar-2026-04-01",
+   "title": "Credit One Charleston Open: Yue Yuan vs Elisabetta Cocciaretto",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 218040.53344800012,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-akli-tomova-2026-03-29",
+   "title": "Credit One Charleston Open, Qualification: Ayana Akli vs Viktoriya Tomova",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 212172.42769699992,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-05T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-putints-sun-2026-03-30",
+   "title": "Credit One Charleston Open: Yulia Putintseva vs Lulu Sun",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 199700.84525300006,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-stephen-zarazua-2026-03-30",
+   "title": "Credit One Charleston Open: Sloane Stephens vs Renata Zarazua",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 196772.16329499977,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-sakkari-badosa-2026-04-01",
+   "title": "Credit One Charleston Open: Maria Sakkari vs Paula Badosa",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 184849.98921099966,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-08T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-badosa-kalinsk-2026-04-02",
+   "title": "Credit One Charleston Open: Paula Badosa vs Anna Kalinskaya",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 167234.07164500013,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-09T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-starodu-akli-2026-03-28",
+   "title": "Credit One Charleston Open, Qualification: Yulia Starodubtseva vs Ayana Akli",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 153799.850901,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-04T15:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-day-badosa-2026-03-31",
+   "title": "Credit One Charleston Open: Kayla Day vs Paula Badosa",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 144650.43308399996,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-07T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-vidmano-stoiana-2026-03-29",
+   "title": "Credit One Charleston Open, Qualification: Darja Vidmanova vs Mary Stoiana",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 134180.82541399996,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-05T18:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-kuderme-vedder-2026-03-29",
+   "title": "Credit One Charleston Open, Qualification: Polina Kudermetova vs Eva Vedder",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 132840.05732800005,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-05T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-kalieva-urhobo-2026-03-29",
+   "title": "Credit One Charleston Open, Qualification: Elvina Kalieva vs Akasha Urhobo",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 117155.74897799997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-05T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "biodiversity credit",
+   "slug": "wta-zakharo-yastrem-2026-03-30",
+   "title": "Credit One Charleston Open: Anastasia Zakharova vs Dayana Yastremska",
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "volume": 115690.06091199997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "will-mangione-plead-guilty",
+   "title": "Will Luigi  Mangione plead guilty?",
+   "tags": [
+    "Brian Thompson",
+    "Culture",
+    "UnitedHealthcare",
+    "Luigi Mangione"
+   ],
+   "volume": 1062662.015665,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-05-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "is-luigi-mangione-youtube-channel-real",
+   "title": "Is Luigi Mangione YouTube channel real?",
+   "tags": [
+    "Luigi Mangione",
+    "Brian Thompson",
+    "Culture",
+    "YouTube",
+    "Business"
+   ],
+   "volume": 443704.43689,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "brian-thompson-perps-manifesto-released-by-friday",
+   "title": "Luigi Mangione manifesto released by Friday?",
+   "tags": [
+    "Brian Thompson",
+    "Business",
+    "Culture",
+    "Breaking News",
+    "Luigi Mangione"
+   ],
+   "volume": 402973.588142,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-13T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "factcheck-brian-thompson-perp-motivated-by-denied-claims",
+   "title": "Fact Check: Luigi Mangione motivated by denied claims?",
+   "tags": [
+    "Business",
+    "UnitedHealthcare",
+    "Brian Thompson",
+    "healthcare",
+    "Luigi Mangione"
+   ],
+   "volume": 327205.061833,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-03-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "fact-check-did-brian-thompson-perp-use-3d-printed-gun",
+   "title": "Fact check: Did Luigi Mangione use 3D printed gun?",
+   "tags": [
+    "Culture",
+    "Brian Thompson",
+    "Business",
+    "Luigi Mangione"
+   ],
+   "volume": 225648.889118,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "brian-thompson-suspect-luigi-mangione-charged-by-friday",
+   "title": "Luigi Mangione charged by Friday?",
+   "tags": [
+    "Brian Thompson",
+    "Breaking News",
+    "Politics",
+    "Business",
+    "Luigi Mangione"
+   ],
+   "volume": 202831.221135,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-13T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "luigi-mangione-extradited-to-new-york-in-2024",
+   "title": "Luigi Mangione extradited to New York before 2025?",
+   "tags": [
+    "New York",
+    "Luigi Mangione",
+    "Brian Thompson",
+    "Culture",
+    "Business"
+   ],
+   "volume": 176802.804522,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "fact-check-is-luigi-mangione-gay",
+   "title": "Fact Check: Is Luigi Mangione gay?",
+   "tags": [
+    "Luigi Mangione",
+    "Culture",
+    "UnitedHealthcare",
+    "UHC"
+   ],
+   "volume": 136452.95096,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-30T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "luigi-mangione-extradited-to-new-york-in",
+   "title": "When will Luigi Mangione be extradited to New York?",
+   "tags": [
+    "Luigi Mangione",
+    "Culture",
+    "internet",
+    "UnitedHealthcare",
+    "UHC"
+   ],
+   "volume": 107082.030438,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-03-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "will-luigi-mangione-fire-his-lawyer-before-2025",
+   "title": "Will Luigi Mangione fire his lawyer before 2025?",
+   "tags": [
+    "Luigi Mangione",
+    "Thomas Dickey",
+    "Culture"
+   ],
+   "volume": 91518.118796,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "will-luigi-mangione-tweet-again-by-friday",
+   "title": "Will Luigi Mangione tweet again by Friday?",
+   "tags": [
+    "Twitter",
+    "Culture",
+    "Luigi Mangione",
+    "Brian Thompson",
+    "Business"
+   ],
+   "volume": 89502.197229,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-13T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "fact-check-was-brian-thompson-perp-paid",
+   "title": "Fact Check: was Luigi Mangione paid?",
+   "tags": [
+    "Brian Thompson",
+    "Culture",
+    "Business",
+    "Luigi Mangione"
+   ],
+   "volume": 60269.59487,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "will-it-be-confirmed-that-luigi-mangione-used-psychedelics",
+   "title": "Will it be confirmed that Luigi Mangione used psychedelics?",
+   "tags": [
+    "Luigi Mangione",
+    "UnitedHealthcare",
+    "Culture"
+   ],
+   "volume": 44572.980507,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-30T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "fact-check-was-brian-thompson-perp-a-lone-actor",
+   "title": "Fact check: Was Luigi Mangione a lone actor?",
+   "tags": [
+    "Brian Thompson",
+    "Business",
+    "Culture",
+    "Luigi Mangione"
+   ],
+   "volume": 42156.425237,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "luigi-mangione-out-of-custody-before-2027",
+   "title": "Luigi Mangione out of custody before 2027?",
+   "tags": [
+    "Luigi Mangione",
+    "Culture",
+    "Politics",
+    "Courts",
+    "mangione"
+   ],
+   "volume": 22863.614084999997,
+   "liquidity": 1057.29454,
+   "closed": false,
+   "end_date": "2027-01-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "fact-check-money-planted-on-luigi-mangione",
+   "title": "Fact Check: Was the money planted on Luigi Mangione?",
+   "tags": [
+    "Luigi Mangione",
+    "Culture"
+   ],
+   "volume": 16783.128421,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-30T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "brian-thompson-perp-manifesto-mentions",
+   "title": "What will Luigi Mangione say in his manifesto?",
+   "tags": [
+    "Brian Thompson",
+    "Mentions",
+    "Business",
+    "Culture",
+    "Luigi Mangione"
+   ],
+   "volume": 277658.221224,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-13T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "will-luigi-mangione-smile-during-next-court-appearance",
+   "title": "Will Luigi Mangione smile during next court appearance?",
+   "tags": [
+    "Politics",
+    "Culture"
+   ],
+   "volume": 86481.069356,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-31T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "luigi-mangione-sex-tape-released-before-april",
+   "title": "Luigi Mangione sex tape released before April?",
+   "tags": [
+    "Culture"
+   ],
+   "volume": 45199.808188,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-03-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "luigi-mangione-mistrial",
+   "title": "Luigi Mangione mistrial?",
+   "tags": [
+    "Politics",
+    "Culture"
+   ],
+   "volume": 22571.855721,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "luigi-mangione-plea-deal-in-2025",
+   "title": "Luigi Mangione plea deal in 2025?",
+   "tags": [
+    "Culture",
+    "Politics",
+    "court cases"
+   ],
+   "volume": 22119.424138,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "will-luigi-mangione-smile-during-next-court-appearance-551",
+   "title": "Will Luigi Mangione smile during next court appearance?",
+   "tags": [
+    "Culture",
+    "Politics"
+   ],
+   "volume": 15778.751929,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-31T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "luigi-mangione-tried-before-2027",
+   "title": "Luigi Mangione tried before 2027?",
+   "tags": [
+    "Culture",
+    "Politics"
+   ],
+   "volume": 2463.4910409999993,
+   "liquidity": 237.24139,
+   "closed": false,
+   "end_date": "2027-01-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "1-searched-person-on-google-in-the-us-2026-20260730192940",
+   "title": "#1 Searched Person on Google in the US 2026?",
+   "tags": [
+    "Tech",
+    "google",
+    "Culture",
+    "Celebrities",
+    "Best of 2026",
+    "Google Search"
+   ],
+   "volume": 321609.35675499996,
+   "liquidity": 190477.71838,
+   "closed": false,
+   "end_date": "2027-04-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "1-searched-person-on-google-this-year",
+   "title": "#1 Searched Person on Google this year?",
+   "tags": [
+    "Culture",
+    "Tech",
+    "google",
+    "Celebrities",
+    "Google Search",
+    "Best of 2025"
+   ],
+   "volume": 57096711.276345,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-12-31T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "top-5-most-searched-people-on-google-2025",
+   "title": "Top 5 Most Searched People on Google 2025",
+   "tags": [
+    "Tech",
+    "Culture",
+    "google",
+    "Google Search",
+    "Best of 2025"
+   ],
+   "volume": 10588310.93868,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-12-31T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "what-will-kjp-say-during-white-house-press-conference",
+   "title": "What will KJP say during White House press briefing?",
+   "tags": [
+    "Biden",
+    "Politics",
+    "Mentions"
+   ],
+   "volume": 108567.839798,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-10T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "what-will-trump-say-this-week-september-22-28",
+   "title": "What will Trump say this week (September 22 - 28)?",
+   "tags": [
+    "Mentions",
+    "Trump",
+    "Politics"
+   ],
+   "volume": 54557.957168,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-09-28T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "what-will-trump-say-at-antifa-roundtable-on-october-8",
+   "title": "What will Trump say at ANTIFA Roundtable on October 8?",
+   "tags": [
+    "Mentions",
+    "Trump",
+    "Politics"
+   ],
+   "volume": 27817.010095,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-10-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "what-will-steve-bannon-say-at-americafest-on-december-19",
+   "title": "What will Steve Bannon say at AmericaFest on December 19?",
+   "tags": [
+    "Mentions",
+    "Politics",
+    "Trump"
+   ],
+   "volume": 6310.803553,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-12-19T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "will-mcdonalds-worker-get-reward-money-for-reporting-luigi",
+   "title": "Will McDonald's worker get reward money before April?",
+   "tags": [
+    "Luigi Mangione",
+    "Culture",
+    "UnitedHealthcare",
+    "UHC"
+   ],
+   "volume": 280301.163274,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-03-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "brian-thompson-perp-arrested-by-december-13",
+   "title": "Brian Thompson Perp arrested by Friday?",
+   "tags": [
+    "Brian Thompson",
+    "Business",
+    "UnitedHealthcare",
+    "Breaking News",
+    "healthcare",
+    "Luigi Mangione"
+   ],
+   "volume": 193327.935797,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-13T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "will-pepmangione-release-another-video-by-wednesday",
+   "title": "Will @PepMangione release another video by Dec 11?",
+   "tags": [
+    "Luigi Mangione",
+    "Brian Thompson",
+    "Culture"
+   ],
+   "volume": 167607.52537,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-11T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "mangrove credit",
+   "slug": "do-luigi-mangiones-parents-have-unitedhealthcare",
+   "title": "Did Luigi Mangione's parents have UnitedHealthCare?",
+   "tags": [
+    "Politics",
+    "Luigi Mangione"
+   ],
+   "volume": 87350.150245,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-01-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "enl-fgr-sou-2026-11-24",
+   "title": "Forest Green Rovers FC vs. Southend United FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "National League"
+   ],
+   "volume": 5986.73011,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-24T19:45:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cbb-wake-mspst-2026-11-25",
+   "title": "Wake Forest Demon Deacons vs. Mississippi State Bulldogs",
+   "tags": [
+    "Sports",
+    "Basketball",
+    "NCAA",
+    "Games",
+    "NCAA Basketball"
+   ],
+   "volume": 3451.8237909999993,
+   "liquidity": 186944.0362,
+   "closed": false,
+   "end_date": "2026-11-26T00:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-che-2026-11-27",
+   "title": "Nottingham Forest FC vs. Chelsea FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 3121.14887,
+   "liquidity": 173233.0632,
+   "closed": false,
+   "end_date": "2026-11-27T20:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "enl-bar-fgr-2026-10-24",
+   "title": "Barrow AFC vs. Forest Green Rovers FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "National League"
+   ],
+   "volume": 1504.028714,
+   "liquidity": 2701.1794,
+   "closed": false,
+   "end_date": "2026-12-15T19:45:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-ars-2026-10-18",
+   "title": "Nottingham Forest FC vs. Arsenal FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 13733541.905743,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-18T15:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-che-not-2026-05-04",
+   "title": "Chelsea FC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 10799863.87919504,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-04T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-mun-not-2026-05-17",
+   "title": "Manchester United FC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 7261451.601513008,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-17T11:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-new-2026-05-10",
+   "title": "Nottingham Forest FC vs. Newcastle United FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 5895123.300946992,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-10T13:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "uel-not-fen1-2026-02-26",
+   "title": "Nottingham Forest FC vs. Fenerbahçe SK",
+   "tags": [
+    "Sports",
+    "Games",
+    "UEL",
+    "Soccer"
+   ],
+   "volume": 5583499.589744,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-26T20:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-liv-not-2026-08-29",
+   "title": "Liverpool FC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 5053999.563278999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-08-29T11:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-mac-2026-11-07",
+   "title": "Nottingham Forest FC vs. Manchester City FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 4184864.596663,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-07T17:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "uel-fen1-not-2026-02-19",
+   "title": "Fenerbahçe SK vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "UEL",
+    "Soccer"
+   ],
+   "volume": 3278385.514467,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-19T17:45:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-ast-2026-04-12",
+   "title": "Nottingham Forest FC vs. Aston Villa FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 3165320.135519997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-12T13:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-bou-not-2026-11-21",
+   "title": "AFC Bournemouth vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 2375267.9717680006,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-21T15:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cfb-wake-mspst-2026-01-02",
+   "title": "Wake Forest vs. Mississippi State",
+   "tags": [
+    "Sports",
+    "CFB",
+    "Games"
+   ],
+   "volume": 1965737.001012,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-01-03T01:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "uel-ast4-not-2026-05-07",
+   "title": "Aston Villa FC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "UEL"
+   ],
+   "volume": 1820524.2191459963,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-07T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-ips-not-2026-10-23",
+   "title": "Ipswich Town FC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 1808190.329022,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-23T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "uel-not-ast4-2026-04-30",
+   "title": "Nottingham Forest FC vs. Aston Villa FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "UEL"
+   ],
+   "volume": 1719793.9260500006,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-30T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "uel-por1-not-2026-04-09",
+   "title": "FC Porto vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "UEL"
+   ],
+   "volume": 1654908.045657998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-09T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "uel-not-por1-2026-04-16",
+   "title": "Nottingham Forest FC vs. FC Porto",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "UEL"
+   ],
+   "volume": 1654066.8777160062,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-16T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-che-2025-10-18",
+   "title": "Nottingham Forest vs. Chelsea",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games",
+    "Soccer"
+   ],
+   "volume": 1418781.392326,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-10-18T11:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-cov-2026-09-19",
+   "title": "Nottingham Forest FC vs. Coventry City FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 1200091.254893,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-19T16:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-ars-not-2025-09-13",
+   "title": "Arsenal vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 1192889.988328,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-09-13T11:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-ast-not-2026-09-12",
+   "title": "Aston Villa FC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 1023173.3673790001,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-12T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-bri-not-2026-03-01",
+   "title": "Brighton & Hove Albion FC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games",
+    "Soccer"
+   ],
+   "volume": 995219.029962,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-01T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-tot-2026-09-05",
+   "title": "Nottingham Forest FC vs. Tottenham Hotspur FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 977906.832972,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-05T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cfb-mia-wake-2026-09-18",
+   "title": "Miami (FL) vs. Wake Forest",
+   "tags": [
+    "Sports",
+    "CFB",
+    "Games"
+   ],
+   "volume": 932570.1389240002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-18T23:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cbb-wake-flst-2026-01-17",
+   "title": "Wake Forest Demon Deacons vs. Florida State Seminoles",
+   "tags": [
+    "Sports",
+    "Basketball",
+    "NCAA",
+    "Games",
+    "NCAA Basketball"
+   ],
+   "volume": 923535.687161,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-01-17T23:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-sun-2025-09-27",
+   "title": "Nottingham Forest vs. Sunderland AFC",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games",
+    "Soccer"
+   ],
+   "volume": 863125.519359,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-09-27T16:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cfb-wake-lou-2026-09-26",
+   "title": "Wake Forest vs. Louisville",
+   "tags": [
+    "Sports",
+    "CFB",
+    "Games"
+   ],
+   "volume": 853966.084632,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-26T16:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-sun-not-2026-04-24",
+   "title": "Sunderland AFC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 848453.0281870002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-24T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-bou-2026-05-24",
+   "title": "Nottingham Forest FC vs. AFC Bournemouth",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 807172.9742589999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-24T15:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-wes-not-2025-05-18",
+   "title": "West Ham vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 788012.827943,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-05-18T13:15:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-tot-not-2025-04-21",
+   "title": "Tottenham vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 780412.695391,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-21T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-cry-not-2026-10-11",
+   "title": "Crystal Palace FC vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 740614.1501560002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-11T13:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-bur-2026-04-19",
+   "title": "Nottingham Forest FC vs. Burnley FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 730274.4927409998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-19T13:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-lee-2026-08-22",
+   "title": "Nottingham Forest FC vs. Leeds United FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Premier League",
+    "EPL"
+   ],
+   "volume": 718196.8505409999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-08-22T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-bou-not-2025-10-26",
+   "title": "Bournemouth vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games",
+    "Soccer"
+   ],
+   "volume": 705292.803751,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-10-26T14:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cfb-wake-smu-2026-11-14",
+   "title": "Wake Forest vs. SMU",
+   "tags": [
+    "Sports",
+    "CFB",
+    "Games"
+   ],
+   "volume": 545473.674454,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-14T17:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-ips-not-2025-03-15",
+   "title": "Ipswich vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 539351.796869,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-03-15T15:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cfb-smu-wake-2025-10-25",
+   "title": "SMU Mustangs vs. Wake Forest",
+   "tags": [
+    "Sports",
+    "CFB",
+    "Games"
+   ],
+   "volume": 516387.211078,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-10-25T16:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-mac-2025-03-08",
+   "title": "Nottingham Forest vs. Manchester City",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 509413.843126,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-03-08T12:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cfb-wake-vir-2025-11-08",
+   "title": "Wake Forest vs. Virginia",
+   "tags": [
+    "Sports",
+    "CFB",
+    "Games"
+   ],
+   "volume": 502484.909908,
+   "liquidity": 11972.94,
+   "closed": true,
+   "end_date": "2025-11-09T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-cry-not-2025-05-05",
+   "title": "Crystal Palace vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 499942.047174,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-05-05T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-wol-not-2025-01-06",
+   "title": "Wolves vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 471247.701421,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-01-06T20:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-ast-not-2025-04-05",
+   "title": "Aston Villa vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 411234.641389,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-05T16:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "cfb-wake-ncst-2026-10-10",
+   "title": "Wake Forest vs. NC State",
+   "tags": [
+    "Sports",
+    "CFB",
+    "Games"
+   ],
+   "volume": 393287.054467,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-10T16:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-not-che-2025-05-25",
+   "title": "Nottingham Forest vs. Chelsea",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games"
+   ],
+   "volume": 378175.388775,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-05-25T15:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "uel-mid1-not-2026-03-19",
+   "title": "FC Midtjylland vs. Nottingham Forest FC",
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "UEL"
+   ],
+   "volume": 373419.3061999999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-19T17:45:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "forest carbon credit",
+   "slug": "epl-new-not-2025-10-05",
+   "title": "Newcastle vs. Nottingham Forest",
+   "tags": [
+    "Sports",
+    "Premier League",
+    "EPL",
+    "Games",
+    "Soccer"
+   ],
+   "volume": 371219.48983,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-10-05T13:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon market",
+   "slug": "tennis-wta-montreal-winner",
+   "title": "Tennis – WTA Montreal Winner ",
+   "tags": [
+    "Sports",
+    "Tennis",
+    "WTA Montreal"
+   ],
+   "volume": 212879.717976,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-08-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "ecosystem service",
+   "slug": "will-intuit-q3-online-ecosystem-revenue-be-above",
+   "title": "Will Intuit Q3 Online Ecosystem revenue be above __?",
+   "tags": [
+    "KPIs",
+    "Finance",
+    "Tech",
+    "Big Tech"
+   ],
+   "volume": 24256.848700000002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-20T16:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "ecosystem service",
+   "slug": "will-intuit-q1-online-ecosystem-revenue-be-above",
+   "title": "Will Intuit Q1 Online Ecosystem revenue be above __?",
+   "tags": [
+    "KPIs",
+    "Tech",
+    "Finance",
+    "Big Tech",
+    "Recurring"
+   ],
+   "volume": 7961.542492,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-19T23:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "ecosystem service",
+   "slug": "what-will-bank-of-america-say-during-their-next-earnings-call-20260710144833026",
+   "title": "What will Bank of America say during their next earnings call?",
+   "tags": [
+    "Finance",
+    "Mentions",
+    "Earnings Calls"
+   ],
+   "volume": 17416.090371000002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-14T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "ecosystem service",
+   "slug": "what-will-be-said-during-oracles-1st-quarter-fiscal-year-2026-earnings-announcement",
+   "title": "What will Oracle say during their next earnings call?",
+   "tags": [
+    "Tech",
+    "Culture",
+    "Business",
+    "Mentions",
+    "Big Tech"
+   ],
+   "volume": 10782.291093,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-09-09T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "ecosystem service",
+   "slug": "what-will-netflix-say-during-their-next-earnings-call-20260709145309019",
+   "title": "What will Netflix say during their next earnings call?",
+   "tags": [
+    "Finance",
+    "Mentions",
+    "Earnings Calls"
+   ],
+   "volume": 10539.59169,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-16T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "ecosystem service",
+   "slug": "what-will-craig-federighi-say-at-apple-wwdc-2026-on-june-8th",
+   "title": "What will Craig Federighi say at Apple WWDC 2026 on June 8th?",
+   "tags": [
+    "Tech",
+    "Apple",
+    "Big Tech",
+    "Mentions"
+   ],
+   "volume": 5737.878966,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-06-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-stripes-valuation-hit-by-december-31",
+   "title": "Will Stripe's valuation hit __ by December 31?",
+   "tags": [
+    "Finance",
+    "Privates",
+    "Stripe",
+    "Payments",
+    "Big Tech",
+    "Recurring"
+   ],
+   "volume": 108765.781838,
+   "liquidity": 6806.69044,
+   "closed": false,
+   "end_date": "2027-01-05T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-stripes-valuation-hit-by-november-30-2026",
+   "title": "Will Stripe's valuation hit __ by November 30?",
+   "tags": [
+    "Stripe",
+    "Finance",
+    "Payments",
+    "Privates",
+    "Recurring"
+   ],
+   "volume": 14927.212047,
+   "liquidity": 2395.09575,
+   "closed": false,
+   "end_date": "2026-12-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-stripes-valuation-hit-by-june-30",
+   "title": "Will Stripe's valuation hit __ by June 30?",
+   "tags": [
+    "Privates",
+    "Finance",
+    "Stripe",
+    "Payments",
+    "Big Tech"
+   ],
+   "volume": 134921.87043999997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-01T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-stripes-valuation-hit-by-july-31-20260629182809316",
+   "title": "Will Stripe's valuation hit __ by July 31?",
+   "tags": [
+    "Stripe",
+    "Finance",
+    "Payments",
+    "Privates"
+   ],
+   "volume": 49532.057558,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-08-01T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-stripes-valuation-hit-by-august-31-20260730183942367",
+   "title": "Will Stripe's valuation hit __ by August 31?",
+   "tags": [
+    "Stripe",
+    "Finance",
+    "Payments",
+    "Privates"
+   ],
+   "volume": 13139.632044,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-01T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-stripes-valuation-hit-by-september-30-20260829005000041",
+   "title": "Will Stripe's valuation hit __ by September 30?",
+   "tags": [
+    "Stripe",
+    "Finance",
+    "Payments",
+    "Privates",
+    "Recurring"
+   ],
+   "volume": 11636.121695,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-01T19:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-stripes-valuation-hit-by-october-31-2026",
+   "title": "Will Stripe's valuation hit __ by October 31?",
+   "tags": [
+    "Stripe",
+    "Finance",
+    "Payments",
+    "Privates",
+    "Recurring"
+   ],
+   "volume": 11456.617042,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-us-student-loan-payments-resume-by-may-2-2022",
+   "title": "Will US student loan payments resume by May 2, 2022?",
+   "tags": [
+    "All"
+   ],
+   "volume": 26709.21,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-05-02T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-us-student-loan-payments-resume-by-election-day-2022",
+   "title": "Will US student loan payments resume by Election Day, 2022?",
+   "tags": [
+    "All"
+   ],
+   "volume": 18946.72,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-11-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "visa-v-q4-payments-volume-growth-constant-dollars-20261008120045000",
+   "title": "Visa (V) Q4 payments volume growth (constant dollars)?",
+   "tags": [
+    "V",
+    "KPIs",
+    "visa",
+    "Finance",
+    "Recurring"
+   ],
+   "volume": 23100.713012999997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-27T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-courts-block-doge-access-to-treasury-payments-before-march",
+   "title": "Will courts block DOGE access to Treasury payments before March?",
+   "tags": [
+    "Politics",
+    "DOGE",
+    "Trump Presidency"
+   ],
+   "volume": 22241.067398,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-02-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "visa-v-q3-payments-volume-growth-constant-dollars-20260718210051269",
+   "title": "Visa (V) Q3 payments volume growth (constant dollars)?",
+   "tags": [
+    "V",
+    "KPIs",
+    "visa",
+    "Finance"
+   ],
+   "volume": 14890.447196000006,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-28T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "trump-executive-action-ending-payments-to-colombia-by-friday",
+   "title": "Trump executive action ending payments to Colombia by Friday?",
+   "tags": [
+    "Trump",
+    "Colombia",
+    "Politics",
+    "Venezuela",
+    "Gustavo Petro"
+   ],
+   "volume": 12657.211975,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-10-24T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-meta-meta-q2-capital-expenditures-including-principal-payments-on-finance-leases-be-above-20260717034401930",
+   "title": "Will Meta (META) Q2 capital expenditures be above __?",
+   "tags": [
+    "KPIs",
+    "Meta",
+    "Finance",
+    "Compute"
+   ],
+   "volume": 5964.041151,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-29T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "payments for ecosystem services",
+   "slug": "will-meta-meta-q3-capital-expenditures-including-principal-payments-on-finance-leases-be-above-20261008120055000",
+   "title": "Will Meta (META) Q3 capital expenditures be above __?",
+   "tags": [
+    "KPIs",
+    "Meta",
+    "Compute",
+    "Finance",
+    "Recurring"
+   ],
+   "volume": 2690.4010070000004,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-21T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "environmental service",
+   "slug": "who-will-trump-fire-in-first-100-days",
+   "title": "Who will Trump fire in first 100 days?",
+   "tags": [
+    "Trump Presidency",
+    "Trump 100 Days",
+    "Politics",
+    "U.S. Politics"
+   ],
+   "volume": 3193943.656,
+   "liquidity": 5974.9173,
+   "closed": true,
+   "end_date": "2025-04-29T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "environmental service",
+   "slug": "which-agency-will-be-most-efficient-end-of-march",
+   "title": "Which agency will be most efficient end of March?",
+   "tags": [
+    "DOGE",
+    "us government",
+    "Trump",
+    "Politics",
+    "Elon Musk"
+   ],
+   "volume": 100845.553351,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-03-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "bc-conservative-party-leadership-election-winner-next",
+   "title": "B.C. Conservative Party Leadership Election Winner",
+   "tags": [
+    "BC",
+    "Canada",
+    "Politics",
+    "Elections",
+    "Conservative",
+    "Main Election",
+    "British Columbia",
+    "Global Elections",
+    "World Elections"
+   ],
+   "volume": 14629.270881000002,
+   "liquidity": 25784.93065,
+   "closed": false,
+   "end_date": "2027-12-31T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "bc-conservative-party-leadership-election-winner",
+   "title": "B.C. Conservative Party Leadership Election Winner",
+   "tags": [
+    "BC",
+    "Politics",
+    "Global Elections",
+    "Elections",
+    "Canada",
+    "Conservative",
+    "British Columbia",
+    "Main Election",
+    "Rewards 20, 4.5, 50"
+   ],
+   "volume": 484613.3089409999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-30T06:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "2026-united-kingdom-local-elections-conservative-wins-seats",
+   "title": "2026 United Kingdom Local Elections: Conservative wins ___ seats?",
+   "tags": [
+    "Politics",
+    "Elections",
+    "United Kingdom",
+    "UK",
+    "Global Elections",
+    "England",
+    "Conservative",
+    "Kemi Badenoch",
+    "UK Elections"
+   ],
+   "volume": 25813.010909000008,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-07T06:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "will-the-progressive-conservative-party-win-a-majority-in-the-2022-ontario-general-election",
+   "title": "Will the Progressive Conservative Party win a majority in the 2022 Ontario General Election?",
+   "tags": [
+    "All"
+   ],
+   "volume": 9075.77,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-06-02T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "of-conservative-seats-after-uk-election-125-200",
+   "title": "# of Conservative seats after UK Election? (125-200)",
+   "tags": [
+    "UK Election",
+    "Global Elections",
+    "Politics",
+    "England",
+    "Britain"
+   ],
+   "volume": 283379.441454,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-07-04T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "will-the-conservative-party-win-7-seats-in-atlantic-canada",
+   "title": "Will the Conservative Party win 7+ seats in Atlantic Canada?",
+   "tags": [
+    "World",
+    "Politics",
+    "Global Elections",
+    "Canada"
+   ],
+   "volume": 259173.601844,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "conservative-party-of-vote-in-canada-election",
+   "title": "Conservative Party % of vote in Canada Election?",
+   "tags": [
+    "Canada",
+    "Politics",
+    "Global Elections",
+    "World"
+   ],
+   "volume": 160772.588579,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-06-30T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "trump-elon-conversation-over-2-hours-long",
+   "title": "Trump + Elon conversation over 2 hours long?",
+   "tags": [
+    "Trump",
+    "Politics",
+    "Breaking News"
+   ],
+   "volume": 31296.424053,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-08-12T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "of-conservative-seats-after-uk-election-0-125",
+   "title": "# of Conservative seats after UK Election? (0-125)",
+   "tags": [
+    "Global Elections",
+    "Politics",
+    "UK Election"
+   ],
+   "volume": 20050.845089,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-07-04T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "willl-another-mp-leave-conservative-party-of-canada-by-december-31",
+   "title": "Another MP leaves Conservative Party of Canada by December 31?",
+   "tags": [
+    "Canada",
+    "Politics",
+    "World"
+   ],
+   "volume": 12935.509446,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-12-31T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "how-many-seats-will-the-conservative-party-h-win-in-norwegian-election",
+   "title": "How many seats will the Conservative Party (H) win in Norwegian Election?",
+   "tags": [
+    "Global Elections",
+    "Politics",
+    "World",
+    "Norway"
+   ],
+   "volume": 5091.019565,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-09-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "will-the-conservative-party-win-13-seats-in-quebec",
+   "title": "Will the Conservative Party win 13+ seats in Quebec?",
+   "tags": [
+    "World",
+    "Politics",
+    "Canada",
+    "Global Elections"
+   ],
+   "volume": 4752.973051,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "will-the-conservative-party-win-37-seats-in-ontario",
+   "title": "Will the Conservative Party win 37+ seats in Ontario?",
+   "tags": [
+    "Global Elections",
+    "World",
+    "Trump Cabinet",
+    "Politics"
+   ],
+   "volume": 4282.721872,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "poilievre-announced-resignation-or-removal-as-conservative-leader-by",
+   "title": "Poilievre announced resignation or removal as Conservative leader by...?",
+   "tags": [
+    "World",
+    "Canada",
+    "Pierre",
+    "resign",
+    "Politics"
+   ],
+   "volume": 1463.585974,
+   "liquidity": 2032.3179,
+   "closed": false,
+   "end_date": "2028-01-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "liberal-vs-conservative-polling-margin-friday",
+   "title": "Liberal vs. Conservative polling margin Friday?",
+   "tags": [
+    "Politics",
+    "Canada"
+   ],
+   "volume": 79008.709806,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-04T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "liberal-vs-conservative-polling-margin-next-friday",
+   "title": "Liberal vs. Conservative polling margin Friday?",
+   "tags": [
+    "World",
+    "Politics",
+    "Canada"
+   ],
+   "volume": 38216.9773,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-18T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "who-will-replace-boris-johnson",
+   "title": "Who will replace Boris Johnson?",
+   "tags": [
+    "All"
+   ],
+   "volume": 226670.01,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": null,
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "next-government-of-canada",
+   "title": "Next Government of Canada",
+   "tags": [
+    "Politics",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 19217899.235273,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-06-30T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "colombia-chamber-of-representatives-election-3rd-place",
+   "title": "Colombia Chamber of Representatives Election: 3rd Place",
+   "tags": [
+    "Elections",
+    "Politics",
+    "Global Elections",
+    "columbia",
+    "Colombia"
+   ],
+   "volume": 17360511.413010143,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-canadian-election",
+   "title": "Which Party wins most seats in Canadian election?",
+   "tags": [
+    "Canada",
+    "Politics",
+    "Trudeau out",
+    "Global Elections",
+    "Mark Carney",
+    "poilievre",
+    "World",
+    "Canadian Election"
+   ],
+   "volume": 12658796.49542,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-prince-edward-island",
+   "title": "Which party wins most seats in Prince Edward Island?",
+   "tags": [
+    "Politics",
+    "World",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 9955231.372775,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-new-brunswick",
+   "title": "Which party wins most seats in New Brunswick?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "World",
+    "Canadian Election"
+   ],
+   "volume": 9842075.343347,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "next-uk-leader-of-the-conservatives",
+   "title": "Next UK leader of the Conservatives?",
+   "tags": [
+    "Global Elections",
+    "Politics",
+    "Engalnd",
+    "United Kingdom",
+    "torrie"
+   ],
+   "volume": 8661394.520437,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2024-12-31T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-ontario",
+   "title": "Which Party wins most seats in Ontario?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "Mark Carney",
+    "Global Elections",
+    "World",
+    "Canadian Election"
+   ],
+   "volume": 7078674.640585,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-will-win-the-popular-vote-in-the-next-canadian-election",
+   "title": "Which party will win the popular vote in the next Canadian election?",
+   "tags": [
+    "Canada",
+    "Global Elections",
+    "Politics",
+    "Mark Carney",
+    "World",
+    "Canadian Election"
+   ],
+   "volume": 5800890.164323,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "canada-election-popular-vote-margin-of-victory",
+   "title": "Canada Election: Popular Vote Margin of Victory?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "carney",
+    "World",
+    "Canadian Election"
+   ],
+   "volume": 5626452.627535,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-06-30T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "canada-election-of-seats-margin-of-victory",
+   "title": "Canada Election: # of Seats Margin of Victory?",
+   "tags": [
+    "Canada",
+    "Politics",
+    "World",
+    "Global Elections"
+   ],
+   "volume": 5340680.608281,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-3rd-most-seats-in-canadian-election",
+   "title": "Which Party wins 3rd most seats in Canadian election?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "Global Elections",
+    "World",
+    "Canadian Election",
+    "third"
+   ],
+   "volume": 3730074.641594,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-2nd-most-seats-in-canadian-election",
+   "title": "Which Party wins 2nd most seats in Canadian election?",
+   "tags": [
+    "Politics",
+    "Global Elections",
+    "Mark Carney",
+    "World",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 3542496.734582,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-manitoba",
+   "title": "Which party wins most seats in Manitoba?",
+   "tags": [
+    "Canada",
+    "Politics",
+    "Canadian Election"
+   ],
+   "volume": 2743684.381161,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-alberta",
+   "title": "Which party wins most seats in Alberta?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 1960756.054109,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-british-columbia",
+   "title": "Which party wins most seats in British Columbia?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 1711189.358399,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-quebec",
+   "title": "Which party wins most seats in Quebec?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "Global Elections",
+    "World",
+    "Canadian Election"
+   ],
+   "volume": 1590267.319095,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "japan-general-election-winner",
+   "title": "Japan General Election Winner?",
+   "tags": [
+    "World",
+    "Global Elections",
+    "Japan",
+    "World Elections",
+    "Elections",
+    "Japan Election"
+   ],
+   "volume": 1537344.721054,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-northwest-territories",
+   "title": "Which party wins Northwest Territories?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "World",
+    "Canadian Election"
+   ],
+   "volume": 1396029.765312,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "2026-united-kingdom-local-elections-party-winner",
+   "title": "2026 United Kingdom Local Elections: Party Winner",
+   "tags": [
+    "Politics",
+    "Global Elections",
+    "Elections",
+    "World Elections",
+    "UK",
+    "United Kingdom",
+    "England",
+    "Rewards 50, 4.5, 100 Deprec",
+    "Main Election",
+    "UK Elections"
+   ],
+   "volume": 967893.2912719998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-07T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-nunavut",
+   "title": "Which party wins Nunavut?",
+   "tags": [
+    "Politics",
+    "World",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 802100.77417,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-nova-scotia",
+   "title": "Which party wins most seats in Nova Scotia?",
+   "tags": [
+    "World",
+    "Politics",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 353795.705527,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-newfoundland-and-labrador",
+   "title": "Which party wins most seats in Newfoundland and Labrador?",
+   "tags": [
+    "World",
+    "Canada",
+    "Politics",
+    "Canadian Election"
+   ],
+   "volume": 345960.096759,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "2026-united-kingdom-local-elections-2nd-place",
+   "title": "2026 United Kingdom Local Elections: 2nd Place",
+   "tags": [
+    "Politics",
+    "Elections",
+    "UK",
+    "UK Elections",
+    "Global Elections",
+    "United Kingdom",
+    "England",
+    "rewards 200, 4.5, 20 Deprec"
+   ],
+   "volume": 294378.21000499994,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-07T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-most-seats-in-saskatchewan",
+   "title": "Which party wins most seats in Saskatchewan?",
+   "tags": [
+    "Politics",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 242333.789349,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-control-of-the-most-london-borough-councils",
+   "title": "Which party wins control of the most London borough councils?",
+   "tags": [
+    "London",
+    "United Kingdom",
+    "Global Elections",
+    "Elections",
+    "UK",
+    "Politics",
+    "Local Elections",
+    "UK Elections"
+   ],
+   "volume": 229469.66709500004,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-07T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "british-columbia-general-election-winner",
+   "title": "British Columbia General Election Winner",
+   "tags": [
+    "Canada",
+    "Politics",
+    "Elections",
+    "Main Election",
+    "British Columbia",
+    "Global Elections",
+    "World Elections"
+   ],
+   "volume": 205481.476826,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-24T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-party-wins-yukon",
+   "title": "Which party wins Yukon?",
+   "tags": [
+    "World",
+    "Politics",
+    "Canada",
+    "Canadian Election"
+   ],
+   "volume": 200487.230102,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-28T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "japan-general-election-2nd-place",
+   "title": "Japan General Election 2nd Place?",
+   "tags": [
+    "World",
+    "Global Elections",
+    "Elections",
+    "Japan",
+    "Politics",
+    "Japan Election"
+   ],
+   "volume": 165161.201519,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "japan-general-election-3rd-place",
+   "title": "Japan General Election 3rd Place?",
+   "tags": [
+    "Elections",
+    "World",
+    "Global Elections",
+    "Japan",
+    "Politics",
+    "Japan Election"
+   ],
+   "volume": 161503.067876,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-parties-will-be-part-of-the-next-government-of-denmark",
+   "title": "Which parties will be part of the next Government of Denmark?",
+   "tags": [
+    "Denmark",
+    "Global Elections",
+    "Elections",
+    "Politics",
+    "Denmark Election"
+   ],
+   "volume": 157152.15421800007,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-24T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "which-parties-will-lose-seats-in-japanese-snap-election",
+   "title": "Which parties will lose seats in Japanese snap election?",
+   "tags": [
+    "Elections",
+    "Politics",
+    "World",
+    "Global Elections",
+    "Japan",
+    "Japan Election"
+   ],
+   "volume": 134828.980063,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "what-will-keir-starmer-say-at-the-next-prime-ministers-questions-event-265",
+   "title": "What will Keir Starmer say at the next Prime Minister's Questions event?",
+   "tags": [
+    "pmq",
+    "UK",
+    "Mentions",
+    "Starmer",
+    "Politics"
+   ],
+   "volume": 123008.566161,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-25T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "conservation payment",
+   "slug": "colombia-chamber-of-representatives-election-second-place",
+   "title": "Colombia Chamber of Representatives Election: Second Place",
+   "tags": [
+    "Elections",
+    "Global Elections",
+    "Colombia",
+    "Politics",
+    "columbia"
+   ],
+   "volume": 120721.45902799997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-08T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "water right",
+   "slug": "what-will-be-said-on-the-first-joe-rogan-experience-episode-of-the-week-june-15-20260611144821382",
+   "title": "What will be said on the first Joe Rogan Experience episode of the week? (June 15)",
+   "tags": [
+    "Rogan",
+    "Culture",
+    "YouTube",
+    "podcast",
+    "Mentions",
+    "Politics",
+    "joe rogan"
+   ],
+   "volume": 15037.054539,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-06-22T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "water right",
+   "slug": "what-will-be-said-on-the-first-joe-rogan-experience-episode-of-the-week-june-22-20260618145747180",
+   "title": "What will be said on the first Joe Rogan Experience episode of the week? (June 22)",
+   "tags": [
+    "Rogan",
+    "Culture",
+    "YouTube",
+    "podcast",
+    "Mentions",
+    "Politics",
+    "joe rogan"
+   ],
+   "volume": 10152.127983999999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-06-28T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "project-hail-mary-4th-weekend-box-office",
+   "title": "\"Project Hail Mary\" 4th Weekend Box Office",
+   "tags": [
+    "Movies",
+    "Culture",
+    "Box Office"
+   ],
+   "volume": 200830.321435,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-13T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "project-hail-mary-2nd-weekend-box-office",
+   "title": "\"Project Hail Mary\" 2nd Weekend Box Office",
+   "tags": [
+    "Movies",
+    "Culture",
+    "Box Office"
+   ],
+   "volume": 191708.520816,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-30T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "project-hail-mary-3rd-weekend-box-office",
+   "title": "\"Project Hail Mary\" 3rd Weekend Box Office",
+   "tags": [
+    "Movies",
+    "Box Office",
+    "Culture"
+   ],
+   "volume": 88028.73206700003,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-06T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "highest-grossing-movie-in-2026",
+   "title": "Highest grossing movie in 2026?",
+   "tags": [
+    "Rewards 20, 4.5, 50",
+    "The Odyssey",
+    "Culture",
+    "Movies",
+    "Spider-Man"
+   ],
+   "volume": 19152204.678325,
+   "liquidity": 2937230.63881,
+   "closed": false,
+   "end_date": "2027-01-08T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-picture-winner-20260727173620857",
+   "title": "Oscars 2027: Best Picture Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "The Odyssey",
+    "Oscars 2027"
+   ],
+   "volume": 1016130.1903049999,
+   "liquidity": 811837.46548,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "1-searched-movie-on-google-2026-20260730181459",
+   "title": "#1 Searched Movie on Google 2026?",
+   "tags": [
+    "Tech",
+    "Movies",
+    "google",
+    "Culture",
+    "Best of 2026",
+    "Google Search"
+   ],
+   "volume": 387465.88840399997,
+   "liquidity": 183806.61797,
+   "closed": false,
+   "end_date": "2027-04-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2026-best-picture-nominations-167",
+   "title": "Oscars 2027: Best Picture Nominations ",
+   "tags": [
+    "Awards",
+    "Oscars",
+    "Movies",
+    "Culture",
+    "The Odyssey",
+    "Oscars 2027"
+   ],
+   "volume": 305199.721405,
+   "liquidity": 154556.84345,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "which-movie-has-biggest-opening-weekend-in-2026",
+   "title": "Which movie has biggest opening weekend in 2026?",
+   "tags": [
+    "The Odyssey",
+    "Movies",
+    "Culture",
+    "Spider-Man"
+   ],
+   "volume": 2856857.446681,
+   "liquidity": 62477.2794,
+   "closed": false,
+   "end_date": "2027-02-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "critics-choice-awards-2027-best-picture-winner",
+   "title": "Critics Choice Awards 2027: Best Picture Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Culture",
+    "Critics' Choice"
+   ],
+   "volume": 3412.474356,
+   "liquidity": 16712.23308,
+   "closed": false,
+   "end_date": "2027-01-04T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-casting-nominations-20261013180153422",
+   "title": "Oscars 2027: Best Casting Nominations",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 58552.337622,
+   "liquidity": 26881.41941,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-visual-effects-nominations-20261013180153422",
+   "title": "Oscars 2027: Best Visual Effects Nominations",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 38186.577951,
+   "liquidity": 11300.33808,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-cinematography-nominations-20261013180153422",
+   "title": "Oscars 2027: Best Cinematography Nominations",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 60703.544408,
+   "liquidity": 16503.2846,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-production-design-nominations-20261013180153422",
+   "title": "Oscars 2027: Best Production Design Nominations",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 87195.850093,
+   "liquidity": 10842.86679,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-adapted-screenplay-winner-1754500000000",
+   "title": "Oscars 2027: Best Adapted Screenplay Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 55107.651629,
+   "liquidity": 23060.46682,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-original-score-winner-1754500000000",
+   "title": "Oscars 2027: Best Original Score Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 55119.628998,
+   "liquidity": 14987.9696,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-sound-nominations-20261013180153422",
+   "title": "Oscars 2027: Best Sound Nominations",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 84688.22226200001,
+   "liquidity": 9842.29259,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-cowboys-vs-packers-game-20261018",
+   "title": "What will the announcers say during the Cowboys vs Packers game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "Recurring",
+    "NFL Mentions"
+   ],
+   "volume": 5580.650221,
+   "liquidity": 79.2319,
+   "closed": false,
+   "end_date": "2026-10-19T00:25:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-casting-winner-1754500000000",
+   "title": "Oscars 2027: Best Casting Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 30219.032005,
+   "liquidity": 16206.91583,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-adapted-screenplay-nominations-20261013180153422",
+   "title": "Oscars 2027: Best Adapted Screenplay Nominations",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 62300.990405,
+   "liquidity": 28558.27796,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "which-film-will-get-the-most-oscar-nominations-at-the-99th-academy-awards",
+   "title": "Which film will get the most Oscar nominations at the 99th Academy Awards?",
+   "tags": [
+    "Movies",
+    "Culture",
+    "Awards",
+    "Oscars",
+    "The Odyssey"
+   ],
+   "volume": 286254.33228599996,
+   "liquidity": 51678.89332,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-original-score-nominations-20261013180153422",
+   "title": "Oscars 2027: Best Original Score Nominations",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 99114.33770399999,
+   "liquidity": 21307.67301,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-film-editing-winner-20261013180153422",
+   "title": "Oscars 2027: Best Film Editing Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 15996.87182,
+   "liquidity": 10031.62946,
+   "closed": false,
+   "end_date": "2027-03-14T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "highest-domestically-grossing-march-film-on-april-30",
+   "title": "Highest Domestically Grossing March Film on April 30?",
+   "tags": [
+    "Movies",
+    "Culture"
+   ],
+   "volume": 150196.0089019998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-30T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-film-editing-nominations-20261013180153422",
+   "title": "Oscars 2027: Best Film Editing Nominations",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 107620.809841,
+   "liquidity": 10088.59268,
+   "closed": false,
+   "end_date": "2027-03-15T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "highest-grossing-movie-this-weekend-april-3",
+   "title": "Highest grossing movie this weekend (April 3)",
+   "tags": [
+    "Movies",
+    "Culture",
+    "Box Office"
+   ],
+   "volume": 50504.042303999995,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-03T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-jets-vs-dolphins-game",
+   "title": "What will the announcers say during Jets vs Dolphins game?",
+   "tags": [
+    "football",
+    "Mentions",
+    "Sports"
+   ],
+   "volume": 36165.482365,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-09-29T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-visual-effects-winner-1754500000000",
+   "title": "Oscars 2027: Best Visual Effects Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 33662.685242,
+   "liquidity": 5790.807,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-cinematography-winner-1754500000000",
+   "title": "Oscars 2027: Best Cinematography Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 31845.211325,
+   "liquidity": 12168.8685,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "highest-grossing-movie-this-weekend-march-27",
+   "title": "Highest grossing movie this weekend (March 27)",
+   "tags": [
+    "Movies",
+    "Culture",
+    "Box Office"
+   ],
+   "volume": 28579.84326299999,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-03-30T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-production-design-winner-20261013180153422",
+   "title": "Oscars 2027: Best Production Design Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 26916.504649,
+   "liquidity": 13521.50596,
+   "closed": false,
+   "end_date": "2027-03-14T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-cardinals-vs-chargers-game-20260913",
+   "title": "What will the announcers say during the Cardinals vs Chargers game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "NFL Mentions"
+   ],
+   "volume": 20021.783143,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-13T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-dolphins-vs-49ers-game-20260921",
+   "title": "What will the announcers say during the Dolphins vs 49ers game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "Recurring",
+    "NFL Mentions"
+   ],
+   "volume": 14869.045357,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-20T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "which-2026-movies-will-make-it-into-the-imdb-top-250",
+   "title": "Which 2026 movies will make it into the IMDb Top 250?",
+   "tags": [
+    "Culture",
+    "Movies",
+    "The Odyssey"
+   ],
+   "volume": 13401.500735,
+   "liquidity": 1111.34059,
+   "closed": false,
+   "end_date": "2027-04-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-broncos-vs-chiefs-game-20260915",
+   "title": "What will the announcers say during the Broncos vs Chiefs game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "NFL Mentions"
+   ],
+   "volume": 12788.083909,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-15T11:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-49ers-vs-rams-game-20260911",
+   "title": "What will the announcers say during the 49ers vs Rams game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "NFL Mentions"
+   ],
+   "volume": 12467.687886,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-11T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-patriots-vs-seahawks-game-20260909",
+   "title": "What will the announcers say during the Patriots vs Seahawks game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "NFL Mentions"
+   ],
+   "volume": 10510.480177,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-10T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-rams-vs-broncos-game-20260928",
+   "title": "What will the announcers say during the Rams vs Broncos game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "Recurring",
+    "NFL Mentions"
+   ],
+   "volume": 9811.19956,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-28T00:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-cowboys-vs-giants-game-20260913",
+   "title": "What will the announcers say during the Cowboys vs Giants game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "NFL Mentions"
+   ],
+   "volume": 9521.925129,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-14T04:20:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-buccaneers-vs-cowboys-game-20261008",
+   "title": "What will the announcers say during the Buccaneers vs Cowboys game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "Recurring",
+    "NFL Mentions"
+   ],
+   "volume": 9290.047144,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-09T00:25:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-lions-vs-bills-game-20260918",
+   "title": "What will the announcers say during the Lions vs Bills game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "NFL Mentions",
+    "Recurring"
+   ],
+   "volume": 9257.754485,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-18T12:15:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-ravens-vs-cowboys-game-20260928",
+   "title": "What will the announcers say during the Ravens vs Cowboys game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "Recurring",
+    "NFL Mentions"
+   ],
+   "volume": 9224.22069,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-27T20:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-colts-vs-chiefs-game-20260921",
+   "title": "What will the announcers say during the Colts vs Chiefs game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "Recurring",
+    "NFL Mentions"
+   ],
+   "volume": 9213.048098,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-21T11:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-falcons-vs-saints-game-20261005",
+   "title": "What will the announcers say during the Falcons vs Saints game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "Recurring",
+    "NFL Mentions"
+   ],
+   "volume": 8648.802285,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-06T00:25:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "oscars-2027-best-sound-winner-20261013180153422",
+   "title": "Oscars 2027: Best Sound Winner",
+   "tags": [
+    "Awards",
+    "Movies",
+    "Oscars",
+    "Culture",
+    "Oscars 2027"
+   ],
+   "volume": 8515.266927,
+   "liquidity": 7130.05776,
+   "closed": false,
+   "end_date": "2027-03-14T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "hail insurance",
+   "slug": "what-will-the-announcers-say-during-the-steelers-vs-browns-game-20261002",
+   "title": "What will the announcers say during the Steelers vs Browns game?",
+   "tags": [
+    "NFL",
+    "Sports",
+    "Mentions",
+    "football",
+    "Recurring",
+    "NFL Mentions"
+   ],
+   "volume": 6987.415833,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-02T00:30:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "will-the-us-break-its-record-for-billion-dollar-weather-and-climate-disasters-in-2026-1787153419673",
+   "title": "Will the US break its record for billion-dollar weather and climate disasters in 2026?",
+   "tags": [
+    "Weather",
+    "climate",
+    "Climate & Science",
+    "Natural Disasters"
+   ],
+   "volume": 3548.0133640000004,
+   "liquidity": 665.3215,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "how-many-major-space-weather-events-this-week-april-19-april-25",
+   "title": "How many major Space Weather events this week? (April 19 - April 25)",
+   "tags": [
+    "Weather",
+    "Science",
+    "Space"
+   ],
+   "volume": 104903.91951200001,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-25T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "major-space-weather-event-this-week-march-29-april-4",
+   "title": "Major Space Weather event this week? (March 29 - April 4)",
+   "tags": [
+    "Culture",
+    "Weather",
+    "Science",
+    "Space"
+   ],
+   "volume": 14760.399268,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-04T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "how-many-major-space-weather-events-this-week-april-26-may-2",
+   "title": "How many major Space Weather events this week? (April 26 - May 2)",
+   "tags": [
+    "Weather",
+    "Science",
+    "Space"
+   ],
+   "volume": 13636.233540000003,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-02T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "how-many-major-space-weather-events-this-week-april-12-april-18",
+   "title": "How many major Space Weather events this week? (April 12 - April 18)",
+   "tags": [
+    "Weather",
+    "Science",
+    "Space"
+   ],
+   "volume": 13088.195822000003,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-18T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "how-many-major-space-weather-events-this-week-april-5-april-11",
+   "title": "How many major Space Weather events this week? (April 5 - April 11)",
+   "tags": [
+    "Weather",
+    "Culture",
+    "Science",
+    "Space"
+   ],
+   "volume": 9205.901379,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-11T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "how-many-major-space-weather-events-this-week-may-10-may-16",
+   "title": "How many major Space Weather events this week? (May 10 - May 16)",
+   "tags": [
+    "Weather",
+    "Science",
+    "Space"
+   ],
+   "volume": 6089.160823,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-16T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "how-many-major-space-weather-events-this-week-may-3-may-9",
+   "title": "How many major Space Weather events this week? (May 3 - May 9)",
+   "tags": [
+    "Weather",
+    "SpaceX",
+    "Science"
+   ],
+   "volume": 5899.521389,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-09T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "how-many-major-space-weather-events-this-week-may-24-may-30",
+   "title": "How many major Space Weather events this week? (May 24 - May 30)",
+   "tags": [
+    "Space",
+    "Weather",
+    "Science"
+   ],
+   "volume": 3907.984984,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-30T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "how-many-major-space-weather-events-this-week-may-17-may-23",
+   "title": "How many major Space Weather events this week? (May 17 - May 23)",
+   "tags": [
+    "Space",
+    "Science",
+    "Weather"
+   ],
+   "volume": 3608.049453,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-23T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-seoul-on-november-25-2026",
+   "title": "Highest temperature in Seoul (Incheon) on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Seoul",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 99474.605635,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-hong-kong-on-november-25-2026",
+   "title": "Highest temperature in Hong Kong on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Hong Kong",
+    "Highest temperature"
+   ],
+   "volume": 66373.139885,
+   "liquidity": 66917.01759,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-beijing-on-november-25-2026",
+   "title": "Highest temperature in Beijing on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Beijing",
+    "Highest temperature"
+   ],
+   "volume": 55048.343022,
+   "liquidity": 166302.87253,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-paris-on-november-25-2026",
+   "title": "Highest temperature in Paris on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Paris",
+    "France",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 46715.444675,
+   "liquidity": 77736.60728,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-munich-on-november-25-2026",
+   "title": "Highest temperature in Munich on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Munich",
+    "Highest temperature"
+   ],
+   "volume": 31014.918002,
+   "liquidity": 43180.39334,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-tokyo-on-november-25-2026",
+   "title": "Highest temperature in Tokyo on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Tokyo",
+    "Highest temperature"
+   ],
+   "volume": 36992.070491,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-chengdu-on-november-25-2026",
+   "title": "Highest temperature in Chengdu on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Chengdu",
+    "Highest temperature"
+   ],
+   "volume": 29089.305965,
+   "liquidity": 140284.3315,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "lowest-temperature-in-hong-kong-on-november-26-2026",
+   "title": "Lowest temperature in Hong Kong on November 26?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Hong Kong",
+    "Lowest temperature"
+   ],
+   "volume": 24337.823146,
+   "liquidity": 11759.97913,
+   "closed": false,
+   "end_date": "2026-11-26T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-paris-on-november-26-2026",
+   "title": "Highest temperature in Paris on November 26?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Paris",
+    "France",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 28952.532126,
+   "liquidity": 54293.22577,
+   "closed": false,
+   "end_date": "2026-11-26T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-shenzhen-on-november-25-2026",
+   "title": "Highest temperature in Shenzhen on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Shenzhen",
+    "Highest temperature"
+   ],
+   "volume": 29509.215529999998,
+   "liquidity": 98346.90579,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-shanghai-on-november-25-2026",
+   "title": "Highest temperature in Shanghai on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Shanghai",
+    "Highest temperature"
+   ],
+   "volume": 41062.729785999996,
+   "liquidity": 176941.14033,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-seattle-on-november-24-2026",
+   "title": "Highest temperature in Seattle on November 24?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Seattle",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 30198.464936999997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-24T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-wuhan-on-november-25-2026",
+   "title": "Highest temperature in Wuhan on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Wuhan",
+    "Highest temperature"
+   ],
+   "volume": 27314.577267,
+   "liquidity": 179732.12556,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-nyc-on-july-15",
+   "title": "Highest temperature in NYC on July 15?",
+   "tags": [
+    "Weather",
+    "Hide From New",
+    "Recurring",
+    "nyc",
+    "New York City"
+   ],
+   "volume": 45401.031457,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-07-15T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-chicago-on-november-24-2026",
+   "title": "Highest temperature in Chicago on November 24?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Chicago",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 29406.098176999996,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-24T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-singapore-on-november-25-2026",
+   "title": "Highest temperature in Singapore on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "singapore",
+    "Highest temperature"
+   ],
+   "volume": 27392.116792,
+   "liquidity": 93117.55761,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-busan-on-november-25-2026",
+   "title": "Highest temperature in Busan on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Busan",
+    "Highest temperature"
+   ],
+   "volume": 32428.896356,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-taipei-on-november-25-2026",
+   "title": "Highest temperature in Taipei on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Taipei",
+    "Highest temperature"
+   ],
+   "volume": 22592.033686,
+   "liquidity": 82302.08333,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-san-francisco-on-november-24-2026",
+   "title": "Highest temperature in San Francisco on November 24?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "San Fransisco",
+    "Highest temperature"
+   ],
+   "volume": 25259.791356,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-24T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-miami-on-november-24-2026",
+   "title": "Highest temperature in Miami on November 24?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Miami",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 35123.954476,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-24T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-wellington-on-november-25-2026",
+   "title": "Highest temperature in Wellington on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Auckland",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 25444.838019,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-miami-on-november-25-2026",
+   "title": "Highest temperature in Miami on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Miami",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 26308.261256,
+   "liquidity": 38142.99216,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-lucknow-on-november-26-2026",
+   "title": "Highest temperature in Lucknow on November 26?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Lucknow",
+    "Highest temperature"
+   ],
+   "volume": 18175.630252000003,
+   "liquidity": 19806.79974,
+   "closed": false,
+   "end_date": "2026-11-26T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-london-on-november-25-2026",
+   "title": "Highest temperature in London on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "London",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 31302.050166999998,
+   "liquidity": 89159.63474,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-atlanta-on-november-25-2026",
+   "title": "Highest temperature in Atlanta on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Atlanta",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 20356.694951,
+   "liquidity": 65536.23342,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-busan-on-november-26-2026",
+   "title": "Highest temperature in Busan on November 26?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Busan",
+    "Highest temperature"
+   ],
+   "volume": 17240.734883,
+   "liquidity": 12851.35682,
+   "closed": false,
+   "end_date": "2026-11-26T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-seoul-on-november-26-2026",
+   "title": "Highest temperature in Seoul (Incheon) on November 26?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Seoul",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 19580.782459000002,
+   "liquidity": 29472.52535,
+   "closed": false,
+   "end_date": "2026-11-26T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-guangzhou-on-november-25-2026",
+   "title": "Highest temperature in Guangzhou on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Guangzhou",
+    "Highest temperature"
+   ],
+   "volume": 23055.068739000002,
+   "liquidity": 177198.88296,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-moscow-on-november-25-2026",
+   "title": "Highest temperature in Moscow on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Moscow",
+    "Highest temperature"
+   ],
+   "volume": 26649.462629,
+   "liquidity": 55490.55793,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-lucknow-on-november-25-2026",
+   "title": "Highest temperature in Lucknow on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Lucknow",
+    "Highest temperature"
+   ],
+   "volume": 19648.139768,
+   "liquidity": 57573.60011,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-kuala-lumpur-on-november-25-2026",
+   "title": "Highest temperature in Kuala Lumpur on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Kuala Lampur",
+    "Highest temperature"
+   ],
+   "volume": 17071.507194,
+   "liquidity": 71834.74058,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-atlanta-on-november-24-2026",
+   "title": "Highest temperature in Atlanta on November 24?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Atlanta",
+    "Daily Temperature",
+    "Highest temperature"
+   ],
+   "volume": 35319.603987,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-24T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-amsterdam-on-november-25-2026",
+   "title": "Highest temperature in Amsterdam on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Amsterdam",
+    "Highest temperature"
+   ],
+   "volume": 21345.509587,
+   "liquidity": 69728.58418,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-manila-on-november-25-2026",
+   "title": "Highest temperature in Manila on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Manila",
+    "Highest temperature"
+   ],
+   "volume": 15118.292417999999,
+   "liquidity": 67314.57856,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-houston-on-november-24-2026",
+   "title": "Highest temperature in Houston on November 24?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Houston",
+    "Highest temperature"
+   ],
+   "volume": 35575.904317,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-24T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "highest-temperature-in-shenzhen-on-november-26-2026",
+   "title": "Highest temperature in Shenzhen on November 26?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Shenzhen",
+    "Highest temperature"
+   ],
+   "volume": 12536.337866,
+   "liquidity": 7906.73096,
+   "closed": false,
+   "end_date": "2026-11-26T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "weather derivative",
+   "slug": "lowest-temperature-in-hong-kong-on-november-25-2026",
+   "title": "Lowest temperature in Hong Kong on November 25?",
+   "tags": [
+    "Weather",
+    "Recurring",
+    "Hide From New",
+    "Daily Temperature",
+    "Hong Kong",
+    "Lowest temperature"
+   ],
+   "volume": 23088.870119,
+   "liquidity": 40916.78023,
+   "closed": false,
+   "end_date": "2026-11-25T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "carbon price",
+   "slug": "2026-pro-football-draft-player-to-be-drafted-in-the-1st-round-374",
+   "title": "2026 Pro Football Draft: Player To Be Drafted In The 1st Round",
+   "tags": [
+    "football",
+    "2026 Pro Football Draft",
+    "Sports",
+    "NFL",
+    "More 2026 Pro Football Draft"
+   ],
+   "volume": 30545.172689,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-24T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "cap and trade",
+   "slug": "spacex-closing-market-cap-end-of-ipo-month-20260606222757973",
+   "title": "SpaceX Closing Market Cap End of IPO Month",
+   "tags": [
+    "IPO",
+    "IPOs",
+    "Space",
+    "SpaceX",
+    "Finance",
+    "Big Tech",
+    "Business",
+    "Elon Musk"
+   ],
+   "volume": 1876667.0716770005,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-01T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "cap and trade",
+   "slug": "spacex-closing-market-cap-end-of-july-20260630213828808",
+   "title": "SpaceX Closing Market Cap End of July",
+   "tags": [
+    "IPO",
+    "IPOs",
+    "Space",
+    "SpaceX",
+    "Finance",
+    "Big Tech",
+    "Business",
+    "Elon Musk"
+   ],
+   "volume": 33284.457602,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-31T03:59:00Z",
+   "mentions_price": false,
+   "mentions_service": true
+  },
+  {
+   "query": "allowance price",
+   "slug": "what-will-nato-secretary-general-say-during-meeting-with-prime-minister-of-czechia",
+   "title": "What will NATO Secretary General say during meeting with Prime Minister of Czechia? ",
+   "tags": [
+    "Mentions",
+    "Trump",
+    "NATO"
+   ],
+   "volume": 49911.348946,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-16T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "canada-cuts-off-or-throttles-electricity-to-the-us-by-december-31",
+   "title": "Canada cuts off or throttles electricity to the US by December 31?",
+   "tags": [
+    "Canada",
+    "Politics",
+    "Geopolitics",
+    "electricity",
+    "United States",
+    "US Canada Trade War"
+   ],
+   "volume": 8434.135262,
+   "liquidity": 9318.76818,
+   "closed": false,
+   "end_date": "2027-01-01T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "spain-power-outage-caused-by-hack",
+   "title": "Spain power outage caused by hack?",
+   "tags": [
+    "iberia",
+    "Portugal",
+    "grid",
+    "electricity"
+   ],
+   "volume": 222932.208048,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-05-05T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "cuba-nationwide-internetpower-outage-byptptpt-20260720181729407",
+   "title": "Cuba nationwide internet/power outage by...?",
+   "tags": [
+    "Cuba",
+    "Power",
+    "Politics",
+    "internet",
+    "electricity"
+   ],
+   "volume": 14570.553688,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-12-31T23:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "will-ontario-resume-electricity-surcharge-to-the-us-by-next-friday",
+   "title": "Will Ontario resume electricity surcharge to the U.S. by next Friday?",
+   "tags": [
+    "Trade War",
+    "Canada",
+    "Politics",
+    "World"
+   ],
+   "volume": 35135.405079,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-03-21T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "will-doug-ford-cut-off-electricity-to-the-us-before-may",
+   "title": "Will Ontario cut off electricity to the US before May?",
+   "tags": [
+    "Geopolitics",
+    "Politics",
+    "Trade War",
+    "Ontario",
+    "Doug Ford",
+    "World"
+   ],
+   "volume": 31588.028388,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-30T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-during-tariff-event-on-april-2",
+   "title": "What will Trump say during Tariff event on April 2?",
+   "tags": [
+    "Mentions",
+    "Trump",
+    "Taxes",
+    "Trade War",
+    "Politics",
+    "Geopolitics",
+    "Liberation Day Tariffs"
+   ],
+   "volume": 702388.400583,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-04-02T12:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-in-corpus-christi-on-february-27",
+   "title": "What will Trump say in Corpus Christi on February 27? ",
+   "tags": [
+    "Trump",
+    "Politics",
+    "Mentions"
+   ],
+   "volume": 268698.905868,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-02-27T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-this-week-december-15-21",
+   "title": "What will Trump say this week (December 15 - 21)?",
+   "tags": [
+    "Mentions",
+    "Trump",
+    "Politics"
+   ],
+   "volume": 88902.587452,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2025-12-21T00:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-during-his-midterm-rally-in-michigan-october-26",
+   "title": "What will Trump say during his Midterm Rally in Michigan?",
+   "tags": [
+    "Trump",
+    "Culture",
+    "Mentions",
+    "Midterms",
+    "Politics",
+    "Trump Speech"
+   ],
+   "volume": 59256.672732,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-25T19:05:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-during-his-midterm-rally-in-kansas-october-19",
+   "title": "What will Trump say during his Midterm Rally in Kansas?",
+   "tags": [
+    "Trump",
+    "Culture",
+    "Mentions",
+    "Midterms",
+    "Politics",
+    "Trump Speech"
+   ],
+   "volume": 53987.292047,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-19T23:05:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-during-his-midterm-rally-in-new-york-october-9",
+   "title": "What will Trump say during his Midterm Rally in New York?",
+   "tags": [
+    "Trump",
+    "Culture",
+    "Mentions",
+    "Politics",
+    "Trump Speech"
+   ],
+   "volume": 35803.279050000005,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-09T23:05:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-during-his-midterm-rally-in-iowa-november-1-dubuque-ia",
+   "title": "What will Trump say during his Midterm rally in Iowa?",
+   "tags": [
+    "Trump",
+    "Culture",
+    "Mentions",
+    "Midterms",
+    "Politics",
+    "Trump Speech"
+   ],
+   "volume": 35675.20618,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-01T21:05:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-during-his-midterm-rally-in-kentucky-october-17",
+   "title": "What will Trump say during his Midterm Rally in Kentucky?",
+   "tags": [
+    "Trump",
+    "Culture",
+    "Mentions",
+    "Midterms",
+    "Politics",
+    "Trump Speech"
+   ],
+   "volume": 35302.653764,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-17T18:05:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "earnings-mentions-ge-vernova-2026-01-28",
+   "title": "What will GE Vernova say during their next earnings call?",
+   "tags": [
+    "Finance",
+    "Mentions",
+    "Earnings Calls"
+   ],
+   "volume": 35082.111704,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-01-29T04:59:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "electricity price",
+   "slug": "what-will-trump-say-during-his-midterm-rally-in-ohio-october-3",
+   "title": "What will Trump say during his Midterm Rally in Ohio?",
+   "tags": [
+    "Trump",
+    "Culture",
+    "Mentions",
+    "Politics",
+    "Trump Speech"
+   ],
+   "volume": 23006.848522,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-03T23:05:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-be-9-or-more-on-september-12-2022-oct-2022-future",
+   "title": "Will the price of natural gas be $9 or more on September 12, 2022? (OCT 2022 Future)",
+   "tags": [
+    "All"
+   ],
+   "volume": 27666.07,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-09-12T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-close-at-7pt00-or-more-on-april-29-2022",
+   "title": "Will the price of natural gas close at $7.00 or more on April 29, 2022?",
+   "tags": [
+    "All"
+   ],
+   "volume": 27275.47,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-04-29T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-be-8pt5-or-more-on-august-22-2022",
+   "title": "Will the price of natural gas be $8.50 or more on August 22, 2022? (SEP 2022 future)",
+   "tags": [
+    "All"
+   ],
+   "volume": 18756.32,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-08-22T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-be-7pt00-or-more-on-october-10-2022-nov-2022-future",
+   "title": "Will the price of natural gas be $7.00 or more on October 10, 2022? (NOV 2022 Future)",
+   "tags": [
+    "All"
+   ],
+   "volume": 17305.54,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-10-10T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-be-7pt00-or-more-on-october-3-2022-nov-2022-future",
+   "title": "Will the price of natural gas be $7.00 or more on October 3, 2022? (NOV 2022 Future)",
+   "tags": [
+    "All"
+   ],
+   "volume": 10985.14,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-10-03T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-be-8pt25-or-more-on-september-19-2022-oct-2022-future",
+   "title": "Will the price of natural gas be $8.25 or more on September 19, 2022? (OCT 2022 Future)",
+   "tags": [
+    "All"
+   ],
+   "volume": 7630.33,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-09-19T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-be-10-or-more-on-august-29-2022-oct-2022-future",
+   "title": "Will the price of natural gas be $10 or more on August 29, 2022? (OCT 2022 Future)",
+   "tags": [
+    "All"
+   ],
+   "volume": 6761.12,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-08-29T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-be-7pt00-or-more-on-october-17-2022-nov-2022-future",
+   "title": "Will the price of natural gas be $7.00 or more on October 17, 2022? (NOV 2022 Future)",
+   "tags": [
+    "All"
+   ],
+   "volume": 6746.19,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-10-17T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-the-price-of-natural-gas-be-8pt00-or-more-on-september-26-2022-oct-2022-future",
+   "title": "Will the price of natural gas be $8.00 or more on September 26, 2022? (OCT 2022 Future)",
+   "tags": [
+    "All"
+   ],
+   "volume": 4668.17,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2022-09-26T00:00:00Z",
+   "mentions_price": true,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "what-price-will-ng-hit-in-may-2026",
+   "title": "What will Natural Gas (NG) hit in May 2026?",
+   "tags": [
+    "Finance",
+    "Monthly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 400, 4.5, 50 (1) Deprec"
+   ],
+   "volume": 627653.713184,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-06-01T03:59:59.999Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "what-price-will-ng-hit-in-june-2026",
+   "title": "What will Natural Gas (NG) hit in June 2026?",
+   "tags": [
+    "Finance",
+    "Monthly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 400, 4.5, 50 (1) Deprec"
+   ],
+   "volume": 378055.02300200006,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-01T03:59:59.999Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "what-price-will-ng-hit-in-april-2026",
+   "title": "What will Natural Gas (NG) hit in April 2026?",
+   "tags": [
+    "Finance",
+    "Monthly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 366631.99020299996,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-01T03:59:59.999Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "what-price-will-ng-hit-in-july-2026",
+   "title": "What will Natural Gas (NG) hit in July 2026?",
+   "tags": [
+    "Finance",
+    "Monthly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 250788.03990800004,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-08-01T03:59:59.999Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-april-20-2026",
+   "title": "What will Natural Gas (NG) hit Week of April 20 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "volume": 148968.778086,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-24T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "what-price-will-ng-hit-in-august-2026",
+   "title": "What will Natural Gas (NG) hit in August 2026?",
+   "tags": [
+    "Finance",
+    "Monthly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Recurring"
+   ],
+   "volume": 116695.52252400001,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-01T03:59:59.999Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-may-18-2026",
+   "title": "What will Natural Gas (NG) hit Week of May 18 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "volume": 105251.504378,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-22T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-march-30-2026",
+   "title": "Will Natural Gas (NG) hit Week of March 30 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 43050.85048,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-03T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-october-19-2026",
+   "title": "What will Natural Gas (NG) hit Week of October 19 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 40664.844711,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-23T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-october-12-2026",
+   "title": "What will Natural Gas (NG) hit Week of October 12 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 40232.958232000005,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-16T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-april-13-2026",
+   "title": "What will Natural Gas (NG) hit Week of April 13 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Rewards Automation 400, 4.5, 50 (1) Deprec",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 37666.366687,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-17T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-june-22-2026",
+   "title": "What will Natural Gas (NG) hit Week of June 22 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 36452.178768,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-06-26T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-may-11-2026",
+   "title": "What will Natural Gas (NG) hit Week of May 11 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "volume": 33547.655156,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-15T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-october-5-2026",
+   "title": "What will Natural Gas (NG) hit Week of October 5 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 31502.461617999998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-09T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-september-7-2026",
+   "title": "What will Natural Gas (NG) hit Week of September 7 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 31076.140032,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-11T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-july-6-2026",
+   "title": "What will Natural Gas (NG) hit Week of July 6 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 30007.495824,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-10T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-june-15-2026",
+   "title": "What will Natural Gas (NG) hit Week of June 15 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "volume": 29852.655796,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-06-19T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-july-13-2026",
+   "title": "What will Natural Gas (NG) hit Week of July 13 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 29277.539348,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-17T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-april-27-2026",
+   "title": "What will Natural Gas (NG) hit Week of April 27 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "volume": 29218.43952,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-01T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-july-20-2026",
+   "title": "What will Natural Gas (NG) hit Week of July 20 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 29108.082083,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-24T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-september-21-2026",
+   "title": "What will Natural Gas (NG) hit Week of September 21 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 25688.072295,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-25T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-may-4-2026",
+   "title": "What will Natural Gas (NG) hit Week of May 4 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "volume": 25400.467929,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-08T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-august-17-2026",
+   "title": "What will Natural Gas (NG) hit Week of August 17 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 23712.954354999998,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-08-21T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-august-3-2026",
+   "title": "What will Natural Gas (NG) hit Week of August 3 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 23624.445610000002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-08-07T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-may-25-2026",
+   "title": "What will Natural Gas (NG) hit Week of May 25 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "volume": 22371.750792,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-05-29T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-august-31-2026",
+   "title": "What will Natural Gas (NG) hit Week of August 31 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 20862.058195,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-04T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-august-24-2026",
+   "title": "What will Natural Gas (NG) hit Week of August 24 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 20146.751547000003,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-08-28T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-june-29-2026",
+   "title": "What will Natural Gas (NG) hit Week of June 29 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 19530.274094,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-03T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-september-14-2026",
+   "title": "What will Natural Gas (NG) hit Week of September 14 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas",
+    "Recurring"
+   ],
+   "volume": 18580.485613999997,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-09-18T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-september-28-2026",
+   "title": "What will Natural Gas (NG) hit Week of September 28 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 18113.379993000002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-02T22:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-august-10-2026",
+   "title": "What will Natural Gas (NG) hit Week of August 10 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 16513.676086,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-08-14T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-october-26-2026",
+   "title": "What will Natural Gas (NG) hit Week of October 26 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 13576.738328,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-10-30T23:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-july-27-2026",
+   "title": "What will Natural Gas (NG) hit Week of July 27 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 10945.519509000002,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-07-31T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-june-8-2026",
+   "title": "What will Natural Gas (NG) hit Week of June 8 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 8528.371822,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-06-12T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-november-2-2026",
+   "title": "What will Natural Gas (NG) hit Week of November 2 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 5261.638815,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-06T23:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-november-16-2026",
+   "title": "What will Natural Gas (NG) hit Week of November 16 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 5247.346597,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-20T23:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-april-6-2026",
+   "title": "What will Natural Gas (NG) hit Week of April 6 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 4075.506842,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-04-10T21:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  },
+  {
+   "query": "natural gas price",
+   "slug": "will-ng-hit-week-of-november-9-2026",
+   "title": "What will Natural Gas (NG) hit Week of November 9 2026?",
+   "tags": [
+    "Finance",
+    "Weekly",
+    "Hit Price",
+    "Hide From New",
+    "Finance Updown",
+    "Pyth Finance",
+    "Commodities",
+    "Natural Gas"
+   ],
+   "volume": 2990.96414,
+   "liquidity": 0.0,
+   "closed": true,
+   "end_date": "2026-11-13T23:00:00Z",
+   "mentions_price": false,
+   "mentions_service": false
+  }
+ ],
+ "service_priced_candidates_detail": []
+}

@@ -1,0 +1,88 @@
+{
+ "generated_at": "2026-11-25T15:56:55Z",
+ "purpose": "physical leg check for the urban precipitation -> flood damage -> avoided-loss ecosystem service path",
+ "damage_source": "NCEI Storm Events Database, details files, flood-family events (Flood, Flash Flood, Heavy Rain, Storm Surge, Hurricane (Typhoon)), county (CZ) zones, property + crop damage",
+ "precip_source": "RCC-ACIS StnData, sid-specific daily pcpn, monthly sums",
+ "years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "cities": {
+  "New York": {
+   "city": "New York",
+   "counties": [
+    "NEW YORK",
+    "KINGS",
+    "QUEENS",
+    "BRONX",
+    "RICHMOND"
+   ],
+   "state": "NEW YORK",
+   "status": "ok",
+   "acis_sid": "USW00094728",
+   "months_paired": 14,
+   "months_with_damage_events": 1,
+   "total_property_damage_usd": 354000000.0,
+   "total_crop_damage_usd": 0.0,
+   "pearson_r": 0.2778881430629121,
+   "spearman_rho": 0.2408073206538235,
+   "ols_property_on_precip": {
+    "n": 14,
+    "slope": 7103234.377231588,
+    "intercept": -20575811.09699737,
+    "r2": 0.07722182005495382,
+    "slope_stderr": 7088333.840823359,
+    "t": 1.0021021211391614
+   },
+   "months_missing_truth_days": 13
+  },
+  "Seattle": {
+   "city": "Seattle",
+   "counties": [
+    "KING",
+    "PIERCE",
+    "SNOHOMISH"
+   ],
+   "state": "WASHINGTON",
+   "status": "ok",
+   "acis_sid": "USW00024233",
+   "months_paired": 4,
+   "months_with_damage_events": 3,
+   "total_property_damage_usd": 4743000.0,
+   "total_crop_damage_usd": 0.0,
+   "pearson_r": 0.3992557163693163,
+   "spearman_rho": 0.3999999999999999,
+   "ols_property_on_precip": {
+    "n": 4,
+    "slope": 313850.023505009,
+    "intercept": -1525129.578024515,
+    "r2": 0.159405127053576,
+    "slope_stderr": 509623.4377993949,
+    "t": 0.6158469179915368
+   },
+   "months_missing_truth_days": 4
+  },
+  "London": {
+   "city": "London",
+   "counties": [],
+   "state": null,
+   "status": "no_us_damage_coverage"
+  },
+  "Hong Kong": {
+   "city": "Hong Kong",
+   "counties": [],
+   "state": null,
+   "status": "no_us_damage_coverage"
+  },
+  "Seoul": {
+   "city": "Seoul",
+   "counties": [],
+   "state": null,
+   "status": "no_us_damage_coverage"
+  }
+ }
+}

@@ -1,0 +1,339 @@
+# 生态系统服务导向的研究路径：灾害合约族实测评估
+
+**日期**：2026-11-26（实测日；数据取自 2026-11-25 / 11-26 的采集与重放）
+**性质**：探索性研究笔记，不进入论文正文；所有数字标注来源文件，可逐条复核。
+**数据通路**：本机 `flclash` 代理 `http://127.0.0.1:7890`。
+**上游笔记**：`research/natural-disaster-contracts-as-starting-point.md`（2026-11-25 可行性探索）；`research/market-strength-ranking.md`（2026-11-12 族普查与准入阈值）。
+
+**本轮新增的可复跑脚本与产物**（全部在 `research/raw/`，未入库 `data/processed/`）：
+
+| 脚本 | 作用 | 主要产物 |
+|---|---|---|
+| `disaster_family_legs.py` | 按标签 + public-search 拉事件并解析腿级结构 | `disaster_family_legs_20261126.json`、`..._search_20261126.json`、`..._wide_20261126.json` |
+| `precip_city_panel.py` | 城市月降水阶梯：结算档 + 临结算价格 + 真值 + Brier | `precip_city_panel_scores.csv`、`precip_city_panel_summary.json`、`precip_truth_cache.json` |
+| `urban_flood_damage_panel.py` | 城市月降水 → 县级财产损失（物理腿核查） | `urban_flood_damage_monthly.csv`、`urban_flood_damage_summary.json`、`stormevents_monthly_damage.csv`、`acis_precip_monthly_cache.json` |
+| `flood_event_dedup.py` | 县级洪涝记录 → 事件级（按 state + EPISODE_ID 去重） | `flood_events_episode.csv`、`flood_events_episode_summary.json` |
+| `flood_event_damage_model.py` | 事件级损失函数：事件期降水 vs 报告损失 | `flood_event_damage_model.csv`、`flood_event_damage_model_summary.json`、`acis_daily_cache.json` |
+| `drought_truth_replay.py` | USDM / agindrought 真值回放 | `drought_truth_replay.csv`、`drought_truth_replay_summary.json`、`drought_truth_cache.json` |
+| `drought_market_scoring.py` | 干旱族价格一致性闸门与评分 | `drought_market_diagnostics.csv`、`drought_market_diagnostics_summary.json`、`drought_market_scores.csv`、`drought_market_scores_summary.json`、`drought_price_cache.json` |
+| `earthquake_weekly_replay.py` | 地震周计数阶梯：ET 窗口 + 结算档 + USGS 真值 + Brier | `earthquake_weekly_replay.csv`、`earthquake_weekly_replay_summary.json`、`earthquake_truth_cache.json` |
+| `earthquake_revision_probe.py` | 地震真值冲突是否由目录事后修订解释 | `earthquake_revision_probe.json` |
+| `service_contract_scan.py` | 平台上是否存在「服务定价」合约（正面进攻 WTP 不可识别性） | `service_contract_scan_20261126.json` |
+
+---
+
+## 0. 一句话结论
+
+在可自动复核真值的四个灾害族里，**只有「城市月降水」与「地震周计数」两族同时具备可成面板的结构和可读的价格**；**「干旱」族真值 100% 可复现但价格不构成分布**（36 个事件里只有 3 个价格集合自洽），**「湖库水位」族结算源今天不可机器复核**。因此切中生态系统服务主题的研究路径只有两条能进入主线（城市降水 → 雨洪调蓄服务；地震计数 → 坡地保护服务），另有一条只能作数据源不作市场腿（干旱 → 供水与牧草服务），以及一条必须作为负面证据保留的路径（服务定价合约 → Identifiability of WTP，实测 0 候选）。
+
+---
+
+## 1. 评估框架：每条路径必须同时过三道闸
+
+沿用 `research/market-strength-ranking.md` §6 的准入阈值（成交额、腿数、历史跨度、价差），本轮补一道**此前不存在的**闸门：**价格自洽闸门（price-coherence gate）**。
+
+理由在实测中暴露得很直接。`research/raw/drought_market_diagnostics_summary.json`：
+
+```
+events 36, coherent_events 3 (|Σp − 1| ≤ 0.15), mean_price_sum 2.3335
+median_event_volume $335, median_legs_with_book 1, mean_legs 5.61
+scorable_events 2, market_brier 0.0148 vs climatology_brier 0.3210
+winner_accuracy 0.306
+```
+
+中位事件成交 **$335**，中位有挂单簿的腿只有 **1** 条（每事件约 5.6 腿）。在这种簿深下，最后一笔成交价拼成的「腿价和」中位在 2 以上——这不是一个分布，是一个陈旧单笔成交的拼图。例（`ag-commodity-drought-cattle-2026-10-13`，6 腿）：两条腿在结算前的最后成交价是 0.24 / 0.27，结算后跳到 0.495 / 0.5；获胜腿 "45% to 54%" 为 0.805 / 0.81。若不先过自洽闸门就计算 Brier，得到的分数是伪像。
+
+**这条闸门的普适后果**：结算真值可复现，与价格含信息量，是两个独立性质。干旱族把前者做到了 100%（见 §3），却把后者做到了近乎为零。反过来，城市降水族两者都做得到。所以「真值可重建」不能单独构成入主线的理由。
+
+三道闸门：
+
+1. **结构闸**：能否成面板（同族、跨事件、同口径、递进时间）。
+2. **真值闸**：结算真值能否由公开源机器复核（且能识别结算时点与事后修订的差异）。
+3. **价格闸**：临结算价格集合是否自洽（|Σp − 1| ≤ 0.15），以及成交与簿深是否足以支撑分布读法。
+
+---
+
+## 2. 路径 A（主线候选）：城市月降水 → 雨洪调蓄服务
+
+### 2.1 服务接口
+
+生态系统的**调节服务（regulating service）**中，「城市雨洪调蓄 / 洪涝避免损失」是少数同时满足三个条件的：服务流物量明确（降水量 mm 或 inch）、避免损失的损失函数有直接数据（NCEI Storm Events 县级财产损失）、以及存在逐月连续的市场合约。
+
+现行论文的传导链（`GLOSSARY.md`: **Transmission chain**）是「隐含温度分布 → 碳汇响应 → 碳价 → 服务现值」。路径 A 把链条换成：
+
+> 市场隐含城市降水分布 → 城市洪涝期望损失 → 雨洪调蓄服务的避免损失影子价格
+
+与主案例不同，这一步的**损失端是直接观测的**，不需要 InVEST 这一层生物物理中介。这是路径 A 相对主案例的结构优势。
+
+### 2.2 合约族与结构
+
+`precip_city_monthly`：5 城（NYC、Seattle、London、Hong Kong、Seoul）× 月度连续区间阶梯，全部 `negRisk=True`。**51 个阶梯，46 个已结算，50 个通过分区检查**（唯一失败是 Hong Kong 2026-04，档位集非无缝）。
+
+结算口径逐城核对自 gamma 事件描述：
+
+| 城 | 合约结算口径 | 真值源 | 真值类型 |
+|---|---|---|---|
+| NYC | NWS “Central Park NY” 月度汇总，2 位小数 | RCC-ACIS `USW00094728`（NYC CENTRAL PARK） | **exact** |
+| Seattle | NWS “Seattle City Area” 月度汇总 | RCC-ACIS `USW00024233`（SEATTLE TACOMA AIRPORT） | **substituted** |
+| London | Met Office Heathrow “rain mm”，**Provisional** 值，1 位小数 | `heathrowdata.txt` | **exact** |
+| Hong Kong | HKO 月雨量 | 未通 | **unresolved** |
+| Seoul | KMA 区域月降水 | 未通 | **unresolved** |
+
+三城合约文本都含「恰落在两档之间归入较高档」的边界约定；本笔记的档位索引用「下闭上开」，与之等价。Met Office 的 Provisional 与 NWS 的「首次发布即定稿」都是**结算时点取值**语义，与 `GLOSSARY.md` 的 ADR-0001（GISTEMP 用结算落档而非当前 vintage 作真值）同源。
+
+### 2.3 市场腿表现（`precip_city_panel_summary.json`）
+
+| 城 | 已结算 | 真值命中 | 冲突 | mean overround | market Brier | climatology Brier | 市场胜气候学 |
+|---|---|---|---|---|---|---|---|
+| NYC | 11 | **11** | 0 | 0.0598 | **0.0494** | 0.7721 | 11/11 |
+| London | 8 | **8** | 0 | 0.0063 | 0.2266 | 0.7894 | 8/8 |
+| Seattle | 11 | 5 | 6 | 0.0919 | 0.1828 | 0.8333 | 11/11 |
+| Hong Kong | 8 | — | — | — | — | — | — |
+| Seoul | 8 | — | — | — | — | — | — |
+
+可复核的城市：NYC 11/11 真值落在市场获胜档内；London 8/8 一致。两个真值可复核的城市合计 **19/19**，且 19/19 市场优于气候学基线（1991–2020 同期月降水气候学分布）。
+
+Seattle 的 6 个冲突**不是市场判错**：合约结算口径是 NOAA/NWS 的 “Seattle City Area” 区域汇总，而 ACIS 只提供机场站。ACIS 无区域口径（`StnData?sid=Seattle City Area` → no data available；`MultiStnData?sid=Seattle` → `{"data": []}`；`StnMeta` bbox 查询 → `{"meta": []}`）。Seattle 因此标记 `truth_kind="substituted"`，其 Brier 不是准确性证据。
+
+价格自洽：46 个已结算阶梯中 |overround| ≤ 0.15 者 **35** 个、≤ 0.03 者 **27** 个，中位 |overround| **0.0218**，最大 0.3920。按城（阈值 0.15）：NYC 9/11、Seattle 8/11、London 7/8、HK 6/8、Seoul 5/8。异常样本可定位到单个腿：NYC 2026-03 overround 0.302、London 2026-06 overround −0.302、Seattle 2026-01 获胜腿价 0.269。
+
+### 2.4 物理腿核查：损失端能不能接上
+
+这是路径 A 最关键、也是最需要重做的一环。分两级检查。
+
+#### 2.4.1 月级（`urban_flood_damage_summary.json`）：不成立
+
+NCEI Storm Events 县级财产/作物损失 + RCC-ACIS 月降水：
+
+| 城 | 配对月 | 有损失事件的月 | 财产损失合计 USD | Pearson r | Spearman ρ | OLS r² | slope t |
+|---|---|---|---|---|---|---|---|
+| New York | 14 | **1** | 354,000,000 | 0.278 | 0.241 | 0.077 | 1.00 |
+| Seattle | 4 | 3 | 4,743,000 | 0.399 | 0.400 | 0.159 | 0.62 |
+| London / Hong Kong / Seoul | — | — | — | — | — | — | 无 NCEI 覆盖 |
+
+三个必须写进论文的发现：
+
+1. **样本极稀**：NYC 71 个可配对月里只有 14 个月有任一损失记录，且其中 13 个月的降水真值本身有缺测日。
+2. **县级重复计数陷阱**：NYC 的 3.54 亿全部来自 2021-09 Ida 残余的**同一次事件**（episode 163555），五个县各自独立报出 60M / 60M / 114M / 60M / 60M = 354M。按事件去重后观测数从 39 条县记录降到 **1 个 episode**，损失额仍为 354M（不是 1.14 亿；114M 只是纽约一县自身的合计）。不去重，任何回归都会被这一个点主导。
+3. **统计上无信号**：两个城市的相关都不显著（t = 1.00、0.62），n = 14 与 n = 4 不支持任何斜率陈述。
+
+**结论**：月级「降水 → 损失」回归在公开数据上不成立。路径 A 必须改成事件级。
+
+#### 2.4.2 事件级（`flood_events_episode_summary.json` + `flood_event_damage_model_summary.json`）：可以估，但只有一个城市
+
+把县级记录按 `state + EPISODE_ID` 聚成风暴事件，观测单位从「县-月」变成「风暴事件」：
+
+| 城 | 事件数 | 有损失报告的事件 | **报告率** | 财产损失合计 USD | 中位损失 USD | 跨县事件 | 跨月事件 |
+|---|---|---|---|---|---|---|---|
+| New York | 182 | 4 | **2.2%** | 359,630,000 | 5,100,000 | 89 | 0 |
+| Seattle | 33 | 27 | **81.8%** | 188,233,000 | 803,000 | 14 | 0 |
+
+两城的**报告率差了一个数量级**（2.2% vs 81.8%），这是损失端最重要的口径事实：NYC 事件只有极少数被 NWS 登记了损失额，Seattle 的「Heavy Rain」类事件几乎都带损失记录。因此**损失端数据密度完全由城市决定**，不能跨城合并。
+
+事件期降水（ACIS 逐日，事件起始日 −1 至 +3 天）与报告损失的对数-对数拟合：
+
+| 城 | n | 斜率（弹性） | r² | slope t | 去掉最大事件后 |
+|---|---|---|---|---|---|
+| New York | 4 | 6.58 | 0.584 | 1.67 | n=3，斜率 2.32，t=0.34 |
+| Seattle | 27 | **2.29** | 0.333 | **3.54** | n=26，斜率 2.09，t=3.03 |
+
+Seattle 的超额-阈值型（DDF 常用形式）在阈值 0.1 inch 处最好：log(损失) 对 (降水 − 0.1) 的斜率 **0.955**（r²=0.337，t=3.56，n=27）；阈值从 0.1 扫到 2.0 英寸时斜率始终在 0.72–1.07 之间，r² 0.19–0.34，不存在尖锐的阈值断崖。
+
+**这是本轮第一个可以写成论文句子的物理腿结果**：在 Seattle，事件期降水与报告财产损失之间存在显著的正弹性（约 2.3），且对最大单点不敏感。
+
+但它目前**不能直接接进链条**，理由有三条，必须同时写明：
+
+1. **报告率不是 100%**，损失额是「被登记的损失」，不是「全部损失」；Seattle 18.2% 的事件未登记损失额，回归的截距因此不是「无损失阈值」。
+2. **观测单位是事件，不是市场阶梯**；市场腿是「月降水」，损失腿是「事件降水」，两者的时间尺度不同，中间缺一个「月内事件聚合」层。
+3. **损失数据只覆盖美国**（NCEI 是美国国家台站数据），London / Hong Kong / Seoul 三城的合约在损失端没有对应数据 → 路径 A 的服务侧只能落在一城。
+
+**结论（路径 A 当前状态）**：市场腿成立（19/19 真值一致、19/19 优于气候学），物理腿在一城上可估（Seattle，弹性 ≈ 2.3），但两者之间的**月度聚合层与损失完整性口径还没搭起来**。这是路径 A 剩下的唯一硬阻塞，已拆成票 05。
+
+### 2.5 路径 A 的可声称边界
+
+可以声称：市场隐含的城市月降水分布，在真值可复核的 19 个已结算城市-月里，与市场自身结算档一致，且优于 1991–2020 气候学基线。
+可以声称（新增，物理腿一城）：在 Seattle，事件期降水与 NCEI 报告的财产损失之间有显著正弹性（约 2.3，t=3.5，n=27 事件），对最大单点不敏感；该关系在 0.1–2.0 英寸阈值扫描下稳定。
+不能声称：预测市场给出了城市雨洪调蓄服务的估值；或市场隐含分布可用于估计避免损失影子价格（损失端只在一城可估，且市场腿是月尺度、损失腿是事件尺度，两者尚未接上）。
+
+---
+
+## 3. 路径 B（数据源，不是市场腿）：干旱 → 供水与牧草服务
+
+### 3.1 服务接口
+
+USDM D4（极端干旱）与 agindrought 作物 D1–D4 对应**供给服务**（供水、牧草、饲料）与**调节服务**（干旱对水文过程的调节）。这是灾害族里与生态系统服务语言最直接的一族。
+
+### 3.2 真值：全族 100% 可复现（`drought_truth_replay_summary.json`）
+
+| 子族 | 事件 | 真值命中 | 冲突 | 未知 |
+|---|---|---|---|---|
+| `states_d4_count`（48 州中 D4 面积 ≥ 0.05% 的州数，档 0/1-2/…/10+） | 8 | **8** | 0 | 0 |
+| `crop_share`（全国作物 D1–D4 累积占比，档 Under 15%/15-24/…/55+） | 26 | **26** | 0 | 0 |
+| `state_d4_reach`（单州是否达到 D4） | 2 | **2** | 0 | 0 |
+
+真值端点（均为 JSON，均需 `X-Requested-With: XMLHttpRequest`）：
+
+* 州表：`droughtmonitor.unl.edu/DmData/DataTables.aspx/ReturnTabularDMAreaPercent_state?area='<FIPS>'&statstype='1'&diff='0'` → `{"d":[{Date,D0..D4,None,DSCI,Label}]}`；已缓存 48 个本土州自 2000-01-04 至 2026-11-24 的周序列（1404 行/州）。
+* 作物表：`agindrought.unl.edu/Home.aspx/ReturnCropData2020?ctype='"<crop>"'&ltype='"national"'&loc='"United States"'` → `{"d":[{Date,None,D0..D4}]}`；19 种作物同区间（1412 行）。
+
+**这是本次探索中真值可达性最强的一族**，比温度案例（GISTEMP 需按 vintage 处理）更干净：周频公开、周频发布、口径直接写在合约文本里。
+
+### 3.3 价格：不构成分布
+
+见 §1 的闸门论证。补充两点：
+
+* 干旱族成交额比降水族低 1–2 个数量级：作物阶梯中位成交 **$332.5**、州计数阶梯中位 **$432.6**、`state_d4_reach` 中位 **$11,375**（`drought_truth_replay.csv`；36 个事件整体中位 $335）；同期降水族事件成交 $2.7k–$386k。
+* 36 个事件中「最后成交价最高的腿 = 真值档」只有 31%。注意这**不**等于市场判错：在薄的簿上，最后成交价最高的腿常常只是最近有人下注的那条腿。
+
+### 3.4 路径 B 的定位
+
+干旱族应被定位为**外部物理状态数据源**（USDM / agindrought 周序列，可直接进入生态服务侧的损失函数与状态转移），而不是市场腿。它对论文的价值在两点：
+
+1. 提供一条**与市场无关的致灾强度指标**，可以检验「市场隐含温度分布 → 隐含干旱分布」的条件一致性（受样本量约束，见 §7）。
+2. 提供**结算真值可复现但价格无信息量**这一对照案例，把价格闸门从「数据清洗技巧」提升为「方法学主张」。
+
+---
+
+## 4. 路径 C（主线候选）：地震周计数 → 坡地保护服务
+
+### 4.1 服务接口
+
+地震计数与震级对应**调节与支持服务**中的坡地稳定、滑坡防治、水土保持，以及灾后应急通道的服务流。资产侧接口是 USGS ShakeMap / PAGER 一类的暴露度—损失映射（尚未实测，本路径暂不依赖它成立）。
+
+### 4.2 合约族
+
+28 个周窗口（M5.5+ 与 M6.5+ 各 14 个），全部 `negRisk=True`，结算源统一 `earthquake.usgs.gov/earthquakes/search/`；其中 **26 个已结算**。合约规则：窗口为 **12:00 AM – 11:59 PM ET**，USGS 为结算源，允许结算延后 24–48 小时等目录更新。另有年度强度阶梯 `Highest earthquake magnitude in 2026?`（7 档，`negRisk=True`，成交 29,577），与主案例温度异常阶梯结构同形。
+
+### 4.3 结果（`earthquake_weekly_replay_summary.json`）
+
+```
+settled_ladders 26, truth_matches_winner 21, truth_conflicts_with_winner 5, truth_unknown 0
+coherent_ladders 24, scored_ladders 24, mean_overround 0.068327
+mean_prob_on_winner 0.753488
+mean_market_brier 0.427308 vs mean_climatology_brier 0.905
+market_beats_climatology 20
+```
+
+* **价格**：24/26 自洽，均值 overround 0.068 属可接受楔子；24 个可评分阶梯中 **20 个市场优于气候学**。这是四个灾害族里价格质量最高的计数阶梯。
+* **真值**：21/26 一致，5 个冲突全部落在 M5.5 族（M6.5 族 0 冲突）。
+* **冲突归因**（`earthquake_revision_probe.json`）：对 5 个冲突窗口，拉取窗口内震级在阈值 ±0.5 带内的事件并检查 `updated` 字段是否晚于窗口结束日，**5/5 冲突窗口都存在事后修订候选**（下调候选 21 / 40 / 8 / 35 / 31 条，上调候选 6 / 10 / 7 / 13 / 4 条）。即：冲突几乎全部由 **USGS 目录事后修订使事件跨越震级阈值**造成，而不是市场判错。
+
+这一点的意义超出地震族本身：它与 ADR-0001（GISTEMP 结算落档 vs 当前 vintage）**同构**，并把「真值取结算时点而非当前发布」从温度案例的经验推广为一条通用规则。已尝试但未成功的补救路径：`fdsnws` 的 `includeallmagnitudes` 与 `status` 参数在 query 端点返回 HTTP 400；Wayback 对 `fdsnws/event/1/count` 无快照，`earthquakes/search/` 有 20260922 快照但为 JS 外壳，抓不到当时的计数。**因此「按结算时点重放 USGS 目录」目前不可行**，只能以「结算落档」为真值、以当前目录作保守交叉核对。
+
+### 4.4 路径 C 的可声称边界
+
+可以声称：地震周计数阶梯在 26 个已结算窗口里有 24 个价格集合自洽，且市场隐含分布在可评分窗口上 20/24 优于气候学基线；5 个真值冲突全部可由目录事后修订解释。
+不能声称：市场定价了坡地保护服务的价值（服务侧尚未接）；也不能声称 26 个窗口构成统计上稳健的样本（年尺度样本量约束见 §7）。
+
+---
+
+## 5. 路径 D：湖库水位 → 供水与生态基流服务
+
+### 5.1 为什么它在概念上最干净
+
+水量就是服务流量本身：水库最低水位阶梯（Lake Powell，成交 64,243 / 45,743；档位如 "Above 3,510 ft"、"3,500–3,510 ft"）、Great Salt Lake 2026 最低水位（档 "4,189.3 or 4,189.4 ft"，成交 21,486）、莱茵河恢复正常水位（84,445 / 76,532）、多瑙河（`danubehis.org`）。这直接对应**供给服务**（供水、灌溉）与**支持服务**（生态基流）。
+
+### 5.2 阻塞：结算源今天不可机器复核
+
+逐个实测（均经 7890 代理）：
+
+| 合约 | 结算源 | 实测结果 |
+|---|---|---|
+| Lake Powell 最低水位 | `data.usbr.gov/catalog/2362/item/508` | 连接被关闭 |
+| Great Salt Lake 最低水位 | `waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=626` | 参数组合 400 |
+| 莱茵河 Pegelonline | `pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100` | 自签证书校验失败 |
+| 多瑙河 | `danubehis.org/results/HU442027_HYDRO` | 200 但是 JS 前端，无可直接解析的数据表 |
+
+（另：`hazards.fema.gov` NRI 与 `dewatering.ioapi.usgs.gov` 在代理下 SSL EOF；`data.usgs.gov/nwis` 404；`data.usbr.gov` 连接关闭。）
+
+**结论**：湖库族目前**不能进入评分链路**，因为真值不可复核。这是与「中国登陆阶梯结算源 HTTP 468」同类的阻塞（见 `.scratch/disaster-contract-startpoint/issues/02-china-landfall-resolution-source.md`），处理方式也相同：先解决真值可达性，再谈价格。
+
+---
+
+## 6. 路径 E：野火强度 → 碳库与土壤保持服务
+
+野火族 16 个事件 / 38 腿 / 2,901,221 USD，全部是**单次事件 containment 类**二元合约（是否在 X 日前完全控制、是否烧到 Santa Monica/Malibu、燃烧面积 15,000–20,000 acres），`resolutionSources` 全空。
+
+单次事件合约跨事件不可比，**不能成面板**。但「燃烧面积（acres）」是一个**强度量**，与年度震级阶梯同构：若能找到一个逐事件、逐年的火灾强度序列（例如按火场逐日面积更新），就可以把 containment 合约改造为强度阶梯族。对应的生态系统服务是碳库损失、土壤保持与流域调蓄。
+
+本轮**未实测**可用的火灾强度序列源（NIFC / CAL FIRE 一类的逐日火场面积），故这条路径的状态是「结构上可行、数据未验证」。它与路径 C 属同一类工作：把单次事件合约改造成可成面板的强度族。
+
+---
+
+## 7. 路径 F（负面证据，必须保留）：服务定价合约 → Identifiability of WTP
+
+`GLOSSARY.md` 的 **Identifiability of WTP** 是本项目的中心理论缺口：合约价格锁定的是概率，WTP 是货币边际效用，`E[V] = p·V_Yes + (1−p)·V_No` 在不知道 V_Yes / V_No 时无法还原。
+
+绕过它的唯一办法是找到**以服务本身的价格结算**的合约（信用/配额/水权/PES/保险），使价格本身就是货币量。`service_contract_scan.py` 用 24 条检索词扫 gamma public-search，保留成交 ≥ $1,000 的事件共 **384 个**，累计成交 **$351,788,809**：
+
+```
+service_priced_candidates = 0
+```
+
+逐词核查显示命中全为噪声：`carbon credit` → Gemini Carbon 模型发布；`forest carbon credit` → Nottingham Forest FC 足球赛；`biodiversity credit` → Credit One Charleston Open 网球赛；`hail insurance` → 奥斯卡/电影榜；`water right(s)` → Joe Rogan 播客；`cap and trade` → SpaceX IPO 市值；`ecosystem service` → Intuit 营收与电话会议。唯一真实的非概率合约是 `natural gas price` 阶梯，但那不是生态服务。
+
+**结论**：平台上不存在服务定价型环境合约，Identifiability of WTP 不可从市场侧绕过。这与 `research/carbon-market-scan.md`（票 07）一致，是独立复查得到的加强证据，并且应当作为论文的负面结果而非沉默略过——它正是「两通道分解」（**Two-channel decomposition**）存在的理由。
+
+---
+
+## 8. 跨路径比较
+
+| 路径 | 服务 | 合约结构 | 真值可复核 | 价格自洽 | 价格优于气候学 | 状态 |
+|---|---|---|---|---|---|---|
+| A 城市月降水 | 雨洪调蓄（调节） | 51 阶梯 / 46 已结算 | **exact 2 城**（NYC、London）；Seattle 替代口径 | 35/46（≤0.15） | 30/30 有基线的可评分阶梯 | **主线候选**；损失端事件级已在一城可估（Seattle 弹性 ≈ 2.3），但市场腿（月）与损失腿（事件）尚未接上 |
+| B 干旱 D4 / 作物 | 供水、牧草（供给） | 36 已结算 | **36/36** | **3/36** | 仅 2 个可评分事件 | **数据源**，非市场腿 |
+| C 地震周计数 | 坡地保护（调节） | 28 阶梯 / 26 已结算 | 21/26（5 冲突全归因修订） | **24/26** | 20/24 | **主线候选**，服务侧待接 |
+| D 湖库水位 | 供水、基流（供给） | 6+ 阶梯 | **0（源不可达）** | — | — | 阻塞 |
+| E 野火强度 | 碳库、土壤保持 | 单次事件 | 源全空 | — | — | 需改造为强度族 |
+| F 服务定价合约 | 全服务 | — | — | — | — | **负面证据（0 候选）** |
+
+一句话：**真值可复核性与价格含信息量在本样本里几乎不相关**——最好的真值族（B）价格最差，次好的价格族（C、A）真值需要用结算落档而非当前目录来处理。
+
+---
+
+## 9. 一个尚未解决但会决定论文结构的问题：样本量
+
+路径 C 与温度主案例之间的「条件一致性检验」（市场隐含温度分布 → 市场隐含致灾分布）在年尺度上要用 30 个月度温度观测对 4–5 个年度/周度灾害观测；路径 A 的月度城市降水有 8–10 个同月跨城观测可用，但那只是**横向**一致性，不是时间序列一致性。
+
+`research/market-strength-ranking.md` §6 已经把「面板 ≥ 24 个月或 ≥ 3 个年度周期」列为门槛，而温度阶梯（30 个月）是唯一满足的族。**在样本量测算完成前，不应承诺任何跨族条件一致性检验的结论**，也不应把路径 A/C 写成「第二个主案例」——它们目前只能写成「在主案例旁边、并置的、机制不同的独立检验」。
+
+## 10. 与既有票的关系
+
+`.scratch/disaster-contract-startpoint/` 的 5 张票仍然有效，本轮的新发现影响其中三张：
+
+* 票 01（采集地震族）：地震族已实测完毕，26/26 结算可重放，21/26 一致，5 冲突全由目录事后修订解释 → **可以推进到入库级采集**。
+* 票 03（耦合检验样本量）：本轮 §9 增加了「降水族是横向、不是时序」这一约束。
+* 票 05（族排行表）：本轮新增三个族（地震计数、城市降水、干旱作物），且新增了「价格自洽闸门」这一从未存在过的列。
+
+新增票见 `.scratch/ecosystem-service-paths/`。
+
+---
+
+## 11. 本笔记不可声称什么
+
+* 不能说市场为生态系统服务定价了——四族里没有一族提供服务价格。
+* 不能把灾害侧的避免损失影子价格与服务流现值合成同一个 NPV（两套核算框架，见 `research/natural-disaster-contracts-as-starting-point.md` §1）。
+* 不能把 Seattle 的 6 个真值冲突算作市场判错（口径替代问题）。
+* 不能把 Hong Kong / Seoul 的 Brier 当作准确性证据（真值未通，`truth_kind="unresolved"`）。
+* 不能声称 26 个地震窗口构成统计推断样本；不能声称 36 个干旱事件提供了价格证据。
+* 不能声称 USGS 目录可以按结算时点重放（已实测不可行）。
+* 不能把 Seattle 的事件级损失弹性当作「市场隐含分布可以用于估值」的证据——两者尚未接上。
+* 不能把 Seattle 的损失报告率 81.8% 当作损失完整性；未登记损失的事件仍存在。
+
+## 12. 复现方式
+
+```bash
+# 全部脚本使用 urllib + 7890 代理；无第三方依赖（环境无 requests）
+python research/raw/disaster_family_legs.py --tags precipitation,drought,earthquake,volcano
+python research/raw/precip_city_panel.py
+python research/raw/urban_flood_damage_panel.py
+python research/raw/flood_event_dedup.py
+python research/raw/flood_event_damage_model.py
+python research/raw/drought_truth_replay.py
+python research/raw/drought_market_scoring.py
+python research/raw/earthquake_weekly_replay.py
+python research/raw/earthquake_revision_probe.py
+python research/raw/service_contract_scan.py
+```
+
+`research/raw/` 产物不在 `scripts/checksums.py` 的校验范围（该脚本只覆盖 `data/raw`、`data/reference`、`figures`、`tables` 与 `data/processed/` 的 11 个固定文件），因此新增产物不需要更新 `CHECKSUMS.sha256`。
