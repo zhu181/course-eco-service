@@ -1,0 +1,1204 @@
+{
+ "generated_at": "2026-11-26",
+ "city": "Seattle",
+ "truth_kind": "substituted",
+ "contract_station": "Seattle City Area (NWS monthly summarized data)",
+ "damage_model": {
+  "form": "log(monthly reported loss USD) = intercept + slope * log(monthly precipitation inches)",
+  "intercept": 10.113876949703368,
+  "slope": 1.7729424012992683,
+  "n_months": 21,
+  "r2": 0.2527718496823922,
+  "t": 2.5352135148478885,
+  "caveat": "fitted on months that carry a loss report (81.8% of Seattle episodes); the log-log form under-predicts large events"
+ },
+ "read_definitions": {
+  "open_median3d": "median print in the first 3 days after creation",
+  "at_month_start_median3d": "median print in the last 3 days before the month starts",
+  "nowcast_month_end": "last print strictly before the end of the measurement month",
+  "settle": "last print before the settlement date"
+ },
+ "storage_scenarios_in": [
+  0.25,
+  0.5,
+  1.0
+ ],
+ "months": {
+  "2026-03": {
+   "year": 2026,
+   "month": 3,
+   "labels": [
+    "<3\"",
+    "3-4\"",
+    "4-5\"",
+    "5-6\"",
+    "6-7\"",
+    "7-8\"",
+    ">8\""
+   ],
+   "legs": 7,
+   "created": "2026-02-26T23:22:45.443731Z",
+   "lead_days_before_month_start": 2.03,
+   "read_kind": "forecast",
+   "settlement_date": "2026-03-31T00:00:00Z",
+   "settled": true,
+   "winner_label": "5-6\"",
+   "truth_in": 6.71,
+   "truth_bucket_label": "6-7\"",
+   "climatology_mean_in": 4.1633,
+   "climatology_bucket_freq": [
+    0.333333,
+    0.233333,
+    0.2,
+    0.033333,
+    0.066667,
+    0.066667,
+    0.066667
+   ],
+   "bucket_representative_in": [
+    2.298,
+    3.5829,
+    4.43,
+    5.52,
+    6.315,
+    7.26,
+    8.795
+   ],
+   "reads": {
+    "open_median3d": {
+     "price_sum": 1.895,
+     "overround": 0.895,
+     "coherent": false,
+     "implied": [
+      0.126649,
+      0.226913,
+      0.153034,
+      0.068602,
+      0.141161,
+      0.14248,
+      0.141161
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "at_month_start_median3d": {
+     "price_sum": 2.115,
+     "overround": 1.1150000000000002,
+     "coherent": false,
+     "implied": [
+      0.152482,
+      0.167849,
+      0.167849,
+      0.131206,
+      0.126478,
+      0.12766,
+      0.126478
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "nowcast_month_end": {
+     "price_sum": 1.032,
+     "overround": 0.03200000000000003,
+     "coherent": true,
+     "implied": [
+      0.000484,
+      0.002422,
+      0.003391,
+      0.928295,
+      0.039244,
+      0.011628,
+      0.014535
+     ],
+     "expected_loss_usd": 527501.79,
+     "expected_precip_in": 5.6091,
+     "avoided_loss_usd": {
+      "0.25in": 40743.73,
+      "0.5in": 80042.07,
+      "1.0in": 154237.95
+     },
+     "implied_prob_on_truth_bucket": 0.039244
+    },
+    "settle": {
+     "price_sum": 0.968,
+     "overround": -0.03200000000000003,
+     "coherent": true,
+     "implied": [
+      0.005165,
+      0.001033,
+      0.004649,
+      0.911674,
+      0.041839,
+      0.013946,
+      0.021694
+     ],
+     "expected_loss_usd": 531577.47,
+     "expected_precip_in": 5.6249,
+     "avoided_loss_usd": {
+      "0.25in": 40818.65,
+      "0.5in": 80191.8,
+      "1.0in": 154536.61
+     },
+     "implied_prob_on_truth_bucket": 0.041839
+    }
+   },
+   "climatology": {
+    "expected_loss_usd": 353586.43,
+    "expected_precip_in": 4.1633,
+    "avoided_loss_usd": {
+     "0.25in": 31595.04,
+     "0.5in": 61590.98,
+     "1.0in": 116653.64
+    },
+    "freq_on_truth_bucket": 0.066667
+   },
+   "nowcast_error_in": {
+    "truth": 6.71,
+    "at_month_start": null,
+    "nowcast": 5.6091,
+    "climatology": 4.1633
+   },
+   "realized_loss_usd": 721327.28,
+   "realized_contract_value_in": 5.52,
+   "realized_loss_usd_contract": 510288.99
+  },
+  "2026-04": {
+   "year": 2026,
+   "month": 4,
+   "labels": [
+    "<2.5\"",
+    "2.5-3\"",
+    "3-3.5\"",
+    "3.5-4\"",
+    "4-4.5\"",
+    "4.5-5\"",
+    ">5\""
+   ],
+   "legs": 7,
+   "created": "2026-03-24T22:21:13.304918Z",
+   "lead_days_before_month_start": 7.07,
+   "read_kind": "forecast",
+   "settlement_date": "2026-04-30T00:00:00Z",
+   "settled": true,
+   "winner_label": "2.5-3\"",
+   "truth_in": 2.77,
+   "truth_bucket_label": "2.5-3\"",
+   "climatology_mean_in": 3.1807,
+   "climatology_bucket_freq": [
+    0.366667,
+    0.1,
+    0.1,
+    0.066667,
+    0.2,
+    0.033333,
+    0.133333
+   ],
+   "bucket_representative_in": [
+    1.4945,
+    2.7167,
+    3.3367,
+    3.605,
+    4.265,
+    4.54,
+    5.87
+   ],
+   "reads": {
+    "open_median3d": {
+     "price_sum": 2.135,
+     "overround": 1.1349999999999998,
+     "coherent": false,
+     "implied": [
+      0.180328,
+      0.147541,
+      0.147541,
+      0.147541,
+      0.135831,
+      0.12178,
+      0.119438
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "at_month_start_median3d": {
+     "price_sum": null,
+     "overround": null,
+     "coherent": false,
+     "implied": null,
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "nowcast_month_end": {
+     "price_sum": 1.0115,
+     "overround": 0.011500000000000066,
+     "coherent": true,
+     "implied": [
+      0.001483,
+      0.947108,
+      0.038557,
+      0.002472,
+      0.001977,
+      0.005932,
+      0.002472
+     ],
+     "expected_loss_usd": 150418.32,
+     "expected_precip_in": 2.7626,
+     "avoided_loss_usd": {
+      "0.25in": 23135.9,
+      "0.5in": 44554.61,
+      "1.0in": 82066.91
+     },
+     "implied_prob_on_truth_bucket": 0.947108
+    },
+    "settle": {
+     "price_sum": 0.97,
+     "overround": -0.030000000000000027,
+     "coherent": true,
+     "implied": [
+      0.001546,
+      0.845361,
+      0.139175,
+      0.002062,
+      0.001546,
+      0.007732,
+      0.002577
+     ],
+     "expected_loss_usd": 157153.76,
+     "expected_precip_in": 2.8275,
+     "avoided_loss_usd": {
+      "0.25in": 23566.1,
+      "0.5in": 45423.88,
+      "1.0in": 83845.61
+     },
+     "implied_prob_on_truth_bucket": 0.845361
+    }
+   },
+   "climatology": {
+    "expected_loss_usd": 222360.9,
+    "expected_precip_in": 3.1807,
+    "avoided_loss_usd": {
+     "0.25in": 25350.57,
+     "0.5in": 48970.28,
+     "1.0in": 90778.46
+    },
+    "freq_on_truth_bucket": 0.1
+   },
+   "nowcast_error_in": {
+    "truth": 2.77,
+    "at_month_start": null,
+    "nowcast": 2.7626,
+    "climatology": 3.1807
+   },
+   "realized_loss_usd": 150276.85,
+   "realized_contract_value_in": 2.7167,
+   "realized_loss_usd_contract": 145185.22
+  },
+  "2026-05": {
+   "year": 2026,
+   "month": 5,
+   "labels": [
+    "<0.5\"",
+    "0.5-1\"",
+    "1-1.5\"",
+    "1.5-2\"",
+    "2-2.5\"",
+    "2.5-3\"",
+    ">3\""
+   ],
+   "legs": 7,
+   "created": "2026-04-28T22:17:07.366424Z",
+   "lead_days_before_month_start": 2.07,
+   "read_kind": "forecast",
+   "settlement_date": "2026-05-31T00:00:00Z",
+   "settled": true,
+   "winner_label": "0.5-1\"",
+   "truth_in": 1.14,
+   "truth_bucket_label": "1-1.5\"",
+   "climatology_mean_in": 1.8763,
+   "climatology_bucket_freq": [
+    0.066667,
+    0.166667,
+    0.2,
+    0.1,
+    0.166667,
+    0.1,
+    0.2
+   ],
+   "bucket_representative_in": [
+    0.12,
+    0.768,
+    1.3233,
+    1.8333,
+    2.18,
+    2.7333,
+    3.2783
+   ],
+   "reads": {
+    "open_median3d": {
+     "price_sum": 2.755,
+     "overround": 1.755,
+     "coherent": false,
+     "implied": [
+      0.137931,
+      0.139746,
+      0.141561,
+      0.14882,
+      0.147005,
+      0.137931,
+      0.147005
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "at_month_start_median3d": {
+     "price_sum": 2.715,
+     "overround": 1.7149999999999999,
+     "coherent": false,
+     "implied": [
+      0.139042,
+      0.141805,
+      0.140884,
+      0.14825,
+      0.14733,
+      0.139042,
+      0.143646
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "nowcast_month_end": {
+     "price_sum": 0.9695,
+     "overround": -0.03049999999999997,
+     "coherent": true,
+     "implied": [
+      0.000516,
+      0.912842,
+      0.072202,
+      0.003094,
+      0.005673,
+      0.004126,
+      0.001547
+     ],
+     "expected_loss_usd": 18739.86,
+     "expected_precip_in": 0.8311,
+     "avoided_loss_usd": {
+      "0.25in": 8294.8,
+      "0.5in": 14159.47,
+      "1.0in": 17821.56
+     },
+     "implied_prob_on_truth_bucket": 0.072202
+    },
+    "settle": {
+     "price_sum": 0.9700000000000001,
+     "overround": -0.029999999999999916,
+     "coherent": true,
+     "implied": [
+      0.000515,
+      0.670103,
+      0.268041,
+      0.046907,
+      0.006186,
+      0.00567,
+      0.002577
+     ],
+     "expected_loss_usd": 26584.33,
+     "expected_precip_in": 0.9928,
+     "avoided_loss_usd": {
+      "0.25in": 9670.18,
+      "0.5in": 17012.78,
+      "1.0in": 24002.73
+     },
+     "implied_prob_on_truth_bucket": 0.268041
+    }
+   },
+   "climatology": {
+    "expected_loss_usd": 89531.93,
+    "expected_precip_in": 1.8763,
+    "avoided_loss_usd": {
+     "0.25in": 16295.95,
+     "0.5in": 30730.5,
+     "1.0in": 53761.13
+    },
+    "freq_on_truth_bucket": 0.2
+   },
+   "nowcast_error_in": {
+    "truth": 1.14,
+    "at_month_start": null,
+    "nowcast": 0.8311,
+    "climatology": 1.8763
+   },
+   "realized_loss_usd": 31137.95,
+   "realized_contract_value_in": 0.768,
+   "realized_loss_usd_contract": 15457.99
+  },
+  "2026-06": {
+   "year": 2026,
+   "month": 6,
+   "labels": [
+    "<0.5\"",
+    "0.5-1\"",
+    "1-1.5\"",
+    "1.5-2\"",
+    "2-2.5\"",
+    "2.5-3\"",
+    ">3\""
+   ],
+   "legs": 7,
+   "created": "2026-05-27T20:26:21.337109Z",
+   "lead_days_before_month_start": 4.15,
+   "read_kind": "forecast",
+   "settlement_date": "2026-06-30T00:00:00Z",
+   "settled": true,
+   "winner_label": "1.5-2\"",
+   "truth_in": 1.34,
+   "truth_bucket_label": "1-1.5\"",
+   "climatology_mean_in": 1.4373,
+   "climatology_bucket_freq": [
+    0.066667,
+    0.2,
+    0.266667,
+    0.3,
+    0.1,
+    0.033333,
+    0.033333
+   ],
+   "bucket_representative_in": [
+    0.205,
+    0.6783,
+    1.2888,
+    1.6744,
+    2.4167,
+    2.96,
+    3.05
+   ],
+   "reads": {
+    "open_median3d": {
+     "price_sum": 1.7,
+     "overround": 0.7,
+     "coherent": false,
+     "implied": [
+      0.232353,
+      0.129412,
+      0.132353,
+      0.123529,
+      0.123529,
+      0.129412,
+      0.129412
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "at_month_start_median3d": {
+     "price_sum": 1.665,
+     "overround": 0.665,
+     "coherent": false,
+     "implied": [
+      0.207207,
+      0.132132,
+      0.135135,
+      0.135135,
+      0.126126,
+      0.132132,
+      0.132132
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "nowcast_month_end": {
+     "price_sum": 1.2995,
+     "overround": 0.2995000000000001,
+     "coherent": false,
+     "implied": [
+      0.000385,
+      0.000385,
+      0.001539,
+      0.596383,
+      0.083494,
+      0.165448,
+      0.152366
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "settle": {
+     "price_sum": 1.2690000000000001,
+     "overround": 0.26900000000000013,
+     "coherent": false,
+     "implied": [
+      0.000394,
+      0.000394,
+      0.029157,
+      0.512214,
+      0.151694,
+      0.216706,
+      0.089441
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    }
+   },
+   "climatology": {
+    "expected_loss_usd": 54743.32,
+    "expected_precip_in": 1.4373,
+    "avoided_loss_usd": {
+     "0.25in": 13093.0,
+     "0.5in": 24135.1,
+     "1.0in": 40104.61
+    },
+    "freq_on_truth_bucket": 0.266667
+   },
+   "nowcast_error_in": {
+    "truth": 1.34,
+    "at_month_start": null,
+    "nowcast": null,
+    "climatology": 1.4373
+   },
+   "realized_loss_usd": 41471.57,
+   "realized_contract_value_in": 1.6744,
+   "realized_loss_usd_contract": 61561.74
+  },
+  "2026-07": {
+   "year": 2026,
+   "month": 7,
+   "labels": [
+    "<0.5\"",
+    "0.5-1\"",
+    "1-1.5\"",
+    "1.5-2\"",
+    "2-2.5\"",
+    "2.5-3\"",
+    ">3\""
+   ],
+   "legs": 7,
+   "created": "2026-07-10T01:34:12.168854Z",
+   "lead_days_before_month_start": -9.07,
+   "read_kind": "nowcast",
+   "settlement_date": "2026-07-31T23:59:00Z",
+   "settled": true,
+   "winner_label": "<0.5\"",
+   "truth_in": 0.42,
+   "truth_bucket_label": "<0.5\"",
+   "climatology_mean_in": 0.5937,
+   "climatology_bucket_freq": [
+    0.5,
+    0.2,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bucket_representative_in": [
+    0.176,
+    0.7483,
+    1.1867,
+    1.75,
+    2.25,
+    2.75,
+    4.0
+   ],
+   "reads": {
+    "open_median3d": {
+     "price_sum": 3.1950000000000003,
+     "overround": 2.1950000000000003,
+     "coherent": false,
+     "implied": [
+      0.140845,
+      0.14554,
+      0.14241,
+      0.14554,
+      0.150235,
+      0.14241,
+      0.13302
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "at_month_start_median3d": {
+     "price_sum": null,
+     "overround": null,
+     "coherent": false,
+     "implied": null,
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "nowcast_month_end": {
+     "price_sum": 1.101,
+     "overround": 0.10099999999999998,
+     "coherent": true,
+     "implied": [
+      0.873751,
+      0.065395,
+      0.026794,
+      0.025431,
+      0.004995,
+      0.001362,
+      0.002271
+     ],
+     "expected_loss_usd": 5921.36,
+     "expected_precip_in": 0.3031,
+     "avoided_loss_usd": {
+      "0.25in": 2398.83,
+      "0.5in": 3522.02,
+      "1.0in": 4843.79
+     },
+     "implied_prob_on_truth_bucket": 0.873751
+    },
+    "settle": {
+     "price_sum": 1.101,
+     "overround": 0.10099999999999998,
+     "coherent": true,
+     "implied": [
+      0.873751,
+      0.065395,
+      0.026794,
+      0.025431,
+      0.004995,
+      0.001362,
+      0.002271
+     ],
+     "expected_loss_usd": 5921.36,
+     "expected_precip_in": 0.3031,
+     "avoided_loss_usd": {
+      "0.25in": 2398.83,
+      "0.5in": 3522.02,
+      "1.0in": 4843.79
+     },
+     "implied_prob_on_truth_bucket": 0.873751
+    }
+   },
+   "climatology": {
+    "expected_loss_usd": 13549.83,
+    "expected_precip_in": 0.5937,
+    "avoided_loss_usd": {
+     "0.25in": 5519.92,
+     "0.5in": 9329.52,
+     "1.0in": 13172.12
+    },
+    "freq_on_truth_bucket": 0.5
+   },
+   "nowcast_error_in": {
+    "truth": 0.42,
+    "at_month_start": null,
+    "nowcast": 0.3031,
+    "climatology": 0.5937
+   },
+   "realized_loss_usd": 5302.05,
+   "realized_contract_value_in": 0.176,
+   "realized_loss_usd_contract": 1134.33
+  },
+  "2026-08": {
+   "year": 2026,
+   "month": 8,
+   "labels": [
+    "<0.5\"",
+    "0.5-1\"",
+    "1-1.5\"",
+    "1.5-2\"",
+    "2-2.5\"",
+    "2.5-3\"",
+    ">3\""
+   ],
+   "legs": 7,
+   "created": "2026-07-28T18:09:42.511135Z",
+   "lead_days_before_month_start": 3.24,
+   "read_kind": "forecast",
+   "settlement_date": "2026-08-31T23:59:00Z",
+   "settled": true,
+   "winner_label": "0.5-1\"",
+   "truth_in": 0.56,
+   "truth_bucket_label": "0.5-1\"",
+   "climatology_mean_in": 0.9717,
+   "climatology_bucket_freq": [
+    0.466667,
+    0.133333,
+    0.166667,
+    0.066667,
+    0.066667,
+    0.033333,
+    0.066667
+   ],
+   "bucket_representative_in": [
+    0.1886,
+    0.7375,
+    1.26,
+    1.81,
+    2.245,
+    2.87,
+    3.14
+   ],
+   "reads": {
+    "open_median3d": {
+     "price_sum": 2.16,
+     "overround": 1.1600000000000001,
+     "coherent": false,
+     "implied": [
+      0.177083,
+      0.162037,
+      0.116898,
+      0.115741,
+      0.142361,
+      0.109954,
+      0.175926
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "at_month_start_median3d": {
+     "price_sum": 2.16,
+     "overround": 1.1600000000000001,
+     "coherent": false,
+     "implied": [
+      0.177083,
+      0.162037,
+      0.116898,
+      0.115741,
+      0.142361,
+      0.109954,
+      0.175926
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "nowcast_month_end": {
+     "price_sum": 1.313,
+     "overround": 0.31299999999999994,
+     "coherent": false,
+     "implied": [
+      0.178979,
+      0.373191,
+      0.178979,
+      0.198781,
+      0.045697,
+      0.019802,
+      0.00457
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "settle": {
+     "price_sum": 1.313,
+     "overround": 0.31299999999999994,
+     "coherent": false,
+     "implied": [
+      0.178979,
+      0.373191,
+      0.178979,
+      0.198781,
+      0.045697,
+      0.019802,
+      0.00457
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    }
+   },
+   "climatology": {
+    "expected_loss_usd": 38174.13,
+    "expected_precip_in": 0.9717,
+    "avoided_loss_usd": {
+     "0.25in": 8508.37,
+     "0.5in": 15317.04,
+     "1.0in": 25400.81
+    },
+    "freq_on_truth_bucket": 0.133333
+   },
+   "nowcast_error_in": {
+    "truth": 0.56,
+    "at_month_start": null,
+    "nowcast": null,
+    "climatology": 0.9717
+   },
+   "realized_loss_usd": 8829.84,
+   "realized_contract_value_in": 0.7375,
+   "realized_loss_usd_contract": 14386.35
+  },
+  "2026-09": {
+   "year": 2026,
+   "month": 9,
+   "labels": [
+    "<1\"",
+    "1-1.5\"",
+    "1.5-2\"",
+    "2-2.5\"",
+    "2.5-3\"",
+    "3-4\"",
+    ">4\""
+   ],
+   "legs": 7,
+   "created": "2026-08-31T13:43:43Z",
+   "lead_days_before_month_start": 0.43,
+   "read_kind": "forecast",
+   "settlement_date": "2026-09-30T23:59:00Z",
+   "settled": true,
+   "winner_label": "1.5-2\"",
+   "truth_in": 1.46,
+   "truth_bucket_label": "1-1.5\"",
+   "climatology_mean_in": 1.5897,
+   "climatology_bucket_freq": [
+    0.433333,
+    0.2,
+    0.1,
+    0.066667,
+    0.033333,
+    0.1,
+    0.066667
+   ],
+   "bucket_representative_in": [
+    0.5346,
+    1.18,
+    1.7633,
+    2.355,
+    2.8,
+    3.2967,
+    5.485
+   ],
+   "reads": {
+    "open_median3d": {
+     "price_sum": 1.07,
+     "overround": 0.07000000000000006,
+     "coherent": true,
+     "implied": [
+      0.242991,
+      0.182243,
+      0.158879,
+      0.126168,
+      0.135514,
+      0.11215,
+      0.042056
+     ],
+     "expected_loss_usd": 97871.67,
+     "expected_precip_in": 1.9021,
+     "avoided_loss_usd": {
+      "0.25in": 16368.23,
+      "0.5in": 30636.96,
+      "1.0in": 53466.04
+     },
+     "implied_prob_on_truth_bucket": 0.182243
+    },
+    "at_month_start_median3d": {
+     "price_sum": null,
+     "overround": null,
+     "coherent": false,
+     "implied": null,
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "nowcast_month_end": {
+     "price_sum": 1.0214999999999999,
+     "overround": 0.021499999999999853,
+     "coherent": true,
+     "implied": [
+      0.001468,
+      0.004895,
+      0.9349,
+      0.047969,
+      0.006363,
+      0.002447,
+      0.001958
+     ],
+     "expected_loss_usd": 71124.9,
+     "expected_precip_in": 1.8047,
+     "avoided_loss_usd": {
+      "0.25in": 16309.66,
+      "0.5in": 30701.01,
+      "1.0in": 53393.26
+     },
+     "implied_prob_on_truth_bucket": 0.004895
+    },
+    "settle": {
+     "price_sum": 1.0214999999999999,
+     "overround": 0.021499999999999853,
+     "coherent": true,
+     "implied": [
+      0.001468,
+      0.004895,
+      0.9349,
+      0.047969,
+      0.006363,
+      0.002447,
+      0.001958
+     ],
+     "expected_loss_usd": 71124.9,
+     "expected_precip_in": 1.8047,
+     "avoided_loss_usd": {
+      "0.25in": 16309.66,
+      "0.5in": 30701.01,
+      "1.0in": 53393.26
+     },
+     "implied_prob_on_truth_bucket": 0.004895
+    }
+   },
+   "climatology": {
+    "expected_loss_usd": 83609.26,
+    "expected_precip_in": 1.5897,
+    "avoided_loss_usd": {
+     "0.25in": 13729.04,
+     "0.5in": 25151.33,
+     "1.0in": 42369.49
+    },
+    "freq_on_truth_bucket": 0.2
+   },
+   "nowcast_error_in": {
+    "truth": 1.46,
+    "at_month_start": null,
+    "nowcast": 1.8047,
+    "climatology": 1.5897
+   },
+   "realized_loss_usd": 48282.43,
+   "realized_contract_value_in": 1.7633,
+   "realized_loss_usd_contract": 67474.19
+  },
+  "2026-10": {
+   "year": 2026,
+   "month": 10,
+   "labels": [
+    "<1.75\"",
+    "1.75-2.5\"",
+    "2.5-3\"",
+    "3-3.75\"",
+    "3.75-4.75\"",
+    "4.75-6\"",
+    ">6\""
+   ],
+   "legs": 7,
+   "created": "2026-09-30T13:46:04Z",
+   "lead_days_before_month_start": 0.43,
+   "read_kind": "forecast",
+   "settlement_date": "2027-01-08T04:59:00Z",
+   "settled": true,
+   "winner_label": "<1.75\"",
+   "truth_in": 1.29,
+   "truth_bucket_label": "<1.75\"",
+   "climatology_mean_in": 3.913,
+   "climatology_bucket_freq": [
+    0.166667,
+    0.1,
+    0.066667,
+    0.266667,
+    0.066667,
+    0.2,
+    0.133333
+   ],
+   "bucket_representative_in": [
+    1.322,
+    2.2933,
+    2.69,
+    3.3225,
+    3.855,
+    5.2933,
+    8.1175
+   ],
+   "reads": {
+    "open_median3d": {
+     "price_sum": 1.195,
+     "overround": 0.19500000000000006,
+     "coherent": false,
+     "implied": [
+      0.205021,
+      0.175732,
+      0.121339,
+      0.121339,
+      0.104603,
+      0.104603,
+      0.167364
+     ],
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "at_month_start_median3d": {
+     "price_sum": null,
+     "overround": null,
+     "coherent": false,
+     "implied": null,
+     "expected_loss_usd": null,
+     "expected_precip_in": null,
+     "avoided_loss_usd": {},
+     "implied_prob_on_truth_bucket": null
+    },
+    "nowcast_month_end": {
+     "price_sum": 0.992,
+     "overround": -0.008000000000000007,
+     "coherent": true,
+     "implied": [
+      0.979839,
+      0.008065,
+      0.006552,
+      0.002016,
+      0.002016,
+      0.000504,
+      0.001008
+     ],
+     "expected_loss_usd": 43695.21,
+     "expected_precip_in": 1.3568,
+     "avoided_loss_usd": {
+      "0.25in": 12813.13,
+      "0.5in": 23550.25,
+      "1.0in": 38214.27
+     },
+     "implied_prob_on_truth_bucket": 0.979839
+    },
+    "settle": {
+     "price_sum": 1.0025,
+     "overround": 0.0024999999999999467,
+     "coherent": true,
+     "implied": [
+      0.997007,
+      0.000499,
+      0.000499,
+      0.000499,
+      0.000499,
+      0.000499,
+      0.000499
+     ],
+     "expected_loss_usd": 41471.3,
+     "expected_precip_in": 1.3308,
+     "avoided_loss_usd": {
+      "0.25in": 12626.53,
+      "0.5in": 23170.9,
+      "1.0in": 37424.02
+     },
+     "implied_prob_on_truth_bucket": 0.997007
+    }
+   },
+   "climatology": {
+    "expected_loss_usd": 329881.33,
+    "expected_precip_in": 3.913,
+    "avoided_loss_usd": {
+     "0.25in": 29837.6,
+     "0.5in": 58021.35,
+     "1.0in": 109233.01
+    },
+    "freq_on_truth_bucket": 0.166667
+   },
+   "nowcast_error_in": {
+    "truth": 1.29,
+    "at_month_start": null,
+    "nowcast": 1.3568,
+    "climatology": 3.913
+   },
+   "realized_loss_usd": 38767.71,
+   "realized_contract_value_in": 1.322,
+   "realized_loss_usd_contract": 40489.03
+  }
+ },
+ "forecast_months": 7,
+ "nowcast_months": 1,
+ "lead_time_profile": {
+  "open_median3d": {
+   "months_with_price_set": 8,
+   "coherent_months": 1,
+   "expected_precip_in": 1.9021,
+   "expected_loss_usd": 97871.67,
+   "climatology_expected_loss_usd_same_subset": 83609.26,
+   "avoided_loss_usd": {
+    "0.25in": 16368.23,
+    "0.5in": 30636.96,
+    "1.0in": 53466.04
+   },
+   "climatology_avoided_loss_usd_same_subset": {
+    "0.25in": 13729.04,
+    "0.5in": 25151.33,
+    "1.0in": 42369.49
+   }
+  },
+  "at_month_start_median3d": {
+   "months_with_price_set": 4,
+   "coherent_months": 0,
+   "expected_precip_in": null,
+   "expected_loss_usd": null,
+   "climatology_expected_loss_usd_same_subset": null,
+   "avoided_loss_usd": {},
+   "climatology_avoided_loss_usd_same_subset": {}
+  },
+  "nowcast_month_end": {
+   "months_with_price_set": 8,
+   "coherent_months": 6,
+   "expected_precip_in": 2.1112,
+   "expected_loss_usd": 817401.44,
+   "climatology_expected_loss_usd_same_subset": 1092519.68,
+   "avoided_loss_usd": {
+    "0.25in": 103696.05,
+    "0.5in": 196529.43,
+    "1.0in": 350577.74
+   },
+   "climatology_avoided_loss_usd_same_subset": {
+    "0.25in": 122328.12,
+    "0.5in": 233793.96,
+    "1.0in": 425967.85
+   }
+  },
+  "settle": {
+   "months_with_price_set": 8,
+   "coherent_months": 6,
+   "expected_precip_in": 2.1473,
+   "expected_loss_usd": 833833.12,
+   "climatology_expected_loss_usd_same_subset": 1092519.68,
+   "avoided_loss_usd": {
+    "0.25in": 105389.95,
+    "0.5in": 200022.39,
+    "1.0in": 358046.02
+   },
+   "climatology_avoided_loss_usd_same_subset": {
+    "0.25in": 122328.12,
+    "0.5in": 233793.96,
+    "1.0in": 425967.85
+   }
+  }
+ },
+ "nowcast_error_in": {
+  "mean_abs_at_month_start": null,
+  "mean_abs_nowcast": 0.3243,
+  "mean_abs_climatology": 0.8911,
+  "n": 8
+ },
+ "loss_gap_vs_realized_usd": {
+  "market_nowcast": 6228.62,
+  "climatology": 82062.66,
+  "note": "mean absolute gap between the distribution-implied expected loss and the loss the model assigns to the realised month, using the contract-consistent realised value (the winning bucket's representative); a small market gap means the market read is a nowcast of the realised month"
+ },
+ "caveats": [
+  "Seattle only: the damage function exists for one city.",
+  "Eight 2026 months only (March-October): season totals are not annual values.",
+  "Damage function fitted on loss-reporting months (81.8% of episodes).",
+  "Bucket representative values are climatological conditional means, not realised values.",
+  "Seattle truth is a substituted series (airport station vs contract city-area aggregate).",
+  "Lead-time reads use a median over a three-day window, so thin books stay thin.",
+  "Avoided loss is gross: no storage cost, and only the avoided-damage channel is monetised."
+ ]
+}
