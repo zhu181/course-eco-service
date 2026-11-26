@@ -1,0 +1,4 @@
+reading,cutoff,n_priced_legs,price_sum,coherent,market_brier,climatology_brier
+earliest_price,2025-11-22T00:00:05+00:00,1,0.085,False,1.007225,0.86
+before_first_snow,2025-11-26T23:00:00+00:00,4,1.029,True,0.942689,0.86
+resolution,2026-04-30T23:59:59+00:00,4,0.9915,True,0.000776,0.86

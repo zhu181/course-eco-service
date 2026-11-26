@@ -1,0 +1,398 @@
+{
+  "event": {
+    "title": "Where will it snow first?",
+    "startDate": "2025-11-21T19:11:07.704674Z",
+    "endDate": "2026-05-01T00:00:00Z",
+    "volume": 74312.150072,
+    "description": "This market will resolve according to the first listed city that records a daily snowfall of at least 0.1 inches, as recorded by the National Weather Service (NWS).\n\nThis market will use a daily timeframe. If two or more cities record a snowfall of at least 0.1 inches on the same day, they will be treated as tied, regardless of when the snowfall occurred or was reported.\n\nIf two or more cities tie for the first snowfall day, this market will resolve according to the city with the highest snowfall on that day. If two or more tied cities also record the same amount of snowfall, this market will resolve according to the city whose listed name comes first in alphabetical order.\n\nIf no qualifying snowfall occurs in any of these cities during this market’s timeframe, this market will remain open until the first qualifying snowfall in any listed city is recorded. If no qualifying snowfall occurs in any of these cities by May 1, 2026, 11:59 PM ET, this market will resolve to “Other”.\n\nThe resolution source for this market will be the National Weather Service, specifically the figure for  \"SNOWFALL (IN)\" when \"Daily Climate Report (CLI)\"  is selected under \"Observed Weather\" after navigating to the relevant city & location from https://www.weather.gov/wrh/climate. The relevant National Weather Service locations for this market will be Central Park (New York City), Detroit, MI (Detroit), Chicago O’Hare (Chicago), and St. Louis, MO (St. Louis)."
+  },
+  "legs": [
+    {
+      "question": "Will Chicago record the first snowfall?",
+      "groupItemTitle": "Chicago",
+      "labels": [
+        "Yes",
+        "No"
+      ],
+      "outcomePrices": [
+        "0",
+        "1"
+      ],
+      "volume": "21829.490889",
+      "endDate": "2026-05-01T00:00:00Z",
+      "startDate": "2025-11-21T19:08:41.593458Z",
+      "description": "This market will resolve according to the first listed city that records a daily snowfall of at least 0.1 inches, as recorded by the National Weather Service (NWS).\n\nThis market will use a daily timeframe. If two or more cities record a snowfall of at least 0.1 inches on the same day, they will be treated as tied, regardless of when the snowfall occurred or was reported.\n\nIf two or more cities tie"
+    },
+    {
+      "question": "Will New York City record the first snowfall?",
+      "groupItemTitle": "New York City",
+      "labels": [
+        "Yes",
+        "No"
+      ],
+      "outcomePrices": [
+        "0",
+        "1"
+      ],
+      "volume": "10268.495432",
+      "endDate": "2026-05-01T00:00:00Z",
+      "startDate": "2025-11-21T19:08:41.338413Z",
+      "description": "This market will resolve according to the first listed city that records a daily snowfall of at least 0.1 inches, as recorded by the National Weather Service (NWS).\n\nThis market will use a daily timeframe. If two or more cities record a snowfall of at least 0.1 inches on the same day, they will be treated as tied, regardless of when the snowfall occurred or was reported.\n\nIf two or more cities tie"
+    },
+    {
+      "question": "Will Detroit record the first snowfall?",
+      "groupItemTitle": "Detroit",
+      "labels": [
+        "Yes",
+        "No"
+      ],
+      "outcomePrices": [
+        "1",
+        "0"
+      ],
+      "volume": "24385.680815",
+      "endDate": "2026-05-01T00:00:00Z",
+      "startDate": "2025-11-21T19:08:41.082Z",
+      "description": "This market will resolve according to the first listed city that records a daily snowfall of at least 0.1 inches, as recorded by the National Weather Service (NWS).\n\nThis market will use a daily timeframe. If two or more cities record a snowfall of at least 0.1 inches on the same day, they will be treated as tied, regardless of when the snowfall occurred or was reported.\n\nIf two or more cities tie"
+    },
+    {
+      "question": "Will St. Louis record the first snowfall?",
+      "groupItemTitle": "St. Louis",
+      "labels": [
+        "Yes",
+        "No"
+      ],
+      "outcomePrices": [
+        "0",
+        "1"
+      ],
+      "volume": "17828.482936",
+      "endDate": "2026-05-01T00:00:00Z",
+      "startDate": "2025-11-21T19:08:40.823015Z",
+      "description": "This market will resolve according to the first listed city that records a daily snowfall of at least 0.1 inches, as recorded by the National Weather Service (NWS).\n\nThis market will use a daily timeframe. If two or more cities record a snowfall of at least 0.1 inches on the same day, they will be treated as tied, regardless of when the snowfall occurred or was reported.\n\nIf two or more cities tie"
+    },
+    {
+      "question": "Will another city record the first snowfall?",
+      "groupItemTitle": "Other",
+      "labels": [
+        "Yes",
+        "No"
+      ],
+      "outcomePrices": [
+        "0",
+        "1"
+      ],
+      "volume": "0",
+      "endDate": "2026-05-01T00:00:00Z",
+      "startDate": "2025-11-21T19:08:52.847066Z",
+      "description": "This market will resolve according to the first listed city that records a daily snowfall of at least 0.1 inches, as recorded by the National Weather Service (NWS).\n\nThis market will use a daily timeframe. If two or more cities record a snowfall of at least 0.1 inches on the same day, they will be treated as tied, regardless of when the snowfall occurred or was reported.\n\nIf two or more cities tie"
+    }
+  ],
+  "truth": {
+    "Chicago": {
+      "station": "USW00094846",
+      "n_days": 305,
+      "first_ge_0.1in_mm": "2025-11-09",
+      "first_ge_0.1in_value": 0.5,
+      "first_ge_0.1in_value_in": 0.5,
+      "trace_days": [],
+      "trace_days_count": 23,
+      "trace_days_sample": [
+        "2025-11-11",
+        "2025-11-26",
+        "2025-11-27",
+        "2025-12-08",
+        "2025-12-12",
+        "2025-12-18",
+        "2025-12-28",
+        "2025-12-31",
+        "2026-01-11",
+        "2026-01-15"
+      ],
+      "non_null_sample": [
+        {
+          "date": "2025-11-09",
+          "snow": 0.5,
+          "in": 0.5
+        },
+        {
+          "date": "2025-11-10",
+          "snow": 1.2,
+          "in": 1.2
+        },
+        {
+          "date": "2025-11-29",
+          "snow": 8.4,
+          "in": 8.4
+        },
+        {
+          "date": "2025-11-30",
+          "snow": 0.3,
+          "in": 0.3
+        },
+        {
+          "date": "2025-12-01",
+          "snow": 1.4,
+          "in": 1.4
+        },
+        {
+          "date": "2025-12-02",
+          "snow": 0.1,
+          "in": 0.1
+        },
+        {
+          "date": "2025-12-03",
+          "snow": 0.4,
+          "in": 0.4
+        },
+        {
+          "date": "2025-12-06",
+          "snow": 0.2,
+          "in": 0.2
+        },
+        {
+          "date": "2025-12-07",
+          "snow": 4.6,
+          "in": 4.6
+        },
+        {
+          "date": "2025-12-09",
+          "snow": 0.1,
+          "in": 0.1
+        },
+        {
+          "date": "2025-12-10",
+          "snow": 0.1,
+          "in": 0.1
+        },
+        {
+          "date": "2025-12-19",
+          "snow": 0.1,
+          "in": 0.1
+        }
+      ]
+    },
+    "New York City": {
+      "station": "USW00094728",
+      "n_days": 305,
+      "first_ge_0.1in_mm": "2025-12-14",
+      "first_ge_0.1in_value": 2.9,
+      "first_ge_0.1in_value_in": 2.9,
+      "trace_days": [
+        "2025-11-11",
+        "2025-11-13",
+        "2025-12-06",
+        "2025-12-13"
+      ],
+      "trace_days_count": 16,
+      "trace_days_sample": [
+        "2025-11-11",
+        "2025-11-13",
+        "2025-12-06",
+        "2025-12-13",
+        "2025-12-23",
+        "2025-12-31",
+        "2026-01-02",
+        "2026-01-04",
+        "2026-01-11",
+        "2026-01-26"
+      ],
+      "non_null_sample": [
+        {
+          "date": "2025-12-14",
+          "snow": 2.9,
+          "in": 2.9
+        },
+        {
+          "date": "2025-12-26",
+          "snow": 1.7,
+          "in": 1.7
+        },
+        {
+          "date": "2025-12-27",
+          "snow": 2.6,
+          "in": 2.6
+        },
+        {
+          "date": "2026-01-01",
+          "snow": 0.5,
+          "in": 0.5
+        },
+        {
+          "date": "2026-01-17",
+          "snow": 1.0,
+          "in": 1.0
+        },
+        {
+          "date": "2026-01-18",
+          "snow": 1.0,
+          "in": 1.0
+        },
+        {
+          "date": "2026-01-25",
+          "snow": 11.4,
+          "in": 11.4
+        },
+        {
+          "date": "2026-02-06",
+          "snow": 0.1,
+          "in": 0.1
+        },
+        {
+          "date": "2026-02-15",
+          "snow": 0.4,
+          "in": 0.4
+        },
+        {
+          "date": "2026-02-16",
+          "snow": 0.7,
+          "in": 0.7
+        },
+        {
+          "date": "2026-02-22",
+          "snow": 8.8,
+          "in": 8.8
+        },
+        {
+          "date": "2026-02-23",
+          "snow": 10.9,
+          "in": 10.9
+        }
+      ]
+    },
+    "Detroit": {
+      "station": "USW00014820",
+      "n_days": 305,
+      "first_ge_0.1in_mm": "2025-11-09",
+      "first_ge_0.1in_value": 1.8,
+      "first_ge_0.1in_value_in": 1.8,
+      "trace_days": [],
+      "trace_days_count": 29,
+      "trace_days_sample": [
+        "2025-11-11",
+        "2025-11-16",
+        "2025-11-18",
+        "2025-11-26",
+        "2025-12-03",
+        "2025-12-04",
+        "2025-12-06",
+        "2025-12-08",
+        "2025-12-09",
+        "2025-12-12"
+      ],
+      "non_null_sample": [
+        {
+          "date": "2025-11-09",
+          "snow": 1.8,
+          "in": 1.8
+        },
+        {
+          "date": "2025-11-10",
+          "snow": 1.2,
+          "in": 1.2
+        },
+        {
+          "date": "2025-11-27",
+          "snow": 1.0,
+          "in": 1.0
+        },
+        {
+          "date": "2025-11-28",
+          "snow": 0.8,
+          "in": 0.8
+        },
+        {
+          "date": "2025-11-29",
+          "snow": 0.9,
+          "in": 0.9
+        },
+        {
+          "date": "2025-11-30",
+          "snow": 0.1,
+          "in": 0.1
+        },
+        {
+          "date": "2025-12-01",
+          "snow": 0.4,
+          "in": 0.4
+        },
+        {
+          "date": "2025-12-02",
+          "snow": 3.1,
+          "in": 3.1
+        },
+        {
+          "date": "2025-12-07",
+          "snow": 0.5,
+          "in": 0.5
+        },
+        {
+          "date": "2025-12-10",
+          "snow": 0.4,
+          "in": 0.4
+        },
+        {
+          "date": "2025-12-11",
+          "snow": 2.9,
+          "in": 2.9
+        },
+        {
+          "date": "2025-12-13",
+          "snow": 2.1,
+          "in": 2.1
+        }
+      ]
+    },
+    "St. Louis": {
+      "station": "USW00013994",
+      "n_days": 305,
+      "first_ge_0.1in_mm": "2025-11-29",
+      "first_ge_0.1in_value": 6.4,
+      "first_ge_0.1in_value_in": 6.4,
+      "trace_days": [
+        "2025-11-09",
+        "2025-11-10"
+      ],
+      "trace_days_count": 22,
+      "trace_days_sample": [
+        "2025-11-09",
+        "2025-11-10",
+        "2025-12-02",
+        "2025-12-10",
+        "2025-12-11",
+        "2025-12-13",
+        "2025-12-18",
+        "2025-12-28",
+        "2025-12-29",
+        "2026-01-10"
+      ],
+      "non_null_sample": [
+        {
+          "date": "2025-11-29",
+          "snow": 6.4,
+          "in": 6.4
+        },
+        {
+          "date": "2025-12-01",
+          "snow": 3.8,
+          "in": 3.8
+        },
+        {
+          "date": "2026-01-24",
+          "snow": 5.1,
+          "in": 5.1
+        },
+        {
+          "date": "2026-01-25",
+          "snow": 3.1,
+          "in": 3.1
+        },
+        {
+          "date": "2026-01-30",
+          "snow": 0.1,
+          "in": 0.1
+        }
+      ]
+    }
+  }
+}
