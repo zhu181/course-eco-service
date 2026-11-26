@@ -307,7 +307,7 @@ def fetch_slug_events(
     windows: list[tuple[date, date]],
     cities: list[str] | None = None,
     known_slugs: set[str] | None = None,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Sweep the slug space of a daily panel family over the date windows.
 
     The panel publishes one ladder per city per day, so the discovery unit is
@@ -317,17 +317,25 @@ def fetch_slug_events(
     slug) and rollable forward one day at a time.  More than one window can
     be given, because the settlement windows of the three contract families
     do not overlap.
+
+    The returned counters make the increment visible in the manifest: how
+    many slug lookups were skipped because a previous run had already
+    collected them, and how many lookups were actually made.
     """
     matched: dict[int, dict[str, Any]] = {}
     known = known_slugs or set()
     selected = cities or family.cities
+    lookups = 0
+    skipped = 0
     for start, end in windows:
         day = start
         while day <= end:
             for city in selected:
                 slug = family.slug_for(city, day)
                 if slug in known:
+                    skipped += 1
                     continue
+                lookups += 1
                 query = urllib.parse.urlencode({"slug": slug})
                 payload = _get_json(f"{GAMMA}/events?{query}")
                 for event in payload if isinstance(payload, list) else []:
@@ -338,7 +346,11 @@ def fetch_slug_events(
                     matched[int(event["id"])] = event
                 time.sleep(PACE_SECONDS)
             day += timedelta(days=1)
-    return list(matched.values())
+    return list(matched.values()), {
+        "slug_lookups": lookups,
+        "slug_lookups_skipped": skipped,
+        "events_found": len(matched),
+    }
 
 
 def project_event(event: dict[str, Any]) -> dict[str, Any]:
@@ -488,17 +500,47 @@ def collect_panel(
     The panel is discovered by slug sweep, so the same command can be run
     again for the next day and only the new ladders are downloaded.  The
     per-leg price history comes from the public Polymarket CLOB endpoints.
+
+    A resumed run writes the *union* of the earlier snapshot and the new
+    ladders.  The earlier run is read only to skip the slugs it already
+    collected, but its events and its price history are carried over, so a
+    rolling snapshot stays self-contained: the analysis layer reads one
+    snapshot directory and never has to merge several.
     """
     events: dict[int, dict[str, Any]] = {}
-    for event in fetch_slug_events(family, windows, cities=cities, known_slugs=known_slugs):
+    found, sweep_stats = fetch_slug_events(
+        family, windows, cities=cities, known_slugs=known_slugs
+    )
+    for event in found:
         events[int(event["id"])] = event
+    new_event_ids = set(events)
+
+    carried_events = 0
+    carried_histories = 0
+    previous_histories: dict[str, list[dict[str, float]]] = {}
+    if resumed_from:
+        previous_dir = Path(resumed_from)
+        previous_events = json.loads(
+            (previous_dir / "events.json").read_text(encoding="utf-8")
+        )
+        for event in previous_events:
+            events.setdefault(int(event["id"]), event)
+            carried_events += 1
+        previous_histories_path = previous_dir / "histories.json"
+        if previous_histories_path.exists():
+            previous_histories = json.loads(
+                previous_histories_path.read_text(encoding="utf-8")
+            )
+            carried_histories = len(previous_histories)
 
     ordered = sorted(events.values(), key=lambda e: (e.get("title", ""), int(e["id"])))
     events = ordered
 
-    histories: dict[str, list[dict[str, float]]] = {}
+    histories: dict[str, list[dict[str, float]]] = dict(previous_histories)
     if include_clob_history:
         for event in events:
+            if int(event["id"]) not in new_event_ids:
+                continue
             for market in event.get("markets", []):
                 token_id = yes_token_id(market)
                 if not token_id:
@@ -518,6 +560,12 @@ def collect_panel(
     snapshot_dir = output_root / stamp
     snapshot_dir.mkdir(parents=True, exist_ok=True)
     projected = [project_event(event) for event in events]
+    raw_events_bytes = sum(
+        len(json.dumps(event, ensure_ascii=False, indent=1).encode("utf-8")) for event in events
+    )
+    projected_events_bytes = len(
+        json.dumps(projected, ensure_ascii=False, indent=1).encode("utf-8")
+    )
     (snapshot_dir / "events.json").write_text(
         json.dumps(projected, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
     )
@@ -539,6 +587,11 @@ def collect_panel(
         ],
         "cities": cities or family.cities,
         "resumed_from": resumed_from,
+        "sweep": sweep_stats,
+        "carried_events": carried_events,
+        "carried_histories": carried_histories,
+        "raw_events_bytes": raw_events_bytes,
+        "projected_events_bytes": projected_events_bytes,
         "projection": {
             "dropped_market_keys": ["description", "image", "icon"],
             "reason": (
