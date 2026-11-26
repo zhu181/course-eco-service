@@ -75,10 +75,10 @@ CITY_SOURCES: dict[str, dict[str, Any]] = {
     },
     "Seattle": {
         "unit": "in",
-        "acis_sid": "USW00024233",
-        "station": "SEATTLE TACOMA AIRPORT",
+        "acis_sid": "SEWthr",
+        "station": "SEATTLE CITY AREA (NWS area product)",
         "contract_station": "Seattle City Area (NWS monthly summarized data)",
-        "truth_kind": "substituted",
+        "truth_kind": "exact",
     },
     "London": {
         "unit": "mm",
@@ -308,7 +308,7 @@ def _acis_totals(entry: Any) -> dict[int, float]:
     """
     if isinstance(entry, dict):
         totals = entry.get("totals", entry)
-    elif isinstance(entry, list) and len(entry) == 2 and isinstance(entry[0], dict):
+    elif isinstance(entry, (list, tuple)) and len(entry) == 2 and isinstance(entry[0], dict):
         totals = entry[0]
     else:
         totals = entry
@@ -324,7 +324,7 @@ def _acis_totals(entry: Any) -> dict[int, float]:
 def _acis_missing(entry: Any) -> int:
     if isinstance(entry, dict):
         return int(entry.get("missing_days", 0))
-    if isinstance(entry, list) and len(entry) == 2:
+    if isinstance(entry, (list, tuple)) and len(entry) == 2:
         try:
             return int(entry[1])
         except (TypeError, ValueError):

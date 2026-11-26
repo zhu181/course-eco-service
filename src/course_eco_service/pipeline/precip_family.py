@@ -51,6 +51,8 @@ from course_eco_service.pipeline.contract_time import (
 from course_eco_service.pipeline.coherence import coherence
 from course_eco_service.pipeline.implied import (
     bucket_index,
+    # ``bucket_index`` is kept for reference: ladders may publish their legs
+    # out of order, so truth lookups use ``truth_bucket_index`` below instead.
     last_price_before,
     log_score,
     multiclass_brier,
@@ -82,6 +84,28 @@ def normalise_city(name: str) -> str:
         if lowered == alias:
             return canonical
     return cleaned
+
+
+def truth_bucket_index(value: float, buckets: list[dict[str, Any]]) -> int | None:
+    """Index of the bucket containing ``value``, independent of leg order.
+
+    Some ladders publish their legs out of order (Seattle 2026-01 lists
+    ``3-4"`` last), and the shared ``bucket_index`` scan stops at the first band
+    whose lower bound exceeds the value.  This helper inspects every band and
+    keeps the containing one with the tightest lower bound.
+    """
+    hits: list[tuple[int, float]] = []
+    for index, bucket in enumerate(buckets):
+        lower, upper = bucket["lower"], bucket["upper"]
+        if lower is not None and value < lower:
+            continue
+        if upper is not None and value > upper:
+            continue
+        hits.append((index, float("-inf") if lower is None else lower))
+    if not hits:
+        return None
+    hits.sort(key=lambda item: item[1])
+    return hits[-1][0]
 
 
 def unit_of(labels: list[str]) -> str:
@@ -210,7 +234,7 @@ def main() -> None:
             truth_value = float(raw) if raw else None
             truth_kind = (truth_row.get("truth_kind") or "").strip() or None
             if truth_value is not None:
-                truth_bucket = bucket_index(truth_value, buckets)
+                truth_bucket = truth_bucket_index(truth_value, buckets)
 
         row: dict[str, Any] = {
             "city": city,

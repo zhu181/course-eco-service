@@ -11,18 +11,18 @@ NYC,2026-07,4.89,exact,ACIS USW00094728
 NYC,2026-08,8.64,exact,ACIS USW00094728
 NYC,2026-09,5.31,exact,ACIS USW00094728
 NYC,2026-10,2.22,exact,ACIS USW00094728
-Seattle,2026-11,,substituted,ACIS USW00024233
-Seattle,2025-12,7.37,substituted,ACIS USW00024233
-Seattle,2026-01,4.27,substituted,ACIS USW00024233
-Seattle,2026-02,2.92,substituted,ACIS USW00024233
-Seattle,2026-03,6.71,substituted,ACIS USW00024233
-Seattle,2026-04,2.77,substituted,ACIS USW00024233
-Seattle,2026-05,1.14,substituted,ACIS USW00024233
-Seattle,2026-06,1.34,substituted,ACIS USW00024233
-Seattle,2026-07,0.42,substituted,ACIS USW00024233
-Seattle,2026-08,0.56,substituted,ACIS USW00024233
-Seattle,2026-09,1.46,substituted,ACIS USW00024233
-Seattle,2026-10,1.29,substituted,ACIS USW00024233
+Seattle,2026-11,,exact,ACIS SEWthr
+Seattle,2025-12,6.63,exact,ACIS SEWthr
+Seattle,2026-01,3.19,exact,ACIS SEWthr
+Seattle,2026-02,2.45,exact,ACIS SEWthr
+Seattle,2026-03,5.53,exact,ACIS SEWthr
+Seattle,2026-04,2.94,exact,ACIS SEWthr
+Seattle,2026-05,0.9,exact,ACIS SEWthr
+Seattle,2026-06,1.51,exact,ACIS SEWthr
+Seattle,2026-07,0.23,exact,ACIS SEWthr
+Seattle,2026-08,0.62,exact,ACIS SEWthr
+Seattle,2026-09,1.57,exact,ACIS SEWthr
+Seattle,2026-10,1.22,exact,ACIS SEWthr
 London,2026-11,,exact,Met Office heathrowdata.txt
 London,2026-03,27.4,exact,Met Office heathrowdata.txt
 London,2026-04,4.8,exact,Met Office heathrowdata.txt
