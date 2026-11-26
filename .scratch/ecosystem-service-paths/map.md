@@ -158,7 +158,7 @@
 * `src/course_eco_service/pipeline/temp_daily_family.py` — 城市日最高温族（面板族；读法 `--reading` 必需；族计数 wu/ts/aw；两种 Brier 分列；真值档查找与腿序无关）。
 * `src/course_eco_service/pipeline/buckets.py` 新增 `parse_temperature_band`（2 °F 档 / 1 °C 档 / 负值 / 单位剥离；`parse_bucket` 未动）。
 * `src/course_eco_service/pipeline/contract_time.py` 新增路径 J 10 城的时区与 `local_day_start_utc`（当地日界）。
-* `collect.py` 新增 `SlugPanelFamily` 与 Family `temp_daily_high`（slug 模板扫描 + 增量去重 + 逐腿副本投影）。
+* `collect.py` 新增 `SlugPanelFamily` 与 Family `temp_daily_high`（slug 模板扫描 + 增量去重 + 逐腿副本投影；`--resume-from` **续跑写并集**（旧事件与旧价格历史一并带入，只补新阶梯的价格），manifest 记 `sweep`（查询数/跳过数/命中数）与 `raw_events_bytes`/`projected_events_bytes`）。实测：整月 300 次 slug 查询命中 292 事件（缺的 8 个正是 2026-06-18），续跑只查 4 次、跳过 4 次并写出 8 事件 / 88 腿 / 88 历史的自洽快照）。
 * `reproduce.py` 新增开关（默认关闭）：`--with-temp-daily-family`。
 * `research/raw/heat_daily_family_tables.py` — 把三个结算窗口的既有研究产物合并成包内可读的真值表与气候学表（`research/raw/heat_daily_family/truth_table.csv` 290 行、`climatology_table.csv` 290 行）。
 
