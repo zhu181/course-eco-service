@@ -1,5 +1,10 @@
 """Monthly city precipitation ladders: calendar, cutoffs, coherence gate.
 
+The truth conventions behind this family (contract family, product id,
+granularity, window) are registered in ``data/reference/resolution_sources.json``;
+the five questions to answer before calling a truth conflict a market error
+are written down in ``docs/data-sources.md``.
+
 The monthly precipitation ladders settle on the last day of the contract
 month **in the city's local time**, and three of the 2026 contracts were
 settled eight days late.  Two cutoffs therefore exist for every ladder and

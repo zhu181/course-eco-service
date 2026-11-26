@@ -84,6 +84,8 @@
 - **2026-11-26（第五轮续，票 21）：面板族的稳定发现机制是 slug，不是标签或检索。** 路径 J 每天长出一条阶梯：没有单一标签、没有稳定检索结果集、也没有「抓完」的时刻，标签爬取只能得到任意切片、不能续跑、不能按日滚动。Gamma 的 `?slug=` 让 (城市, 日期) 精确映射到一个 slug，于是扫描是增量的、去重的（事件 id + slug）、可按日滚动的；标题正则留作守卫。实现为 `collect.py` 的 `SlugPanelFamily`（与既有 `Family.matches` 同语义）。
 - **2026-11-26（第五轮续，票 21）：读法是包内估计器的必需输入，不是默认约定。** `--reading` 为 `required`（`day_open` / `end_date`，可重复），当地日界由 `contract_time.local_day_start_utc` 给；`contract_time` 新增 10 个路径 J 城市时区。附带一条分辨率上的限定：**在日频序列上两种读法只对巴黎/首尔取到不同的点**（其余城市的当地开盘与结算时刻都落在观测日同一个 00:00Z 点），因此 146/150 与 147/150 的差别主要来自欧洲城市 —— 想看城内的日内重定价必须用小时频，而小时频对已结算老市场为空。
 - **2026-11-26（第五轮续，票 19/21）：包内族模块必须把两种估计量分开报。** `mean_market_brier`（对市场自己的结算档打分）与 `mean_truth_brier`（对真值档打分）在摘要里分列，并在 `estimands` 字段写明各自分数比较的对象。本族 290 个事件上两者**完全相等**（真值 290/290 落在赢家档），所以「市场自洽」在本族不是独立于真值的信息 —— 这本身就是一条结论。
+- **2026-11-26（第五轮续，票 20 第 1/2 问）：口径纪律的落点是「一份清单 + 一份机器可读登记」。** 「取真值前必须回答的五问」写成 `docs/data-sources.md`（新建），而不是塞进 `docs/agents/domain.md` —— 后者是**领域词汇与 ADR 的消费指南**（`GLOSSARY.md` + `docs/adr/`），而五问是**取数前的动作清单**，与 `docs/data-availability.md`（数据从哪来）、`docs/reproduce.md`（怎么跑）同属一份「怎么做事」的文档。口径 id 落 `data/reference/resolution_sources.json`（字段 = `convention_id` / 合约族 / 产品 id / 粒度 / 窗口 / 备注 + 证据指针 + `known_gaps`），这样取数脚本不再各写各的；三个族模块的 docstring 各加一行引用（只改 docstring，行为不变）。代价要说清：该文件落在 `data/reference/**` → **进 checksums 清单**（69 → 70 行，只 +1 行）。
+- **2026-11-26（第五轮续）：「包内 = 研究侧」不能只靠人记得复算，要脚本化。** 新增 `scripts/verify_family_alignment.py`：包内 `data/processed/temp_daily_family_summary.json` 与研究侧 `research/raw/heat_daily_sample/window_*/summary.json`、`research/raw/heat_daily_family_truth/window_*/summary.json` 逐字段比对，不一致则**非零退出**（并附负例测试）。当前 **120 项一致 / 1 项跳过**（ts 族无研究侧价格级重放，只在结算级比对，脚本显式报出而非隐藏）。顺带查出一处口径差异并写进脚本：包内 `mean_price_sum` 的分母是**自洽行**（11 月 aw 窗口 146 行），研究侧是**至少一条腿有成交的行**（同窗口 148 行）—— 两个数本就该不同，但所有被打分的值一致，差异只来自分母。
 
 ## Fog
 * 温度排名族的历史名次真值带 as-of 问题：结算语义要求「只用结算时点已存在的年份」，而 GISTEMP 现行 vintage 会事后修订（仓库已记录 6 个 vintage 冲突月）→ 排名真值该用首发值还是现行值，与票 12 的真值 as-of 问题是同一类。
@@ -163,3 +165,7 @@
 * `research/raw/heat_daily_family_tables.py` — 把三个结算窗口的既有研究产物合并成包内可读的真值表与气候学表（`research/raw/heat_daily_family/truth_table.csv` 290 行、`climatology_table.csv` 290 行）。
 
 * `research/raw/heat_daily_truth.py` — 路径 J 真值口径的**唯一实现**（族 → 站点 / 观测集合 / 取整顺序；`FAMILY_REPORTS`、`family_observations`、`truth_for_event`）。族级复核器与样本重放共用它。
+
+* `docs/data-sources.md` — 「取真值前必须回答的五问」清单 + 五类取数误差的实证表 + 已登记的坑（ACIS 区域产品只能按 id 查、合同判 SPECI 看报文文本首部、常规发布分钟判据、缓存键带口径版本、气候学基线非同源）。三个族模块的 docstring 引用它。
+* `data/reference/resolution_sources.json` — 口径 id 的机器可读登记（合约族 / 产品 id / 粒度 / 窗口 / 备注 / 证据指针 + `known_gaps`）：降水 5 条、地震 1 条、高温 4 条、气候学基线 3 条。落 `data/reference/**` → 进 checksums 清单。
+* `scripts/verify_family_alignment.py` — 包内族摘要 vs 研究侧 summary 的逐字段比对（不一致非零退出；含负例自测）。当前 120 项一致、1 项跳过（ts 族无价格级重放）。

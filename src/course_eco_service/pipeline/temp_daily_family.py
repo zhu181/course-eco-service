@@ -1,5 +1,10 @@
 """City daily high-temperature ladders: the family module for path J.
 
+The truth conventions behind this family (contract family, product id,
+granularity, window) are registered in ``data/reference/resolution_sources.json``;
+the five questions to answer before calling a truth conflict a market error
+are written down in ``docs/data-sources.md``.
+
 The city daily high-temperature ladders (``Highest temperature in <City> on
 <date>?``) form a *panel* rather than a one-off contract family: one ladder
 appears per city per day, with eleven mutually exclusive legs.  Each ladder

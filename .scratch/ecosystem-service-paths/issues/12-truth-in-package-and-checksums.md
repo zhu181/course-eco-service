@@ -39,3 +39,9 @@ Status: open
 * 真值表与气候学表留在 `research/raw/heat_daily_family/`（`truth_table.csv` 290 行、`climatology_table.csv` 290 行），包内以 `--truth` / `--climatology` 读取 —— 与票 02 一致，且**没有**把 IEM / AviationWeather 的抓取搬进包内。
 
 **仍未决：** 真值侧（取数 + 缓存 + 口径 id + 多年基线）是否落地为包内模块（票 20 第 3 问），以及新族数字何时被论文采用、届时 `export/check.py` 需要补哪几条一致性规则。这两项都需要人工决断，本次不自行扩大范围。
+
+（2026-11-26 续，口径 id 登记落地）
+
+* 票 20 第 2 问的口径 id 登记落在 `data/reference/resolution_sources.json`（14 条：合约族 / 产品 id / 粒度 / 窗口 / 备注 + 证据指针 + `known_gaps`）。该文件属 `data/reference/**` → **进 checksums 清单**，清单由 69 行变为 **70 行（只 +1 行）**，其余 69 行逐字节不变（`python scripts/checksums.py --check` → "OK: 70 files match the manifest"）。这条给票 02 的清单规则补了一个新样本：**参考文件进清单、新族数字不进清单**，两者的分界是「是不是参考表」而不是「是不是新族的产物」。
+* 新增 `scripts/verify_family_alignment.py` 把「包内 = 研究侧」脚本化（逐字段比对，不一致非零退出；120 项一致 / 1 项跳过）。它落在 `scripts/`，**不进** checksums 清单；`export/check.py` 本轮**未加新规则** —— 新族数字尚未被论文采用，不触发「论文采用该族数字」这个进入校验清单的触发条件。
+* 三个族模块的 docstring 现在各引用 `docs/data-sources.md`（五问清单与已登记的坑），行为未变。

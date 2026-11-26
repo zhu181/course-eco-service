@@ -1,0 +1,152 @@
+{
+ "registry_version": "1.0",
+ "purpose": "Machine-readable registry of the truth conventions (contract family / product id / granularity / window / note) used by the family modules. Ticket 20 asks for the convention ids to live in one place so that the family modules and the research-side truth scripts stop carrying their own private copies of these decisions.",
+ "convention": "Every entry names the product that answers the contract, the observation granularity, and the window. A truth conflict is only a market error after the five questions in docs/data-sources.md have been answered; the granularity column exists because two products can answer the same contract at different granularities (the ACIS maxt day maximum versus the contract's routine hourly observation is the known case).",
+ "documentation": "docs/data-sources.md",
+ "sources": [
+  {
+   "family": "precip_monthly",
+   "convention_id": "acis_area_sewthr",
+   "product_id": "SEWthr",
+   "product": "ACIS area precipitation product, Seattle City Area",
+   "granularity": "area monthly precipitation total, inches",
+   "window": "contract calendar month",
+   "note": "The contract cites the NOAA/NWS Seattle City Area product, and ACIS publishes it, but area products are queryable by id only, never by name; searching the area name returns 'no data available'. Using this regional product instead of the airport station removed 6 of 6 spurious conflicts.",
+   "evidence": "research/raw/precip_city_panel.py CITY_SOURCES; research/raw/precip_area_truth_recheck.py"
+  },
+  {
+   "family": "precip_monthly",
+   "convention_id": "acis_area_nycthr",
+   "product_id": "NYCthr",
+   "product": "ACIS area precipitation product, New York City Central Park Area",
+   "granularity": "area monthly precipitation total, inches",
+   "window": "contract calendar month",
+   "note": "Regional counterpart of the Seattle City Area product; same id-only lookup rule.",
+   "evidence": "research/raw/precip_area_truth_recheck.py"
+  },
+  {
+   "family": "precip_monthly",
+   "convention_id": "acis_area_seathr",
+   "product_id": "SEAthr",
+   "product": "ACIS area precipitation product, Seattle Tacoma Area",
+   "granularity": "area monthly precipitation total, inches",
+   "window": "contract calendar month",
+   "note": "Regional product used to separate the city area from the wider metro area; kept as an explicit alternative rather than a silent fallback.",
+   "evidence": "research/raw/precip_area_truth_recheck.py"
+  },
+  {
+   "family": "precip_monthly",
+   "convention_id": "acis_station_usw00094728",
+   "product_id": "USW00094728",
+   "product": "ACIS station precipitation product, NYC Central Park",
+   "granularity": "station daily precipitation, inches",
+   "window": "contract calendar month",
+   "note": "Exact station product for the New York contract; the station series is the ground truth of record, not the regional one.",
+   "evidence": "research/raw/precip_city_panel.py CITY_SOURCES"
+  },
+  {
+   "family": "precip_monthly",
+   "convention_id": "metoffice_heathrow_text",
+   "product_id": "heathrowdata.txt",
+   "product": "Met Office UK climate station data, Heathrow",
+   "granularity": "monthly precipitation, millimetres",
+   "window": "contract calendar month",
+   "note": "The text file carries provisional values at release time, so the series is revised after the contract settles; the settlement cross-check uses the provisional value published at settlement time.",
+   "evidence": "research/raw/precip_city_panel.py CITY_SOURCES"
+  },
+  {
+   "family": "earthquake_weekly",
+   "convention_id": "usgs_fdsn_count",
+   "product_id": "usgs fdsnws event/1/count",
+   "product": "USGS FDSN event count endpoint",
+   "granularity": "count of events at or above the contract's fixed magnitude threshold",
+   "window": "United States Eastern window with daylight-saving-aware boundaries",
+   "note": "The research replay used a fixed -4 h eastern offset; the package applies the offset per event, which differs from that replay only in the November window, where the fixed offset is one hour early. No event count changed under either convention.",
+   "evidence": "research/raw/earthquake_truth_and_climatology.py"
+  },
+  {
+   "family": "temp_daily_aw",
+   "convention_id": "aviationweather_metar_routine",
+   "product_id": "AWC METAR list",
+   "product": "https://aviationweather.gov/api/data/metar?ids=<ICAO>&format=raw&date=<iso>&hours=<window>",
+   "granularity": "routine METAR observation; hourly temperature remark, tenths of a degree Celsius",
+   "window": "next day plus 30 hours; the settlement reads the first observation of the next day or 23:59 US Eastern, whichever comes first",
+   "note": "The contract excludes observations whose report text starts with SPECIAL. The AWC list already returns routine reports only, so the exclusion is a no-op there; the query parameters type=SPECI and type=METAR return HTTP 400. The temperature group is a letter T followed by exactly eight digits (one sign, three tenths of a degree Celsius, four dew point), e.g. T01390133 is 13.9 C and T10171022 is -1.7 C; without a T group the body temperature group is used (whole degrees Celsius).",
+   "evidence": "research/ecosystem-service-contract-paths.md section 20; research/raw/heat_daily_truth.py"
+  },
+  {
+   "family": "temp_daily_aw",
+   "convention_id": "iem_asos_report_type_3",
+   "product_id": "IEM ASOS report_type=3",
+   "product": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py",
+   "granularity": "nominal hourly routine reports",
+   "window": "observation day, UTC",
+   "note": "Not sufficient on its own: it drops routine observations published off the hour, which the contract does not exclude. Using it alone produced 5 spurious conflicts in the July window.",
+   "evidence": "research/raw/heat_daily_truth.py; research/raw/heat_daily_family_truth/window_0720_0726"
+  },
+  {
+   "family": "temp_daily_aw",
+   "convention_id": "iem_asos_report_type_4",
+   "product_id": "IEM ASOS report_type=4",
+   "product": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py",
+   "granularity": "off-hour reports, including specials and off-hour routine observations",
+   "window": "observation day, UTC",
+   "note": "The contract judges a special by the leading text of the report, not by the report_type classification, so report_type=3 and report_type=4 together are the source pool and the regular-minute rule does the filtering: keep the reports published on the station's routine minute, with the threshold at half the busiest publishing minute of that day.",
+   "evidence": "research/raw/heat_daily_truth.py regular_minute_rows; research/_cache/iem_family_rt34"
+  },
+  {
+   "family": "temp_daily_ts",
+   "convention_id": "nws_timeseries_temp_daily",
+   "product_id": "weather.gov/wrh/timeseries Temp column",
+   "product": "National Weather Service timeseries service",
+   "granularity": "each hourly value of the observation day",
+   "window": "observation day in the station's local time zone, daylight saving included",
+   "note": "An equivalent reconstruction under the contract rules, not a direct read of the contract's cited source: the underlying Synoptic API needs an unpublished key.",
+   "evidence": "research/raw/heat_daily_truth.py; research/raw/heat_daily_family_truth/window_0915_0921"
+  },
+  {
+   "family": "temp_daily_wu",
+   "convention_id": "wunderground_daily_observations",
+   "product_id": "Wunderground daily observations table",
+   "product": "Wunderground daily observation history",
+   "granularity": "each observation of the day, whole degrees Celsius",
+   "window": "observation day in the station's local time zone, daylight saving included",
+   "note": "Also an equivalent reconstruction: the page fixes the unit at Celsius and the daytime peak is not in the table, so the contract's maximum has to be rebuilt from the observation set rather than read off the page.",
+   "evidence": "research/raw/heat_daily_truth.py; research/raw/heat_daily_family_truth/window_0720_0726"
+  },
+  {
+   "family": "climatology",
+   "convention_id": "acis_maxt_daily_maximum",
+   "product_id": "ACIS maxt",
+   "product": "ACIS daily maximum temperature",
+   "granularity": "daily maximum temperature at daily granularity",
+   "window": "baseline period per family",
+   "note": "Not the same granularity as the contract's routine hourly observation: systematically about 1 F higher, which flips roughly a quarter of the samples in a 2 F band. Any skill claim against this baseline must state the mismatch; the baseline is not interchangeable with the contract's grain.",
+   "evidence": "research/raw/heat_daily_family_tables.py; research/ecosystem-service-contract-paths.md section 21"
+  },
+  {
+   "family": "climatology",
+   "convention_id": "open_meteo_era5",
+   "product_id": "Open-Meteo ERA5 daily maximum",
+   "product": "Open-Meteo reanalysis daily maximum temperature",
+   "granularity": "daily maximum temperature at daily granularity",
+   "window": "baseline period per family",
+   "note": "Used where ACIS has no long homogeneous record for the station; carries the same grain mismatch as the ACIS baseline.",
+   "evidence": "research/raw/heat_daily_family_tables.py"
+  },
+  {
+   "family": "climatology",
+   "convention_id": "usgs_fdsn_count_baseline",
+   "product_id": "usgs fdsnws event/1/count, 2016-2025",
+   "product": "USGS FDSN event count endpoint",
+   "granularity": "weekly count at the contract's fixed magnitude threshold",
+   "window": "2016-2025 climatological period",
+   "note": "Baseline window is fixed at 2016-2025 for the earthquake family.",
+   "evidence": "research/raw/earthquake_truth_and_climatology.py"
+  }
+ ],
+ "known_gaps": [
+  "The observation-set question (which observations count) is only settled inside the research-side truth scripts; the package sees the resulting truth table with a truth_kind label and cannot re-derive the observation set itself.",
+  "The family modules take the truth table as an external CSV (--truth), by ticket 02; the fetch logic for IEM and AviationWeather stays in research/."
+ ]
+}
