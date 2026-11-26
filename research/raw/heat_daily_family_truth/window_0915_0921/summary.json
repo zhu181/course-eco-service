@@ -1,0 +1,35 @@
+{
+  "events": 70,
+  "by_family": {
+    "aw": {
+      "events": 0,
+      "scored": 0,
+      "hits": 0,
+      "hit_rate": null,
+      "no_observation": 0,
+      "volume": 0
+    },
+    "ts": {
+      "events": 70,
+      "scored": 70,
+      "hits": 70,
+      "hit_rate": 1.0,
+      "no_observation": 0,
+      "volume": 3994763.41
+    },
+    "wu": {
+      "events": 0,
+      "scored": 0,
+      "hits": 0,
+      "hit_rate": null,
+      "no_observation": 0,
+      "volume": 0
+    }
+  },
+  "overall": {
+    "events": 70,
+    "scored": 70,
+    "hits": 70,
+    "hit_rate": 1.0
+  }
+}

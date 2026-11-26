@@ -1,0 +1,32 @@
+atlanta: mmt=86.0F beta=0.00384/F baseline=153.5 deaths/day
+chicago: mmt=78.0F beta=0.00226/F baseline=253.5 deaths/day
+dallas: mmt=92.0F beta=0.00324/F baseline=192.5 deaths/day
+denver: mmt=83.0F beta=0.00231/F baseline=74.7 deaths/day
+houston: mmt=90.0F beta=0.00390/F baseline=179.5 deaths/day
+los-angeles: mmt=75.0F beta=0.00346/F baseline=469.9 deaths/day
+miami: mmt=90.0F beta=0.00993/F baseline=154.7 deaths/day
+nyc: mmt=79.0F beta=0.00229/F baseline=502.6 deaths/day
+paris: mmt=69.4F beta=0.00233/F baseline=338.0 deaths/day
+seoul: mmt=73.2F beta=0.00316/F baseline=455.7 deaths/day
+{
+  "events": 140,
+  "volume": 11763341.879584001,
+  "mean_excess_market_f": 6.618666109133444,
+  "mean_excess_climatology_f": 5.108434659464959,
+  "mean_excess_truth_f": 6.593999999999999,
+  "mean_exceed_market": 0.9242440622470357,
+  "mean_exceed_climatology": 0.8166845337841881,
+  "mean_exceed_truth": 0.9553571428571429,
+  "market_heat_load_above_climatology": 96,
+  "mean_claim_price_market_usd": 6.618666109133444,
+  "mean_claim_price_climatology_usd": 5.108434659464959,
+  "mean_damage_market_usd": 47589063.86901826,
+  "mean_damage_climatology_usd": 35070774.3371999,
+  "mean_damage_truth_usd": 47945134.165691085,
+  "mean_cooling_shadow_price_usd_per_f": 7240716.232675795,
+  "mean_cooling_shadow_price_climatology_usd_per_f": 5939015.6243711915,
+  "mean_social_marginal_usd_per_f": 8039108.463551983,
+  "mean_cooling_shadow_price_usd_per_100k_per_f": 30038.233697057854,
+  "mean_abs_damage_error_market_usd": 11588565.832663693,
+  "mean_abs_damage_error_climatology_usd": 26621233.78459066
+}
