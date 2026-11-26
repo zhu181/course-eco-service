@@ -31,6 +31,9 @@
 | `price_coherence.py` / `price_coherence_sensitivity.py` | 价格自洽闸门的单一实现与阈值敏感性 | `price_coherence_sensitivity.csv`、`price_coherence_sensitivity_summary.json` |
 | `precip_service_bridge.py` | **服务侧桥接：市场隐含分布 × 损失函数 → 期望避免损失（含 lead-time 剖面）** | `precip_service_bridge.csv`、`precip_service_bridge_summary.json`、`precip_service_bridge_prices.json` |
 | `lead_time_profile.py` | **读法的时间结构：窗口前 / 窗口中 / 结算前的 coherence 与 informativeness** | `lead_time_profile.csv`、`lead_time_profile_summary.json` |
+| `eco_service_family_scan.py` | 第二轮服务族扫描（20 条检索词 × 生态服务主题） | `eco_service_family_scan.json` |
+| `temp_rank_family.py` | **路径 H：温度排名族（序数阶梯 / 二元 / 排名二元）** | `temp_rank_family/scores.csv`、`temp_rank_family/summary.json` |
+| `main_case_reading_sensitivity.py` | **主案例读数窗口敏感性（结算时刻 vs 发布之后）** | `main_case_reading_sensitivity/scores.csv`、`main_case_reading_sensitivity/summary.json` |
 
 ---
 
@@ -39,6 +42,8 @@
 在可自动复核真值的四个灾害族里，**只有「城市月降水」与「地震周计数」两族同时具备可成面板的结构和可读的价格**；**「干旱」族真值 100% 可复现但价格不构成分布**（36 个事件里只有 3 个价格集合自洽）；**「湖库水位」族一半可复核（Great Salt Lake 全通、莱茵河只有保留期内的 5 腿）、一半不可复核（多瑙河、Lake Powell）**，因此降级为「结算口径 → 真值重放」的样板而非主线。所以切中生态系统服务主题的研究路径只有两条能进入主线（城市降水 → 雨洪调蓄服务；地震计数 → 坡地保护服务），另有一条只能作数据源不作市场腿（干旱 → 供水与牧草服务），一条作口径样板（水位 → 供水与基流），以及一条必须作为负面证据保留的路径（服务定价合约 → Identifiability of WTP，实测 0 候选）。**服务侧的第一版乘接已完成（§2.5）**：市场隐含分布 × 月度损失函数给出期望损失与毛避免损失，但只在**月末的现在预报读法**上成立（月初读法 0/8 自洽、开盘读法 1/8 自洽），且只有一城能同时拿到合约口径真值与损失函数 → 这一族的通道性质是 nowcast，不是 forecast。**跨族核对（§1.2）把这条结论收紧了**：地震周计数族在窗口打开前**确实**给出自洽的价格集合（18/26），但它的 Brier 0.763 对气候学 0.826、P(真值档) 仅 0.217 —— **自洽的预报读法接近气候学先验**；有信息的读法一律出现在窗口被部分填满之后。**成本侧已结案（§2.5.1）**：公开的单位造价口径确实存在（CAST 2018 美元工作簿，可机器解析），但换算后市场隐含的毛避免损失只买得起 11,121 英亩不可硬化面的年化成本（占损失函数口径下三县土地面积的 0.37%，保守口径 517 英亩）→ **服务流现值不可估，路径 A 的终止条件是「毛值 + 结构性上限」，不是服务估值**。**跨城面板也被市场侧排除（§2.5.2）**：10 个候选美国城市在平台上的月降水阶梯为 0，而损失侧数据并不缺。
 
 ---
+
+**第二轮与自我修正（§15、§16）**：第二轮服务族扫描找到一个新族 —— **温度排名族（路径 H）**：它与主案例是同一物理变量、同一份真值源，但把量写成**序数**（42 事件 / $30,099,798.92，结算可复现 40/40，价格自洽 42/42，Brier 0.058 对 0.053 对气候学 0.848）。它不提供新的生态服务通道，价值在上游：证明市场对「相对历史有多异常」的问法给出的仍然是自洽分布。**并且它暴露了一个结构事实：名次类事件不是多档 negRisk，而是若干独立二元市场 → 分布由各档 Yes 价拼成，闸门要用划分检验**。自我修正方面：结算印价污染（§14.4）在主案例上被正面检验 —— **28 个月里有 27 个月的合约 endDate 早于 GISTEMP 发布时刻（中位提前 12.36 天）→ 论文的头条数字是发布前读法，不含结算回声**；发布之后再读价，Brier 从 0.295878 掉到 0.049195、胜者概率从 0.662 升到 0.890 —— 也就是说**读法约定系统性低估了市场在知道答案后的表现，论文的数字是保守的**。读法约定固化为三档：`pre_publication` / `at_end_date` / `post_publication`（后者只作为回声上限报告）。
 
 ## 1. 评估框架：每条路径必须同时过三道闸
 
@@ -771,3 +776,103 @@ PYTHONPATH=src python -m course_eco_service.pipeline.earthquake_family   --snaps
 ### 14.7 边界没有变
 
 两个族仍然是描述性证据：样本量（§9）不允许报 p 值；降水族的服务侧结论仍然是单城结论；新族的产物虽然落在 `data/processed/`，但**仍不进入 `scripts/checksums.py` 的清单**，因为论文还没有采用它们的数字 —— 采用是进入校验清单的前置条件。
+
+---
+
+## 15. 路径 H：温度排名族（同一变量、序数重述）
+
+第二轮服务族扫描（`eco_service_family_scan.py`，20 条检索词：heat / hottest / heat wave / temperature record / days above 95 / air quality / AQI / PM2.5 / smog / ozone / snowpack / snow water equivalent / snowfall / river pollution / water quality / beach closure / red tide / fish kill / power outage / wildfire smoke）命中 69 个事件、$61,600,939 成交。滤掉体育、AI 发布、选举、crypto、FAA ground stop 等噪声后，**唯一能接上主案例的族是温度排名族**：它与主案例是同一个物理变量、同一份真值源（`data/reference/GLB.Ts+dSST.txt`），但把同一个量写成**序数**而不是**区间**。
+
+### 15.1 族的结构
+
+用 27 条检索词扫出 83 个去重事件，其中 42 个属于本族，成交合计 **$30,099,798.92**：
+
+| 类型 | 事件数 | 成交额 | 结构 |
+|---|---|---|---|
+| `month_ordinal` | 15 | $3,520,531 | 「2025 November 1st, 2nd, 3rd hottest on record?」→ 名次档（1st/2nd/3rd/4th or lower） |
+| `month_binary` | 19 | $16,412,285 | 「2024 August hottest on record?」→ 单个 Yes/No |
+| `month_rank_binary` | 2 | $248,063 | 「2025 August second hottest on record?」 |
+| `year_ordinal` | 1 | $3,954,941 | 「Where will 2026 rank among the hottest years on record?」（6 档，仍开放） |
+| `year_rank_binary` | 3 | $5,141,194 | 「Will 2025 be the hottest year on record?」等 |
+| `year_threshold` | 1 | $668,040 | 「Will NASA record 2023 as the hottest year on record? (1.03°C or higher)」 |
+| `any_month_binary` | 1 | $154,745 | 「Will any month of 2026 be the hottest on record?」 |
+
+**关键结构事实**：`month_ordinal` 并不是一个多档 negRisk 事件，而是**若干独立二元市场**（每个名次档一个 Yes/No 市场，标 `negRisk=false`）。所以它的「分布」不是事件级价格向量，而是**各档 Yes 价构成的划分** → 闸门应当是划分检验 |Σp−1| ≤ 0.15，与主案例的区间阶梯同构，而不是事件级价格和检验。这一条把「序数」和「区间」在数学上对齐了，也说明平台的 negRisk 标记不能替代结构判断。
+
+底档标签还有一个坑：部分事件的底档 `groupItemTitle` 只有一个词 **"Lower"**（如 2025-10、2025-09），按标签取不到类 → 必须回落到「含 lower 即为底档」，否则整事件会被当成二元、price_sum = 4.0。修掉之后 **42/42 事件价格自洽**（release 读法 40/40，因为两个未结算事件还没有发布后的价格）。
+
+### 15.2 结算可复现性
+
+真值规则：**某月只与同历月的前序年份比较**（结算语义：GISTEMP 发布时，更晚的年份还不存在），并列取最好名次。40 个已结算事件**全部复现市场自身的结算（40/40，0 冲突）**。这说明平台的名次类合约规则是自足的、可重放的 —— 与地震族的 5 个冲突（目录事后修订）形成对照。
+
+### 15.3 两种读法与数字
+
+沿用 §14.4 的教训，给两种读法：`settle` = 合约 endDate 严格之前最后一笔成交（**可能含结算印价**）；`release` = 目标值最早可能 GISTEMP 发布（月值次月 8 日 00:00 UTC、年值次年 1 月 8 日）严格之前最后一笔成交（**必然在发布之前**）。
+
+| 读法 | 打分 | 市场 Brier（结算档） | 气候学 Brier | 胜气候学 |
+|---|---|---|---|---|
+| `settle` | 40 | 0.058243 | 0.847923 | 35 |
+| `release` | 40 | 0.052560 | 0.847923 | 34 |
+
+分族（settle / release / 气候学 / 成交）：`month_binary` 19 事件 0.063567 / 0.030427 / 0.855902 / $16,412,285；`month_ordinal` 14 已结算 0.077392 / 0.107903 / 0.932326 / $3,520,531；`month_rank_binary` 2 事件 0.000149 / 0.000152 / 0.728269 / $248,063；`year_rank_binary` 3 事件 0.011199 / 0.002911 / 0.483280 / $5,141,194；`year_threshold` 1 事件 0.000144 / 0.000162 / 无基线 / $668,040；`any_month_binary` 1 事件 0.004418 / $154,745。
+
+**读法次序在两个子族之间是反的**：`month_ordinal` 的 settle 读法更好（0.0774 < 0.1079），因为这些合约在 GISTEMP 发布之后才结束（发布在次月 8 日，结算更晚）→ settle 读法含结算回声；`month_binary` 的 settle 读法更差（0.0636 > 0.0304），因为这些合约在发布前就截止 → settle 读法比 release 读法更早、信息更少。**结论：「在结算时刻读价」这条约定跨族不安全**，必须逐族确认合约截止相对发布时刻的位置；本族能给出的诚实读法是 release 读法。
+
+### 15.4 它对生态服务主题意味着什么
+
+不意味着什么。这族测的是**同一物理变量的另一种问法**，真值与服务侧都与主案例重合，因此它能提供的是**方法学证据**而非新的生态服务通道：
+
+1. **序数化不损失信息量，反而更贴近服务叙事**：服务侧的损失函数对温度异常往往是单调的，序数排名正是「相对历史有多异常」的可观测代理；本族证明市场对序数问题给出的价格同样是自洽分布（42/42），且信息量与区间阶梯同量级（Brier 0.05–0.11 对主案例 0.295878）。
+2. **它给主案例提供外部对照**：同一变量、同一真值源、另一族市场 → 若序数族与区间族的价格都指向同一档，可作为「市场对温度异常分布的定价与问法无关」的证据（这是对「温度异常定价能否转成生态服务估值」的上游稳健性）。
+3. **它不提供任何服务流或避免损失**：路径 A 的终止条件（§2.5.1）不变 —— 服务流现值依然不可估。
+
+### 15.5 复现
+
+```bash
+export HTTPS_PROXY=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890
+python research/raw/temp_rank_family.py
+```
+
+---
+
+## 16. 主案例读数窗口敏感性（自我修正检验）
+
+### 16.1 为什么必须做这个检验
+
+§14.4 发现降水族的「结算时刻读法」会被结算印价污染。既然污染机制存在，就必须回头检验**主案例自己**：论文的头条数字（市场 Brier 0.295878 对气候学 1.946929、30/30 胜）是在**合约 endDate** 读的价。如果 endDate 落在 GISTEMP 发布之后，价格向量里就可能混进「答案已知」的成分，头条数字就会偏乐观。
+
+### 16.2 读数窗口与发布时刻
+
+`data/first_release/gistemp_first_release.csv` 的 `first_release_snapshot` 记录了每个目标值**第一次出现在 GISTEMP 快照里的时刻**（例如 April 2024 → `20240511023320`）。逐月比较：
+
+* **28 个月有首发快照**；其中 **27 个月的合约 endDate 早于发布时刻**（中位提前 **12.36 天**，最大提前 64.34 天）；
+* 只有 **August 2024** 的 endDate 晚于发布（+4.87 天），而该月两种读法取到同一条成交价，数字完全相同；
+* 三个未结算月份（2026 年 9/10/11 月）还没有发布时刻。
+
+也就是说：**温度阶梯的 endDate 读法是发布前读法**，结算无法回声。
+
+### 16.3 数字
+
+`research/raw/main_case_reading_sensitivity.py` 在同一冻结快照（`data/raw/20261113T100627Z`）上，用包内同一套估计器与同一份气候学基线，读两次：
+
+| 读法 | 打分 | 自洽 | 市场 Brier（结算档） | 市场 Brier（真值档） | 胜者概率均值 | 胜气候学 |
+|---|---|---|---|---|---|---|
+| `settle`（合约 endDate，发布前） | 30 | 30 | **0.295878** | 0.451229 | 0.661906 | 30 |
+| `post_release`（GISTEMP 发布之后） | 28 | 27 | 0.049195 | 0.392651 | 0.890159 | 28 |
+
+气候学 Brier 均值 1.946929（与 `data/processed/calibration_tests.json` 一致）。settle 读法逐位复现已发布数字（Brier 0.295878、概率 0.661906），说明脚本与主案例管线同源，可作对照。
+
+### 16.4 结论
+
+1. **头条数字是保守的，不是被污染的。** 发布之后市场明显更准（Brier 0.049195 对 0.295878，胜者概率 0.890 对 0.662）—— 这正是「答案已知后价格收敛到答案」的量化幅度；而论文用的是发布前的读法，因此**不存在结算回声**，反而系统性低估了市场在知道答案后的表现。
+2. **污染幅度已经量出来了**，可以直接写进论文的读法约定：任何以「结算时刻读价」为口径的族，都必须检查合约截止相对真值发布时刻的位置；本仓库已有两个反例（降水族的 `end_date`、温度排名族的 `month_ordinal` settle 读法）和一个正例（温度主案例）。
+3. **读法约定应当写进方法学**：本仓库现在有三种读法 —— `pre_publication`（发布前最后一笔成交，诚实预报）、`at_end_date`（合约截止，介于两者之间，必须逐族判断）、`post_publication`（发布后，只能作为**回声上限**报告，不能当预测）。
+
+### 16.5 复现
+
+```bash
+PYTHONPATH=src python research/raw/main_case_reading_sensitivity.py
+```
+
+输出：`research/raw/main_case_reading_sensitivity/scores.csv`（31 行逐月明细）与 `summary.json`。该脚本**不写 `data/processed/`**，主案例产物保持冻结。
+

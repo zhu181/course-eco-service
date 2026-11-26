@@ -1,0 +1,28 @@
+{
+ "snapshot": "data\\raw\\20261113T100627Z",
+ "rows": 31,
+ "months_with_release": 28,
+ "end_after_release": 1,
+ "end_before_release": 27,
+ "median_days_end_minus_release": -12.36,
+ "settle_reading": {
+  "scored": 30,
+  "coherent": 30,
+  "mean_brier_winner": 0.295878,
+  "mean_brier_truth": 0.451229,
+  "mean_prob_winner": 0.661906,
+  "beats_climatology": 30
+ },
+ "post_release_reading": {
+  "scored": 28,
+  "coherent": 27,
+  "mean_brier_winner": 0.049195,
+  "mean_brier_truth": 0.392651,
+  "mean_prob_winner": 0.890159,
+  "beats_climatology": 28
+ },
+ "climatology_mean_brier": 1.946929,
+ "months_release_worse_than_settle": 2,
+ "months_prob_winner_higher_at_settle": 2,
+ "note": "winner reading scores against the bracket the market settled on (the main case convention); truth reading scores against the current GISTEMP vintage bucket.  'settle' reads the price vector at the contract end date; 'post_release' reads it after the GISTEMP publication that carried the value, so it is a settlement echo and must not be reported as a forecast."
+}
