@@ -1,0 +1,435 @@
+"""City daily high-temperature ladders: the family module for path J.
+
+The city daily high-temperature ladders (``Highest temperature in <City> on
+<date>?``) form a *panel* rather than a one-off contract family: one ladder
+appears per city per day, with eleven mutually exclusive legs.  Each ladder
+is a temperature band ladder, so the legs partition the temperature axis and
+the family can be scored with the same machinery as the other two families
+(:mod:`course_eco_service.pipeline.precip_family` and
+:mod:`course_eco_service.pipeline.earthquake_family`).
+
+Two readings are supported and one of them has to be named explicitly on the
+command line, because the reading decides what the numbers mean:
+
+``day_open``
+    the price at the local open of the observation day, i.e. before the
+    observation day has produced its own weather.  This is the honest
+    nowcast reading.
+``end_date``
+    the price at the contract's own settlement instant.  The market prints
+    the settlement outcome at that point, so this reading is contaminated by
+    the settlement print for the winning leg.
+
+The two estimands are reported separately and never mixed:
+
+``mean_market_brier``
+    the market's implied distribution scored against the market's own
+    settlement band (the winning leg).  This measures how well the price
+    that the market printed matches the outcome the market printed.
+``mean_truth_brier``
+    the market's implied distribution scored against the truth band, i.e.
+    the band that contains the independently reconstructed observation.  This
+    is the estimand that says something about the weather.
+
+Truth and climatology come from outside the package as CSV tables
+(``--truth``, ``--climatology``); the fetching and reconstruction of the
+observations stays in ``research/raw`` (see ticket 02).
+
+Example::
+
+    python -m course_eco_service.pipeline.temp_daily_family \
+        --snapshot data/raw/<stamp> \
+        --reading day_open --reading end_date \
+        --truth research/raw/heat_daily_family/truth_table.csv \
+        --climatology research/raw/heat_daily_family/climatology_table.csv
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from course_eco_service.pipeline.buckets import covers_continuously, parse_temperature_band
+from course_eco_service.pipeline.contract_time import local_day_start_utc
+from course_eco_service.pipeline.coherence import coherence
+from course_eco_service.pipeline.implied import last_price_before, log_score, multiclass_brier, outcome_price_yes
+
+# The contract title: "Highest temperature in Atlanta on November 10?" and
+# "Highest temperature in Seoul (Incheon) on November 10?".
+TITLE = re.compile(r"^Highest temperature in (?P<city>.+?) on (?P<month>[A-Za-z]+) (?P<day>\d{1,2})\?$")
+
+# The slug carries the city token used by the truth and climatology tables:
+# "highest-temperature-in-atlanta-on-november-10-2026".
+SLUG = re.compile(r"^highest-temperature-in-(?P<city>[a-z\-]+)-on-[a-z]+-\d{1,2}-\d{4}$")
+
+# The three contract shapes of path J, named after the data source the
+# contract settles on.  The source is named in the contract's own
+# ``resolutionSource``, so the family can be recognised from the snapshot
+# alone.
+FAMILY_SOURCES = (
+    ("aviationweather.gov", "aw"),
+    ("weather.gov/wrh/timeseries", "ts"),
+    ("wunderground.com", "wu"),
+)
+
+# The label of a leg: "61°F or below", "62-63°F", "80°F or higher", "9°C".
+LEGITIMATE_LADDER = re.compile(r"^(?:[-+]?\d+(?:\.\d+)?\s*(?:°|º)?\s*[FC]?\s*(?:or\s+(?:below|less|higher|more))?|[-+]?\d+(?:\.\d+)?\s*(?:-|to|–|—)\s*[-+]?\d+(?:\.\d+)?\s*(?:°|º)?\s*[FC]?|[-+]?\d+(?:\.\d+)?\s*(?:°|º)?\s*[FC])$")
+
+# The temperature ladders are written on whole degrees, so the legs are
+# inclusive intervals of integers ("62-63" is 62 and 63).  The label writes
+# the closed upper edge, which leaves a one-unit gap between two
+# neighbouring legs; the partition check has to allow exactly that.
+LADDER_GAP = 1.0
+
+
+def _iso(stamp: str) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def city_of(event: dict[str, Any]) -> str:
+    """The city token of an event, taken from the slug.
+
+    The slug is the stable key of a ladder (``highest-temperature-in-atlanta
+    -on-november-10-2026``) and the truth and climatology tables are keyed
+    by the same token, so the lookup does not depend on the title wording
+    (which differs between "Seoul" and "Seoul (Incheon)").
+    """
+    match = SLUG.match(str(event.get("slug", "")))
+    if match:
+        return match.group("city")
+    title = TITLE.match(str(event.get("title", "")))
+    return title.group("city").lower() if title else ""
+
+
+def family_of(event: dict[str, Any]) -> str:
+    """The contract family of an event: ``wu``, ``ts`` or ``aw``.
+
+    The contract names its own resolution source, so the family is read from
+    the snapshot.  The description is used as a fallback because some
+    contracts only name the source there.
+    """
+    blob = f"{event.get('resolutionSource') or ''} {event.get('resolution_source') or ''} {event.get('description') or ''}"
+    for needle, name in FAMILY_SOURCES:
+        if needle in blob:
+            return name
+    return "other"
+
+
+def observation_date(event: dict[str, Any]) -> date | None:
+    """The observation day of a ladder.
+
+    The contract's ``endDate`` is the observation day at midday UTC, which
+    is also the settlement instant of the ``end_date`` reading.
+    """
+    ended = _iso(event.get("endDate") or event.get("end_date") or "")
+    if ended is None:
+        return None
+    return ended.date()
+
+
+def truth_bucket_index(value: float, bands: list[dict[str, Any]]) -> int | None:
+    """Index of the band that contains ``value``, independent of leg order.
+
+    The legs of a ladder are published in the market's own order, which need
+    not be the order of the temperature axis, so the band is searched by
+    value and not by position.  When more than one band contains the value
+    the tightest one (the highest lower bound) wins.
+    """
+    hits = []
+    for index, band in enumerate(bands):
+        lower, upper = band["lower"], band["upper"]
+        if lower is not None and value < lower:
+            continue
+        if upper is not None and value > upper:
+            continue
+        hits.append((lower if lower is not None else float("-inf"), index))
+    if not hits:
+        return None
+    hits.sort()
+    return hits[-1][1]
+
+
+def read_table(path: Path | None, key_fields: tuple[str, ...]) -> dict[tuple[str, ...], dict[str, str]]:
+    """Read an optional CSV into a dict keyed by the given fields."""
+    table: dict[tuple[str, ...], dict[str, str]] = {}
+    if path is None:
+        return table
+    with Path(path).open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            key = tuple((row.get(field) or "").strip() for field in key_fields)
+            table[key] = {k: (v or "").strip() for k, v in row.items() if k}
+    return table
+
+
+def implied_from_prices(prices: list[float]) -> list[float]:
+    """Normalise leg prices into a probability vector (multiplicative)."""
+    total = sum(prices)
+    if total <= 0:
+        return [1.0 / len(prices)] * len(prices)
+    return [price / total for price in prices]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", type=Path, required=True, help="frozen snapshot directory")
+    parser.add_argument("--out", type=Path, default=Path("data/processed/temp_daily_family_scores.csv"))
+    parser.add_argument("--summary", type=Path, default=Path("data/processed/temp_daily_family_summary.json"))
+    parser.add_argument(
+        "--truth",
+        type=Path,
+        help="CSV with columns city, observation_date, truth_value, truth_source, truth_kind, truth_label",
+    )
+    parser.add_argument(
+        "--climatology",
+        type=Path,
+        help="CSV with columns city, observation_date, labels, probs (JSON lists aligned to the ladder)",
+    )
+    parser.add_argument(
+        "--reading",
+        action="append",
+        required=True,
+        choices=["day_open", "end_date"],
+        help="the price reading to score; repeat to report several readings",
+    )
+    args = parser.parse_args()
+
+    readings = list(dict.fromkeys(args.reading))
+    snapshot = Path(args.snapshot)
+    events = json.loads((snapshot / "events.json").read_text(encoding="utf-8"))
+    histories = json.loads((snapshot / "histories.json").read_text(encoding="utf-8"))
+    truths = read_table(args.truth, ("city", "observation_date"))
+    climatologies = read_table(args.climatology, ("city", "observation_date"))
+
+    rows: list[dict[str, Any]] = []
+    family_counts: dict[str, int] = {}
+    family_truth: dict[str, dict[str, int]] = {}
+    truth_conflicts = 0
+    truth_available = 0
+    truth_in_winner = 0
+    partition_ok_count = 0
+    settled_count = 0
+
+    for event in events:
+        city = city_of(event)
+        obs_day = observation_date(event)
+        family = family_of(event)
+        family_counts[family] = family_counts.get(family, 0) + 1
+        buckets = []
+        for market in event.get("markets", []):
+            label = str(market.get("groupItemTitle") or "")
+            lower, upper = parse_temperature_band(label)
+            buckets.append(
+                {
+                    "label": label,
+                    "lower": lower,
+                    "upper": upper,
+                    "market_id": str(market.get("id")),
+                    "closed": bool(market.get("closed")),
+                    "winner": (outcome_price_yes(market) or 0.0) > 0.99,
+                }
+            )
+        partition_ok, partition_problems = covers_continuously(
+            [(bucket["lower"], bucket["upper"]) for bucket in buckets],
+            allowed_gap=LADDER_GAP,
+        )
+        winner = next((index for index, bucket in enumerate(buckets) if bucket["winner"]), None)
+        settled = winner is not None
+        settled_count += int(settled)
+        partition_ok_count += int(partition_ok)
+
+        truth_row = truths.get((city, obs_day.isoformat() if obs_day else ""))
+        truth_value = None
+        truth_index = None
+        if truth_row:
+            truth_available += 1
+            try:
+                truth_value = float(truth_row.get("truth_value", ""))
+            except ValueError:
+                truth_value = None
+            if truth_value is not None:
+                truth_index = truth_bucket_index(truth_value, buckets)
+        in_winner = truth_index is not None and winner is not None and truth_index == winner
+        if truth_index is not None:
+            if in_winner:
+                truth_in_winner += 1
+            else:
+                truth_conflicts += 1
+        family_bucket = family_truth.setdefault(family, {"contracts": 0, "truth_available": 0, "truth_hits": 0, "truth_conflicts": 0})
+        family_bucket["contracts"] += 1
+        family_bucket["truth_available"] += int(truth_row is not None and truth_value is not None)
+        family_bucket["truth_hits"] += int(in_winner)
+        family_bucket["truth_conflicts"] += int(truth_index is not None and not in_winner)
+
+        cutoffs: dict[str, float] = {}
+        if obs_day is not None:
+            cutoffs["day_open"] = local_day_start_utc(city, obs_day).timestamp()
+        ended = _iso(event.get("endDate") or event.get("end_date") or "")
+        if ended is not None:
+            cutoffs["end_date"] = ended.timestamp()
+
+        row: dict[str, Any] = {
+            "city": city,
+            "observation_date": obs_day.isoformat() if obs_day else "",
+            "family": family,
+            "legs": len(buckets),
+            "labels": [bucket["label"] for bucket in buckets],
+            "partition_ok": partition_ok,
+            "partition_problems": partition_problems,
+            "settled": settled,
+            "winner_label": buckets[winner]["label"] if winner is not None else "",
+            "truth_value": truth_value,
+            "truth_kind": (truth_row or {}).get("truth_kind", ""),
+            "truth_source": (truth_row or {}).get("truth_source", ""),
+            "truth_bucket_label": buckets[truth_index]["label"] if truth_index is not None else "",
+            "truth_in_winner_bucket": in_winner,
+        }
+
+        climatology_row = climatologies.get((city, obs_day.isoformat() if obs_day else ""))
+        climatology_probs: list[float] | None = None
+        if climatology_row:
+            try:
+                labels = json.loads(climatology_row.get("labels", "[]"))
+                probs = json.loads(climatology_row.get("probs", "[]"))
+            except json.JSONDecodeError:
+                labels, probs = [], []
+            # The climatology table is aligned to the legs of its own ladder, so
+            # the probabilities are matched by label and not by position: the
+            # leg order of a snapshot is the market's own order.
+            by_label = dict(zip(labels, probs))
+            if len(by_label) == len(buckets) and all(
+                bucket["label"] in by_label for bucket in buckets
+            ):
+                climatology_probs = [float(by_label[bucket["label"]]) for bucket in buckets]
+
+        for reading in readings:
+            cutoff = cutoffs.get(reading)
+            prices = [
+                last_price_before(histories.get(bucket["market_id"], []) or [], cutoff) for bucket in buckets
+            ]
+            numeric = [price for price in prices if price is not None]
+            complete = len(numeric) == len(buckets) and bool(buckets)
+            verdict = coherence(numeric) if complete else coherence([])
+            row[f"{reading}_complete"] = complete
+            row[f"{reading}_price_sum"] = verdict.price_sum
+            row[f"{reading}_overround"] = verdict.deviation
+            row[f"{reading}_coherent"] = verdict.coherent
+            if verdict.coherent:
+                implied = implied_from_prices(numeric)
+                if winner is not None:
+                    row[f"{reading}_market_brier"] = multiclass_brier(implied, winner)
+                    row[f"{reading}_market_log_score"] = log_score(implied, winner)
+                if truth_index is not None:
+                    row[f"{reading}_truth_brier"] = multiclass_brier(implied, truth_index)
+                    row[f"{reading}_truth_log_score"] = log_score(implied, truth_index)
+                if climatology_probs is not None:
+                    row[f"{reading}_climatology_brier"] = multiclass_brier(climatology_probs, winner if winner is not None else truth_index)
+                    if truth_index is not None:
+                        row[f"{reading}_climatology_truth_brier"] = multiclass_brier(climatology_probs, truth_index)
+
+        rows.append(row)
+
+    # Per-reading statistics.  The two estimands stay apart: the market
+    # estimand is scored against the market's own settlement band, the truth
+    # estimand against the truth band.
+    def reading_stats(subset: list[dict[str, Any]], reading: str) -> dict[str, Any]:
+        complete = [row for row in subset if row.get(f"{reading}_complete")]
+        coherent = [row for row in complete if row.get(f"{reading}_coherent")]
+
+        def mean(key: str) -> float | None:
+            values = [row[key] for row in coherent if row.get(key) is not None]
+            return sum(values) / len(values) if values else None
+
+        beats = sum(
+            1
+            for row in coherent
+            if row.get(f"{reading}_truth_brier") is not None
+            and row.get(f"{reading}_climatology_truth_brier") is not None
+            and row[f"{reading}_truth_brier"] < row[f"{reading}_climatology_truth_brier"]
+        )
+        beats_market = sum(
+            1
+            for row in coherent
+            if row.get(f"{reading}_market_brier") is not None
+            and row.get(f"{reading}_climatology_brier") is not None
+            and row[f"{reading}_market_brier"] < row[f"{reading}_climatology_brier"]
+        )
+        return {
+            "complete": len(complete),
+            "coherent": len(coherent),
+            "scored": len(coherent),
+            "mean_price_sum": mean(f"{reading}_price_sum"),
+            "mean_market_brier": mean(f"{reading}_market_brier"),
+            "mean_truth_brier": mean(f"{reading}_truth_brier"),
+            "mean_climatology_brier": mean(f"{reading}_climatology_brier"),
+            "mean_climatology_truth_brier": mean(f"{reading}_climatology_truth_brier"),
+            "beats_climatology": beats,
+            "beats_climatology_market_estimate": beats_market,
+        }
+
+    reading_summary: dict[str, Any] = {
+        reading: reading_stats(rows, reading) for reading in readings
+    }
+    # The three contract families settle on different sources and their
+    # settlement windows do not overlap, so the family breakdown is reported
+    # next to the total.
+    family_readings: dict[str, Any] = {}
+    for family in sorted(family_counts):
+        subset = [row for row in rows if row["family"] == family]
+        family_readings[family] = {
+            reading: reading_stats(subset, reading) for reading in readings
+        }
+
+    columns: list[str] = []
+    for row in rows:
+        for key in row:
+            if key not in columns:
+                columns.append(key)
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({key: row.get(key, "") for key in columns})
+
+    summary = {
+        "contracts": len(rows),
+        "settled": settled_count,
+        "partition_ok": partition_ok_count,
+        "truth_available": truth_available,
+        "truth_in_winner_bucket": truth_in_winner,
+        "truth_conflicts": truth_conflicts,
+        "family_counts": family_counts,
+        "family_truth": family_truth,
+        "family_readings": family_readings,
+        "readings": reading_summary,
+        "estimands": {
+            "mean_market_brier": "market implied distribution scored against the market's own settlement band (the winning leg)",
+            "mean_truth_brier": "market implied distribution scored against the truth band (the band that contains the reconstructed observation)",
+            "mean_climatology_brier": "climatology distribution scored against the market's own settlement band",
+            "mean_climatology_truth_brier": "climatology distribution scored against the truth band",
+        },
+        "reading_convention": {
+            "day_open": "price at the local open of the observation day, before the day produced its own weather (honest nowcast reading)",
+            "end_date": "price at the contract settlement instant (contaminated by the settlement print on the winning leg)",
+        },
+        "snapshot": str(snapshot),
+        "truth_table": str(args.truth) if args.truth else None,
+        "climatology_table": str(args.climatology) if args.climatology else None,
+    }
+    summary_path = Path(args.summary)
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=2, ensure_ascii=False, default=str))
+
+
+if __name__ == "__main__":
+    main()

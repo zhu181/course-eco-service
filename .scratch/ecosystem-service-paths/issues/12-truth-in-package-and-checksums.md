@@ -27,3 +27,15 @@ Status: open
 * 本票与票 02 的关系：票 02 resolved 时写明「若论文以后采用新族的数字，需再开一票把真值侧搬进包内并补校验规则」——本票就是那一张。
 
 ## Comments
+
+## Answer
+
+（2026-11-26，部分可答 —— 票 19/21 的落地让「checksums 规则」这一条有了一个新样本，但「真值侧搬进包内」仍未决，票保持 open）
+
+**已经明确的部分（本次）：**
+
+* 新族产物 `data/processed/temp_daily_family_scores.csv` 与 `data/processed/temp_daily_family_summary.json` **不进** `scripts/checksums.py` 的清单（`PROCESSED_FILES` 仍是固定的 11 个已采用摘要，本次未增删），符合票 02「新族数字不进正文、不进 checksums 清单」的决定；`export/check.py` 本次也未加新规则（新族数字尚未被论文采用）。
+* 但**快照必须进**：路径 J 的冻结快照落在 `data/raw/20261126T130920Z/`，属 `data/raw/**` 全覆盖范围，故 `data/reference/CHECKSUMS.sha256` 已重算 —— 从 66 行变成 69 行，**只新增该快照的 3 行，其余 66 行逐字节不变**（`python scripts/checksums.py --check` → "OK: 69 files match the manifest"）。这条实测给出一个可复用的注意点：清单必须按 **LF 归一化后的内容**计算（在 Windows 工作树里 pipeline 写出的文件是 CRLF，而仓库里已提交的清单对应的是 LF/git blob 内容），否则会整份清单抖动。
+* 真值表与气候学表留在 `research/raw/heat_daily_family/`（`truth_table.csv` 290 行、`climatology_table.csv` 290 行），包内以 `--truth` / `--climatology` 读取 —— 与票 02 一致，且**没有**把 IEM / AviationWeather 的抓取搬进包内。
+
+**仍未决：** 真值侧（取数 + 缓存 + 口径 id + 多年基线）是否落地为包内模块（票 20 第 3 问），以及新族数字何时被论文采用、届时 `export/check.py` 需要补哪几条一致性规则。这两项都需要人工决断，本次不自行扩大范围。

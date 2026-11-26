@@ -229,6 +229,11 @@ def main() -> None:
         help="replay the weekly earthquake count family (needs a snapshot of that family)",
     )
     parser.add_argument(
+        "--with-temp-daily-family",
+        action="store_true",
+        help="replay the city daily high-temperature family (needs a snapshot of that family; off by default)",
+    )
+    parser.add_argument(
         "--without-phase2",
         action="store_true",
         help="skip the second-phase stages (scenario map and dual-channel decomposition)",
@@ -270,6 +275,19 @@ def main() -> None:
             [
                 "course_eco_service.pipeline.earthquake_family",
                 "--snapshot", as_repo_path(earthquake_snapshot),
+            ],
+        )
+
+    if args.with_temp_daily_family:
+        temp_daily_snapshot = resolve_family_snapshot("temp_daily_high")
+        run_step(
+            "city daily high-temperature family",
+            [
+                "course_eco_service.pipeline.temp_daily_family",
+                "--snapshot", as_repo_path(temp_daily_snapshot),
+                "--reading", "day_open", "--reading", "end_date",
+                "--truth", "research/raw/heat_daily_family/truth_table.csv",
+                "--climatology", "research/raw/heat_daily_family/climatology_table.csv",
             ],
         )
 

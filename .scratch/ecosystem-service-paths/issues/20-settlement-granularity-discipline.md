@@ -20,4 +20,16 @@ Status: open
 
 ## Answer
 
-（待答）
+（2026-11-26，部分可答 —— 票 19/21 的落地把其中两条纪律变成了包内可检查的形式，但清单落点与口径 id 登记仍未决，票保持 open）
+
+**已经落地（本次）：**
+
+* **族别级**：包内族模块按合同的 `resolutionSource` 判定结算族（`aviationweather.gov` → aw、`weather.gov/wrh/timeseries` → ts、`wunderground.com` → wu），并把族计数、族级真值命中（wu 70/70、ts 70/70、aw 150/150）与族级读法统计分开写进摘要。**用错族的源重建**因此在包内是可查的字段，而不是靠人记。
+* **观测集合级**：仍由研究侧实现（`research/raw/heat_daily_truth.py` 的 `regular_minute_rows()` 与 `FAMILY_REPORTS`），包内只以 `--truth` 外部真值表接入；包内因此**看不到**观测集合本身，只看到按口径标注的 `truth_kind`（`aw_aw_remark_max_then_convert` / `wu_wu_observed_whole_degrees` / `ts_ts_observed_whole_degrees`）——这既是票 02 的边界，也说明「观测集合级」这一条在包内**无法自证**。
+* **粒度级 / 产品级 / 时间级**：本次没有新增机制。基线仍用 ACIS `maxt` 与 ERA5（粒度不同），所以气候学比较是「非同源基线」比较；模块摘要的 `estimands` 字段逐条写明每个 Brier 的比较对象，是这条纪律在**结论措辞**上的落地，而不是在**取数**上的落地。
+
+**仍未决（本票其余部分）：**
+
+1. 「取真值前必须回答的五问」清单落在哪里（`docs/agents/domain.md` 还是新建 `docs/data-sources.md`），以及是否在每个族模块的 docstring 里引用 —— 本次未写。
+2. 口径 id 登记（`data/reference/resolution_sources.json`：合约族 / 产品 id / 粒度 / 窗口 / 备注）—— 本次未做。已知的必须登记项：IEM `report_type=3` 与 `report_type=4`、合同判 SPECI 看报文文本首部而非 `report_type`、AviationWeather METAR 的「次日 + 30 小时」窗口、ACIS 区域产品 id 只能用 id 查。
+3. 真值侧（取数 + 缓存 + 口径 id）是否落地成包内模块（`pipeline/truth_sources.py`）—— 本次明确**不搬**：高温族真值要 IEM 限流退避、要三套缓存，而票 02 已定「真值侧暂留 research/」；在清单与口径 id 落地之前搬进包内，等于把口径纪律散落进包内代码。

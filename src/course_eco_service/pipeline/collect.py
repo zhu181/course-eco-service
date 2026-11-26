@@ -31,7 +31,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -154,6 +154,94 @@ FAMILIES: dict[str, Family] = {
 }
 
 
+MONTH_SLUGS = (
+    "january",
+    "february",
+    "march",
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september",
+    "october",
+    "november",
+    "december",
+)
+
+
+class SlugPanelFamily:
+    """A ladder family that publishes one ladder per city per day.
+
+    Path J (the city daily high-temperature ladders) is a *panel*: a new
+    ladder appears every day for every city, so the family has no single
+    tag, no stable search result set and no end at which a crawl is
+    "complete".  A tag crawl or a free-text search can therefore only ever
+    return an arbitrary slice of the panel: it cannot be resumed after an
+    interruption, it cannot be rolled forward one day at a time, and it
+    re-downloads the same ladders over and over.
+
+    The slug is the stable discovery key instead.  Gamma serves an event by
+    ``?slug=`` and the slug of this family is deterministic
+    (``highest-temperature-in-<city>-on-<month>-<day>-<year>``), so a date
+    window maps onto an exact set of URLs.  The sweep is then incremental
+    (slugs already collected are skipped), de-duplicated (by event id and by
+    slug) and rollable day by day, which is what a daily panel needs.  The
+    title pattern stays as a guard so a slug that another market reuses
+    cannot leak into the family.
+    """
+
+    def __init__(
+        self,
+        name: str,
+        title_pattern: str,
+        cities: list[str],
+        slug_template: str,
+        label: str,
+    ) -> None:
+        self.name = name
+        self.title_pattern = re.compile(title_pattern, re.IGNORECASE)
+        self.cities = list(cities)
+        self.slug_template = slug_template
+        self.label = label
+        self.tag_ids: list[int] = []
+        self.search_queries: list[str] = []
+        self.bucket_kind = "continuous"
+
+    def matches(self, title: str) -> bool:
+        return bool(self.title_pattern.search(title)) and not is_partial_ladder(title)
+
+    def slug_for(self, city: str, day: date) -> str:
+        return self.slug_template.format(
+            city=city, month=MONTH_SLUGS[day.month - 1], day=day.day, year=day.year
+        )
+
+
+# The city daily high-temperature ladders (research/ecosystem-service-contract-paths.md
+# §20/§21).  The ten settlement cities are the ones the study uses; the slug
+# template was verified against all 1762 events of the 2026-06-01..2026-11-24 season.
+PANEL_FAMILIES: dict[str, SlugPanelFamily] = {
+    "temp_daily_high": SlugPanelFamily(
+        name="temp_daily_high",
+        title_pattern=r"^Highest temperature in .+ on [A-Za-z]+ \d{1,2}\?$",
+        cities=[
+            "atlanta",
+            "chicago",
+            "dallas",
+            "denver",
+            "houston",
+            "los-angeles",
+            "miami",
+            "nyc",
+            "paris",
+            "seoul",
+        ],
+        slug_template="highest-temperature-in-{city}-on-{month}-{day}-{year}",
+        label="city daily high-temperature ladder panel",
+    ),
+}
+
+
 def _get_json(url: str, retries: int = 4) -> Any:
     """GET a URL and parse JSON, with polite backoff on 429/5xx."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -212,6 +300,62 @@ def fetch_public_search_events(family: Family) -> list[dict[str, Any]]:
                 found[int(event["id"])] = event
         time.sleep(PACE_SECONDS)
     return list(found.values())
+
+
+def fetch_slug_events(
+    family: SlugPanelFamily,
+    windows: list[tuple[date, date]],
+    cities: list[str] | None = None,
+    known_slugs: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Sweep the slug space of a daily panel family over the date windows.
+
+    The panel publishes one ladder per city per day, so the discovery unit is
+    the (city, day) pair rather than the tag.  Each pair maps to exactly one
+    slug, which makes the sweep incremental (``known_slugs`` holds the slugs
+    a previous run already collected), de-duplicated (by event id and by
+    slug) and rollable forward one day at a time.  More than one window can
+    be given, because the settlement windows of the three contract families
+    do not overlap.
+    """
+    matched: dict[int, dict[str, Any]] = {}
+    known = known_slugs or set()
+    selected = cities or family.cities
+    for start, end in windows:
+        day = start
+        while day <= end:
+            for city in selected:
+                slug = family.slug_for(city, day)
+                if slug in known:
+                    continue
+                query = urllib.parse.urlencode({"slug": slug})
+                payload = _get_json(f"{GAMMA}/events?{query}")
+                for event in payload if isinstance(payload, list) else []:
+                    if event.get("slug") != slug:
+                        continue
+                    if not family.matches(event.get("title", "")):
+                        continue
+                    matched[int(event["id"])] = event
+                time.sleep(PACE_SECONDS)
+            day += timedelta(days=1)
+    return list(matched.values())
+
+
+def project_event(event: dict[str, Any]) -> dict[str, Any]:
+    """Drop the per-leg copies of the event description and the artwork.
+
+    Gamma repeats the event description and the artwork URLs in every leg of
+    a ladder: for the city daily ladders this is 83 % of the payload (a
+    91.9 kB event carries four 4.6 kB copies of the same text).  The
+    event-level copy is kept, so nothing the analysis layer reads is lost.
+    """
+    projected = dict(event)
+    markets = []
+    for market in event.get("markets", []):
+        trimmed = {k: v for k, v in market.items() if k not in ("description", "image", "icon")}
+        markets.append(trimmed)
+    projected["markets"] = markets
+    return projected
 
 
 def yes_token_id(market: dict[str, Any]) -> str | None:
@@ -329,9 +473,98 @@ def collect(
     return snapshot_dir
 
 
+def collect_panel(
+    output_root: Path,
+    family: SlugPanelFamily,
+    windows: list[tuple[date, date]],
+    cities: list[str] | None = None,
+    fidelity: int = 1440,
+    include_clob_history: bool = True,
+    known_slugs: set[str] | None = None,
+    resumed_from: str | None = None,
+) -> Path:
+    """Collect a daily panel family and write a frozen snapshot.
+
+    The panel is discovered by slug sweep, so the same command can be run
+    again for the next day and only the new ladders are downloaded.  The
+    per-leg price history comes from the public Polymarket CLOB endpoints.
+    """
+    events: dict[int, dict[str, Any]] = {}
+    for event in fetch_slug_events(family, windows, cities=cities, known_slugs=known_slugs):
+        events[int(event["id"])] = event
+
+    ordered = sorted(events.values(), key=lambda e: (e.get("title", ""), int(e["id"])))
+    events = ordered
+
+    histories: dict[str, list[dict[str, float]]] = {}
+    if include_clob_history:
+        for event in events:
+            for market in event.get("markets", []):
+                token_id = yes_token_id(market)
+                if not token_id:
+                    continue
+                time.sleep(PACE_SECONDS)
+                try:
+                    histories[str(market["id"])] = fetch_price_history(token_id, fidelity)
+                except RuntimeError as error:
+                    print(f"  ! history fetch failed for market {market.get('id')}: {error}")
+    else:
+        print(
+            "  - CLOB price history skipped (--no-clob-history); the snapshot then "
+            "carries event metadata only, not the implied ladder prices"
+        )
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    snapshot_dir = output_root / stamp
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    projected = [project_event(event) for event in events]
+    (snapshot_dir / "events.json").write_text(
+        json.dumps(projected, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
+    )
+    (snapshot_dir / "histories.json").write_text(
+        json.dumps(histories, ensure_ascii=False), encoding="utf-8", newline="\n"
+    )
+    manifest = {
+        "fetched_at_utc": stamp,
+        "family": family.name,
+        "family_label": family.label,
+        "bucket_kind": family.bucket_kind,
+        "gamma_base": GAMMA,
+        "clob_base": CLOB if include_clob_history else None,
+        "clob_history": include_clob_history,
+        "discovery": "slug-sweep",
+        "slug_template": family.slug_template,
+        "date_windows": [
+            {"start": start.isoformat(), "end": end.isoformat()} for start, end in windows
+        ],
+        "cities": cities or family.cities,
+        "resumed_from": resumed_from,
+        "projection": {
+            "dropped_market_keys": ["description", "image", "icon"],
+            "reason": (
+                "Gamma repeats the event description and the artwork URLs in every leg "
+                "(83 % of the payload); the event-level copy is kept."
+            ),
+        },
+        "tag_ids": [],
+        "search_queries": [],
+        "fidelity_minutes": fidelity,
+        "interval": "max",
+        "events": len(events),
+        "legs": sum(len(e.get("markets", [])) for e in events),
+        "legs_with_history": len(histories),
+        "event_titles": [e.get("title") for e in events],
+        "note": "Raw snapshot, committed to the repository. Analysis must read this directory.",
+    }
+    (snapshot_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
+    )
+    return snapshot_dir
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--family", choices=sorted(FAMILIES), default="temperature")
+    parser.add_argument("--family", choices=sorted(set(FAMILIES) | set(PANEL_FAMILIES)), default="temperature")
     parser.add_argument("--output-root", default="data/raw", type=Path)
     parser.add_argument("--limit-events", type=int, default=0, help="0 means all")
     parser.add_argument("--fidelity", type=int, default=1440)
@@ -342,16 +575,76 @@ def main() -> None:
         "endpoints are public and need no authentication, so history is collected "
         "by default)",
     )
+    parser.add_argument(
+        "--start-date",
+        help="first observation day of a daily panel family (YYYY-MM-DD)",
+    )
+    parser.add_argument(
+        "--end-date",
+        help="last observation day of a daily panel family (YYYY-MM-DD)",
+    )
+    parser.add_argument(
+        "--window",
+        action="append",
+        default=[],
+        metavar="START:END",
+        help="an observation-day window of a daily panel family (YYYY-MM-DD:YYYY-MM-DD); "
+        "repeat for several windows, e.g. one per contract family",
+    )
+    parser.add_argument(
+        "--cities",
+        help="comma separated city slugs for a daily panel family (default: all)",
+    )
+    parser.add_argument(
+        "--resume-from",
+        type=Path,
+        help="snapshot directory of an earlier panel run; its slugs are skipped, so "
+        "the sweep only collects what is new",
+    )
     args = parser.parse_args()
 
-    family = FAMILIES[args.family]
-    snapshot_dir = collect(
-        args.output_root,
-        family,
-        limit_events=args.limit_events or None,
-        fidelity=args.fidelity,
-        include_clob_history=not args.no_clob_history,
-    )
+    if args.family in PANEL_FAMILIES:
+        family = PANEL_FAMILIES[args.family]
+        windows: list[tuple[date, date]] = []
+        for text in args.window:
+            try:
+                start_text, end_text = text.split(":")
+                windows.append((date.fromisoformat(start_text), date.fromisoformat(end_text)))
+            except ValueError:
+                parser.error(f"--window needs START:END as YYYY-MM-DD:YYYY-MM-DD, got {text!r}")
+        if args.start_date and args.end_date:
+            windows.append((date.fromisoformat(args.start_date), date.fromisoformat(args.end_date)))
+        if not windows:
+            parser.error(
+                "a daily panel family needs --start-date/--end-date or --window: the "
+                "panel has no tag to crawl, its ladders are found by date and city"
+            )
+        cities = [c.strip() for c in args.cities.split(",") if c.strip()] if args.cities else None
+        known_slugs: set[str] = set()
+        resumed_from = None
+        if args.resume_from:
+            previous = json.loads((args.resume_from / "events.json").read_text(encoding="utf-8"))
+            known_slugs = {event.get("slug") for event in previous if event.get("slug")}
+            resumed_from = str(args.resume_from)
+        snapshot_dir = collect_panel(
+            args.output_root,
+            family,
+            windows,
+            cities=cities,
+            fidelity=args.fidelity,
+            include_clob_history=not args.no_clob_history,
+            known_slugs=known_slugs,
+            resumed_from=resumed_from,
+        )
+    else:
+        family = FAMILIES[args.family]
+        snapshot_dir = collect(
+            args.output_root,
+            family,
+            limit_events=args.limit_events or None,
+            fidelity=args.fidelity,
+            include_clob_history=not args.no_clob_history,
+        )
     print(f"snapshot written to {snapshot_dir}")
 
 
