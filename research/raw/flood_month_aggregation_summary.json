@@ -1,0 +1,98 @@
+{
+ "cities": {
+  "New York": {
+   "station": "USW00094728",
+   "events_total": 182,
+   "event_months": 90,
+   "event_months_with_reported_loss": 2,
+   "reported_share_of_event_months": 0.022222222222222223,
+   "months_with_loss": [
+    "2010-08",
+    "2021-09"
+   ],
+   "variant_A_month_aggregate_loglog": {
+    "n": 2,
+    "slope": null,
+    "intercept": null,
+    "r2": null,
+    "t": null,
+    "p_approx": null
+   },
+   "variant_A_month_aggregate_log1p_all_event_months": {
+    "n": 90,
+    "slope": 0.6195446350704616,
+    "intercept": -0.8192772639400863,
+    "r2": 0.010673621633250868,
+    "t": 0.9743779411298493,
+    "p_approx": 0.3325397714690015,
+    "resid_sd": 2.332106408419145
+   },
+   "variant_B_event_level_loglog": {
+    "n": 2,
+    "slope": null,
+    "intercept": null,
+    "r2": null,
+    "t": null,
+    "p_approx": null
+   }
+  },
+  "Seattle": {
+   "station": "USW00024233",
+   "events_total": 33,
+   "event_months": 26,
+   "event_months_with_reported_loss": 21,
+   "reported_share_of_event_months": 0.8076923076923077,
+   "months_with_loss": [
+    "2003-09",
+    "2003-10",
+    "2004-08",
+    "2005-09",
+    "2005-12",
+    "2006-01",
+    "2006-11",
+    "2006-12",
+    "2007-12",
+    "2008-11",
+    "2009-01",
+    "2010-12",
+    "2011-01",
+    "2013-09",
+    "2015-10",
+    "2015-11",
+    "2015-12",
+    "2017-02",
+    "2021-01",
+    "2021-11",
+    "2022-01"
+   ],
+   "variant_A_month_aggregate_loglog": {
+    "n": 21,
+    "slope": 1.7729424012992683,
+    "intercept": 10.113876949703368,
+    "r2": 0.2527718496823922,
+    "t": 2.5352135148478885,
+    "p_approx": 0.02018168012494316,
+    "resid_sd": 2.374492900677449
+   },
+   "variant_A_month_aggregate_log1p_all_event_months": {
+    "n": 26,
+    "slope": 3.649323828664993,
+    "intercept": 3.583057941180071,
+    "r2": 0.1145856032019955,
+    "t": 1.762371085272078,
+    "p_approx": 0.09073971110481793,
+    "resid_sd": 5.636143011178385
+   },
+   "variant_B_event_level_loglog": {
+    "n": 23,
+    "slope": 1.9021692918198227,
+    "intercept": 9.58744206087427,
+    "r2": 0.2532534116896574,
+    "t": 2.6687056564596214,
+    "p_approx": 0.014371510035047521,
+    "resid_sd": 2.471088463716541
+   }
+  }
+ },
+ "note": "log-log regressions; loss in USD, precipitation in inches. Month-level variants use the same monthly series the market prices."
+}

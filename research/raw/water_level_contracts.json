@@ -1,0 +1,752 @@
+{
+ "lowest-great-salt-lake-elevation-in-2026": {
+  "title": "Lowest Great Salt Lake elevation in 2026?",
+  "end_date": "2027-01-02T04:59:00Z",
+  "closed": false,
+  "description": "This market will resolve according to the lowest daily mean lake elevation, in feet above the National Geodetic Vertical Datum of 1929, recorded at the Great Salt Lake at Saltair Boat Harbor, UT gage (USGS site 10010000) between January 1 and December 31, 2026, as published by the United States Geological Survey (USGS) for parameter code 62614. Exactly one outcome in this market will resolve to \"Yes\".\n\nThe lowest daily reading in the year decides this market, including readings already recorded earlier in 2026; the level does not need to be sustained. If USGS does not publish a reading for one or more days, this market will resolve according to the lowest reading among the days that are published.\n\nUSGS reports lake elevation at this gage to 1 decimal place, and values will be used exactly as published, without rounding. Should USGS publish a value carrying more decimal places, it will first be rounded half up to 1 decimal place, so that 4,189.45 ft becomes 4,189.5 ft. The ranges cover consecutive one-decimal values and leave none out, so every reading falls in exactly one range: a lowest reading of exactly 4,189.3 ft resolves the range beginning at 4,189.3 ft to \"Yes\" and every other range to \"No\".\n\nThis market will resolve on the values published at the time of resolution, whether flagged provisional (\"P\") or approved (\"A\"); revisions published afterward will not be considered, except where the correction provision below applies.\n\nIf any data remains unpublished or unfinalized, this market will remain open for up to 2 calendar days (ET) after December 31, 2026; it will then resolve based on the finalized data published up to that point.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after such data is first released to allow for corrections; this applies only to clerical or similar errors, not to USGS differing from other sources.\n\nIf the source is unavailable, this market may be extended to January 15, 2027, 11:59 PM ET. If no data for the window is available by then, this market will resolve to \"Below 4,189.3 ft\".\n\nThe primary resolution source for this market will be the USGS Daily Values service for site 10010000; however, a consensus of credible reporting may also be used. The service is available here: https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb",
+  "markets": [
+   {
+    "question": "Will the lowest 2026 Great Salt Lake elevation be below 4,189.3 ft?",
+    "group_item_title": "Below 4,189.3 ft",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0.018",
+     "0.982"
+    ],
+    "clob_token_ids": [
+     "59766623471075032890630256832686347379463216879716474003463767059802956625629",
+     "19975153937973914710027498425681625999859400698409278029225121170870538813256"
+    ],
+    "end_date": "2027-01-02T04:59:00Z",
+    "start_date": "2026-09-22T19:15:47Z",
+    "created_at": "2026-09-22T19:15:30.660415Z",
+    "uma_end_date": null,
+    "uma_resolution_status": null,
+    "closed_time": null,
+    "resolution_source": "https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb",
+    "volume": "21083.363973",
+    "liquidity": "1038.56684",
+    "best_bid": 0.005,
+    "best_ask": 0.031,
+    "last_trade_price": 0.019,
+    "description": "This market will resolve according to the lowest daily mean lake elevation, in feet above the National Geodetic Vertical Datum of 1929, recorded at the Great Salt Lake at Saltair Boat Harbor, UT gage (USGS site 10010000) between January 1 and December 31, 2026, as published by the United States Geological Survey (USGS) for parameter code 62614. Exactly one outcome in this market will resolve to \"Yes\".\n\nThe lowest daily reading in the year decides this market, including readings already recorded earlier in 2026; the level does not need to be sustained. If USGS does not publish a reading for one or more days, this market will resolve according to the lowest reading among the days that are published.\n\nUSGS reports lake elevation at this gage to 1 decimal place, and values will be used exactly as published, without rounding. Should USGS publish a value carrying more decimal places, it will first be rounded half up to 1 decimal place, so that 4,189.45 ft becomes 4,189.5 ft. The ranges cover consecutive one-decimal values and leave none out, so every reading falls in exactly one range: a lowest reading of exactly 4,189.3 ft resolves the range beginning at 4,189.3 ft to \"Yes\" and every other range to \"No\".\n\nThis market will resolve on the values published at the time of resolution, whether flagged provisional (\"P\") or approved (\"A\"); revisions published afterward will not be considered, except where the correction provision below applies.\n\nIf any data remains unpublished or unfinalized, this market will remain open for up to 2 calendar days (ET) after December 31, 2026; it will then resolve based on the finalized data published up to that point.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after such data is first released to allow for corrections; this applies only to clerical or similar errors, not to USGS differing from other sources.\n\nIf the source is unavailable, this market may be extended to January 15, 2027, 11:59 PM ET. If no data for the window is available by then, this market will resolve to \"Below 4,189.3 ft\".\n\nThe primary resolution source for this market will be the USGS Daily Values service for site 10010000; however, a consensus of credible reporting may also be used. The service is available here: https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb"
+   },
+   {
+    "question": "Will the lowest 2026 Great Salt Lake elevation be 4,189.3 or 4,189.4 ft?",
+    "group_item_title": "4,189.3 or 4,189.4 ft",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0.9805",
+     "0.0195"
+    ],
+    "clob_token_ids": [
+     "53334267867896358299814788649474424793748208081546425789047920327894037607848",
+     "47540763151897584455646190780748910630564453278979477691590851940659307679328"
+    ],
+    "end_date": "2027-01-02T04:59:00Z",
+    "start_date": "2026-09-22T19:15:47Z",
+    "created_at": "2026-09-22T19:15:31.107532Z",
+    "uma_end_date": null,
+    "uma_resolution_status": null,
+    "closed_time": null,
+    "resolution_source": "https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb",
+    "volume": "21486.346126",
+    "liquidity": "1184.93422",
+    "best_bid": 0.968,
+    "best_ask": 0.993,
+    "last_trade_price": 0.94,
+    "description": "This market will resolve according to the lowest daily mean lake elevation, in feet above the National Geodetic Vertical Datum of 1929, recorded at the Great Salt Lake at Saltair Boat Harbor, UT gage (USGS site 10010000) between January 1 and December 31, 2026, as published by the United States Geological Survey (USGS) for parameter code 62614. Exactly one outcome in this market will resolve to \"Yes\".\n\nThe lowest daily reading in the year decides this market, including readings already recorded earlier in 2026; the level does not need to be sustained. If USGS does not publish a reading for one or more days, this market will resolve according to the lowest reading among the days that are published.\n\nUSGS reports lake elevation at this gage to 1 decimal place, and values will be used exactly as published, without rounding. Should USGS publish a value carrying more decimal places, it will first be rounded half up to 1 decimal place, so that 4,189.45 ft becomes 4,189.5 ft. The ranges cover consecutive one-decimal values and leave none out, so every reading falls in exactly one range: a lowest reading of exactly 4,189.3 ft resolves the range beginning at 4,189.3 ft to \"Yes\" and every other range to \"No\".\n\nThis market will resolve on the values published at the time of resolution, whether flagged provisional (\"P\") or approved (\"A\"); revisions published afterward will not be considered, except where the correction provision below applies.\n\nIf any data remains unpublished or unfinalized, this market will remain open for up to 2 calendar days (ET) after December 31, 2026; it will then resolve based on the finalized data published up to that point.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after such data is first released to allow for corrections; this applies only to clerical or similar errors, not to USGS differing from other sources.\n\nIf the source is unavailable, this market may be extended to January 15, 2027, 11:59 PM ET. If no data for the window is available by then, this market will resolve to \"Below 4,189.3 ft\".\n\nThe primary resolution source for this market will be the USGS Daily Values service for site 10010000; however, a consensus of credible reporting may also be used. The service is available here: https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb"
+   },
+   {
+    "question": "Will the lowest 2026 Great Salt Lake elevation be 4,189.5 or 4,189.6 ft?",
+    "group_item_title": "4,189.5 or 4,189.6 ft",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0.016",
+     "0.984"
+    ],
+    "clob_token_ids": [
+     "60367815916167479837276918581892577084392273002624624464483907270414515347463",
+     "854434692224649994362789945013297121435849748725797762698410932100267719480"
+    ],
+    "end_date": "2027-01-02T04:59:00Z",
+    "start_date": "2026-09-22T19:15:47Z",
+    "created_at": "2026-09-22T19:15:31.394928Z",
+    "uma_end_date": null,
+    "uma_resolution_status": null,
+    "closed_time": null,
+    "resolution_source": "https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb",
+    "volume": "14779.989734",
+    "liquidity": "867.90932",
+    "best_bid": 0.004,
+    "best_ask": 0.029,
+    "last_trade_price": 0.009,
+    "description": "This market will resolve according to the lowest daily mean lake elevation, in feet above the National Geodetic Vertical Datum of 1929, recorded at the Great Salt Lake at Saltair Boat Harbor, UT gage (USGS site 10010000) between January 1 and December 31, 2026, as published by the United States Geological Survey (USGS) for parameter code 62614. Exactly one outcome in this market will resolve to \"Yes\".\n\nThe lowest daily reading in the year decides this market, including readings already recorded earlier in 2026; the level does not need to be sustained. If USGS does not publish a reading for one or more days, this market will resolve according to the lowest reading among the days that are published.\n\nUSGS reports lake elevation at this gage to 1 decimal place, and values will be used exactly as published, without rounding. Should USGS publish a value carrying more decimal places, it will first be rounded half up to 1 decimal place, so that 4,189.45 ft becomes 4,189.5 ft. The ranges cover consecutive one-decimal values and leave none out, so every reading falls in exactly one range: a lowest reading of exactly 4,189.3 ft resolves the range beginning at 4,189.3 ft to \"Yes\" and every other range to \"No\".\n\nThis market will resolve on the values published at the time of resolution, whether flagged provisional (\"P\") or approved (\"A\"); revisions published afterward will not be considered, except where the correction provision below applies.\n\nIf any data remains unpublished or unfinalized, this market will remain open for up to 2 calendar days (ET) after December 31, 2026; it will then resolve based on the finalized data published up to that point.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after such data is first released to allow for corrections; this applies only to clerical or similar errors, not to USGS differing from other sources.\n\nIf the source is unavailable, this market may be extended to January 15, 2027, 11:59 PM ET. If no data for the window is available by then, this market will resolve to \"Below 4,189.3 ft\".\n\nThe primary resolution source for this market will be the USGS Daily Values service for site 10010000; however, a consensus of credible reporting may also be used. The service is available here: https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb"
+   },
+   {
+    "question": "Will the lowest 2026 Great Salt Lake elevation be 4,189.7 ft or more?",
+    "group_item_title": "4,189.7 ft or more",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0.004",
+     "0.996"
+    ],
+    "clob_token_ids": [
+     "108698149661841155728367006069374646062259393282253788091210505481108579807779",
+     "95475236294759321857793477273998162340900008774681421639815579401783423478643"
+    ],
+    "end_date": "2027-01-02T04:59:00Z",
+    "start_date": "2026-09-22T19:15:47Z",
+    "created_at": "2026-09-22T19:15:31.669335Z",
+    "uma_end_date": null,
+    "uma_resolution_status": null,
+    "closed_time": null,
+    "resolution_source": "https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb",
+    "volume": "4534.923701",
+    "liquidity": "1652.24956",
+    "best_bid": 0.001,
+    "best_ask": 0.007,
+    "last_trade_price": 0.001,
+    "description": "This market will resolve according to the lowest daily mean lake elevation, in feet above the National Geodetic Vertical Datum of 1929, recorded at the Great Salt Lake at Saltair Boat Harbor, UT gage (USGS site 10010000) between January 1 and December 31, 2026, as published by the United States Geological Survey (USGS) for parameter code 62614. Exactly one outcome in this market will resolve to \"Yes\".\n\nThe lowest daily reading in the year decides this market, including readings already recorded earlier in 2026; the level does not need to be sustained. If USGS does not publish a reading for one or more days, this market will resolve according to the lowest reading among the days that are published.\n\nUSGS reports lake elevation at this gage to 1 decimal place, and values will be used exactly as published, without rounding. Should USGS publish a value carrying more decimal places, it will first be rounded half up to 1 decimal place, so that 4,189.45 ft becomes 4,189.5 ft. The ranges cover consecutive one-decimal values and leave none out, so every reading falls in exactly one range: a lowest reading of exactly 4,189.3 ft resolves the range beginning at 4,189.3 ft to \"Yes\" and every other range to \"No\".\n\nThis market will resolve on the values published at the time of resolution, whether flagged provisional (\"P\") or approved (\"A\"); revisions published afterward will not be considered, except where the correction provision below applies.\n\nIf any data remains unpublished or unfinalized, this market will remain open for up to 2 calendar days (ET) after December 31, 2026; it will then resolve based on the finalized data published up to that point.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after such data is first released to allow for corrections; this applies only to clerical or similar errors, not to USGS differing from other sources.\n\nIf the source is unavailable, this market may be extended to January 15, 2027, 11:59 PM ET. If no data for the window is available by then, this market will resolve to \"Below 4,189.3 ft\".\n\nThe primary resolution source for this market will be the USGS Daily Values service for site 10010000; however, a consensus of credible reporting may also be used. The service is available here: https://waterservices.usgs.gov/nwis/dv/?sites=10010000&parameterCd=62614&startDT=2026-01-01&endDT=2026-12-31&format=rdb"
+   }
+  ]
+ },
+ "how-low-will-lake-powell-drop-1786980780361": {
+  "title": "How low will Lake Powell drop?",
+  "end_date": "2027-04-16T03:59:00Z",
+  "closed": false,
+  "description": "This market resolves based on the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam) between market creation and March 31, 2027, as published by the U.S. Bureau of Reclamation. See each individual market for its bracket and full resolution terms.\n\nBecause a lower reading can occur at any point up to March 31, 2027, all outcomes are settled after the window closes, based on the lowest daily elevation recorded during the window.\n\nThe resolution source is the minimum daily lake elevation published by the U.S. Bureau of Reclamation for Lake Powell at Glen Canyon Dam, available at https://data.usbr.gov/catalog/2362/item/508. USBR data is provisional and subject to revision; the lowest daily elevation reflected in USBR data as of April 15, 2027 governs, and revisions published after April 15, 2027 will not change the outcome. Daily elevation data published at https://lakepowell.water-data.com/ may also be referenced, but if it disagrees with USBR, the USBR value governs.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.",
+  "markets": [
+   {
+    "question": "Will Lake Powell's minimum elevation stay above 3,510 ft?",
+    "group_item_title": "Above 3,510 ft",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0.9815",
+     "0.0185"
+    ],
+    "clob_token_ids": [
+     "14522204890638844331592700473732493950659882187111150913988990992713490937379",
+     "21696317412266140314253331683493301207934163678396021829684495201627571914665"
+    ],
+    "end_date": "2027-04-16T03:59:00Z",
+    "start_date": "2026-08-17T21:49:59Z",
+    "created_at": "2026-08-17T21:49:45.91244Z",
+    "uma_end_date": null,
+    "uma_resolution_status": null,
+    "closed_time": null,
+    "resolution_source": "https://data.usbr.gov/catalog/2362/item/508",
+    "volume": "64243.740059",
+    "liquidity": "4566.65822",
+    "best_bid": 0.981,
+    "best_ask": 0.982,
+    "last_trade_price": 0.981,
+    "description": "This market resolves \"Yes\" if the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam, USBR site) between market creation and March 31, 2027 does not fall below 3,510.00 feet. Otherwise, this market resolves \"No.\"\n\nResolution is determined by the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam, USBR site) between market creation and March 31, 2027. Because a lower reading can occur at any point up to March 31, 2027, all outcomes are settled after the window closes, based on the lowest daily elevation recorded during the window.\n\nThe resolution source is the minimum daily lake elevation published by the U.S. Bureau of Reclamation for Lake Powell at Glen Canyon Dam, available at https://data.usbr.gov/catalog/2362/item/508. USBR data is provisional and subject to revision; the lowest daily elevation reflected in USBR data as of April 15, 2027 governs, and revisions published after April 15, 2027 will not change the outcome. Daily elevation data published at https://lakepowell.water-data.com/ may also be referenced, but if it disagrees with USBR, the USBR value governs.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market."
+   },
+   {
+    "question": "Will Lake Powell's minimum elevation be at least 3,500 but below 3,510 ft?",
+    "group_item_title": "3,500–3,510 ft",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0.0135",
+     "0.9865"
+    ],
+    "clob_token_ids": [
+     "94760758155266357480784596758922864476001301456691392514952191116163343725020",
+     "48624154286623161133101699739214049787672155922701341617300513628883408448026"
+    ],
+    "end_date": "2027-04-16T03:59:00Z",
+    "start_date": "2026-08-17T21:49:59Z",
+    "created_at": "2026-08-17T21:49:46.043036Z",
+    "uma_end_date": null,
+    "uma_resolution_status": null,
+    "closed_time": null,
+    "resolution_source": "https://data.usbr.gov/catalog/2362/item/508",
+    "volume": "45742.998533",
+    "liquidity": "3564.67059",
+    "best_bid": 0.011,
+    "best_ask": 0.016,
+    "last_trade_price": 0.01,
+    "description": "This market resolves \"Yes\" if the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam, USBR site) between market creation and March 31, 2027 falls below 3,510.00 feet but does not fall below 3,500.00 feet. Otherwise, this market resolves \"No.\"\n\nResolution is determined by the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam, USBR site) between market creation and March 31, 2027. Because a lower reading can occur at any point up to March 31, 2027, all outcomes are settled after the window closes, based on the lowest daily elevation recorded during the window.\n\nThe resolution source is the minimum daily lake elevation published by the U.S. Bureau of Reclamation for Lake Powell at Glen Canyon Dam, available at https://data.usbr.gov/catalog/2362/item/508. USBR data is provisional and subject to revision; the lowest daily elevation reflected in USBR data as of April 15, 2027 governs, and revisions published after April 15, 2027 will not change the outcome. Daily elevation data published at https://lakepowell.water-data.com/ may also be referenced, but if it disagrees with USBR, the USBR value governs.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market."
+   },
+   {
+    "question": "Will Lake Powell's minimum elevation be at least 3,490 but below 3,500 ft?",
+    "group_item_title": "3,490–3,500 ft",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0.004",
+     "0.996"
+    ],
+    "clob_token_ids": [
+     "59547849076256999750671691658619842931579913038661526804001855275183477761667",
+     "90795281583357663469408876917926698380214147778781132056805342448218525673796"
+    ],
+    "end_date": "2027-04-16T03:59:00Z",
+    "start_date": "2026-08-17T21:49:59Z",
+    "created_at": "2026-08-17T21:49:46.173143Z",
+    "uma_end_date": null,
+    "uma_resolution_status": null,
+    "closed_time": null,
+    "resolution_source": "https://data.usbr.gov/catalog/2362/item/508",
+    "volume": "7169.325658",
+    "liquidity": "3664.21913",
+    "best_bid": 0.002,
+    "best_ask": 0.006,
+    "last_trade_price": 0.002,
+    "description": "This market resolves \"Yes\" if the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam, USBR site) between market creation and March 31, 2027 falls below 3,500.00 feet but does not fall below 3,490.00 feet. Otherwise, this market resolves \"No.\"\n\nResolution is determined by the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam, USBR site) between market creation and March 31, 2027. Because a lower reading can occur at any point up to March 31, 2027, all outcomes are settled after the window closes, based on the lowest daily elevation recorded during the window.\n\nThe resolution source is the minimum daily lake elevation published by the U.S. Bureau of Reclamation for Lake Powell at Glen Canyon Dam, available at https://data.usbr.gov/catalog/2362/item/508. USBR data is provisional and subject to revision; the lowest daily elevation reflected in USBR data as of April 15, 2027 governs, and revisions published after April 15, 2027 will not change the outcome. Daily elevation data published at https://lakepowell.water-data.com/ may also be referenced, but if it disagrees with USBR, the USBR value governs.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market."
+   },
+   {
+    "question": "Will Lake Powell's minimum elevation fall below 3,490 ft?",
+    "group_item_title": "Below 3,490 ft",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0.0045",
+     "0.9955"
+    ],
+    "clob_token_ids": [
+     "7725457625141616343745637211818450586378646568889628162292314691922031444461",
+     "112035952810417713777364234566969087930798787516039780152380145632313721993440"
+    ],
+    "end_date": "2027-04-16T03:59:00Z",
+    "start_date": "2026-08-17T21:49:59Z",
+    "created_at": "2026-08-17T21:49:46.302004Z",
+    "uma_end_date": null,
+    "uma_resolution_status": null,
+    "closed_time": null,
+    "resolution_source": "https://data.usbr.gov/catalog/2362/item/508",
+    "volume": "6736.178739999999",
+    "liquidity": "3131.48531",
+    "best_bid": 0.002,
+    "best_ask": 0.007,
+    "last_trade_price": 0.002,
+    "description": "This market resolves \"Yes\" if the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam, USBR site) between market creation and March 31, 2027 falls below 3,490.00 feet. Otherwise, this market resolves \"No.\" For reference, 3,490 feet is the minimum power pool elevation below which Glen Canyon Dam can no longer generate hydroelectric power.\n\nResolution is determined by the lowest daily elevation recorded at Lake Powell (Glen Canyon Dam, USBR site) between market creation and March 31, 2027. Because a lower reading can occur at any point up to March 31, 2027, all outcomes are settled after the window closes, based on the lowest daily elevation recorded during the window.\n\nThe resolution source is the minimum daily lake elevation published by the U.S. Bureau of Reclamation for Lake Powell at Glen Canyon Dam, available at https://data.usbr.gov/catalog/2362/item/508. USBR data is provisional and subject to revision; the lowest daily elevation reflected in USBR data as of April 15, 2027 governs, and revisions published after April 15, 2027 will not change the outcome. Daily elevation data published at https://lakepowell.water-data.com/ may also be referenced, but if it disagrees with USBR, the USBR value governs.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market."
+   }
+  ]
+ },
+ "when-will-the-rhine-river-return-to-normal-levels-20260906": {
+  "title": "When will the Rhine River return to normal levels?",
+  "end_date": "2026-11-01T23:59:00Z",
+  "closed": true,
+  "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after November 1, 2026 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\" If readings for timestamps on or after November 1, 2026 (Berlin time) have not been recorded on the resolution source by November 2, 2026, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100).",
+  "markets": [
+   {
+    "question": "Will the Rhine River return to normal levels before September 15, 2026?",
+    "group_item_title": "Before September 15, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "52122386894054259710620590695416908227354289244358013526957899825079773719457",
+     "79062173517292613043130204734389498465817126458578146162230966716663407554119"
+    ],
+    "end_date": "2026-09-15T23:59:00Z",
+    "start_date": "2026-09-06T16:26:59Z",
+    "created_at": "2026-09-06T16:26:42.764186Z",
+    "uma_end_date": "2026-09-16T02:54:42Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-09-16 02:54:42+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "7749.972024",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.008,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after November 1, 2026 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\" If readings for timestamps on or after November 1, 2026 (Berlin time) have not been recorded on the resolution source by November 2, 2026, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   },
+   {
+    "question": "Will the Rhine River return to normal levels between September 15 and September 30, 2026?",
+    "group_item_title": "September 15 - 30, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "78056927738852994012708286050917770793756407474063470844184817463681002002053",
+     "23690753722459198220650922424425015630540458132445533113418993589102202350784"
+    ],
+    "end_date": "2026-09-30T23:59:00Z",
+    "start_date": "2026-09-06T16:26:59Z",
+    "created_at": "2026-09-06T16:26:42.997608Z",
+    "uma_end_date": "2026-10-01T01:01:11Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-10-01 01:01:11+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "18813.983258",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.001,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after November 1, 2026 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\" If readings for timestamps on or after November 1, 2026 (Berlin time) have not been recorded on the resolution source by November 2, 2026, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   },
+   {
+    "question": "Will the Rhine River return to normal levels between October 1 and October 31, 2026?",
+    "group_item_title": "October 1 - 31, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "19084872616962411893665279455695701352433114098006020241350661698518933473122",
+     "86006311808069604181016902065305702598289476091939867213751308592840390092285"
+    ],
+    "end_date": "2026-10-31T23:59:00Z",
+    "start_date": "2026-09-06T16:26:59Z",
+    "created_at": "2026-09-06T16:26:43.224602Z",
+    "uma_end_date": "2026-11-01 02:03:22.288182+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-01 02:03:22.288182+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "84444.58268499999",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.001,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after November 1, 2026 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\" If readings for timestamps on or after November 1, 2026 (Berlin time) have not been recorded on the resolution source by November 2, 2026, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   },
+   {
+    "question": "Will the Rhine River fail to return to normal levels before November 1, 2026?",
+    "group_item_title": "No return before November 1, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "1",
+     "0"
+    ],
+    "clob_token_ids": [
+     "1662989494601911345651686121309795734750258892670527807520385346667399608132",
+     "109647185104247774540195228336473813211827927476152411535493458314741476858009"
+    ],
+    "end_date": "2026-11-01T23:59:00Z",
+    "start_date": "2026-09-06T16:26:59Z",
+    "created_at": "2026-09-06T16:26:43.456127Z",
+    "uma_end_date": "2026-11-01 02:03:22.284049+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-01 02:03:22.284049+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "76531.639001",
+    "liquidity": null,
+    "best_bid": 0.999,
+    "best_ask": 1,
+    "last_trade_price": 0.999,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after November 1, 2026 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\" If readings for timestamps on or after November 1, 2026 (Berlin time) have not been recorded on the resolution source by November 2, 2026, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before November 1, 2026 (Berlin time), this market will resolve to \"No return before November 1, 2026.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   }
+  ]
+ },
+ "when-will-the-rhine-river-return-to-normal-levels-1786402709329": {
+  "title": "When will the Rhine River return to normal levels?",
+  "end_date": "2026-11-01T23:59:00Z",
+  "closed": true,
+  "description": "This market resolves based on when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline. A reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 77 centimeters is recorded at the Kaub gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 77 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100). If PegelOnline is unavailable, this market may resolve based on a consensus of credible reporting.",
+  "markets": [
+   {
+    "question": "Will the Rhine River return to normal levels before September 1, 2026?",
+    "group_item_title": "Before September 1, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "1",
+     "0"
+    ],
+    "clob_token_ids": [
+     "77021286697694029403981965741660645903505699703537846255941503272211344495733",
+     "58883528087570556232936335898628521289560009847386070235399985460354033124565"
+    ],
+    "end_date": "2026-09-01T23:59:00Z",
+    "start_date": "2026-08-11T15:09:11Z",
+    "created_at": "2026-08-11T15:08:52.078496Z",
+    "uma_end_date": "2026-08-29T19:56:21Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-08-29 19:56:21+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "29262.243382",
+    "liquidity": null,
+    "best_bid": 0.999,
+    "best_ask": 1,
+    "last_trade_price": 0.999,
+    "description": "This market resolves based on when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline. A reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water navigation reference above which full navigation of the Rhine is possible, and defines \"normal levels\" for this market.\n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 77 centimeters is recorded at the Kaub gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 77 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100). If PegelOnline is unavailable, this market may resolve based on a consensus of credible reporting."
+   },
+   {
+    "question": "Will the Rhine River return to normal levels between September 1 and September 14, 2026?",
+    "group_item_title": "September 1 - 14, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "63947654010286560472952755798749781474316663368907102839515947144191230737546",
+     "19884663864326285124353683141413144956990710161038879652405355533184008736370"
+    ],
+    "end_date": "2026-09-15T23:59:00Z",
+    "start_date": "2026-08-11T15:09:11Z",
+    "created_at": "2026-08-11T15:08:52.251507Z",
+    "uma_end_date": "2026-08-29T19:56:21Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-08-29 19:56:21+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "27841.094830000005",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.01,
+    "description": "This market resolves based on when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline. A reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water navigation reference above which full navigation of the Rhine is possible, and defines \"normal levels\" for this market.\n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 77 centimeters is recorded at the Kaub gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 77 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100). If PegelOnline is unavailable, this market may resolve based on a consensus of credible reporting."
+   },
+   {
+    "question": "Will the Rhine River return to normal levels between September 15 and September 30, 2026?",
+    "group_item_title": "September 15 - 30, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "65215362615516123663289778771042645187480746529315537792045120874146844836967",
+     "12079061938136093569067722620402406060252736367866151710505485297997476897909"
+    ],
+    "end_date": "2026-09-30T23:59:00Z",
+    "start_date": "2026-08-11T15:09:11Z",
+    "created_at": "2026-08-11T15:08:52.429257Z",
+    "uma_end_date": "2026-08-29T19:11:01Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-08-29 19:11:01+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "20397.200611",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.001,
+    "description": "This market resolves based on when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline. A reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water navigation reference above which full navigation of the Rhine is possible, and defines \"normal levels\" for this market.\n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 77 centimeters is recorded at the Kaub gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 77 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100). If PegelOnline is unavailable, this market may resolve based on a consensus of credible reporting."
+   },
+   {
+    "question": "Will the Rhine River return to normal levels between October 1 and October 31, 2026?",
+    "group_item_title": "October 1 - 31, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "61648050552261724349400405481954750554058391814783927214206031267819168259559",
+     "41923854396028538579836648855110797655773725647430079601353197264642288865202"
+    ],
+    "end_date": "2026-10-31T23:59:00Z",
+    "start_date": "2026-08-11T15:09:11Z",
+    "created_at": "2026-08-11T15:08:52.583414Z",
+    "uma_end_date": "2026-08-29T19:11:01Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-08-29 19:11:01+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "21234.800315",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.001,
+    "description": "This market resolves based on when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline. A reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water navigation reference above which full navigation of the Rhine is possible, and defines \"normal levels\" for this market.\n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 77 centimeters is recorded at the Kaub gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 77 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100). If PegelOnline is unavailable, this market may resolve based on a consensus of credible reporting."
+   },
+   {
+    "question": "Will the Rhine River fail to return to normal levels by November 1, 2026?",
+    "group_item_title": "Does not return by November 1, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "57529422848641014926411921597651056549513717220588499569498497059938565390364",
+     "39512785515541101191960883648784692499212552991275757336834961234283807716559"
+    ],
+    "end_date": "2026-11-01T23:59:00Z",
+    "start_date": "2026-08-11T15:09:11Z",
+    "created_at": "2026-08-11T15:08:52.741307Z",
+    "uma_end_date": "2026-08-29T19:11:01Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-08-29 19:11:01+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "16154.315539",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.001,
+    "description": "This market resolves based on when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline. A reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water navigation reference above which full navigation of the Rhine is possible, and defines \"normal levels\" for this market.\n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 77 centimeters is recorded at the Kaub gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 77 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100). If PegelOnline is unavailable, this market may resolve based on a consensus of credible reporting."
+   }
+  ]
+ },
+ "when-will-the-rhine-river-return-to-normal-levels": {
+  "title": "When will the Rhine River return to normal levels?",
+  "end_date": "2027-01-01T23:59:00Z",
+  "closed": true,
+  "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after January 1, 2027 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\" If readings for timestamps on or after January 1, 2027 (Berlin time) have not been recorded on the resolution source by January 2, 2027, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100).",
+  "markets": [
+   {
+    "question": "Will the Rhine River return to normal levels before November 15, 2026?",
+    "group_item_title": "Before November 15, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "99958586049102496200358796094111479556703354647263460206300404405236024494685",
+     "101222141125036444091232115698540956200344334742720990331479310500979418183600"
+    ],
+    "end_date": "2026-11-15T23:59:00Z",
+    "start_date": "2026-10-30T19:53:17Z",
+    "created_at": "2026-10-30T19:52:53.760032Z",
+    "uma_end_date": "2026-11-15 15:19:48.233241+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-15 15:19:48.233241+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "10915.462977000001",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.073,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after January 1, 2027 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\" If readings for timestamps on or after January 1, 2027 (Berlin time) have not been recorded on the resolution source by January 2, 2027, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   },
+   {
+    "question": "Will the Rhine River return to normal levels between November 15 and November 30, 2026?",
+    "group_item_title": "November 15 - 30, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "1",
+     "0"
+    ],
+    "clob_token_ids": [
+     "103475321280173144282523289625420447363669127625815657042448956350403725928406",
+     "59676300073927594132900542918108400176815141634883165763044094748797701838509"
+    ],
+    "end_date": "2026-11-30T23:59:00Z",
+    "start_date": "2026-10-30T19:53:17Z",
+    "created_at": "2026-10-30T19:52:54.655413Z",
+    "uma_end_date": "2026-11-18 00:13:36.129978+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-18 00:13:36.129978+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "15796.638315000002",
+    "liquidity": null,
+    "best_bid": 0.999,
+    "best_ask": 1,
+    "last_trade_price": 0.998,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after January 1, 2027 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\" If readings for timestamps on or after January 1, 2027 (Berlin time) have not been recorded on the resolution source by January 2, 2027, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   },
+   {
+    "question": "Will the Rhine River return to normal levels between December 1 and December 15, 2026?",
+    "group_item_title": "December 1 - 15, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "53927303581243087309541740955471886120348423968433489654553917558083385964417",
+     "105438654030629108572411367048581065382316202133043686316601083670015646156679"
+    ],
+    "end_date": "2026-12-15T23:59:00Z",
+    "start_date": "2026-10-30T19:53:17Z",
+    "created_at": "2026-10-30T19:52:55.27908Z",
+    "uma_end_date": "2026-11-18 00:13:36.136182+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-18 00:13:36.136182+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "4008.0136060000004",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.003,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after January 1, 2027 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\" If readings for timestamps on or after January 1, 2027 (Berlin time) have not been recorded on the resolution source by January 2, 2027, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   },
+   {
+    "question": "Will the Rhine River return to normal levels between December 16 and December 31, 2026?",
+    "group_item_title": "December 16 - 31, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "102872256222268158742319106312342745618761890280964015275970761052524795790308",
+     "15897608455154639135659270858898903386589982034776601611812753679622367579218"
+    ],
+    "end_date": "2026-12-31T23:59:00Z",
+    "start_date": "2026-10-30T19:53:17Z",
+    "created_at": "2026-10-30T19:52:55.983862Z",
+    "uma_end_date": "2026-11-18 00:12:35.99786+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-18 00:12:35.99786+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "5772.446000999999",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.002,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after January 1, 2027 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\" If readings for timestamps on or after January 1, 2027 (Berlin time) have not been recorded on the resolution source by January 2, 2027, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   },
+   {
+    "question": "Will the Rhine River fail to return to normal levels before January 1, 2027?",
+    "group_item_title": "No return before January 1, 2027",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "94966437506028478210457466900025305336736348444953311513381528264512743531346",
+     "61531876556758216807077783535011425979929119430862275373527138644580261751564"
+    ],
+    "end_date": "2027-01-01T23:59:00Z",
+    "start_date": "2026-10-30T19:53:17Z",
+    "created_at": "2026-10-30T19:52:56.801888Z",
+    "uma_end_date": "2026-11-18 00:12:35.992052+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-18 00:12:35.992052+00",
+    "resolution_source": "https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "volume": "2505.7891799999998",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.028,
+    "description": "This market will resolve according to the date (Berlin time) when the water level at the Kaub gauge (station 25700100) on the Rhine River first reaches or exceeds 77 centimeters, as reported by the German Federal Waterways and Shipping Administration (WSV) via PegelOnline.\n\nA reading of 77 centimeters or higher is the equivalent water level (Gleichwertiger Wasserstand, GlW) for Kaub, the low-water reference mark below which shipping becomes structurally disrupted, and defines \"normal levels\" for this market.\n\nThe resolution is triggered by the first reading at or above 77 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 77 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 77 centimeters for any period.\n\nIf readings for timestamps on or after January 1, 2027 (Berlin time) are available on the resolution source, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\" If readings for timestamps on or after January 1, 2027 (Berlin time) have not been recorded on the resolution source by January 2, 2027, 11:59 PM Berlin time, and no reading at or above 77 centimeters has been recorded for a timestamp before January 1, 2027 (Berlin time), this market will resolve to \"No return before January 1, 2027.\"\n\nThe resolution source for this market will be PegelOnline (https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100)."
+   }
+  ]
+ },
+ "when-will-the-danube-river-return-to-normal-levels-20260807212534133": {
+  "title": "When will the Danube River return to normal levels?",
+  "end_date": "2026-11-02T04:59:00Z",
+  "closed": true,
+  "description": "This market resolves based on when the water level at the Budapest gauge (station HU442027) first reaches or exceeds 93 centimeters, as reported by the International Commission for the Protection of the Danube River (ICPDR) via DanubeHIS. A reading of 93 centimeters or higher is the Danube Commission's official Low Water Level (LDC) threshold for Budapest, the minimum acceptable navigation level, and defines \"normal levels\" for this market.  \n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 93 centimeters is recorded at the Budapest gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 93 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 93 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 93 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 93 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be DanubeHIS (https://www.danubehis.org/results/HU442027_HYDRO). If DanubeHIS is unavailable, this market may resolve based on a consensus of credible reporting.",
+  "markets": [
+   {
+    "question": "Will the Danube River return to normal levels before September 1, 2026?",
+    "group_item_title": "Before September 1, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "10717052384376838073765619917172521960108769804036686639316770992583158412159",
+     "103330075976398238839286239090675346394686145947434609408386494540203974625034"
+    ],
+    "end_date": "2026-09-01T23:59:00Z",
+    "start_date": "2026-08-10T15:39:01.793816Z",
+    "created_at": "2026-08-10T15:34:40.551268Z",
+    "uma_end_date": "2026-09-01T10:41:28Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-09-01 10:41:28+00",
+    "resolution_source": "https://www.danubehis.org/results/HU442027_HYDRO",
+    "volume": "1415.9192480000002",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.163,
+    "description": "This market resolves based on when the water level at the Budapest gauge (station HU442027) first reaches or exceeds 93 centimeters, as reported by the International Commission for the Protection of the Danube River (ICPDR) via DanubeHIS. A reading of 93 centimeters or higher is the Danube Commission's official Low Water Level (LDC) threshold for Budapest, the minimum acceptable navigation level, and defines \"normal levels\" for this market.  \n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 93 centimeters is recorded at the Budapest gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 93 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 93 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 93 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 93 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be DanubeHIS (https://www.danubehis.org/results/HU442027_HYDRO). If DanubeHIS is unavailable, this market may resolve based on a consensus of credible reporting."
+   },
+   {
+    "question": "Will the Danube River return to normal levels between September 1 and September 14, 2026?",
+    "group_item_title": "September 1 - 14, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "114581278293479213138441183136606152482168986247644315375296331871304157694471",
+     "90259504485011617646122225557325521938242749684127282229929188566551569114110"
+    ],
+    "end_date": "2026-09-15T23:59:00Z",
+    "start_date": "2026-08-10T15:39:01.526007Z",
+    "created_at": "2026-08-10T15:34:40.747129Z",
+    "uma_end_date": "2026-09-15T17:37:24Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-09-15 17:37:24+00",
+    "resolution_source": "https://www.danubehis.org/results/HU442027_HYDRO",
+    "volume": "21504.964039",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.001,
+    "description": "This market resolves based on when the water level at the Budapest gauge (station HU442027) first reaches or exceeds 93 centimeters, as reported by the International Commission for the Protection of the Danube River (ICPDR) via DanubeHIS. A reading of 93 centimeters or higher is the Danube Commission's official Low Water Level (LDC) threshold for Budapest, the minimum acceptable navigation level, and defines \"normal levels\" for this market.  \n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 93 centimeters is recorded at the Budapest gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 93 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 93 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 93 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 93 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be DanubeHIS (https://www.danubehis.org/results/HU442027_HYDRO). If DanubeHIS is unavailable, this market may resolve based on a consensus of credible reporting."
+   },
+   {
+    "question": "Will the Danube River return to normal levels between September 15 and September 30, 2026?",
+    "group_item_title": "September 15 - 30, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "86008332463055652437938710495682236157078976911891698174497488283189927244484",
+     "72323517147059051309197904752731505379953993032060099917425660183120276123137"
+    ],
+    "end_date": "2026-11-02T04:59:00Z",
+    "start_date": "2026-08-10T15:39:04.353486Z",
+    "created_at": "2026-08-10T15:34:40.945886Z",
+    "uma_end_date": "2026-10-01T12:34:39Z",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-10-01 12:34:39+00",
+    "resolution_source": "https://www.danubehis.org/results/HU442027_HYDRO",
+    "volume": "37161.95243900001",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.003,
+    "description": "This market resolves based on when the water level at the Budapest gauge (station HU442027) first reaches or exceeds 93 centimeters, as reported by the International Commission for the Protection of the Danube River (ICPDR) via DanubeHIS. A reading of 93 centimeters or higher is the Danube Commission's official Low Water Level (LDC) threshold for Budapest, the minimum acceptable navigation level, and defines \"normal levels\" for this market.  \n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 93 centimeters is recorded at the Budapest gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 93 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 93 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 93 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 93 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be DanubeHIS (https://www.danubehis.org/results/HU442027_HYDRO). If DanubeHIS is unavailable, this market may resolve based on a consensus of credible reporting."
+   },
+   {
+    "question": "Will the Danube River return to normal levels between October 1 and October 31, 2026?",
+    "group_item_title": "October 1 - 31, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "0",
+     "1"
+    ],
+    "clob_token_ids": [
+     "21058302503261525125327629133199769148550356389240468585374090790146589703420",
+     "42950553963553665195944415491334358431154676534341406420509148045753786165539"
+    ],
+    "end_date": "2026-11-02T04:59:00Z",
+    "start_date": "2026-08-10T15:38:43.69556Z",
+    "created_at": "2026-08-10T15:34:41.137881Z",
+    "uma_end_date": "2026-11-01 02:02:22.129005+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-01 02:02:22.129005+00",
+    "resolution_source": "https://www.danubehis.org/results/HU442027_HYDRO",
+    "volume": "48706.811754",
+    "liquidity": null,
+    "best_bid": null,
+    "best_ask": 0.001,
+    "last_trade_price": 0.031,
+    "description": "This market resolves based on when the water level at the Budapest gauge (station HU442027) first reaches or exceeds 93 centimeters, as reported by the International Commission for the Protection of the Danube River (ICPDR) via DanubeHIS. A reading of 93 centimeters or higher is the Danube Commission's official Low Water Level (LDC) threshold for Budapest, the minimum acceptable navigation level, and defines \"normal levels\" for this market.  \n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 93 centimeters is recorded at the Budapest gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 93 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 93 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 93 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 93 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be DanubeHIS (https://www.danubehis.org/results/HU442027_HYDRO). If DanubeHIS is unavailable, this market may resolve based on a consensus of credible reporting."
+   },
+   {
+    "question": "Will the Danube River fail to return to normal levels by November 1, 2026?",
+    "group_item_title": "Does not return by November 1, 2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcome_prices": [
+     "1",
+     "0"
+    ],
+    "clob_token_ids": [
+     "16571768774529771053834180768889530739279226357826426438662459965204508103912",
+     "100347808004451846369933024254897070760699917398803088716800808001442451622834"
+    ],
+    "end_date": "2026-11-02T04:59:00Z",
+    "start_date": "2026-08-10T15:38:54.010362Z",
+    "created_at": "2026-08-10T15:34:41.275291Z",
+    "uma_end_date": "2026-11-01 02:02:22.124933+00:00:00",
+    "uma_resolution_status": "resolved",
+    "closed_time": "2026-11-01 02:02:22.124933+00",
+    "resolution_source": "https://www.danubehis.org/results/HU442027_HYDRO",
+    "volume": "58876.464908",
+    "liquidity": null,
+    "best_bid": 0.999,
+    "best_ask": 1,
+    "last_trade_price": 0.999,
+    "description": "This market resolves based on when the water level at the Budapest gauge (station HU442027) first reaches or exceeds 93 centimeters, as reported by the International Commission for the Protection of the Danube River (ICPDR) via DanubeHIS. A reading of 93 centimeters or higher is the Danube Commission's official Low Water Level (LDC) threshold for Budapest, the minimum acceptable navigation level, and defines \"normal levels\" for this market.  \n\n\"Does not return by November 1, 2026\" resolves \"Yes\" if no reading at or above 93 centimeters is recorded at the Budapest gauge at any time on or before October 31, 2026 11:59 PM UTC. Readings after this cutoff are not considered, and any return to normal levels occurring on or after November 1, 2026 does not affect resolution.\n\nThe resolution is triggered by the first reading at or above 93 centimeters recorded on or after the market's start, representing a rise back to the threshold. A single reading at or above 93 centimeters is sufficient to trigger resolution; transient spikes count, and the water level does not need to be sustained at or above 93 centimeters for any period.\n\nThe bracket containing the timestamp of the first reading at or above 93 centimeters resolves \"Yes\"; all other brackets resolve \"No\".\n\nThe primary resolution source for this market will be DanubeHIS (https://www.danubehis.org/results/HU442027_HYDRO). If DanubeHIS is unavailable, this market may resolve based on a consensus of credible reporting."
+   }
+  ]
+ }
+}

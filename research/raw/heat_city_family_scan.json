@@ -1,0 +1,4755 @@
+{
+  "queries": [
+    "highest temperature in",
+    "temperature in New York",
+    "temperature in Chicago",
+    "temperature in Los Angeles",
+    "temperature in Miami",
+    "temperature in Houston",
+    "temperature in Phoenix",
+    "temperature in Atlanta",
+    "temperature in Dallas",
+    "temperature in Denver",
+    "daily high temperature",
+    "heat wave",
+    "days above 95",
+    "hot days",
+    "heat index",
+    "temperature record city",
+    "freezing temperatures",
+    "coldest temperature",
+    "frost",
+    "snowfall city"
+  ],
+  "event_count": 29,
+  "events": [
+    {
+      "title": "Highest temperature in Paris on November 26?",
+      "slug": "highest-temperature-in-paris-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 47964.213413,
+      "liquidity": 57947.82205,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Paris",
+        "France",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Paris-Le Bourget Airport (LFPB) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Paris-Le Bourget Airport (LFPB) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Repor",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=LFPB&format=raw&date=2026-11-27T02:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Paris be -1°C or below on November 26?",
+          "group_item_title": "-1°C or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1073.471123"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 0°C on November 26?",
+          "group_item_title": "0°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "457.165"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 1°C on November 26?",
+          "group_item_title": "1°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "797.9832450000001"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 2°C on November 26?",
+          "group_item_title": "2°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "414.81367"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 3°C on November 26?",
+          "group_item_title": "3°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "890.470759"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 4°C on November 26?",
+          "group_item_title": "4°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "11183.061016"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 5°C on November 26?",
+          "group_item_title": "5°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.8",
+            "0.2"
+          ],
+          "volume": "13589.654112"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 6°C on November 26?",
+          "group_item_title": "6°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.17",
+            "0.83"
+          ],
+          "volume": "7942.468588000001"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 7°C on November 26?",
+          "group_item_title": "7°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0175",
+            "0.9825"
+          ],
+          "volume": "7310.984061"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 8°C on November 26?",
+          "group_item_title": "8°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "3988.6927189999997"
+        },
+        {
+          "question": "Will the highest temperature in Paris be 9°C or higher on November 26?",
+          "group_item_title": "9°C or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "315.44912"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Seoul (Incheon) on November 26?",
+      "slug": "highest-temperature-in-seoul-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 39394.909818,
+      "liquidity": 99745.47543,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Seoul",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Incheon Intl Airport (RKSI) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Incheon Intl Airport (RKSI) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: ",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=RKSI&format=raw&date=2026-11-26T18:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 9°C or below on November 26?",
+          "group_item_title": "9°C or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "85"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 10°C on November 26?",
+          "group_item_title": "10°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "85"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 11°C on November 26?",
+          "group_item_title": "11°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 12°C on November 26?",
+          "group_item_title": "12°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1274.763441"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 13°C on November 26?",
+          "group_item_title": "13°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.027",
+            "0.973"
+          ],
+          "volume": "5004.567384999999"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 14°C on November 26?",
+          "group_item_title": "14°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.315",
+            "0.685"
+          ],
+          "volume": "7073.1295580000005"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 15°C on November 26?",
+          "group_item_title": "15°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.535",
+            "0.465"
+          ],
+          "volume": "6577.680302000001"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 16°C on November 26?",
+          "group_item_title": "16°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.115",
+            "0.885"
+          ],
+          "volume": "7822.7414690000005"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 17°C on November 26?",
+          "group_item_title": "17°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.016",
+            "0.984"
+          ],
+          "volume": "3520.2285950000005"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 18°C on November 26?",
+          "group_item_title": "18°C",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0025",
+            "0.9975"
+          ],
+          "volume": "4005.800268"
+        },
+        {
+          "question": "Will the highest temperature in Seoul (Incheon) be 19°C or higher on November 26?",
+          "group_item_title": "19°C or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "3910.9988000000008"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Miami on November 25?",
+      "slug": "highest-temperature-in-miami-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 38921.059831000006,
+      "liquidity": 41378.16349,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Miami",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Miami Intl Airport (KMIA) on 25 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Miami Intl Airport (KMIA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: http",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KMIA&format=raw&date=2026-11-26T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Miami be 67°F or below on November 25?",
+          "group_item_title": "67°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "271.22"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 68-69°F on November 25?",
+          "group_item_title": "68-69°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "517.8708330000001"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 70-71°F on November 25?",
+          "group_item_title": "70-71°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1705.645119"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 72-73°F on November 25?",
+          "group_item_title": "72-73°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.905",
+            "0.095"
+          ],
+          "volume": "7932.087403000001"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 74-75°F on November 25?",
+          "group_item_title": "74-75°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.1",
+            "0.9"
+          ],
+          "volume": "8175.905604000001"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 76-77°F on November 25?",
+          "group_item_title": "76-77°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0025",
+            "0.9975"
+          ],
+          "volume": "10089.974600000001"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 78-79°F on November 25?",
+          "group_item_title": "78-79°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0015",
+            "0.9985"
+          ],
+          "volume": "8284.011807"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 80-81°F on November 25?",
+          "group_item_title": "80-81°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1265.3553339999999"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 82-83°F on November 25?",
+          "group_item_title": "82-83°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "508.997131"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 84-85°F on November 25?",
+          "group_item_title": "84-85°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "84.992"
+        },
+        {
+          "question": "Will the highest temperature in Miami be 86°F or higher on November 25?",
+          "group_item_title": "86°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "85"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Dallas on November 25?",
+      "slug": "highest-temperature-in-dallas-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 27256.277124,
+      "liquidity": 125571.29539,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "dallas",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Dallas Love Field (KDAL) on 25 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Dallas Love Field (KDAL) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https:",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KDAL&format=raw&date=2026-11-26T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Dallas be 45°F or below on November 25?",
+          "group_item_title": "45°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "295.44075"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 46-47°F on November 25?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "622.648118"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 48-49°F on November 25?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1353.503169"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 50-51°F on November 25?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "2635.5684840000004"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 52-53°F on November 25?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "8674.663981"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 54-55°F on November 25?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.9995",
+            "0.0005"
+          ],
+          "volume": "6399.211353"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 56-57°F on November 25?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "4660.81919"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 58-59°F on November 25?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1598.2160720000002"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 60-61°F on November 25?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "600.917007"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 62-63°F on November 25?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "303.519"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be 64°F or higher on November 25?",
+          "group_item_title": "64°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "111.77"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Los Angeles on November 25?",
+      "slug": "highest-temperature-in-los-angeles-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 23199.825415,
+      "liquidity": 90584.02728,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Los Angeles",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Los Angeles International Airport (KLAX) on 25 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Los Angeles International Airport (KLAX) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Re",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KLAX&format=raw&date=2026-11-26T11:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Los Angeles be 63°F or below on November 25?",
+          "group_item_title": "63°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "225.01"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 64-65°F on November 25?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "762.963237"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 66-67°F on November 25?",
+          "group_item_title": "66-67°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "388.322003"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 68-69°F on November 25?",
+          "group_item_title": "68-69°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "722.5735030000001"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 70-71°F on November 25?",
+          "group_item_title": "70-71°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "960.706461"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 72-73°F on November 25?",
+          "group_item_title": "72-73°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "6988.810397"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 74-75°F on November 25?",
+          "group_item_title": "74-75°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.9995",
+            "0.0005"
+          ],
+          "volume": "4407.301485"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 76-77°F on November 25?",
+          "group_item_title": "76-77°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "6641.348712999999"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 78-79°F on November 25?",
+          "group_item_title": "78-79°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1204.472279"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 80-81°F on November 25?",
+          "group_item_title": "80-81°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "733.307337"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be 82°F or higher on November 25?",
+          "group_item_title": "82°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "165.01"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Atlanta on November 25?",
+      "slug": "highest-temperature-in-atlanta-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 22638.620791,
+      "liquidity": 97572.92362,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Atlanta",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Hartsfield-Jackson International Airport (KATL) on 25 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Hartsfield-Jackson International Airport (KATL) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KATL&format=raw&date=2026-11-26T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Atlanta be 43°F or below on November 25?",
+          "group_item_title": "43°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "360.641002"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 44-45°F on November 25?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "496.07657099999994"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 46-47°F on November 25?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1354.5444149999998"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 48-49°F on November 25?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1319.791083"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 50-51°F on November 25?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "4543.856599000001"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 52-53°F on November 25?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "5993.9900880000005"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 54-55°F on November 25?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.9995",
+            "0.0005"
+          ],
+          "volume": "5688.796179"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 56-57°F on November 25?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1802.518854"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 58-59°F on November 25?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "728.3960000000001"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 60-61°F on November 25?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "85"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be 62°F or higher on November 25?",
+          "group_item_title": "62°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "265.01"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Houston on November 25?",
+      "slug": "highest-temperature-in-houston-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 21162.653918,
+      "liquidity": 144766.1514,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Houston",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at William P. Hobby Airport (KHOU) on 25 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for William P. Hobby Airport (KHOU) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Repor",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KHOU&format=raw&date=2026-11-26T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Houston be 49°F or below on November 25?",
+          "group_item_title": "49°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "236.26"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 50-51°F on November 25?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "529.7713950000001"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 52-53°F on November 25?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "610.953166"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 54-55°F on November 25?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "601.1637999999999"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 56-57°F on November 25?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1456.9584209999998"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 58-59°F on November 25?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "7445.67745"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 60-61°F on November 25?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.9995",
+            "0.0005"
+          ],
+          "volume": "6558.956768"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 62-63°F on November 25?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "2310.295069"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 64-65°F on November 25?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1040.117849"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 66-67°F on November 25?",
+          "group_item_title": "66-67°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "196.25"
+        },
+        {
+          "question": "Will the highest temperature in Houston be 68°F or higher on November 25?",
+          "group_item_title": "68°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "176.25"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in NYC on November 25?",
+      "slug": "highest-temperature-in-nyc-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 18334.299934,
+      "liquidity": 43310.42337,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "New York City",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at LaGuardia Airport (KLGA) on 25 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for LaGuardia Airport (KLGA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https:",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KLGA&format=raw&date=2026-11-26T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in New York City be 39°F or below on November 25?",
+          "group_item_title": "39°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "110.646394999999997"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 40-41°F on November 25?",
+          "group_item_title": "40-41°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "590.123832"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 42-43°F on November 25?",
+          "group_item_title": "42-43°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1415.9655059999999"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 44-45°F on November 25?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "3121.1363760000002"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 46-47°F on November 25?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.9105",
+            "0.0895"
+          ],
+          "volume": "3043.3828990000001"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 48-49°F on November 25?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.075",
+            "0.925"
+          ],
+          "volume": "3728.8452759999997"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 50-51°F on November 25?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.002",
+            "0.998"
+          ],
+          "volume": "1250.89560500000006"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 52-53°F on November 25?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "956.55130299999996"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 54-55°F on November 25?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1140.975"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 56-57°F on November 25?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1161.7867050000001"
+        },
+        {
+          "question": "Will the highest temperature in New York City be 58°F or higher on November 25?",
+          "group_item_title": "58°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1813.9910369999999"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Chicago on November 25?",
+      "slug": "highest-temperature-in-chicago-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 17691.806015000002,
+      "liquidity": 55199.90538,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Chicago",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Chicago O'Hare Intl Airport (KORD) on 25 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Chicago O'Hare Intl Airport (KORD) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KORD&format=raw&date=2026-11-26T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Chicago be 33°F or below on November 25?",
+          "group_item_title": "33°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "1461.02"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 34-35°F on November 25?",
+          "group_item_title": "34-35°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 36-37°F on November 25?",
+          "group_item_title": "36-37°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "319.86191600000006"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 38-39°F on November 25?",
+          "group_item_title": "38-39°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "2079.6082090000004"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 40-41°F on November 25?",
+          "group_item_title": "40-41°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.42",
+            "0.58"
+          ],
+          "volume": "4695.893148"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 42-43°F on November 25?",
+          "group_item_title": "42-43°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.63",
+            "0.37"
+          ],
+          "volume": "3239.080791"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 44-45°F on November 25?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0485",
+            "0.9515"
+          ],
+          "volume": "4094.4220960000002"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 46-47°F on November 25?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0025",
+            "0.9975"
+          ],
+          "volume": "769.258855"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 48-49°F on November 25?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "427.71099999999996"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 50-51°F on November 25?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "414.95000000000005"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be 52°F or higher on November 25?",
+          "group_item_title": "52°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "155"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Houston on November 26?",
+      "slug": "highest-temperature-in-houston-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 16582.226773,
+      "liquidity": 15262.10591,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Houston",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at William P. Hobby Airport (KHOU) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for William P. Hobby Airport (KHOU) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Repor",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KHOU&format=raw&date=2026-11-27T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Houston be 51°F or below on November 26?",
+          "group_item_title": "51°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "699.56"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 52-53°F on November 26?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "637.558006"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 54-55°F on November 26?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0055",
+            "0.9945"
+          ],
+          "volume": "613.3618"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 56-57°F on November 26?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0355",
+            "0.9645"
+          ],
+          "volume": "1388.706005"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 58-59°F on November 26?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.395",
+            "0.605"
+          ],
+          "volume": "4363.856366"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 60-61°F on November 26?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.485",
+            "0.515"
+          ],
+          "volume": "3458.652303"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 62-63°F on November 26?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0485",
+            "0.9515"
+          ],
+          "volume": "3945.662683"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 64-65°F on November 26?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0045",
+            "0.9955"
+          ],
+          "volume": "446.48861000000005"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 66-67°F on November 26?",
+          "group_item_title": "66-67°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "300.68999999999994"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 68-69°F on November 26?",
+          "group_item_title": "68-69°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "427.69100000000003"
+        },
+        {
+          "question": "Will the highest temperature in Houston be 70°F or higher on November 26?",
+          "group_item_title": "70°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "300"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Miami on November 26?",
+      "slug": "highest-temperature-in-miami-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 15580.225663,
+      "liquidity": 17623.97824,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Miami",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Miami Intl Airport (KMIA) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Miami Intl Airport (KMIA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: http",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KMIA&format=raw&date=2026-11-27T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Miami be 69°F or below on November 26?",
+          "group_item_title": "69°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 70-71°F on November 26?",
+          "group_item_title": "70-71°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 72-73°F on November 26?",
+          "group_item_title": "72-73°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0035",
+            "0.9965"
+          ],
+          "volume": "466.348021"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 74-75°F on November 26?",
+          "group_item_title": "74-75°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0075",
+            "0.9925"
+          ],
+          "volume": "1038.614"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 76-77°F on November 26?",
+          "group_item_title": "76-77°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.1905",
+            "0.8095"
+          ],
+          "volume": "2486.272444"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 78-79°F on November 26?",
+          "group_item_title": "78-79°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.655",
+            "0.345"
+          ],
+          "volume": "6711.138977"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 80-81°F on November 26?",
+          "group_item_title": "80-81°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.165",
+            "0.835"
+          ],
+          "volume": "2892.761053"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 82-83°F on November 26?",
+          "group_item_title": "82-83°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0035",
+            "0.9965"
+          ],
+          "volume": "1071.263833"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 84-85°F on November 26?",
+          "group_item_title": "84-85°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.001",
+            "0.999"
+          ],
+          "volume": "423.839333"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 86-87°F on November 26?",
+          "group_item_title": "86-87°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "419.988002"
+        },
+        {
+          "question": "Will the highest temperature in Miami be 88°F or higher on November 26?",
+          "group_item_title": "88°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Dallas on November 26?",
+      "slug": "highest-temperature-in-dallas-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 12414.132774000002,
+      "liquidity": 17812.6354,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "dallas",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Dallas Love Field (KDAL) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Dallas Love Field (KDAL) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https:",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KDAL&format=raw&date=2026-11-27T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Dallas be 47°F or below on November 26?",
+          "group_item_title": "47°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "610.212"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 48-49°F on November 26?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.002",
+            "0.998"
+          ],
+          "volume": "399.49850000000004"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 50-51°F on November 26?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0205",
+            "0.9795"
+          ],
+          "volume": "748.2039440000001"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 52-53°F on November 26?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.27",
+            "0.73"
+          ],
+          "volume": "4139.0753700000005"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 54-55°F on November 26?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.61",
+            "0.39"
+          ],
+          "volume": "2017.926189"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 56-57°F on November 26?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.095",
+            "0.905"
+          ],
+          "volume": "2803.589199"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 58-59°F on November 26?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0045",
+            "0.9955"
+          ],
+          "volume": "770.594568"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 60-61°F on November 26?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.004",
+            "0.996"
+          ],
+          "volume": "425.811004"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 62-63°F on November 26?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "414.22200000000004"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 64-65°F on November 26?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "85"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be 66°F or higher on November 26?",
+          "group_item_title": "66°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Denver on November 25?",
+      "slug": "highest-temperature-in-denver-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 11451.515231000001,
+      "liquidity": 56464.6196,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Denver",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Denver International Airport (KDEN) on 25 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Denver International Airport (KDEN) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the MET",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KDEN&format=raw&date=2026-11-26T10:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Denver be 43°F or below on November 25?",
+          "group_item_title": "43°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "199.319165"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 44-45°F on November 25?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "2110.52721"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 46-47°F on November 25?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "2402.4421180000004"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 48-49°F on November 25?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.9995",
+            "0.0005"
+          ],
+          "volume": "2005.521666"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 50-51°F on November 25?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "2096.175477"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 52-53°F on November 25?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "851.346002"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 54-55°F on November 25?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "766.8059410000001"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 56-57°F on November 25?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "586.217652"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 58-59°F on November 25?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 60-61°F on November 25?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "199.07999999999998"
+        },
+        {
+          "question": "Will the highest temperature in Denver be 62°F or higher on November 25?",
+          "group_item_title": "62°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "199.07999999999998"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Los Angeles on November 26?",
+      "slug": "highest-temperature-in-los-angeles-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 10451.906253,
+      "liquidity": 15307.84172,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Los Angeles",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Los Angeles International Airport (KLAX) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Los Angeles International Airport (KLAX) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Re",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KLAX&format=raw&date=2026-11-27T11:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Los Angeles be 69°F or below on November 26?",
+          "group_item_title": "69°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "491.589207"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 70-71°F on November 26?",
+          "group_item_title": "70-71°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 72-73°F on November 26?",
+          "group_item_title": "72-73°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "331.81500000000005"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 74-75°F on November 26?",
+          "group_item_title": "74-75°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0055",
+            "0.9945"
+          ],
+          "volume": "341.719946"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 76-77°F on November 26?",
+          "group_item_title": "76-77°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0155",
+            "0.9845"
+          ],
+          "volume": "740.2914089999999"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 78-79°F on November 26?",
+          "group_item_title": "78-79°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.09",
+            "0.91"
+          ],
+          "volume": "1919.755517"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 80-81°F on November 26?",
+          "group_item_title": "80-81°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.46",
+            "0.54"
+          ],
+          "volume": "1965.7203559999998"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 82-83°F on November 26?",
+          "group_item_title": "82-83°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.39",
+            "0.61"
+          ],
+          "volume": "2986.4459070000003"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 84-85°F on November 26?",
+          "group_item_title": "84-85°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0725",
+            "0.9275"
+          ],
+          "volume": "1112.504578"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 86-87°F on November 26?",
+          "group_item_title": "86-87°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0035",
+            "0.9965"
+          ],
+          "volume": "442.06433300000003"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be 88°F or higher on November 26?",
+          "group_item_title": "88°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "85"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Atlanta on November 26?",
+      "slug": "highest-temperature-in-atlanta-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 10193.79738,
+      "liquidity": 13631.13291,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Atlanta",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Hartsfield-Jackson International Airport (KATL) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Hartsfield-Jackson International Airport (KATL) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KATL&format=raw&date=2026-11-27T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Atlanta be 43°F or below on November 26?",
+          "group_item_title": "43°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "396.76174999999995"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 44-45°F on November 26?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "464.925213"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 46-47°F on November 26?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0175",
+            "0.9825"
+          ],
+          "volume": "895.447496"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 48-49°F on November 26?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.345",
+            "0.655"
+          ],
+          "volume": "2783.302699"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 50-51°F on November 26?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.585",
+            "0.415"
+          ],
+          "volume": "2060.1100699999997"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 52-53°F on November 26?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.065",
+            "0.935"
+          ],
+          "volume": "1287.8930929999997"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 54-55°F on November 26?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.013",
+            "0.987"
+          ],
+          "volume": "698.038253"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 56-57°F on November 26?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.003",
+            "0.997"
+          ],
+          "volume": "352.6588"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 58-59°F on November 26?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "654.4500059999999"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 60-61°F on November 26?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "475.01"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be 62°F or higher on November 26?",
+          "group_item_title": "62°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "125.2"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Chicago on November 26?",
+      "slug": "highest-temperature-in-chicago-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 6084.609517,
+      "liquidity": 14658.78549,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Chicago",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Chicago O'Hare Intl Airport (KORD) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Chicago O'Hare Intl Airport (KORD) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KORD&format=raw&date=2026-11-27T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Chicago be 37°F or below on November 26?",
+          "group_item_title": "37°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0025",
+            "0.9975"
+          ],
+          "volume": "260.25"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 38-39°F on November 26?",
+          "group_item_title": "38-39°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.005",
+            "0.995"
+          ],
+          "volume": "484.96484499999997"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 40-41°F on November 26?",
+          "group_item_title": "40-41°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.003",
+            "0.997"
+          ],
+          "volume": "348.95939999999996"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 42-43°F on November 26?",
+          "group_item_title": "42-43°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.05",
+            "0.95"
+          ],
+          "volume": "848.276578"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 44-45°F on November 26?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.55",
+            "0.45"
+          ],
+          "volume": "1595.5278710000002"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 46-47°F on November 26?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.395",
+            "0.605"
+          ],
+          "volume": "1046.569297"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 48-49°F on November 26?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0225",
+            "0.9775"
+          ],
+          "volume": "644.215526"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 50-51°F on November 26?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.002",
+            "0.998"
+          ],
+          "volume": "305.888"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 52-53°F on November 26?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "379.95799999999997"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 54-55°F on November 26?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "85"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be 56°F or higher on November 26?",
+          "group_item_title": "56°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "85"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in NYC on November 26?",
+      "slug": "highest-temperature-in-nyc-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 3868.09449,
+      "liquidity": 3679.27945,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "New York City",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at LaGuardia Airport (KLGA) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for LaGuardia Airport (KLGA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https:",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KLGA&format=raw&date=2026-11-27T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in New York City be 47°F or below on November 26?",
+          "group_item_title": "47°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0165",
+            "0.9835"
+          ],
+          "volume": "977.433208"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 48-49°F on November 26?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.077",
+            "0.923"
+          ],
+          "volume": "815.887221"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 50-51°F on November 26?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.18",
+            "0.82"
+          ],
+          "volume": "575.82224600000006"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 52-53°F on November 26?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.315",
+            "0.685"
+          ],
+          "volume": "327.346368"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 54-55°F on November 26?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.42",
+            "0.58"
+          ],
+          "volume": "688.290136"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 56-57°F on November 26?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.075",
+            "0.925"
+          ],
+          "volume": "284.35253600000002"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 58-59°F on November 26?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.049",
+            "0.951"
+          ],
+          "volume": "38.962775"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 60-61°F on November 26?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "55"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 62-63°F on November 26?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in New York City be between 64-65°F on November 26?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in New York City be 66°F or higher on November 26?",
+          "group_item_title": "66°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        }
+      ]
+    },
+    {
+      "title": "Lowest temperature in NYC on November 27?",
+      "slug": "lowest-temperature-in-nyc-on-november-27-2026",
+      "closed": false,
+      "end_date": "2026-11-27T12:00:00Z",
+      "volume": 3347.504773,
+      "liquidity": 5332.43135,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "New York City",
+        "Daily Temperature",
+        "Lowest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the lowest temperature reported at LaGuardia Airport (KLGA) on 27 Nov '26.\n\nThe qualifying value is the lowest temperature reported in the hourly temperature remark of any routine (METAR) observation for LaGuardia Airport (KLGA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https://",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KLGA&format=raw&date=2026-11-28T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the lowest temperature in New York City be 41°F or below on November 27?",
+          "group_item_title": "41°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0155",
+            "0.9845"
+          ],
+          "volume": "43.13925"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 42-43°F on November 27?",
+          "group_item_title": "42-43°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.04",
+            "0.96"
+          ],
+          "volume": "55.709955"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 44-45°F on November 27?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.14",
+            "0.86"
+          ],
+          "volume": "155.477903"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 46-47°F on November 27?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.36",
+            "0.64"
+          ],
+          "volume": "2068.997073"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 48-49°F on November 27?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.305",
+            "0.695"
+          ],
+          "volume": "159.890623"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 50-51°F on November 27?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.115",
+            "0.885"
+          ],
+          "volume": "300.08601500000003"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 52-53°F on November 27?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0575",
+            "0.9425"
+          ],
+          "volume": "68.216793"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 54-55°F on November 27?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0445",
+            "0.9555"
+          ],
+          "volume": "43.048468"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 56-57°F on November 27?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0315",
+            "0.9685"
+          ],
+          "volume": "34.735193"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be between 58-59°F on November 27?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.015",
+            "0.985"
+          ],
+          "volume": "93.20349999999999"
+        },
+        {
+          "question": "Will the lowest temperature in New York City be 60°F or higher on November 27?",
+          "group_item_title": "60°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.001",
+            "0.999"
+          ],
+          "volume": "325"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Dallas on November 27?",
+      "slug": "highest-temperature-in-dallas-on-november-27-2026",
+      "closed": false,
+      "end_date": "2026-11-27T12:00:00Z",
+      "volume": 2824.060078,
+      "liquidity": 26516.44171,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "dallas",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Dallas Love Field (KDAL) on 27 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Dallas Love Field (KDAL) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https:",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KDAL&format=raw&date=2026-11-28T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Dallas be 55°F or below on November 27?",
+          "group_item_title": "55°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0225",
+            "0.9775"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 56-57°F on November 27?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0205",
+            "0.9795"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 58-59°F on November 27?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.074",
+            "0.926"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 60-61°F on November 27?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.07",
+            "0.93"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 62-63°F on November 27?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.095",
+            "0.905"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 64-65°F on November 27?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.095",
+            "0.905"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 66-67°F on November 27?",
+          "group_item_title": "66-67°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.37",
+            "0.63"
+          ],
+          "volume": "1006.563766"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 68-69°F on November 27?",
+          "group_item_title": "68-69°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.345",
+            "0.655"
+          ],
+          "volume": "445.84621500000003"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 70-71°F on November 27?",
+          "group_item_title": "70-71°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.1485",
+            "0.8515"
+          ],
+          "volume": "1180.3157709999998"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be between 72-73°F on November 27?",
+          "group_item_title": "72-73°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.029",
+            "0.971"
+          ],
+          "volume": "191.33432600000003"
+        },
+        {
+          "question": "Will the highest temperature in Dallas be 74°F or higher on November 27?",
+          "group_item_title": "74°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        }
+      ]
+    },
+    {
+      "title": "Lowest temperature in Miami on November 26?",
+      "slug": "lowest-temperature-in-miami-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 2111.8396319999997,
+      "liquidity": 5848.19656,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Miami",
+        "Daily Temperature",
+        "Lowest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the lowest temperature reported at Miami Intl Airport (KMIA) on 26 Nov '26.\n\nThe qualifying value is the lowest temperature reported in the hourly temperature remark of any routine (METAR) observation for Miami Intl Airport (KMIA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https:",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KMIA&format=raw&date=2026-11-27T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the lowest temperature in Miami be 61°F or below on November 26?",
+          "group_item_title": "61°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.022",
+            "0.978"
+          ],
+          "volume": "13.5"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 62-63°F on November 26?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0625",
+            "0.9375"
+          ],
+          "volume": "63.79"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 64-65°F on November 26?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.23",
+            "0.77"
+          ],
+          "volume": "522.103907"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 66-67°F on November 26?",
+          "group_item_title": "66-67°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.465",
+            "0.535"
+          ],
+          "volume": "470.90555599999993"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 68-69°F on November 26?",
+          "group_item_title": "68-69°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.225",
+            "0.775"
+          ],
+          "volume": "345.970669"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 70-71°F on November 26?",
+          "group_item_title": "70-71°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0445",
+            "0.9555"
+          ],
+          "volume": "48.5"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 72-73°F on November 26?",
+          "group_item_title": "72-73°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0195",
+            "0.9805"
+          ],
+          "volume": "41.63975"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 74-75°F on November 26?",
+          "group_item_title": "74-75°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0265",
+            "0.9735"
+          ],
+          "volume": "63.85"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 76-77°F on November 26?",
+          "group_item_title": "76-77°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.008",
+            "0.992"
+          ],
+          "volume": "63.85"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be between 78-79°F on November 26?",
+          "group_item_title": "78-79°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0085",
+            "0.9915"
+          ],
+          "volume": "263.57375"
+        },
+        {
+          "question": "Will the lowest temperature in Miami be 80°F or higher on November 26?",
+          "group_item_title": "80°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.008",
+            "0.992"
+          ],
+          "volume": "214.156"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Los Angeles on November 27?",
+      "slug": "highest-temperature-in-los-angeles-on-november-27-2026",
+      "closed": false,
+      "end_date": "2026-11-27T12:00:00Z",
+      "volume": 2009.765318,
+      "liquidity": 6823.98829,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Los Angeles",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Los Angeles International Airport (KLAX) on 27 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Los Angeles International Airport (KLAX) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Re",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KLAX&format=raw&date=2026-11-28T11:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Los Angeles be 71°F or below on November 27?",
+          "group_item_title": "71°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "205.01"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 72-73°F on November 27?",
+          "group_item_title": "72-73°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 74-75°F on November 27?",
+          "group_item_title": "74-75°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0655",
+            "0.9345"
+          ],
+          "volume": "20"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 76-77°F on November 27?",
+          "group_item_title": "76-77°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.045",
+            "0.955"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 78-79°F on November 27?",
+          "group_item_title": "78-79°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.15",
+            "0.85"
+          ],
+          "volume": "78.56922"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 80-81°F on November 27?",
+          "group_item_title": "80-81°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.36",
+            "0.64"
+          ],
+          "volume": "511.48106800000005"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 82-83°F on November 27?",
+          "group_item_title": "82-83°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.335",
+            "0.665"
+          ],
+          "volume": "917.191662"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 84-85°F on November 27?",
+          "group_item_title": "84-85°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.095",
+            "0.905"
+          ],
+          "volume": "242.513368"
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 86-87°F on November 27?",
+          "group_item_title": "86-87°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.045",
+            "0.955"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be between 88-89°F on November 27?",
+          "group_item_title": "88-89°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.013",
+            "0.987"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Los Angeles be 90°F or higher on November 27?",
+          "group_item_title": "90°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.01",
+            "0.99"
+          ],
+          "volume": null
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Miami on November 27?",
+      "slug": "highest-temperature-in-miami-on-november-27-2026",
+      "closed": false,
+      "end_date": "2026-11-27T12:00:00Z",
+      "volume": 1604.230325,
+      "liquidity": 10303.23933,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Miami",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Miami Intl Airport (KMIA) on 27 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Miami Intl Airport (KMIA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: http",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KMIA&format=raw&date=2026-11-28T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Miami be 63°F or below on November 27?",
+          "group_item_title": "63°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 64-65°F on November 27?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 66-67°F on November 27?",
+          "group_item_title": "66-67°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 68-69°F on November 27?",
+          "group_item_title": "68-69°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.005",
+            "0.995"
+          ],
+          "volume": "34.8"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 70-71°F on November 27?",
+          "group_item_title": "70-71°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.016",
+            "0.984"
+          ],
+          "volume": "39.98935"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 72-73°F on November 27?",
+          "group_item_title": "72-73°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.15",
+            "0.85"
+          ],
+          "volume": "448.827007"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 74-75°F on November 27?",
+          "group_item_title": "74-75°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.53",
+            "0.47"
+          ],
+          "volume": "337.420967"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 76-77°F on November 27?",
+          "group_item_title": "76-77°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.26",
+            "0.74"
+          ],
+          "volume": "290.457003"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 78-79°F on November 27?",
+          "group_item_title": "78-79°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.05",
+            "0.95"
+          ],
+          "volume": "278.135998"
+        },
+        {
+          "question": "Will the highest temperature in Miami be between 80-81°F on November 27?",
+          "group_item_title": "80-81°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0085",
+            "0.9915"
+          ],
+          "volume": "34.8"
+        },
+        {
+          "question": "Will the highest temperature in Miami be 82°F or higher on November 27?",
+          "group_item_title": "82°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "34.8"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Houston on November 27?",
+      "slug": "highest-temperature-in-houston-on-november-27-2026",
+      "closed": false,
+      "end_date": "2026-11-27T12:00:00Z",
+      "volume": 1455.53539,
+      "liquidity": 21394.45926,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Houston",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at William P. Hobby Airport (KHOU) on 27 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for William P. Hobby Airport (KHOU) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Repor",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KHOU&format=raw&date=2026-11-28T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Houston be 53°F or below on November 27?",
+          "group_item_title": "53°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "105"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 54-55°F on November 27?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.006",
+            "0.994"
+          ],
+          "volume": "80"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 56-57°F on November 27?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.075",
+            "0.925"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 58-59°F on November 27?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.1",
+            "0.9"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 60-61°F on November 27?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.135",
+            "0.865"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 62-63°F on November 27?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.3",
+            "0.7"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 64-65°F on November 27?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.42",
+            "0.58"
+          ],
+          "volume": "202.39222999999998"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 66-67°F on November 27?",
+          "group_item_title": "66-67°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.13",
+            "0.87"
+          ],
+          "volume": "447.73976000000005"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 68-69°F on November 27?",
+          "group_item_title": "68-69°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.019",
+            "0.981"
+          ],
+          "volume": "375.3934"
+        },
+        {
+          "question": "Will the highest temperature in Houston be between 70-71°F on November 27?",
+          "group_item_title": "70-71°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.026",
+            "0.974"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Houston be 72°F or higher on November 27?",
+          "group_item_title": "72°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "245.01"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Chicago on November 27?",
+      "slug": "highest-temperature-in-chicago-on-november-27-2026",
+      "closed": false,
+      "end_date": "2026-11-27T12:00:00Z",
+      "volume": 1398.469133,
+      "liquidity": 9112.89327,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Chicago",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Chicago O'Hare Intl Airport (KORD) on 27 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Chicago O'Hare Intl Airport (KORD) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KORD&format=raw&date=2026-11-28T09:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Chicago be 37°F or below on November 27?",
+          "group_item_title": "37°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "135"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 38-39°F on November 27?",
+          "group_item_title": "38-39°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.006",
+            "0.994"
+          ],
+          "volume": "177.25875"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 40-41°F on November 27?",
+          "group_item_title": "40-41°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.006",
+            "0.994"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 42-43°F on November 27?",
+          "group_item_title": "42-43°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.011",
+            "0.989"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 44-45°F on November 27?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.045",
+            "0.955"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 46-47°F on November 27?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.23",
+            "0.77"
+          ],
+          "volume": "388.959468"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 48-49°F on November 27?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.51",
+            "0.49"
+          ],
+          "volume": "250.51608800000002"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 50-51°F on November 27?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.175",
+            "0.825"
+          ],
+          "volume": "153.583334"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 52-53°F on November 27?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.023",
+            "0.977"
+          ],
+          "volume": "62.143493"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be between 54-55°F on November 27?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.006",
+            "0.994"
+          ],
+          "volume": "126.008"
+        },
+        {
+          "question": "Will the highest temperature in Chicago be 56°F or higher on November 27?",
+          "group_item_title": "56°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "105"
+        }
+      ]
+    },
+    {
+      "title": "Lowest temperature in Denver on November 25?",
+      "slug": "lowest-temperature-in-denver-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 1328.622407,
+      "liquidity": 15765.12279,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Denver",
+        "Lowest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the lowest temperature reported at Denver International Airport (KDEN) on 25 Nov '26.\n\nThe qualifying value is the lowest temperature reported in the hourly temperature remark of any routine (METAR) observation for Denver International Airport (KDEN) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KDEN&format=raw&date=2026-11-26T10:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the lowest temperature in Denver be 23°F or below on November 25?",
+          "group_item_title": "23°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.425",
+            "0.575"
+          ],
+          "volume": "1264.960642"
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 24-25°F on November 25?",
+          "group_item_title": "24-25°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.415",
+            "0.585"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 26-27°F on November 25?",
+          "group_item_title": "26-27°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.58",
+            "0.42"
+          ],
+          "volume": "33.661765"
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 28-29°F on November 25?",
+          "group_item_title": "28-29°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "30"
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 30-31°F on November 25?",
+          "group_item_title": "30-31°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 32-33°F on November 25?",
+          "group_item_title": "32-33°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 34-35°F on November 25?",
+          "group_item_title": "34-35°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 36-37°F on November 25?",
+          "group_item_title": "36-37°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 38-39°F on November 25?",
+          "group_item_title": "38-39°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 40-41°F on November 25?",
+          "group_item_title": "40-41°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be 42°F or higher on November 25?",
+          "group_item_title": "42°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Atlanta on November 27?",
+      "slug": "highest-temperature-in-atlanta-on-november-27-2026",
+      "closed": false,
+      "end_date": "2026-11-27T12:00:00Z",
+      "volume": 997.055289,
+      "liquidity": 40582.55975,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Atlanta",
+        "Daily Temperature",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Hartsfield-Jackson International Airport (KATL) on 27 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Hartsfield-Jackson International Airport (KATL) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KATL&format=raw&date=2026-11-28T08:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Atlanta be 41°F or below on November 27?",
+          "group_item_title": "41°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.06",
+            "0.94"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 42-43°F on November 27?",
+          "group_item_title": "42-43°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.09",
+            "0.91"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 44-45°F on November 27?",
+          "group_item_title": "44-45°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.125",
+            "0.875"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 46-47°F on November 27?",
+          "group_item_title": "46-47°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.16",
+            "0.84"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 48-49°F on November 27?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.385",
+            "0.615"
+          ],
+          "volume": "240.406945"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 50-51°F on November 27?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.405",
+            "0.595"
+          ],
+          "volume": "101.985264"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 52-53°F on November 27?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.12",
+            "0.88"
+          ],
+          "volume": "304.65308"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 54-55°F on November 27?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.095",
+            "0.905"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 56-57°F on November 27?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0255",
+            "0.9745"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be between 58-59°F on November 27?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0055",
+            "0.9945"
+          ],
+          "volume": "85"
+        },
+        {
+          "question": "Will the highest temperature in Atlanta be 60°F or higher on November 27?",
+          "group_item_title": "60°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "265.01"
+        }
+      ]
+    },
+    {
+      "title": "Highest temperature in Denver on November 26?",
+      "slug": "highest-temperature-in-denver-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 931.204087,
+      "liquidity": 9092.58242,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Denver",
+        "Highest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the highest temperature reported at Denver International Airport (KDEN) on 26 Nov '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Denver International Airport (KDEN) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the MET",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KDEN&format=raw&date=2026-11-27T10:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the highest temperature in Denver be 47°F or below on November 26?",
+          "group_item_title": "47°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 48-49°F on November 26?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "45"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 50-51°F on November 26?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "55"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 52-53°F on November 26?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.013",
+            "0.987"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 54-55°F on November 26?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.018",
+            "0.982"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 56-57°F on November 26?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.08",
+            "0.92"
+          ],
+          "volume": "46.719193000000004"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 58-59°F on November 26?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.365",
+            "0.635"
+          ],
+          "volume": "125.680553"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 60-61°F on November 26?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.41",
+            "0.59"
+          ],
+          "volume": "108.953056"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 62-63°F on November 26?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.105",
+            "0.895"
+          ],
+          "volume": "333.525085"
+        },
+        {
+          "question": "Will the highest temperature in Denver be between 64-65°F on November 26?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0155",
+            "0.9845"
+          ],
+          "volume": "146.3262"
+        },
+        {
+          "question": "Will the highest temperature in Denver be 66°F or higher on November 26?",
+          "group_item_title": "66°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "35"
+        }
+      ]
+    },
+    {
+      "title": "Lowest temperature in Denver on November 26?",
+      "slug": "lowest-temperature-in-denver-on-november-26-2026",
+      "closed": false,
+      "end_date": "2026-11-26T12:00:00Z",
+      "volume": 658.047829,
+      "liquidity": 1059.6005,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Denver",
+        "Lowest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the lowest temperature reported at Denver International Airport (KDEN) on 26 Nov '26.\n\nThe qualifying value is the lowest temperature reported in the hourly temperature remark of any routine (METAR) observation for Denver International Airport (KDEN) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KDEN&format=raw&date=2026-11-27T10:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the lowest temperature in Denver be 25°F or below on November 26?",
+          "group_item_title": "25°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.28",
+            "0.72"
+          ],
+          "volume": "658.047829"
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 26-27°F on November 26?",
+          "group_item_title": "26-27°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.305",
+            "0.695"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 28-29°F on November 26?",
+          "group_item_title": "28-29°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.35",
+            "0.65"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 30-31°F on November 26?",
+          "group_item_title": "30-31°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.35",
+            "0.65"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 32-33°F on November 26?",
+          "group_item_title": "32-33°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.35",
+            "0.65"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 34-35°F on November 26?",
+          "group_item_title": "34-35°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.35",
+            "0.65"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 36-37°F on November 26?",
+          "group_item_title": "36-37°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.225",
+            "0.775"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 38-39°F on November 26?",
+          "group_item_title": "38-39°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.255",
+            "0.745"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 40-41°F on November 26?",
+          "group_item_title": "40-41°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.255",
+            "0.745"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be between 42-43°F on November 26?",
+          "group_item_title": "42-43°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.255",
+            "0.745"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Denver be 44°F or higher on November 26?",
+          "group_item_title": "44°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.22",
+            "0.78"
+          ],
+          "volume": null
+        }
+      ]
+    },
+    {
+      "title": "Lowest temperature in Los Angeles on November 25?",
+      "slug": "lowest-temperature-in-los-angeles-on-november-25-2026",
+      "closed": false,
+      "end_date": "2026-11-25T12:00:00Z",
+      "volume": 333.890422,
+      "liquidity": 10824.38334,
+      "tags": [
+        "Weather",
+        "Recurring",
+        "Hide From New",
+        "Daily Temperature",
+        "Los Angeles",
+        "Lowest temperature"
+      ],
+      "description": "This market will resolve to the temperature range that contains the lowest temperature reported at Los Angeles International Airport (KLAX) on 25 Nov '26.\n\nThe qualifying value is the lowest temperature reported in the hourly temperature remark of any routine (METAR) observation for Los Angeles International Airport (KLAX) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read",
+      "resolution_source": "https://aviationweather.gov/api/data/metar?ids=KLAX&format=raw&date=2026-11-26T11:00:00Z&hours=30",
+      "legs": [
+        {
+          "question": "Will the lowest temperature in Los Angeles be 47°F or below on November 25?",
+          "group_item_title": "47°F or below",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.07",
+            "0.93"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 48-49°F on November 25?",
+          "group_item_title": "48-49°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.07",
+            "0.93"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 50-51°F on November 25?",
+          "group_item_title": "50-51°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.075",
+            "0.925"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 52-53°F on November 25?",
+          "group_item_title": "52-53°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.08",
+            "0.92"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 54-55°F on November 25?",
+          "group_item_title": "54-55°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.08",
+            "0.92"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 56-57°F on November 25?",
+          "group_item_title": "56-57°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.95",
+            "0.05"
+          ],
+          "volume": "139.991536"
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 58-59°F on November 25?",
+          "group_item_title": "58-59°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "9.989"
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 60-61°F on November 25?",
+          "group_item_title": "60-61°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": "183.909886"
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 62-63°F on November 25?",
+          "group_item_title": "62-63°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be between 64-65°F on November 25?",
+          "group_item_title": "64-65°F",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        },
+        {
+          "question": "Will the lowest temperature in Los Angeles be 66°F or higher on November 25?",
+          "group_item_title": "66°F or higher",
+          "labels": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            "0.0005",
+            "0.9995"
+          ],
+          "volume": null
+        }
+      ]
+    }
+  ]
+}

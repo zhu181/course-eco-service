@@ -38,10 +38,6 @@ The systematic gap between a market price and the average belief of traders, ari
 
 The route by which market-implied beliefs reach a service value: **implied physical distribution → event damage → service value**. Polymarket contributes only the first step; the damage function and the monetisation come from external natural-capital accounting.
 
-## Shadow price
-
-The imputed value of a change in a non-traded ecosystem service flow, derived from a benchmark market (e.g. carbon price) or from a stated-preference study. Used here to monetise services that have no scarcity price of their own.
-
 ## Natural capital accounting
 
 The accounting framework (e.g. SEEA, NCAVES) that supplies biophysical service flows and their monetary valuation, including simulated exchange value techniques for non-traded services.
@@ -80,7 +76,7 @@ The probability that a test detects a given size of miscalibration at a given sa
 
 ## Shadow price
 
-The imputed value of a change in a non-traded ecosystem service flow, derived from a benchmark market or from a stated-preference study. In the first phase it is an external constant that does **not** vary with the market scenario, because no carbon-policy contract exists on the platform.
+The imputed value of a change in a non-traded ecosystem service flow, derived from a benchmark market (e.g. a carbon price) or from a stated-preference study. Used here to monetise services that have no scarcity price of their own. In the first phase it is an external constant that does **not** vary with the market scenario, because no carbon-policy contract exists on the platform.
 
 ## Scenario-dependent shadow price
 
@@ -101,3 +97,19 @@ The largest share of value variance the market (physical) channel can reach **un
 ## Threshold analysis of the market channel
 
 Turning "if the market's share exceeded 5% we would rewrite the conclusion" into a computable condition. Two monotone devices are used: a **market mispricing error** sigma (degC added to the implied shift) and a **compression factor** on the scenario shadow-price dispersion. Both are counterfactual model devices (assumption **A13**), never observed quantities, so the resulting statements are conditional: any mispricing smaller than about 0.385 degC, or any price-scenario dispersion not compressed to about 1.5% of its baseline, leaves the market channel below 5%. See "Structural ceiling of the market channel" and "Scenario-dependent shadow price".
+
+## Price-coherence gate
+
+The check a set of mutually exclusive contract prices must pass before it may be read as a probability distribution: the prices of a complete ladder must sum close to one. A contract set that fails the gate is diagnostic only and never enters a calibration score. The reason is mechanical rather than statistical: on a thin book the last traded price of each leg is a collage of stale single prints, so the sum can be far from one even when every individual price looks reasonable. Passing the gate is necessary, not sufficient — it says the prices are shaped like a distribution, not that the book is deep or the sample is large.
+
+## Settlement-time truth
+
+The truth value of a contract is the value as published at the moment of settlement, not the value the source reports today. Sources revise: magnitudes are recomputed, indices are restated, gauges are re-published. Replaying a contract against the current source therefore mixes two things — what the market judged and what the source later decided — and the difference must be reported explicitly rather than booked as a market error. See ADR-0001 for the temperature case.
+
+## Service-priced contract
+
+A contract that settles on the **price of a service or environmental good** rather than on the occurrence of an event. Such a contract would let a monetary quantity be read directly off the market and would remove the step from probability to willingness to pay. Measured on the platform used here, no service-priced environmental contract exists, which is why the gap between price and willingness to pay is worked around rather than through. See "Identifiability of WTP".
+
+## Event-level deduplication
+
+The rule that one hazard event reported by several administrative units is counted once, not once per unit. Administrative loss records are unit-level, so summing them across units multiplies a single storm by the number of reporting jurisdictions. Deduplication changes the observation unit from "unit-event" to "event", which changes both the sample size and the meaning of the reported rate. See "Damage function (DDF)".

@@ -1,0 +1,29 @@
+{
+ "generated_at": "2026-11-25T16:36:27Z",
+ "grouping": "state + EPISODE_ID",
+ "cities": [
+  "New York",
+  "Seattle"
+ ],
+ "episodes": 215,
+ "by_city": {
+  "New York": {
+   "episodes": 182,
+   "episodes_with_damage": 4,
+   "property_damage_usd": 359630000.0,
+   "crop_damage_usd": 0.0,
+   "multi_county_episodes": 89,
+   "multi_month_episodes": 0,
+   "identical_county_damage_duplicates": 2
+  },
+  "Seattle": {
+   "episodes": 33,
+   "episodes_with_damage": 27,
+   "property_damage_usd": 188233000.0,
+   "crop_damage_usd": 0.0,
+   "multi_county_episodes": 14,
+   "multi_month_episodes": 0,
+   "identical_county_damage_duplicates": 12
+  }
+ }
+}

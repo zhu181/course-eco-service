@@ -1,0 +1,245 @@
+{
+  "generated_at": "2026-11-26T01:47:06",
+  "proxy": "http://127.0.0.1:7890",
+  "question": "is there a machine-readable, price-year-tagged unit cost for stormwater storage?",
+  "results": [
+    {
+      "label": "data.gov CKAN: stormwater calculator cost variables",
+      "url": "https://catalog.data.gov/api/3/action/package_search?q=National+Stormwater+Calculator+cost",
+      "kind": "json",
+      "would_need": "resource URLs for the SWC cost spreadsheets",
+      "status": null,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "label": "data.gov CKAN: package_show for the SWC cost dataset",
+      "url": "https://catalog.data.gov/api/3/action/package_show?id=national-stormwater-calculator-unit-and-regional-cost-equations-and-data-variables",
+      "kind": "json",
+      "would_need": "resource URLs and last-updated stamp",
+      "status": null,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "label": "EPA data repository: SWC cost spreadsheets (DOI landing)",
+      "url": "https://doi.org/10.23719/1510483",
+      "kind": "html",
+      "would_need": "spreadsheet downloads",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 141102,
+      "final_url": "https://doi.org/10.23719/1510483",
+      "spreadsheet_links": [
+        "image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx,.xls",
+        "image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx,.xls",
+        "image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx,.xls"
+      ],
+      "mentions_price_year": false
+    },
+    {
+      "label": "EPA pasteur store: LID cost analysis report",
+      "url": "https://pasteur.epa.gov/uploads/10.23719/1510483/documents/LID%20Cost%20Analysis_Report_National%20SWC_2015.pdf",
+      "kind": "pdf",
+      "would_need": "per-practice unit costs with price year",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 1348198,
+      "final_url": "https://pasteur.epa.gov/uploads/10.23719/1510483/documents/LID%20Cost%20Analysis_Report_National%20SWC_2015.pdf",
+      "pdf_head": "%PDF-1.5"
+    },
+    {
+      "label": "EPA pasteur store: SWC cost component variables",
+      "url": "https://pasteur.epa.gov/uploads/10.23719/1510483/EPAStormWaterCalcCostComponent-EPA_07132016_dp_cmb-COMBINED.pdf",
+      "kind": "pdf",
+      "would_need": "unit cost variables and equations",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 4442830,
+      "final_url": "https://pasteur.epa.gov/uploads/10.23719/1510483/EPAStormWaterCalcCostComponent-EPA_07132016_dp_cmb-COMBINED.pdf",
+      "pdf_head": "%PDF-1.6"
+    },
+    {
+      "label": "CAST: Maryland cost per impervious acre by code (csv)",
+      "url": "https://higginsstrategy.com/data/br1-03-maryland-cost-per-impervious-acre-by-code.csv",
+      "kind": "csv",
+      "would_need": "practice level cost per impervious acre",
+      "status": 200,
+      "content_type": "text/csv; charset=utf-8",
+      "bytes": 345,
+      "final_url": "https://higginsstrategy.com/data/br1-03-maryland-cost-per-impervious-acre-by-code.csv",
+      "csv": {
+        "n_rows": 13,
+        "preview": [
+          [
+            "practice",
+            "cost",
+            "projects"
+          ],
+          [
+            "Sand filter",
+            "16779",
+            "48"
+          ],
+          [
+            "Extended detention, wet",
+            "25774",
+            "11"
+          ],
+          [
+            "Tree planting",
+            "31649",
+            "73"
+          ],
+          [
+            "Wet pond",
+            "48104",
+            "50"
+          ],
+          [
+            "Stream restoration",
+            "54602",
+            "54"
+          ],
+          [
+            "Infiltration basin",
+            "61405",
+            "8"
+          ],
+          [
+            "Step-pool conveyance (RSC)",
+            "67293",
+            "24"
+          ],
+          [
+            "Rain garden",
+            "132049",
+            "9"
+          ],
+          [
+            "Bioretention",
+            "188823",
+            "13"
+          ],
+          [
+            "Grass swale",
+            "223656",
+            "5"
+          ],
+          [
+            "Micro-bioretention",
+            "278276",
+            "4"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "CAST: annualized cost per acre, CAST vs UMCES (csv)",
+      "url": "https://higginsstrategy.com/data/br3-06-annualized-cost-per-acre-cast-vs-umces.csv",
+      "kind": "csv",
+      "would_need": "annualized (capital + O&M) cost per acre",
+      "status": 200,
+      "content_type": "text/csv; charset=utf-8",
+      "bytes": 210,
+      "final_url": "https://higginsstrategy.com/data/br3-06-annualized-cost-per-acre-cast-vs-umces.csv",
+      "csv": {
+        "n_rows": 7,
+        "preview": [
+          [
+            "practice",
+            "cast",
+            "umces"
+          ],
+          [
+            "Bioretention, C/D soils",
+            "1058",
+            "12957"
+          ],
+          [
+            "Bioretention, A/B soils",
+            "1058",
+            "9079"
+          ],
+          [
+            "Infiltration with sand",
+            "1092",
+            "4291"
+          ],
+          [
+            "Bioswale",
+            "865",
+            "3704"
+          ],
+          [
+            "Wet pond or wetland",
+            "330",
+            "3071"
+          ],
+          [
+            "Filtering practices",
+            "2321",
+            "1279"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "FEMA P-2181 fact sheet 2.2 basins (pdf)",
+      "url": "https://www.fema.gov/sites/default/files/documents/fema_p-2181-fact-sheet-2-2-basins.pdf",
+      "kind": "pdf",
+      "would_need": "detention basin cost guidance",
+      "status": null,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "label": "FEMA hazard mitigation cost reference (pdf)",
+      "url": "https://www.fema.gov/pdf/library/haz_cost.pdf",
+      "kind": "pdf",
+      "would_need": "unit costs for surface water improvements",
+      "status": null,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "label": "Seattle DPD landslide study typical improvement unit costs (pdf)",
+      "url": "https://www.seattle.gov/dpd/landslidestudy/table%202-1.pdf",
+      "kind": "pdf",
+      "would_need": "local unit costs for surface water improvements",
+      "status": null,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "label": "California Waterboards: cost estimating resources (pdf)",
+      "url": "https://www.waterboards.ca.gov/water_issues/programs/stormwater/storms/docs/appendix_c_cost_estimate.pdf",
+      "kind": "pdf",
+      "would_need": "LA stormwater control measure cost survey",
+      "status": null,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "label": "Chesapeake Bay CAST cost profiles",
+      "url": "https://cast.chesapeakebay.net/Documentation/CostProfiles",
+      "kind": "html",
+      "would_need": "cost profile documentation",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 27512,
+      "final_url": "https://cast.chesapeakebay.net/Documentation/CostProfiles",
+      "spreadsheet_links": [
+        "https://cast-content.chesapeakebay.net/documents/BMP_LbsReducedAndCostsCounty.xlsx",
+        "https://cast-content.chesapeakebay.net/documents/BMP_LbsReducedAndCostsState.xlsx",
+        "https://cast-content.chesapeakebay.net/documents/CostSourceData%2FAgBMPUnitCosts.xlsx",
+        "https://cast-content.chesapeakebay.net/documents/CostSourceData%2FDevelopedBMPUnitCosts.xlsx",
+        "https://cast-content.chesapeakebay.net/documents/CostSourceData%2FSepticBMPUnitCosts.xlsx",
+        "https://cast-content.chesapeakebay.net/documents/CostSourceData%2FNaturalBMPUnitCosts.xlsx"
+      ],
+      "mentions_price_year": false
+    },
+    {
+      "label": "International stormwater BMP cost database",
+      "url": "https://bmpdatabase.org/urban-bmp-cost",
+      "kind": "html",
+      "would_need": "O&M reporting protocols and cost data",
+      "status": null,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)>"
+    }
+  ]
+}

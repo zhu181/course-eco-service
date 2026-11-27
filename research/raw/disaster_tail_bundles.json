@@ -1,0 +1,1830 @@
+{
+ "generated_at": "2026-11-26",
+ "proxy": "http://127.0.0.1:7890",
+ "note": "Structural types outside the ladder families: tail bundles, monetary tails, river-stage maxima, and one price-ladder positive control.",
+ "contracts": [
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-february",
+   "title": "Price of dozen eggs in February?",
+   "volume_usd": 3638606.433888,
+   "closed": true,
+   "end_date": "2025-03-12T12:00:00Z",
+   "resolution_source": "https://fred.stlouisfed.org/series/APU0000708111",
+   "has_resolution_source": true,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the February data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The February release is presently scheduled for March 12, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "Below $4.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1082109.9781
+    },
+    {
+     "label": "$4.50-4.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1112762.170066
+    },
+    {
+     "label": "$4.75-5.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 627841.558535
+    },
+    {
+     "label": "$5.00-5.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 150515.471848
+    },
+    {
+     "label": "$5.25-5.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 262967.41536
+    },
+    {
+     "label": "$5.50-5.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 45393.633934
+    },
+    {
+     "label": "$5.75-6.00",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 182656.440614
+    },
+    {
+     "label": "Above $6.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 174359.765431
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-march",
+   "title": "Price of dozen eggs in March?",
+   "volume_usd": 1928689.130174,
+   "closed": true,
+   "end_date": "2025-04-10T12:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the March data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The March release is presently scheduled for April 10, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "Below $5.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 363170.320484
+    },
+    {
+     "label": "$5.00-5.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 209063.714151
+    },
+    {
+     "label": "$5.25-5.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 182732.062722
+    },
+    {
+     "label": "$5.50-5.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 207805.597441
+    },
+    {
+     "label": "$5.75-6.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 171334.5281
+    },
+    {
+     "label": "Above $6.00",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 794582.907276
+    }
+   ],
+   "n_legs": 6,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-april",
+   "title": "Price of dozen eggs in April?",
+   "volume_usd": 874294.810672,
+   "closed": true,
+   "end_date": "2025-05-13T12:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the April data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The April release is presently scheduled for May 13, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "Below $4.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 120601.335637
+    },
+    {
+     "label": "$4.75-5.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 67498.923112
+    },
+    {
+     "label": "$5.00-5.25",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 184381.922521
+    },
+    {
+     "label": "$5.25-5.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 127468.670404
+    },
+    {
+     "label": "$5.50-5.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 47391.51292
+    },
+    {
+     "label": "$5.75-6.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 71681.547875
+    },
+    {
+     "label": "$6.00-6.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 106077.347798
+    },
+    {
+     "label": "Above $6.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 149193.550405
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-march-741",
+   "title": "Price of Dozen Eggs in March?",
+   "volume_usd": 546766.715266,
+   "closed": true,
+   "end_date": "2026-04-10T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the March data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The March release is presently scheduled for April 10, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$2.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 113981.11237800005
+    },
+    {
+     "label": "$2.00–2.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 18175.649376
+    },
+    {
+     "label": "$2.25–2.50",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 74075.64080699995
+    },
+    {
+     "label": "$2.50–2.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 32582.285012
+    },
+    {
+     "label": "$2.75–3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 28870.64783900001
+    },
+    {
+     "label": "$3.00–3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 8350.244270000003
+    },
+    {
+     "label": "$3.25–3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 52369.63105799996
+    },
+    {
+     "label": "$3.50–3.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 21096.882035000002
+    },
+    {
+     "label": "$3.75–4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 31725.319057000008
+    },
+    {
+     "label": "≥$4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 165539.303434
+    }
+   ],
+   "n_legs": 10,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-may",
+   "title": "Price of dozen eggs in May?",
+   "volume_usd": 525693.426158,
+   "closed": true,
+   "end_date": "2025-06-11T12:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the May data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The May release is presently scheduled for June 11, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "Below $4.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 187223.835616
+    },
+    {
+     "label": "$4.50-4.75",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 112531.72604
+    },
+    {
+     "label": "$4.75-5.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 45469.593468
+    },
+    {
+     "label": "$5.00-5.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 34946.116199
+    },
+    {
+     "label": "$5.25-5.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 30461.801133
+    },
+    {
+     "label": "$5.50-5.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 38270.66707
+    },
+    {
+     "label": "$5.75-6.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 43124.572867
+    },
+    {
+     "label": "Above $6.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 33665.113765
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-august",
+   "title": "Price of dozen eggs in August?",
+   "volume_usd": 329150.140403,
+   "closed": true,
+   "end_date": "2025-09-11T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the August data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The August release is presently scheduled for September 11, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "Below $3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 40324.082352
+    },
+    {
+     "label": "$3.00-3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 49296.408337
+    },
+    {
+     "label": "$3.25-3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 61117.903844
+    },
+    {
+     "label": "$3.50-3.75",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 36362.438817
+    },
+    {
+     "label": "$3.75-4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 46137.865054
+    },
+    {
+     "label": "$4.00-4.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 31690.663284
+    },
+    {
+     "label": "$4.25-4.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 29504.590754
+    },
+    {
+     "label": "Above $4.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 34716.187961
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-july",
+   "title": "Price of dozen eggs in July?",
+   "volume_usd": 320491.082762,
+   "closed": true,
+   "end_date": "2025-08-12T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the June data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The June release is presently scheduled for August 12, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "Below $3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 49857.507484
+    },
+    {
+     "label": "$3.25-3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 34220.205678
+    },
+    {
+     "label": "$3.5-3.75",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 19030.802702
+    },
+    {
+     "label": "$3.75-4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 24608.41892
+    },
+    {
+     "label": "$4-4.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 44984.939226
+    },
+    {
+     "label": "$4.25-4.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 22048.198403
+    },
+    {
+     "label": "$4.50-4.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 86554.002731
+    },
+    {
+     "label": "Above $4.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 39187.007618
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-june",
+   "title": "Price of dozen eggs in June?",
+   "volume_usd": 300691.135401,
+   "closed": true,
+   "end_date": "2025-07-15T12:30:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the June data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The June release is presently scheduled for July 15, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "Above 5.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 20679.315761
+    },
+    {
+     "label": "4.75-5",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 25082.14664
+    },
+    {
+     "label": "4.5-4.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 40151.293686
+    },
+    {
+     "label": "4.25-4.5",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 41247.105439
+    },
+    {
+     "label": "4-4.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 36411.309424
+    },
+    {
+     "label": "3.75-4",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 54707.729766
+    },
+    {
+     "label": "3.5-3.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 35580.433089
+    },
+    {
+     "label": "Below 3.5",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 46831.801596
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "tail_bundle",
+   "query": "Natural Disaster in 2026",
+   "slug": "natural-disaster-in-2026",
+   "title": "Natural Disaster in 2026?",
+   "volume_usd": 255811.80155799998,
+   "closed": false,
+   "end_date": "2027-03-01T04:59:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to “Yes” if any of the following conditions are met during 2026 ET:\n\n- A Category 5 hurricane makes landfall in the US\n- A major meteor strikes (10kt+)\n- A major volcano erupts (VEI ≥6)\n- An 8.5+ earthquake occurs\n\nOtherwise, this market will resolve to “No”.\n\nIf required information from the specified sources remains outstanding, the market may stay open until February 28, 2027, 11:59 PM ET. \n\nThe full rules for this market can be found here:\nhttps://polymarket-upload.s3.us-east-2.amazonaws.com/Natural+Disaster+in+2026.pdf\n",
+   "legs": [
+    {
+     "label": "",
+     "yes": "[",
+     "bid": 0.026,
+     "ask": 0.052,
+     "volume_usd": 255811.80155799998
+    }
+   ],
+   "n_legs": 1,
+   "leg_price_sum": 0.039,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "tail_bundle",
+   "query": "cat 5 hurricane make US landfall",
+   "slug": "will-a-cat-5-hurricane-make-us-landfall-during-hurricane-season-2025",
+   "title": "Will a cat 5 hurricane make US landfall during Hurricane Season 2025?",
+   "volume_usd": 188259.721681,
+   "closed": true,
+   "end_date": "2025-11-30T12:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to \"Yes\" if any named tropical system makes landfall in the contiguous United States as a Category 5 hurricane between June 1 and November 30, 2025, 11:59 PM ET, as reported in official National Hurricane Center advisories (https://www.nhc.noaa.gov/archive/2025/). Otherwise, this market will resolve to \"No\".\n\nIf any hurricane makes multiple landfalls in the contiguous United States, each landfall will be considered for the resolution of this market.\n\nFor the purposes of this market, hurricane categories are defined by NOAA (https://www.nhc.noaa.gov/aboutsshws.php), and a hurricane landfall is considered to occur when the hurricane's surface center intersects with the coastline (https://www.nhc.noaa.gov/aboutgloss.shtml#LANDFALL).\n\nThis market will resolve based on an initial advisory released by the NHC for whether a system has made landfall in the contiguous United States at a strength of category 5, regardless of any later retraction or analysis that may contradict the initial announcement.",
+   "legs": [
+    {
+     "label": "",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.004,
+     "volume_usd": 188259.721681
+    }
+   ],
+   "n_legs": 1,
+   "leg_price_sum": 0.0,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-september",
+   "title": "Price of dozen eggs in September?",
+   "volume_usd": 183556.12098,
+   "closed": true,
+   "end_date": "2025-10-15T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the September data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The September release is presently scheduled for October 15, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "below $3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 40086.840575
+    },
+    {
+     "label": "$3.00-3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 30583.449302
+    },
+    {
+     "label": "$3.25-3.50",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 22479.511564
+    },
+    {
+     "label": "$3.50-3.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 23616.347251
+    },
+    {
+     "label": "$3.75-4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 13429.310763
+    },
+    {
+     "label": "$4.00-4.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 16007.150137
+    },
+    {
+     "label": "$4.25-4.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 22404.379247
+    },
+    {
+     "label": "above $4.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 14949.132141
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-january",
+   "title": "Price of dozen eggs in January?",
+   "volume_usd": 170553.986727,
+   "closed": true,
+   "end_date": "2025-02-12T12:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the January data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The January release is presently scheduled for February 12, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "Below $4",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 15967.464113
+    },
+    {
+     "label": "$4.00-4.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 10824.04616
+    },
+    {
+     "label": "$4.25-4.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 22127.453589
+    },
+    {
+     "label": "$4.50-4.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 23121.134498
+    },
+    {
+     "label": "$4.75-5.00",
+     "yes": "[",
+     "bid": 0.998,
+     "ask": 1,
+     "volume_usd": 16388.180726
+    },
+    {
+     "label": "Above $5",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 82125.707641
+    }
+   ],
+   "n_legs": 6,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-october",
+   "title": "Price of dozen eggs in October?",
+   "volume_usd": 163179.220815,
+   "closed": true,
+   "end_date": "2025-11-13T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the October data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The October release is presently scheduled for November 13, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$2.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 29743.796728
+    },
+    {
+     "label": "$2.75–3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 30651.625154
+    },
+    {
+     "label": "$3.00–3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 28548.472977
+    },
+    {
+     "label": "$3.25–3.50",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 23885.478219
+    },
+    {
+     "label": "$3.50–3.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 22584.941876
+    },
+    {
+     "label": "$3.75–4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 4732.717363
+    },
+    {
+     "label": "$4.00–4.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 7209.382326
+    },
+    {
+     "label": "$4.25+",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 15822.806172
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "tail_bundle",
+   "query": "Natural Disaster in 2026",
+   "slug": "major-volcano-eruption-vei-6-in-2026",
+   "title": "Major volcano eruption (VEI ≥6) in 2026?",
+   "volume_usd": 148600.358317,
+   "closed": false,
+   "end_date": "2027-04-01T03:59:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to \"Yes\" if a natural volcanic eruption with a Volcanic Explosivity Index (VEI) of 6 or higher occurs between the market's creation and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nThe primary resolution source will be the Smithsonian Institution Global Volcanism Program (GVP: https://volcano.si.edu/), specifically the ‘VEI 6’ figure for 2026 released on the page currently titled \"Eruptions Avg 2000-2024 (N/T)\" (https://volcano.si.edu/faq/index.cfm?question=eruptionsbyyear) as of March 31, 2027, 12 PM ET. Any prior updates will not be considered finalized.\n\nIf this dataset has not been updated to include all relevant events by March 31, 2027, or if the Smithsonian GVP becomes permanently unavailable, this market may resolve based on a consensus of credible scientific sources, including the U.S. Geological Survey (USGS), national or regional volcanic observatories, or credible reporting of a scientific consensus.\n\nNote: Smithsonian Institution Global Volcanism Program databases, which include eruptions that reached the relevant threshold prior to this market’s timeframe (e.g., https://volcano.si.edu/faq/index.cfm?question=eru",
+   "legs": [
+    {
+     "label": "",
+     "yes": "[",
+     "bid": 0.033,
+     "ask": 0.066,
+     "volume_usd": 148600.358317
+    }
+   ],
+   "n_legs": 1,
+   "leg_price_sum": 0.0495,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": [
+    "https://volcano.si.edu/"
+   ]
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-november",
+   "title": "Price of dozen eggs in November?",
+   "volume_usd": 101846.450168,
+   "closed": true,
+   "end_date": "2025-12-18T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the November data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The November release is presently scheduled for December 18, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$2.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 11519.592228
+    },
+    {
+     "label": "$2.75–3.00",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 27584.37811
+    },
+    {
+     "label": "$3.00–3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 6220.896801
+    },
+    {
+     "label": "$3.25–3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 6786.035534
+    },
+    {
+     "label": "$3.50–3.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 15740.895683
+    },
+    {
+     "label": "$3.75–4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 9902.167122
+    },
+    {
+     "label": "$4.00–4.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 12305.264139
+    },
+    {
+     "label": "$4.25+",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 11787.220551
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-may-835",
+   "title": "Price of Dozen Eggs in May?",
+   "volume_usd": 100913.13587,
+   "closed": true,
+   "end_date": "2026-06-10T08:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the May data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The May release is presently scheduled for June 10, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$1.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 2337.551766
+    },
+    {
+     "label": "$1.50–$1.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 4930.46
+    },
+    {
+     "label": "$1.75–$2.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 11564.751398999997
+    },
+    {
+     "label": "$2.00–$2.25",
+     "yes": "[",
+     "bid": 0.974,
+     "ask": 0.999,
+     "volume_usd": 22727.789374999993
+    },
+    {
+     "label": "$2.25–$2.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.007,
+     "volume_usd": 29576.97942500001
+    },
+    {
+     "label": "$2.50–$2.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 15171.978214000002
+    },
+    {
+     "label": "$2.75–$3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 5176.326865999999
+    },
+    {
+     "label": "$3.00–$3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3744.523248
+    },
+    {
+     "label": "$3.25–$3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3923.157827
+    },
+    {
+     "label": "≥$3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1759.61775
+    }
+   ],
+   "n_legs": 10,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-april-799",
+   "title": "Price of Dozen Eggs in April?",
+   "volume_usd": 59214.04566800001,
+   "closed": true,
+   "end_date": "2026-05-12T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the April data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The April release is presently scheduled for May 12, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$1.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3590.98345
+    },
+    {
+     "label": "$1.75–2.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 5025.138368000001
+    },
+    {
+     "label": "$2.00–2.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 8720.962653000006
+    },
+    {
+     "label": "$2.25–2.50",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 10485.646933999997
+    },
+    {
+     "label": "$2.50–2.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 4186.638663
+    },
+    {
+     "label": "$2.75–3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 10117.346048000007
+    },
+    {
+     "label": "$3.00–3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3937.744549000001
+    },
+    {
+     "label": "$3.25–3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 4758.224787
+    },
+    {
+     "label": "$3.50–3.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 4770.233939000001
+    },
+    {
+     "label": "≥$3.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3621.126277
+    }
+   ],
+   "n_legs": 10,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-hits-5-before-april",
+   "title": "Price of dozen eggs hits $5 before April?",
+   "volume_usd": 54727.94316,
+   "closed": true,
+   "end_date": "2025-04-10T12:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to \"Yes\" if the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" is $5.000 or greater when for any datapoint between January and March according to the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111). Otherwise, this market will resolve to \"No\".\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI releases. The March release is presently scheduled for April 10, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.",
+   "legs": [
+    {
+     "label": "",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 54727.94316
+    }
+   ],
+   "n_legs": 1,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-august-1786474662954",
+   "title": "Price of Dozen Eggs in August?",
+   "volume_usd": 50073.950342000004,
+   "closed": true,
+   "end_date": "2026-09-11T03:59:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the August data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The August release is presently scheduled for September 11, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$1.80",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 666.345618
+    },
+    {
+     "label": "$1.80–$1.90",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 515.505766
+    },
+    {
+     "label": "$1.90–$2.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1439.04896
+    },
+    {
+     "label": "$2.00–$2.10",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 6518.852927000001
+    },
+    {
+     "label": "$2.10–$2.20",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 17106.422687000002
+    },
+    {
+     "label": "$2.20–$2.30",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 11014.069401
+    },
+    {
+     "label": "$2.30–$2.40",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 7798.501165
+    },
+    {
+     "label": "$2.40–$2.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1190.255177
+    },
+    {
+     "label": "$2.50–$2.60",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1612.1587499999998
+    },
+    {
+     "label": "≥$2.60",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 2212.789891
+    }
+   ],
+   "n_legs": 10,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": [
+    "https://fred.stlouisfed.org/series/APU0000708111"
+   ]
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-september-2026",
+   "title": "Price of Dozen Eggs in September?",
+   "volume_usd": 40309.464159,
+   "closed": true,
+   "end_date": "2026-10-15T03:59:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the September data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The September release is presently scheduled for October 14, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$1.90",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1067.812556
+    },
+    {
+     "label": "$1.90 to $2.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1045.676942
+    },
+    {
+     "label": "$2.00 to $2.10",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1195.8809999999999
+    },
+    {
+     "label": "$2.10 to $2.20",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 6510.348025
+    },
+    {
+     "label": "$2.20 to $2.30",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 19992.561262000003
+    },
+    {
+     "label": "$2.30 to $2.40",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 7694.739373
+    },
+    {
+     "label": "$2.40 to $2.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 680.334001
+    },
+    {
+     "label": "$2.50 to $2.60",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 640.184
+    },
+    {
+     "label": "$2.60 to $2.70",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1048.6380000000001
+    },
+    {
+     "label": "≥$2.70",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 433.289
+    }
+   ],
+   "n_legs": 10,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": [
+    "https://fred.stlouisfed.org/series/APU0000708111"
+   ]
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-october-2026",
+   "title": "Price of Dozen Eggs in October?",
+   "volume_usd": 32122.582173000003,
+   "closed": true,
+   "end_date": "2026-11-11T04:59:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the October data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The October release is presently scheduled for November 10, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$1.90",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 876.651931
+    },
+    {
+     "label": "$1.90 to $2.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1599.0032210000002
+    },
+    {
+     "label": "$2.00 to $2.10",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1252.846105
+    },
+    {
+     "label": "$2.10 to $2.20",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 7043.850417
+    },
+    {
+     "label": "$2.20 to $2.30",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 12562.338518
+    },
+    {
+     "label": "$2.30 to $2.40",
+     "yes": "[",
+     "bid": 0.991,
+     "ask": 1,
+     "volume_usd": 2669.8954070000004
+    },
+    {
+     "label": "$2.40 to $2.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1051.4005
+    },
+    {
+     "label": "$2.50 to $2.60",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3423.9000050000004
+    },
+    {
+     "label": "$2.60 to $2.70",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 610.889569
+    },
+    {
+     "label": "≥$2.70",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1031.8065000000001
+    }
+   ],
+   "n_legs": 10,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": [
+    "https://fred.stlouisfed.org/series/APU0000708111"
+   ]
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-june-20260615183505948",
+   "title": "Price of Dozen Eggs in June?",
+   "volume_usd": 31704.249161000003,
+   "closed": true,
+   "end_date": "2026-07-15T03:59:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the June data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The June release is presently scheduled for July 14, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$1.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3205.9916290000006
+    },
+    {
+     "label": "$1.50–$1.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 2007.4913330000002
+    },
+    {
+     "label": "$1.75–$2.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 4940.844211
+    },
+    {
+     "label": "$2.00–$2.25",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 15215.173550000001
+    },
+    {
+     "label": "$2.25–$2.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1682.9807800000003
+    },
+    {
+     "label": "$2.50–$2.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 2066.248675
+    },
+    {
+     "label": "$2.75–$3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 597.293
+    },
+    {
+     "label": "$3.00–$3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 776.3804000000001
+    },
+    {
+     "label": "$3.25–$3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 616.8799999999999
+    },
+    {
+     "label": "≥$3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 594.965583
+    }
+   ],
+   "n_legs": 10,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-december",
+   "title": "Price of dozen eggs in December?",
+   "volume_usd": 31309.629149,
+   "closed": true,
+   "end_date": "2026-01-13T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the December data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The December release is presently scheduled for January 13, 2025. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$2.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 2638.814532
+    },
+    {
+     "label": "$2.50–2.75",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 5895.126075
+    },
+    {
+     "label": "$2.75–3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 623.421972
+    },
+    {
+     "label": "$3.00–3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 2776.843608
+    },
+    {
+     "label": "$3.25–3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 4940.29098
+    },
+    {
+     "label": "$3.50–3.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 9377.064667
+    },
+    {
+     "label": "$3.75–4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 4189.998949
+    },
+    {
+     "label": ">$4.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 868.068366
+    }
+   ],
+   "n_legs": 8,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-july-20260714151433730",
+   "title": "Price of Dozen Eggs in July?",
+   "volume_usd": 28491.312694,
+   "closed": true,
+   "end_date": "2026-08-12T03:59:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the July data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The July release is presently scheduled for August 12, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$1.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 762.9440000000001
+    },
+    {
+     "label": "$1.50–$1.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 787.6600000000001
+    },
+    {
+     "label": "$1.75–$2.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3889.3320169999997
+    },
+    {
+     "label": "$2.00–$2.25",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 14768.429643000001
+    },
+    {
+     "label": "$2.25–$2.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 3414.5890700000004
+    },
+    {
+     "label": "$2.50–$2.75",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 709.6442
+    },
+    {
+     "label": "$2.75–$3.00",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 835.9200000000001
+    },
+    {
+     "label": "$3.00–$3.25",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1265.791432
+    },
+    {
+     "label": "$3.25–$3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 704.3100000000001
+    },
+    {
+     "label": "≥$3.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 1352.692332
+    }
+   ],
+   "n_legs": 10,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": [
+    "https://fred.stlouisfed.org/series/APU0000708111"
+   ]
+  },
+  {
+   "kind": "river_stage",
+   "query": "Highest St. Johns River level at Cocoa",
+   "slug": "highest-st-johns-river-level-at-cocoa-by-november-30",
+   "title": "Highest St. Johns River level at Cocoa by November 30?",
+   "volume_usd": 6738.456687,
+   "closed": false,
+   "end_date": "2026-12-01T04:59:00Z",
+   "resolution_source": "https://waterservices.usgs.gov/nwis/iv/?sites=02232400&parameterCd=00065&period=P30D&format=rdb",
+   "has_resolution_source": true,
+   "description": "This market will resolve according to the highest gage height (river stage), in feet, recorded at the St. Johns River near Cocoa, FL streamgage (USGS site 02232400, NWS gauge COCF1) between market creation and November 30, 2026, 11:59 PM ET, as published by the United States Geological Survey (USGS) for parameter code 00065 in its Instantaneous Values service. Exactly one outcome in this market will resolve to \"Yes\". Each bracket includes both of its listed bounds.\n\nThe single highest reading in the window decides this market; the level does not need to be sustained. Values will be used exactly as published by USGS, without rounding. USGS reports gage height to 2 decimal places, so a highest reading of exactly 18.50 ft falls in the bracket beginning at 18.50 ft.\n\nIf any data for the window remains unpublished, this market will remain open for up to 2 calendar days (ET) after November 30, 2026; it will then resolve based on the data published up to that point. In the case of which the resolution source is no longer available by then, this market will resolve to \"Below 18.30 ft\". \n\nThis market will resolve on the readings published at the time of resolution, whether flagged provision",
+   "legs": [
+    {
+     "label": "Below 18.30 ft",
+     "yes": "[",
+     "bid": 0.001,
+     "ask": 0.002,
+     "volume_usd": 845.6604649999999
+    },
+    {
+     "label": "18.30 to 18.49 ft",
+     "yes": "[",
+     "bid": 0.005,
+     "ask": 0.027,
+     "volume_usd": 965.228915
+    },
+    {
+     "label": "18.50 to 18.69 ft",
+     "yes": "[",
+     "bid": 0.001,
+     "ask": 0.003,
+     "volume_usd": 1931.733493
+    },
+    {
+     "label": "18.70 to 18.99 ft",
+     "yes": "[",
+     "bid": 0.955,
+     "ask": 0.98,
+     "volume_usd": 2304.4220100000002
+    },
+    {
+     "label": "19.00 ft or more",
+     "yes": "[",
+     "bid": 0.01,
+     "ask": 0.044,
+     "volume_usd": 691.4118040000001
+    }
+   ],
+   "n_legs": 5,
+   "leg_price_sum": 1.014,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": [
+    "https://waterservices.usgs.gov/nwis/iv/?sites=02232400&parameterCd=00065&period=P30D&format=rdb"
+   ]
+  },
+  {
+   "kind": "monetary_tail",
+   "query": "billion-dollar weather and climate disasters in 2026",
+   "slug": "will-the-us-break-its-record-for-billion-dollar-weather-and-climate-disasters-in-2026-1787153419673",
+   "title": "Will the US break its record for billion-dollar weather and climate disasters in 2026?",
+   "volume_usd": 3548.013364,
+   "closed": false,
+   "end_date": "2027-07-01T03:59:00Z",
+   "resolution_source": "https://www.climatecentral.org/climate-services/billion-dollar-disasters",
+   "has_resolution_source": true,
+   "description": "This market resolves to \"Yes\" if Climate Central's U.S. Billion-Dollar Weather and Climate Disasters report for calendar year 2026 counts more than 28 separate billion-dollar weather and climate disaster events. The standing record is 28 events, set in 2023. A count of 28 or fewer resolves this market to \"No\".\n\nThe controlling figure is the number of billion-dollar events attributed to calendar year 2026 in Climate Central's report (https://www.climatecentral.org/climate-services/billion-dollar-disasters), using Climate Central's standard cost-estimation and inflation-adjustment methodology; Climate Central now stewards this NOAA/NCEI dataset under the same methodology and original lead scientist. Whether an event qualifies, and how events are delineated and counted, follow Climate Central's published enumeration. Preliminary or year-to-date counts released during 2026 do not determine resolution; only the count attributed to the full 2026 calendar year controls.\n\nClimate Central typically publishes its annual tally in January of the following year. The controlling count is the figure Climate Central attributes to calendar year 2026 as reflected in its most recent publication as of",
+   "legs": [
+    {
+     "label": null,
+     "yes": "[",
+     "bid": 0.13,
+     "ask": 0.19,
+     "volume_usd": 3548.013364
+    }
+   ],
+   "n_legs": 1,
+   "leg_price_sum": 0.16,
+   "brackets_overlap": false,
+   "resolution_source_in_legs": [
+    "https://www.climatecentral.org/climate-services/billion-dollar-disasters"
+   ]
+  },
+  {
+   "kind": "price_ladder_control",
+   "query": "Price of dozen eggs",
+   "slug": "price-of-dozen-eggs-in-february-288",
+   "title": "Price of Dozen Eggs in February",
+   "volume_usd": 0.0,
+   "closed": true,
+   "end_date": "2026-03-11T00:00:00Z",
+   "resolution_source": "",
+   "has_resolution_source": false,
+   "description": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies when the February data point is published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The February release is presently scheduled for March 11, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.",
+   "legs": [
+    {
+     "label": "<$2.30",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 0.0
+    },
+    {
+     "label": "$2.30–2.40",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 0.0
+    },
+    {
+     "label": "$2.40–2.50",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 0.0
+    },
+    {
+     "label": "$2.50–2.60",
+     "yes": "[",
+     "bid": 0.999,
+     "ask": 1,
+     "volume_usd": 0.0
+    },
+    {
+     "label": "$2.60–2.70",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 0.0
+    },
+    {
+     "label": "$2.70–2.80",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 0.0
+    },
+    {
+     "label": "≥$2.80",
+     "yes": "[",
+     "bid": null,
+     "ask": 0.001,
+     "volume_usd": 0.0
+    }
+   ],
+   "n_legs": 7,
+   "leg_price_sum": 1.0,
+   "brackets_overlap": true,
+   "resolution_source_in_legs": []
+  }
+ ]
+}

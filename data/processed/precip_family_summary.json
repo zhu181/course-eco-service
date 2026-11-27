@@ -1,0 +1,28 @@
+{
+ "contracts": 51,
+ "settled": 46,
+ "partition_ok": 50,
+ "truth_available": 30,
+ "truth_in_winner_bucket": 30,
+ "truth_conflicts": 0,
+ "readings": {
+  "month_end": {
+   "complete": 51,
+   "coherent": 43,
+   "scored": 39,
+   "mean_market_brier": 0.067538,
+   "mean_truth_brier": 0.032825,
+   "mean_climatology_brier": 0.764691,
+   "beats_climatology": 26
+  },
+  "end_date": {
+   "complete": 51,
+   "coherent": 39,
+   "scored": 35,
+   "mean_market_brier": 0.133538,
+   "mean_truth_brier": 0.146009,
+   "mean_climatology_brier": 0.776827,
+   "beats_climatology": 23
+  }
+ }
+}

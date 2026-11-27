@@ -1,0 +1,75 @@
+{
+ "contracts": 28,
+ "settled": 26,
+ "truth_available": 26,
+ "truth_in_winner_bucket": 21,
+ "truth_conflicts": 5,
+ "readings": {
+  "open": {
+   "complete": 0,
+   "coherent": 0,
+   "scored": 0,
+   "mean_market_brier": null,
+   "mean_prob_on_winner": null,
+   "mean_truth_brier": null,
+   "mean_climatology_brier": null,
+   "beats_climatology": 0,
+   "mean_climatology_truth_brier": null
+  },
+  "window_start_minus_3d": {
+   "complete": 0,
+   "coherent": 0,
+   "scored": 0,
+   "mean_market_brier": null,
+   "mean_prob_on_winner": null,
+   "mean_truth_brier": null,
+   "mean_climatology_brier": null,
+   "beats_climatology": 0,
+   "mean_climatology_truth_brier": null
+  },
+  "window_start": {
+   "complete": 25,
+   "coherent": 23,
+   "scored": 21,
+   "mean_market_brier": 0.801883,
+   "mean_prob_on_winner": 0.204769,
+   "mean_truth_brier": 0.771172,
+   "mean_climatology_brier": 1.615238,
+   "beats_climatology": 19,
+   "mean_climatology_truth_brier": 1.586667
+  },
+  "mid_window": {
+   "complete": 28,
+   "coherent": 24,
+   "scored": 22,
+   "mean_market_brier": 0.717203,
+   "mean_prob_on_winner": 0.290757,
+   "mean_truth_brier": 0.693298,
+   "mean_climatology_brier": 1.64,
+   "beats_climatology": 20,
+   "mean_climatology_truth_brier": 1.612727
+  },
+  "window_end": {
+   "complete": 28,
+   "coherent": 26,
+   "scored": 24,
+   "mean_market_brier": 0.276675,
+   "mean_prob_on_winner": 0.726059,
+   "mean_truth_brier": 0.427308,
+   "mean_climatology_brier": 1.6875,
+   "beats_climatology": 23,
+   "mean_climatology_truth_brier": 1.6625
+  },
+  "settle": {
+   "complete": 28,
+   "coherent": 26,
+   "scored": 24,
+   "mean_market_brier": 0.276675,
+   "mean_prob_on_winner": 0.726059,
+   "mean_truth_brier": 0.427308,
+   "mean_climatology_brier": 1.6875,
+   "beats_climatology": 23,
+   "mean_climatology_truth_brier": 1.6625
+  }
+ }
+}

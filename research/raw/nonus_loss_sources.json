@@ -1,0 +1,167 @@
+{
+ "generated_at": "2026-11-26",
+ "proxy": "http://127.0.0.1:7890",
+ "targets": {
+  "gdacs_rss": {
+   "url": "https://www.gdacs.org/xml/rss.xml",
+   "ok": true,
+   "status": 200,
+   "content_type": "application/xml",
+   "bytes_read": 400000,
+   "head": "﻿<?xml version=\"1.0\" encoding=\"utf-8\"?>\r <rss version=\"2.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:geo=\"http://www.w3.org/2003/01/geo/wgs84_pos#\" xmlns:gdacs=\"http://www.gdacs.org\" xmlns:glide=\"http://glidenumber.net\" xmlns:georss=\"http://www.georss.org/georss\" xmlns:atom=\"http://www.w3.o"
+  },
+  "gdacs_geojson": {
+   "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?fromDate=2026-01-01&toDate=2026-11-01&country=GBR",
+   "ok": true,
+   "status": 204,
+   "content_type": "",
+   "bytes_read": 0,
+   "head": ""
+  },
+  "emdat_home": {
+   "url": "https://www.emdat.be/",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html",
+   "bytes_read": 365842,
+   "head": "  <!DOCTYPE html> <html lang=\"en\">  <head> \t<meta charset=\"utf-8\"> <title>EM-DAT - The international disaster database</title>         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=5\"> <meta name=\"description\" content=\"EM-DAT is a global database with information "
+  },
+  "emdat_public": {
+   "url": "https://public.emdat.be/",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes_read": 14761,
+   "head": "<!DOCTYPE html><html><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><title>Public EM-DAT platform</title><link rel=\"icon\" href=\"/favicon.svg\"/><div class=\"container\"></div><noscript data-n-css=\"\"></noscript><script>(globalThis[\"TU"
+  },
+  "emdat_api": {
+   "url": "https://api.emdat.be/",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes_read": 812,
+   "head": "<html>  <head>     <title>EM-DAT GraphiQL testing environment</title>     <link href=\"https://unpkg.com/graphiql@3.7.2/graphiql.min.css\" rel=\"stylesheet\" /> </head>  <body style=\"margin: 0;\">     <div id=\"graphiql\" style=\"height: 100vh;\"></div>     <script crossorigin src=\"https://unpkg.com/react@18"
+  },
+  "desinventar_api": {
+   "url": "https://api.desinventar.org/",
+   "ok": false,
+   "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)'))"
+  },
+  "desinventar_data": {
+   "url": "https://www.desinventar.org/",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html",
+   "bytes_read": 7089,
+   "head": "<!DOCTYPE HTML>\r <html>\r \t<head>\r \t\t<title>DesInventar Project - Official Website</title>\r \t\t<meta charset=\"utf-8\" />\r \t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\" />\r \t\t<link rel=\"stylesheet\" href=\"assets/css/main.css\" />\r \t\t<link rel=\"icon\" type=\"image/pn"
+  },
+  "copernicus_ems": {
+   "url": "https://mapping.emergency.copernicus.eu/",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes_read": 23672,
+   "head": "  <!DOCTYPE html> <html lang=\"en\">     <head>         <meta charset=\"utf-8\" />         <link rel=\"shortcut icon\" href=\"/static/images/favicon.ico\" />         <title>                          Home                                                    | Copernicus EMS On Demand Mapping                   "
+  },
+  "copernicus_rapid": {
+   "url": "https://rapidmapping.emergency.copernicus.eu/",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes_read": 14381,
+   "head": "  <!DOCTYPE html> <html lang=\"en\">     <head>         <meta charset=\"utf-8\" />         <link rel=\"shortcut icon\" href=\"/static/images/favicon.ico\" />         <title>                          Activations                                                    | Copernicus EMS On Demand Mapping            "
+  },
+  "abi_home": {
+   "url": "https://www.abi.org.uk/",
+   "ok": false,
+   "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  "abi_news": {
+   "url": "https://www.abi.org.uk/news/news-articles/",
+   "ok": false,
+   "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  "metoffice_uk_storm": {
+   "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-storm-names/index.html",
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "uk_env_data": {
+   "url": "https://environment.data.gov.uk/",
+   "ok": false,
+   "error": "<HTTPError 429: 'Too Many Requests'>"
+  },
+  "ea_flood_risk": {
+   "url": "https://www.environment-agency.gov.uk/flood-risk",
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "govuk_flood_stats": {
+   "url": "https://www.gov.uk/government/statistics/flood-and-coastal-erosion-risk-management-activity",
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "hko_climate": {
+   "url": "https://www.hko.gov.hk/en/climate/rainfall.htm",
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "hko_annual": {
+   "url": "https://www.hko.gov.hk/cis/annualReport/files/2024e.pdf",
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "hk_dsd": {
+   "url": "https://www.dsd.gov.hk/en/geospatial_data/publications/land_related_geospatial_data",
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "hk_censtatd": {
+   "url": "https://www.censtatd.gov.hk/en/",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html",
+   "bytes_read": 33118,
+   "head": "<!DOCTYPE html>\r <html lang=\"en\">\r <head>\r   \r <title>Census and Statistics Department</title>\r \r <!--Source San Pro//https://fonts.google.com/selection?selection.family=Source+Sans+Pro-->\r <link href=\"/css/SourceSansPro.css\" rel=\"stylesheet\">\r \r <!--Google Icon//https://google.github.io/material-de"
+  },
+  "hk_ird": {
+   "url": "https://www.ird.gov.hk/en/",
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "mois_home": {
+   "url": "https://www.mois.go.kr/eng/index.do",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes_read": 20573,
+   "head": "\r \r \r \r \r \r  \r <!doctype html>\r <html lang=\"en\">\r <head>\r <meta charset=\"utf-8\">\r <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r <meta name=\"viewport\" content=\"width=device-width,maximum-scale=1,minimum-scale=1,user-scalable=no\">\r <title></title>\r <script>\r     var _jdocument=(function(){var"
+  },
+  "mois_disaster": {
+   "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=00000000000000000000",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes_read": 154509,
+   "head": "<!DOCTYPE html>\r <html lang=\"ko\">\r <head>\r <title>\r \r 행정안전부&gt;  뉴스·소식&gt; 보도자료&gt; 보도자료</title>\r <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\r <meta charset=\"utf-8\" />\r <meta name=\"viewport\" content=\"width=device-width,maximum-scale=1,minimum-scale=1,user-scalable=no\" />\r <meta name=\"aut"
+  },
+  "bfs_home": {
+   "url": "https://www.bfs.go.kr/eng/main.do",
+   "ok": false,
+   "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)'))"
+  },
+  "nfa_home": {
+   "url": "https://www.nfa.go.kr/eng/index.do",
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "kosis": {
+   "url": "https://kosis.kr/eng/",
+   "ok": true,
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes_read": 51283,
+   "head": "\r             \r \r <!DOCTYPE HTML>\r <html lang=\"en\">\r <head>\r <meta charset=\"utf-8\">\r <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r <meta name=\"description\" content=\"\" />\r <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r \t\r \t<title>KOSIS KOrean Statistical Information Se"
+  }
+ }
+}

@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-11-26T01:50:53",
+  "proxy": "http://127.0.0.1:7890",
+  "search_queries": [
+    "precipitation in Chicago",
+    "rainfall in Miami",
+    "rain in Houston",
+    "precipitation in Boston",
+    "rainfall in Los Angeles",
+    "rain in Dallas",
+    "precipitation in San Francisco",
+    "rain in Atlanta",
+    "precipitation in Philadelphia",
+    "rain in Phoenix",
+    "monthly precipitation",
+    "inches of rain"
+  ],
+  "ladders_found": 51,
+  "cities_with_ladders": [],
+  "per_city": {
+    "New York": {
+      "episodes": 182,
+      "episodes_with_loss": 4,
+      "years_covered": 31,
+      "years_with_loss": 4,
+      "property_damage_usd": 359630000.0,
+      "median_loss_with_loss_usd": 5100000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Seattle": {
+      "episodes": 33,
+      "episodes_with_loss": 27,
+      "years_covered": 20,
+      "years_with_loss": 17,
+      "property_damage_usd": 188233000.0,
+      "median_loss_with_loss_usd": 803000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Chicago": {
+      "episodes": 299,
+      "episodes_with_loss": 57,
+      "years_covered": 31,
+      "years_with_loss": 19,
+      "property_damage_usd": 1627316000.0,
+      "median_loss_with_loss_usd": 750000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Houston": {
+      "episodes": 249,
+      "episodes_with_loss": 171,
+      "years_covered": 30,
+      "years_with_loss": 30,
+      "property_damage_usd": 35533077600.0,
+      "median_loss_with_loss_usd": 35000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Miami": {
+      "episodes": 251,
+      "episodes_with_loss": 81,
+      "years_covered": 30,
+      "years_with_loss": 28,
+      "property_damage_usd": 260413100.0,
+      "median_loss_with_loss_usd": 20000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Boston": {
+      "episodes": 269,
+      "episodes_with_loss": 120,
+      "years_covered": 30,
+      "years_with_loss": 23,
+      "property_damage_usd": 219232600.0,
+      "median_loss_with_loss_usd": 20000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Los Angeles": {
+      "episodes": 685,
+      "episodes_with_loss": 322,
+      "years_covered": 31,
+      "years_with_loss": 30,
+      "property_damage_usd": 557987600.0,
+      "median_loss_with_loss_usd": 25000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Dallas": {
+      "episodes": 312,
+      "episodes_with_loss": 133,
+      "years_covered": 31,
+      "years_with_loss": 29,
+      "property_damage_usd": 1503261250.0,
+      "median_loss_with_loss_usd": 35000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "San Francisco": {
+      "episodes": 109,
+      "episodes_with_loss": 27,
+      "years_covered": 26,
+      "years_with_loss": 13,
+      "property_damage_usd": 33495300.0,
+      "median_loss_with_loss_usd": 15000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Atlanta": {
+      "episodes": 115,
+      "episodes_with_loss": 60,
+      "years_covered": 27,
+      "years_with_loss": 22,
+      "property_damage_usd": 169316650.0,
+      "median_loss_with_loss_usd": 15000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Philadelphia": {
+      "episodes": 377,
+      "episodes_with_loss": 51,
+      "years_covered": 31,
+      "years_with_loss": 21,
+      "property_damage_usd": 484534010.0,
+      "median_loss_with_loss_usd": 250000.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    },
+    "Phoenix": {
+      "episodes": 740,
+      "episodes_with_loss": 190,
+      "years_covered": 31,
+      "years_with_loss": 29,
+      "property_damage_usd": 96909500.0,
+      "median_loss_with_loss_usd": 25500.0,
+      "platform_ladders": 0,
+      "ladder_examples": [],
+      "station": {
+        "station": null,
+        "readable": false
+      }
+    }
+  },
+  "criteria": {
+    "machine_readable_truth": "RCC-ACIS StnData monthly series with >= 20 years",
+    "loss_source": "NCEI Storm Events county episodes (US only)",
+    "estimability": ">= 20 episodes with a loss report across >= 10 years"
+  },
+  "note": "a city qualifies only if it has platform ladders AND a machine-readable station AND enough loss events; the truth station must also be the one named in the contract, which is checked per ladder"
+}

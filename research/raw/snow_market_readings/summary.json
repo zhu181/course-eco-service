@@ -1,0 +1,120 @@
+{
+  "event": {
+    "title": "Where will it snow first?",
+    "created": "2025-11-21T19:11:07.704674Z",
+    "end": "2026-05-01T00:00:00Z",
+    "volume": 74312.150072
+  },
+  "truth": {
+    "market_created": "2025-11-21",
+    "per_city_first_qualifying_day": {
+      "Chicago": {
+        "date": "2025-11-29",
+        "inches": 8.4
+      },
+      "New York City": {
+        "date": "2025-12-14",
+        "inches": 2.9
+      },
+      "Detroit": {
+        "date": "2025-11-27",
+        "inches": 1.0
+      },
+      "St. Louis": {
+        "date": "2025-11-29",
+        "inches": 6.4
+      }
+    },
+    "winner": "Detroit",
+    "climatology_years_used": 10,
+    "climatology_counts": {
+      "Chicago": 6,
+      "New York City": 1,
+      "Detroit": 3,
+      "St. Louis": 0
+    }
+  },
+  "readings": [
+    {
+      "reading": "earliest_price",
+      "cutoff_utc": "2025-11-22T00:00:05+00:00",
+      "n_priced_legs": 1,
+      "price_sum": 0.085,
+      "coherent": false,
+      "market_brier": 1.007225,
+      "scored_vector": {
+        "Chicago": 0.0,
+        "Detroit": 0.0,
+        "New York City": 0.0,
+        "Other": 0.0,
+        "St. Louis": 0.085
+      },
+      "unpriced_legs": [
+        "Chicago",
+        "Detroit",
+        "New York City",
+        "Other"
+      ],
+      "climatology_brier": 0.8599999999999999,
+      "prices": {
+        "Chicago": null,
+        "Detroit": null,
+        "New York City": null,
+        "Other": null,
+        "St. Louis": 0.085
+      }
+    },
+    {
+      "reading": "before_first_snow",
+      "cutoff_utc": "2025-11-26T23:00:00+00:00",
+      "n_priced_legs": 4,
+      "price_sum": 1.029,
+      "coherent": true,
+      "market_brier": 0.9426885,
+      "scored_vector": {
+        "Chicago": 0.665,
+        "Detroit": 0.295,
+        "New York City": 0.0115,
+        "Other": 0.0,
+        "St. Louis": 0.0575
+      },
+      "unpriced_legs": [
+        "Other"
+      ],
+      "climatology_brier": 0.8599999999999999,
+      "prices": {
+        "Chicago": 0.665,
+        "Detroit": 0.295,
+        "New York City": 0.0115,
+        "Other": null,
+        "St. Louis": 0.0575
+      }
+    },
+    {
+      "reading": "resolution",
+      "cutoff_utc": "2026-04-30T23:59:59+00:00",
+      "n_priced_legs": 4,
+      "price_sum": 0.9915,
+      "coherent": true,
+      "market_brier": 0.0007757499999999983,
+      "scored_vector": {
+        "Chicago": 0.0065,
+        "Detroit": 0.9745,
+        "New York City": 0.0015,
+        "Other": 0.0,
+        "St. Louis": 0.009
+      },
+      "unpriced_legs": [
+        "Other"
+      ],
+      "climatology_brier": 0.8599999999999999,
+      "prices": {
+        "Chicago": 0.0065,
+        "Detroit": 0.9745,
+        "New York City": 0.0015,
+        "Other": null,
+        "St. Louis": 0.009
+      }
+    }
+  ]
+}

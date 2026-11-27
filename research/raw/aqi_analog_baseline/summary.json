@@ -1,0 +1,354 @@
+{
+ "window": "June 1 - August 31",
+ "years": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "anchor": "July 17",
+ "contract_dates": [
+  "2026-07-18",
+  "2026-07-19",
+  "2026-07-20",
+  "2026-07-21"
+ ],
+ "episodes": {
+  "NYC": {
+   "2019": [],
+   "2020": [],
+   "2021": [
+    {
+     "onset": "2021-07-20",
+     "last": "2021-07-20",
+     "peak": 154,
+     "exposure_days": 1,
+     "clearing": "2021-07-21"
+    }
+   ],
+   "2022": [],
+   "2023": [
+    {
+     "onset": "2023-06-06",
+     "last": "2023-06-08",
+     "peak": 254,
+     "exposure_days": 3,
+     "clearing": "2023-06-09"
+    },
+    {
+     "onset": "2023-06-11",
+     "last": "2023-06-11",
+     "peak": 100,
+     "exposure_days": 1,
+     "clearing": "2023-06-12"
+    },
+    {
+     "onset": "2023-06-29",
+     "last": "2023-07-01",
+     "peak": 158,
+     "exposure_days": 3,
+     "clearing": "2023-07-02"
+    },
+    {
+     "onset": "2023-07-04",
+     "last": "2023-07-04",
+     "peak": 150,
+     "exposure_days": 1,
+     "clearing": "2023-07-05"
+    }
+   ],
+   "2024": [
+    {
+     "onset": "2024-07-04",
+     "last": "2024-07-05",
+     "peak": 109,
+     "exposure_days": 2,
+     "clearing": "2024-07-06"
+    }
+   ],
+   "2025": [
+    {
+     "onset": "2025-07-27",
+     "last": "2025-07-27",
+     "peak": 102,
+     "exposure_days": 1,
+     "clearing": "2025-07-28"
+    },
+    {
+     "onset": "2025-08-05",
+     "last": "2025-08-05",
+     "peak": 103,
+     "exposure_days": 1,
+     "clearing": "2025-08-06"
+    }
+   ]
+  },
+  "Chicago": {
+   "2019": [],
+   "2020": [
+    {
+     "onset": "2020-07-04",
+     "last": "2020-07-04",
+     "peak": 105,
+     "exposure_days": 1,
+     "clearing": "2020-07-05"
+    }
+   ],
+   "2021": [
+    {
+     "onset": "2021-07-04",
+     "last": "2021-07-04",
+     "peak": 109,
+     "exposure_days": 1,
+     "clearing": "2021-07-05"
+    },
+    {
+     "onset": "2021-07-23",
+     "last": "2021-07-23",
+     "peak": 103,
+     "exposure_days": 1,
+     "clearing": "2021-07-24"
+    }
+   ],
+   "2022": [],
+   "2023": [
+    {
+     "onset": "2023-06-26",
+     "last": "2023-06-29",
+     "peak": 199,
+     "exposure_days": 4,
+     "clearing": "2023-06-30"
+    },
+    {
+     "onset": "2023-07-04",
+     "last": "2023-07-04",
+     "peak": 102,
+     "exposure_days": 1,
+     "clearing": "2023-07-05"
+    },
+    {
+     "onset": "2023-07-16",
+     "last": "2023-07-16",
+     "peak": 133,
+     "exposure_days": 1,
+     "clearing": "2023-07-17"
+    },
+    {
+     "onset": "2023-07-24",
+     "last": "2023-07-25",
+     "peak": 151,
+     "exposure_days": 2,
+     "clearing": "2023-07-26"
+    }
+   ],
+   "2024": [],
+   "2025": [
+    {
+     "onset": "2025-06-04",
+     "last": "2025-06-06",
+     "peak": 154,
+     "exposure_days": 3,
+     "clearing": "2025-06-07"
+    },
+    {
+     "onset": "2025-07-04",
+     "last": "2025-07-04",
+     "peak": 113,
+     "exposure_days": 1,
+     "clearing": "2025-07-05"
+    },
+    {
+     "onset": "2025-07-14",
+     "last": "2025-07-14",
+     "peak": 123,
+     "exposure_days": 1,
+     "clearing": "2025-07-15"
+    },
+    {
+     "onset": "2025-07-21",
+     "last": "2025-07-21",
+     "peak": 108,
+     "exposure_days": 1,
+     "clearing": "2025-07-22"
+    },
+    {
+     "onset": "2025-07-31",
+     "last": "2025-08-01",
+     "peak": 168,
+     "exposure_days": 2,
+     "clearing": "2025-08-02"
+    },
+    {
+     "onset": "2025-08-03",
+     "last": "2025-08-03",
+     "peak": 111,
+     "exposure_days": 1,
+     "clearing": "2025-08-04"
+    },
+    {
+     "onset": "2025-08-06",
+     "last": "2025-08-06",
+     "peak": 102,
+     "exposure_days": 1,
+     "clearing": "2025-08-07"
+    }
+   ]
+  },
+  "Columbus": {
+   "2019": [],
+   "2020": [],
+   "2021": [],
+   "2022": [],
+   "2023": [
+    {
+     "onset": "2023-06-06",
+     "last": "2023-06-08",
+     "peak": 140,
+     "exposure_days": 3,
+     "clearing": "2023-06-09"
+    },
+    {
+     "onset": "2023-06-17",
+     "last": "2023-06-18",
+     "peak": 114,
+     "exposure_days": 2,
+     "clearing": "2023-06-19"
+    },
+    {
+     "onset": "2023-06-27",
+     "last": "2023-06-29",
+     "peak": 192,
+     "exposure_days": 3,
+     "clearing": "2023-06-30"
+    },
+    {
+     "onset": "2023-07-17",
+     "last": "2023-07-17",
+     "peak": 153,
+     "exposure_days": 1,
+     "clearing": "2023-07-18"
+    }
+   ],
+   "2024": [],
+   "2025": [
+    {
+     "onset": "2025-06-07",
+     "last": "2025-06-07",
+     "peak": 100,
+     "exposure_days": 1,
+     "clearing": "2025-06-08"
+    }
+   ]
+  },
+  "Philadelphia": {
+   "2019": [],
+   "2020": [],
+   "2021": [
+    {
+     "onset": "2021-07-20",
+     "last": "2021-07-21",
+     "peak": 152,
+     "exposure_days": 2,
+     "clearing": "2021-07-22"
+    }
+   ],
+   "2022": [],
+   "2023": [
+    {
+     "onset": "2023-06-06",
+     "last": "2023-06-08",
+     "peak": 261,
+     "exposure_days": 3,
+     "clearing": "2023-06-09"
+    },
+    {
+     "onset": "2023-06-29",
+     "last": "2023-07-01",
+     "peak": 163,
+     "exposure_days": 3,
+     "clearing": "2023-07-02"
+    }
+   ],
+   "2024": [],
+   "2025": [
+    {
+     "onset": "2025-06-14",
+     "last": "2025-06-14",
+     "peak": 106,
+     "exposure_days": 1,
+     "clearing": "2025-06-15"
+    }
+   ]
+  }
+ },
+ "analogs": {
+  "NYC": [],
+  "Chicago": [],
+  "Columbus": [
+   {
+    "onset": "2023-07-17",
+    "last": "2023-07-17",
+    "peak": 153,
+    "exposure_days": 1,
+    "clearing": "2023-07-18",
+    "year": 2023
+   }
+  ],
+  "Philadelphia": []
+ },
+ "baselines": {
+  "NYC": {
+   "n_analogs": 0,
+   "p_by": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "analogs": []
+  },
+  "Chicago": {
+   "n_analogs": 0,
+   "p_by": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "analogs": []
+  },
+  "Columbus": {
+   "n_analogs": 1,
+   "p_by": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "analogs": [
+    {
+     "onset": "2023-07-17",
+     "last": "2023-07-17",
+     "peak": 153,
+     "exposure_days": 1,
+     "clearing": "2023-07-18",
+     "year": 2023
+    }
+   ]
+  },
+  "Philadelphia": {
+   "n_analogs": 0,
+   "p_by": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "analogs": []
+  }
+ },
+ "note": "An episode is a contiguous run of days with regional PM2.5 AQI at or above 100. The analog pool keeps the episodes that were still ongoing on July 17, which is the conditioning event the contracts price."
+}

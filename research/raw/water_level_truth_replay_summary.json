@@ -1,0 +1,105 @@
+{
+ "generated_at": "2026-11-26",
+ "contracts": 27,
+ "families": {
+  "gsl_lowest_2026": {
+   "contracts": 4,
+   "reachable": 4,
+   "reconstructable": 4,
+   "verdicts": {
+    "truth_not_in_this_bracket": 3,
+    "truth_matches_market_winner": 1
+   }
+  },
+  "rhine_kaub_return": {
+   "contracts": 14,
+   "reachable": 14,
+   "reconstructable": 5,
+   "verdicts": {
+    "unverifiable": 5,
+    "consistent_but_partial": 4,
+    "consistent": 5
+   }
+  },
+  "danube_budapest_return": {
+   "contracts": 5,
+   "reachable": 0,
+   "reconstructable": 0,
+   "verdicts": {
+    "truth_unavailable": 5
+   }
+  },
+  "powell_seasonal_low": {
+   "contracts": 4,
+   "reachable": 0,
+   "reconstructable": 0,
+   "verdicts": {
+    "truth_unavailable": 4
+   }
+  }
+ },
+ "gsl": {
+  "min_value": 4189.4,
+  "min_date": "2026-10-10",
+  "published_days": 328,
+  "note": "HTTP 200 rdb, 328 published daily values"
+ },
+ "rhine": {
+  "threshold_cm": 77.0,
+  "station": "25700100 (Kaub)",
+  "retention": "about 30 days of 15-minute readings",
+  "crossing": "2026-11-17T23:00:00+01:00"
+ },
+ "danube_probes": [
+  {
+   "url": "https://danubehis.org/results/HU442027_HYDRO",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 762403
+  },
+  {
+   "url": "https://danubehis.org/api/results/HU442027_HYDRO",
+   "status": 404,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 2000
+  },
+  {
+   "url": "https://danubehis.org/api/v1/stations/HU442027",
+   "status": 404,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 2000
+  },
+  {
+   "url": "https://danubehis.org/api/v1/hydro/HU442027",
+   "status": 404,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 2000
+  },
+  {
+   "url": "https://www.danubehis.org/results/HU442027_HYDRO",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 762403
+  }
+ ],
+ "powell_probes": [
+  {
+   "url": "https://data.usbr.gov/catalog/2362/item/508",
+   "status": 200,
+   "content_type": "text/html; charset=iso-8859-1",
+   "bytes": 188
+  },
+  {
+   "url": "https://lakepowell.water-data.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 0
+  },
+  {
+   "url": "https://lakepowell.water-data.com/data/",
+   "status": 403,
+   "content_type": "text/html",
+   "bytes": 1271
+  }
+ ]
+}

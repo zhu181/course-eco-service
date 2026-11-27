@@ -1,0 +1,230 @@
+{
+ "generated_at": "2026-11-26",
+ "proxy": "http://127.0.0.1:7890",
+ "largest_current_fires": {
+  "rows": 12,
+  "fires": [
+   {
+    "attr_IncidentName": "Aspen Acres",
+    "poly_GISAcres": 102003.46033741273,
+    "attr_CalculatedAcres": 103069.79417781,
+    "attr_PercentContained": 96,
+    "attr_FireDiscoveryDateTime": "1782734686000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 102007,
+    "attr_EstimatedCostToDate": 103600000,
+    "attr_EstimatedFinalCost": 120000000,
+    "attr_POOState": "US-CO",
+    "poly_DateCurrent": "1786370640000"
+   },
+   {
+    "attr_IncidentName": "GRASSHOPPER",
+    "poly_GISAcres": 93971.25018599666,
+    "attr_CalculatedAcres": null,
+    "attr_PercentContained": 98,
+    "attr_FireDiscoveryDateTime": "1784860860000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 93972,
+    "attr_EstimatedCostToDate": 142370633,
+    "attr_EstimatedFinalCost": 150000000,
+    "attr_POOState": "US-OR",
+    "poly_DateCurrent": "1790722870000"
+   },
+   {
+    "attr_IncidentName": "Hagen",
+    "poly_GISAcres": 61379.583069531305,
+    "attr_CalculatedAcres": 61385.24311429,
+    "attr_PercentContained": 99,
+    "attr_FireDiscoveryDateTime": "1784244000000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 61380,
+    "attr_EstimatedCostToDate": 96871635,
+    "attr_EstimatedFinalCost": 110000000,
+    "attr_POOState": "US-OR",
+    "poly_DateCurrent": "1795470955877"
+   },
+   {
+    "attr_IncidentName": "Wrights Spring",
+    "poly_GISAcres": 55134.464934912685,
+    "attr_CalculatedAcres": null,
+    "attr_PercentContained": 100,
+    "attr_FireDiscoveryDateTime": "1785966960000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 55134,
+    "attr_EstimatedCostToDate": 43418794,
+    "attr_EstimatedFinalCost": 49900000,
+    "attr_POOState": "US-OR",
+    "poly_DateCurrent": "1795129651324"
+   },
+   {
+    "attr_IncidentName": "TIMBER",
+    "poly_GISAcres": 25349.505227651814,
+    "attr_CalculatedAcres": 25406.77897459,
+    "attr_PercentContained": 100,
+    "attr_FireDiscoveryDateTime": "1786246500000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 25350,
+    "attr_EstimatedCostToDate": 185257000,
+    "attr_EstimatedFinalCost": 215000000,
+    "attr_POOState": "US-CA",
+    "poly_DateCurrent": "1791537522000"
+   },
+   {
+    "attr_IncidentName": "0456",
+    "poly_GISAcres": 25252.8,
+    "attr_CalculatedAcres": null,
+    "attr_PercentContained": 100,
+    "attr_FireDiscoveryDateTime": "1784167476000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 25,
+    "attr_EstimatedCostToDate": null,
+    "attr_EstimatedFinalCost": null,
+    "attr_POOState": "US-OR",
+    "poly_DateCurrent": "1784635149000"
+   },
+   {
+    "attr_IncidentName": "McCully",
+    "poly_GISAcres": 13604.184621187862,
+    "attr_CalculatedAcres": 13606.27770465,
+    "attr_PercentContained": 100,
+    "attr_FireDiscoveryDateTime": "1787434080000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 13604,
+    "attr_EstimatedCostToDate": 34543000,
+    "attr_EstimatedFinalCost": 45000000,
+    "attr_POOState": "US-OR",
+    "poly_DateCurrent": "1795130584753"
+   },
+   {
+    "attr_IncidentName": "AUSTIN",
+    "poly_GISAcres": 12888.016859658279,
+    "attr_CalculatedAcres": null,
+    "attr_PercentContained": 98,
+    "attr_FireDiscoveryDateTime": "1786295579000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 12888,
+    "attr_EstimatedCostToDate": 88673758,
+    "attr_EstimatedFinalCost": 120000000,
+    "attr_POOState": "US-OR",
+    "poly_DateCurrent": "1795470724441"
+   },
+   {
+    "attr_IncidentName": "Paradise",
+    "poly_GISAcres": 9656.288213838254,
+    "attr_CalculatedAcres": 9656.10727046,
+    "attr_PercentContained": 92,
+    "attr_FireDiscoveryDateTime": "1784230680000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 9656,
+    "attr_EstimatedCostToDate": 51746797,
+    "attr_EstimatedFinalCost": 70000000,
+    "attr_POOState": "US-OR",
+    "poly_DateCurrent": "1789455193000"
+   },
+   {
+    "attr_IncidentName": "Willow",
+    "poly_GISAcres": 7258.591764402346,
+    "attr_CalculatedAcres": 7195.83676946,
+    "attr_PercentContained": 92,
+    "attr_FireDiscoveryDateTime": "1782682020000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 7359,
+    "attr_EstimatedCostToDate": 37000000,
+    "attr_EstimatedFinalCost": 45000000,
+    "attr_POOState": "US-CO",
+    "poly_DateCurrent": "1789590156000"
+   },
+   {
+    "attr_IncidentName": "Moose Mountain",
+    "poly_GISAcres": 5831.690188235985,
+    "attr_CalculatedAcres": 5831.69,
+    "attr_PercentContained": 90,
+    "attr_FireDiscoveryDateTime": "1785369720000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 5832,
+    "attr_EstimatedCostToDate": 9465000,
+    "attr_EstimatedFinalCost": 10000000,
+    "attr_POOState": "US-ID",
+    "poly_DateCurrent": "1788556434000"
+   },
+   {
+    "attr_IncidentName": "North Cayuse",
+    "poly_GISAcres": 4887.367823220937,
+    "attr_CalculatedAcres": 4663.01,
+    "attr_PercentContained": 100,
+    "attr_FireDiscoveryDateTime": "1783202460000",
+    "attr_ContainmentDateTime": null,
+    "attr_IncidentSize": 4887,
+    "attr_EstimatedCostToDate": 7600000,
+    "attr_EstimatedFinalCost": 10000000,
+    "attr_POOState": "US-OR",
+    "poly_DateCurrent": "1785797807000"
+   }
+  ],
+  "error": null
+ },
+ "history_coverage": [
+  {
+   "service": "InterAgencyFirePerimeterHistory_2020s_Read_Only",
+   "year_field": "FIRE_YEAR_INT",
+   "max_years": [
+    2024,
+    2024,
+    2024
+   ],
+   "error": null
+  },
+  {
+   "service": "WFDSS_InteragencyFirePerimeterHistory_AllYears",
+   "year_field": "FIRE_YEAR_INT",
+   "max_years": [
+    2023,
+    2023,
+    2023
+   ],
+   "error": null
+  },
+  {
+   "service": "Historic_Geomac_Perimeters_Combined_2000_2018",
+   "year_field": null,
+   "fields_sample": [
+    "OBJECTID",
+    "agency",
+    "comments",
+    "mapmethod",
+    "datecurrent",
+    "uniquefireidentifier",
+    "fireyear",
+    "incidentname",
+    "pooownerunit",
+    "perimeterdatetime",
+    "gisacres",
+    "complexname"
+   ]
+  }
+ ],
+ "contract_year_fires": {
+  "rows": 0,
+  "fires": [],
+  "error": null
+ },
+ "reachability": {
+  "calfire_perimeters_service": {
+   "ok": false,
+   "error": "URLError(ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+  },
+  "calfire_public_site": {
+   "ok": false,
+   "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  "firms_country_csv": {
+   "ok": false,
+   "error": "<HTTPError 400: 'Bad Request'>"
+  },
+  "nifc_html": {
+   "ok": false,
+   "error": "<HTTPError 404: 'Not Found'>"
+  }
+ },
+ "note": "attr_EstimatedCostToDate is a **firefighting suppression cost** estimate, not total economic damage; the two must not be conflated."
+}

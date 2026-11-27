@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-11-26T01:50:54",
+  "cost_source": {
+    "name": "Chesapeake Bay Program CAST, Developed BMP Unit Costs workbook (2018 dollars)",
+    "file": "research/raw/cast_developed_bmp_unit_costs.xlsx",
+    "url": "https://cast-content.chesapeakebay.net/documents/CostSourceData%2FDevelopedBMPUnitCosts.xlsx",
+    "price_year": 2018,
+    "annualisation_rate": 0.0005,
+    "retention_cf_per_impervious_acre_per_inch": 3630.0
+  },
+  "practices": [
+    {
+      "practice": "Wetlands and Wet Ponds",
+      "sheet": "Wetlands-Wet Ponds",
+      "land_area_share": 0.04,
+      "impervious_acres_per_implemented_acre": 25.0,
+      "useful_life_years": 32.5,
+      "capital_usd_per_implemented_acre_2018": 12654.95606324201,
+      "om_usd_per_implemented_acre_yr_2018": 397.6655996658535,
+      "opportunity_usd_per_implemented_acre_2018": 2352.367390476191,
+      "annualisation_rate": 0.0005,
+      "total_annual_cost_usd_per_implemented_acre_yr_2018": 2929.427819018814,
+      "total_annual_cost_new_median_per_implemented_acre_yr_2018": 2124.713202409097,
+      "total_annual_cost_retrofit_median_per_implemented_acre_yr_2018": 3734.1424356285306,
+      "total_capital_cost_usd_per_implemented_acre_2018": 2929.427819018814,
+      "annual_cost_per_impervious_acre_new_median_2018": 84.98852809636388,
+      "annual_cost_per_impervious_acre_retrofit_median_2018": 149.36569742514124,
+      "annual_cost_per_impervious_acre_average_2018": 117.17711276075255,
+      "recomputed_annual_cost_per_impervious_acre_2018": 34.532272762467834
+    },
+    {
+      "practice": "Dry Extended Detention Ponds",
+      "sheet": "Dry Ext Detention",
+      "land_area_share": 0.1,
+      "impervious_acres_per_implemented_acre": 10.0,
+      "useful_life_years": 23.0,
+      "capital_usd_per_implemented_acre_2018": 4438.566643556469,
+      "om_usd_per_implemented_acre_yr_2018": 78.2171654673851,
+      "opportunity_usd_per_implemented_acre_2018": 1294.5278735243085,
+      "annualisation_rate": 0.0005,
+      "total_annual_cost_usd_per_implemented_acre_yr_2018": 1404.092471343061,
+      "total_annual_cost_new_median_per_implemented_acre_yr_2018": 630.4953890275202,
+      "total_annual_cost_retrofit_median_per_implemented_acre_yr_2018": 2177.689553658602,
+      "total_capital_cost_usd_per_implemented_acre_2018": 1404.092471343061,
+      "annual_cost_per_impervious_acre_new_median_2018": 63.04953890275202,
+      "annual_cost_per_impervious_acre_retrofit_median_2018": 217.76895536586022,
+      "annual_cost_per_impervious_acre_average_2018": 140.4092471343061,
+      "recomputed_annual_cost_per_impervious_acre_2018": 32.898047556841554
+    }
+  ],
+  "impervious_share_assumptions_from_workbook": {
+    "DC": 0.574,
+    "DE": 0.286,
+    "MD": 0.353,
+    "NY": 0.374,
+    "PA": 0.31,
+    "VA": 0.361,
+    "WV": 0.232,
+    "Watershed": 0.341
+  },
+  "land_area": {
+    "generated_at": "2026-11-26T01:50:54",
+    "source": "US Census QuickFacts land area, transcribed because the Census API answers 403 here",
+    "probe": {
+      "url": "https://api.census.gov/data/2023/acs/acs5?get=NAME,ALAND&for=county:*&in=state:53",
+      "fetched": false,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    "counties": {
+      "King": {
+        "fips": "033",
+        "name": "King County, Washington",
+        "land_area_km2": 5494.06,
+        "land_area_acres": 1357609.6963,
+        "source": "US Census QuickFacts (transcribed; API blocked)"
+      },
+      "Pierce": {
+        "fips": "059",
+        "name": "Pierce County, Washington",
+        "land_area_km2": 1866.03,
+        "land_area_acres": 461105.34315,
+        "source": "US Census QuickFacts (transcribed; API blocked)"
+      },
+      "Snohomish": {
+        "fips": "061",
+        "name": "Snohomish County, Washington",
+        "land_area_km2": 4839.88,
+        "land_area_acres": 1195958.5474,
+        "source": "US Census QuickFacts (transcribed; API blocked)"
+      }
+    },
+    "total_land_area_acres": 3014673.58685
+  },
+  "flows": [
+    {
+      "flow_id": "market_nowcast_0.25in_6mo",
+      "storage_in": 0.25,
+      "annual_flow_usd": 103696.05,
+      "period": "six coherent months (2026-03..2026-10), not annualised",
+      "source": "precip_service_bridge (monthly damage model, market nowcast read)"
+    },
+    {
+      "flow_id": "market_nowcast_0.25in_annualised",
+      "annual_flow_usd": 207392.1,
+      "storage_in": 0.25,
+      "period": "six coherent months scaled to twelve",
+      "source": "precip_service_bridge, x2"
+    },
+    {
+      "flow_id": "event_level_0.25in_annual",
+      "annual_flow_usd": 8703.84,
+      "storage_in": 0.25,
+      "period": "27 loss-reporting events, 1996-2022, annualised",
+      "source": "flood_storage_scenario (event-level damage model)"
+    },
+    {
+      "flow_id": "market_nowcast_0.5in_6mo",
+      "storage_in": 0.5,
+      "annual_flow_usd": 196529.43,
+      "period": "six coherent months (2026-03..2026-10), not annualised",
+      "source": "precip_service_bridge (monthly damage model, market nowcast read)"
+    },
+    {
+      "flow_id": "market_nowcast_0.5in_annualised",
+      "annual_flow_usd": 393058.86,
+      "storage_in": 0.5,
+      "period": "six coherent months scaled to twelve",
+      "source": "precip_service_bridge, x2"
+    },
+    {
+      "flow_id": "event_level_0.5in_annual",
+      "annual_flow_usd": 17366.9,
+      "storage_in": 0.5,
+      "period": "27 loss-reporting events, 1996-2022, annualised",
+      "source": "flood_storage_scenario (event-level damage model)"
+    },
+    {
+      "flow_id": "market_nowcast_1.0in_6mo",
+      "storage_in": 1.0,
+      "annual_flow_usd": 350577.74,
+      "period": "six coherent months (2026-03..2026-10), not annualised",
+      "source": "precip_service_bridge (monthly damage model, market nowcast read)"
+    },
+    {
+      "flow_id": "market_nowcast_1.0in_annualised",
+      "annual_flow_usd": 701155.48,
+      "storage_in": 1.0,
+      "period": "six coherent months scaled to twelve",
+      "source": "precip_service_bridge, x2"
+    },
+    {
+      "flow_id": "event_level_1.0in_annual",
+      "annual_flow_usd": 32616.56,
+      "storage_in": 1.0,
+      "period": "27 loss-reporting events, 1996-2022, annualised",
+      "source": "flood_storage_scenario (event-level damage model)"
+    }
+  ],
+  "headline": {
+    "market_nowcast_1.0in_annualised": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 701155.48,
+      "impervious_acres_paid_for": 8250.001449666217
+    },
+    "market_nowcast_0.5in_annualised": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 393058.86,
+      "impervious_acres_paid_for": 4624.846068099119
+    },
+    "market_nowcast_0.25in_6mo": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 103696.05,
+      "impervious_acres_paid_for": 1220.118200922655
+    },
+    "market_nowcast_1.0in_6mo": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 350577.74,
+      "impervious_acres_paid_for": 4125.0007248331085
+    },
+    "event_level_1.0in_annual": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 32616.56,
+      "impervious_acres_paid_for": 383.7760310781927
+    },
+    "event_level_0.5in_annual": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 17366.9,
+      "impervious_acres_paid_for": 204.34404959112382
+    },
+    "market_nowcast_0.25in_annualised": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 207392.1,
+      "impervious_acres_paid_for": 2440.23640184531
+    },
+    "market_nowcast_0.5in_6mo": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 196529.43,
+      "impervious_acres_paid_for": 2312.4230340495596
+    },
+    "event_level_0.25in_annual": {
+      "annual_cost_usd_per_impervious_acre_2018": 84.98852809636388,
+      "avoided_loss_flow_usd": 8703.84,
+      "impervious_acres_paid_for": 102.41193952825243
+    }
+  },
+  "reading": "the cost side is machine readable, but the avoided-loss flow buys only a few hundred to a few thousand impervious acres of storage, while the damage model's scope is three counties; the flow does not cover the asset, so the service present value is not estimable as a positive number from public data",
+  "caveats": [
+    "CAST unit costs are 2018 dollars for Chesapeake watershed jurisdictions; there is no Seattle-specific unit cost, and the workbook has no regional index for the Pacific Northwest.",
+    "The workbook expresses the same practice in two unit systems (per impervious acre and per total acre treated); the conversion used here is the implemented-acre ratio from its own Assumptions sheet.",
+    "Avoided loss is gross: no capital or O&M cost is netted out anywhere in the repo.",
+    "The market-implied flow covers six coherent months scaled to twelve; the event-level flow is annualised over 27 years and is the more conservative of the two.",
+    "The monthly damage model treats one inch of storage as a one inch reduction in monthly rainfall, which no finite detention basin can deliver; the flow is an upper bound."
+  ]
+}

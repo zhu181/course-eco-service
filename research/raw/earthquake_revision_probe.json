@@ -1,0 +1,1299 @@
+{
+ "generated_at": "2026-11-25T16:18:20Z",
+ "purpose": "explain conflicts between replayed USGS counts and settled buckets",
+ "band_magnitude": 0.5,
+ "conflicts_examined": 5,
+ "conflicts_with_revision_candidates": 5,
+ "findings": [
+  {
+   "threshold": 5.5,
+   "window": "August 24 - August 30",
+   "replayed_count": 6,
+   "settled_label": "7",
+   "settled_exact_count": 7,
+   "gap_settled_minus_replayed": 1,
+   "down_candidates": [
+    {
+     "id": "us7000tcwd",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:39.040Z",
+     "place": "South Sandwich Islands region"
+    },
+    {
+     "id": "us7000tcsu",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:38.040Z",
+     "place": "67 km W of Labuha, Indonesia"
+    },
+    {
+     "id": "us7000tcsm",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:38.040Z",
+     "place": "South Sandwich Islands region"
+    },
+    {
+     "id": "us7000tcs7",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:38.040Z",
+     "place": "Southwest Indian Ridge"
+    },
+    {
+     "id": "us7000tcp5",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:37.040Z",
+     "place": "185 km ESE of Kimbe, Papua New Guinea"
+    },
+    {
+     "id": "us7000tcii",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:36.040Z",
+     "place": "174 km SE of Petropavlovsk-Kamchatsky, Russia"
+    },
+    {
+     "id": "us7000tcig",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:36.040Z",
+     "place": "115 km WNW of Isangel, Vanuatu"
+    },
+    {
+     "id": "us7000tcht",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:36.040Z",
+     "place": "22 km NW of Fuji, China"
+    },
+    {
+     "id": "us7000tchl",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:36.040Z",
+     "place": "southeast Indian Ridge"
+    },
+    {
+     "id": "us7000tch3",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:36.040Z",
+     "place": "northern East Pacific Rise"
+    },
+    {
+     "id": "us7000tcj9",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:37.040Z",
+     "place": "Pacific-Antarctic Ridge"
+    },
+    {
+     "id": "us7000tc8j",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:35.040Z",
+     "place": "60 km NNE of Labuan Bajo, Indonesia"
+    },
+    {
+     "id": "us7000tc7l",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:35.040Z",
+     "place": "Volcano Islands, Japan region"
+    },
+    {
+     "id": "us7000tc56",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:35.040Z",
+     "place": "South Atlantic Ocean"
+    },
+    {
+     "id": "us7000tbyu",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-11-03T16:09:13.040Z",
+     "place": "60 km NNW of Ende, Indonesia"
+    },
+    {
+     "id": "us7000tbwb",
+     "mag": 5.2,
+     "magType": "ms_vx",
+     "updated": "2026-11-24T01:59:11.983Z",
+     "place": "55 km NW of Kodāri̇̄, Nepal"
+    },
+    {
+     "id": "us6000tnd7",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-03T16:09:11.040Z",
+     "place": "258 km ENE of Neiafu, Tonga"
+    },
+    {
+     "id": "us6000tnd4",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-03T16:09:11.040Z",
+     "place": "68 km NNE of Ruteng, Indonesia"
+    },
+    {
+     "id": "us6000tnbv",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-03T16:09:11.040Z",
+     "place": "27 km SSE of Nemuro, Japan"
+    },
+    {
+     "id": "us6000tn80",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-03T16:09:10.040Z",
+     "place": "209 km NNE of Lospalos, Timor Leste"
+    },
+    {
+     "id": "us6000tn33",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-11-03T16:09:09.040Z",
+     "place": "216 km SSE of Amahai, Indonesia"
+    }
+   ],
+   "up_candidates": [
+    {
+     "id": "us7000tcxn",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:39.040Z",
+     "place": "Kermadec Islands, New Zealand"
+    },
+    {
+     "id": "us7000tcf3",
+     "mag": 5.9,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:35.040Z",
+     "place": "144 km N of Caluula, Somalia"
+    },
+    {
+     "id": "us7000tc18",
+     "mag": 5.6,
+     "magType": "mww",
+     "updated": "2026-11-03T16:09:13.040Z",
+     "place": "203 km ESE of Ōfunato, Japan"
+    },
+    {
+     "id": "us6000tnci",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-11-03T16:09:11.040Z",
+     "place": "south of the Fiji Islands"
+    },
+    {
+     "id": "us6000tnbm",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-11-03T16:09:11.040Z",
+     "place": "114 km NE of Hengchun, Taiwan"
+    },
+    {
+     "id": "us6000tn41",
+     "mag": 6.0,
+     "magType": "mww",
+     "updated": "2026-11-13T20:45:04.698Z",
+     "place": "211 km NNE of Lospalos, Timor Leste"
+    }
+   ],
+   "explained_by_revision": true
+  },
+  {
+   "threshold": 5.5,
+   "window": "August 31 - September 6",
+   "replayed_count": 10,
+   "settled_label": "12",
+   "settled_exact_count": 12,
+   "gap_settled_minus_replayed": 2,
+   "down_candidates": [
+    {
+     "id": "us7000test",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-09-27T03:12:36.040Z",
+     "place": "Kermadec Islands region"
+    },
+    {
+     "id": "us7000tesi",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-11-23T01:40:29.313Z",
+     "place": "off the coast of Oregon"
+    },
+    {
+     "id": "us7000teq9",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-10-10T12:24:02.040Z",
+     "place": "285 km SW of Longyearbyen, Svalbard and Jan Mayen"
+    },
+    {
+     "id": "us7000tepx",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-09-29T16:49:59.040Z",
+     "place": "southern East Pacific Rise"
+    },
+    {
+     "id": "us7000tepa",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-09-29T16:40:14.040Z",
+     "place": "southern East Pacific Rise"
+    },
+    {
+     "id": "us7000tem2",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-10-06T21:47:23.040Z",
+     "place": "112 km WSW of Puerto Madero, Mexico"
+    },
+    {
+     "id": "us7000tevq",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-11-14T05:30:21.273Z",
+     "place": "Carlsberg Ridge"
+    },
+    {
+     "id": "us7000tejg",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-09-30T18:28:56.040Z",
+     "place": "79 km SSW of Sibolga, Indonesia"
+    },
+    {
+     "id": "us7000tej2",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-11-14T11:59:18.040Z",
+     "place": "57 km W of Cafayate, Argentina"
+    },
+    {
+     "id": "us7000tehe",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-09-29T16:04:05.040Z",
+     "place": "off the coast of Central America"
+    },
+    {
+     "id": "us7000tefw",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-09-25T05:06:28.040Z",
+     "place": "central Mid-Atlantic Ridge"
+    },
+    {
+     "id": "us7000teck",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-09-13T20:38:11.040Z",
+     "place": "23 km WSW of Padangsidempuan, Indonesia"
+    },
+    {
+     "id": "us7000tea7",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-10T13:57:44.040Z",
+     "place": "south of the Fiji Islands"
+    },
+    {
+     "id": "us7000te9t",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-09-29T16:01:06.136Z",
+     "place": "Kermadec Islands region"
+    },
+    {
+     "id": "us7000te8r",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-09-28T14:06:46.040Z",
+     "place": "South Sandwich Islands region"
+    },
+    {
+     "id": "us7000te82",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-10-15T13:31:16.040Z",
+     "place": "30 km SSE of Cilacap, Indonesia"
+    },
+    {
+     "id": "us7000tgcm",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-19T20:32:35.239Z",
+     "place": "68 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000te4b",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-11-19T20:31:17.905Z",
+     "place": "105 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000te2m",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-09-14T19:25:45.345Z",
+     "place": "108 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000te21",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-11-15T16:03:22.040Z",
+     "place": "272 km SSE of Dunhuang, China"
+    },
+    {
+     "id": "us7000tdzk",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-09-12T14:53:29.040Z",
+     "place": "Owen Fracture Zone region"
+    },
+    {
+     "id": "us7000tdys",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-09-28T13:31:09.040Z",
+     "place": "102 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000tdy7",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-10-15T13:20:01.040Z",
+     "place": "107 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000tdv4",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-09-13T08:29:59.040Z",
+     "place": "119 km NE of Joshīmath, India"
+    },
+    {
+     "id": "us7000tduc",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-09-29T23:53:10.927Z",
+     "place": "24 km NW of Coquimbo, Chile"
+    },
+    {
+     "id": "us7000tdr1",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:45.040Z",
+     "place": "78 km S of Isangel, Vanuatu"
+    },
+    {
+     "id": "us7000tdqc",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:45.040Z",
+     "place": "48 km WNW of Bulolo, Papua New Guinea"
+    },
+    {
+     "id": "us7000tdmm",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:44.040Z",
+     "place": "91 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000tdkr",
+     "mag": 5.3,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:44.040Z",
+     "place": "South Sandwich Islands region"
+    },
+    {
+     "id": "us7000tdjg",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:44.040Z",
+     "place": "69 km NNW of Arthurs Point, New Zealand"
+    },
+    {
+     "id": "us7000tdj8",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:44.040Z",
+     "place": "72 km NNW of Arthurs Point, New Zealand"
+    },
+    {
+     "id": "us7000tdin",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:44.040Z",
+     "place": "98 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000tdhl",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:43.040Z",
+     "place": "162 km WSW of Abepura, Indonesia"
+    },
+    {
+     "id": "us7000tdey",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:42.040Z",
+     "place": "110 km SSE of Isangel, Vanuatu"
+    },
+    {
+     "id": "us7000tdbr",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:42.040Z",
+     "place": "39 km SSE of Sarangani, Philippines"
+    },
+    {
+     "id": "us7000tdbc",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:42.040Z",
+     "place": "112 km WNW of Pangai, Tonga"
+    },
+    {
+     "id": "us7000tdav",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:34.040Z",
+     "place": "87 km SE of Maba, Indonesia"
+    },
+    {
+     "id": "us7000tdab",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:42.040Z",
+     "place": "83 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000td8u",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-18T23:24:42.040Z",
+     "place": "Fiji region"
+    },
+    {
+     "id": "us7000td2z",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:40.040Z",
+     "place": "41 km NNE of Ruteng, Indonesia"
+    }
+   ],
+   "up_candidates": [
+    {
+     "id": "us7000tep6",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-10-10T11:40:49.754Z",
+     "place": "southern East Pacific Rise"
+    },
+    {
+     "id": "us7000temi",
+     "mag": 5.6,
+     "magType": "mww",
+     "updated": "2026-10-06T22:14:47.833Z",
+     "place": "100 km SE of Kirakira, Solomon Islands"
+    },
+    {
+     "id": "us7000tek0",
+     "mag": 5.6,
+     "magType": "mww",
+     "updated": "2026-09-13T15:33:47.236Z",
+     "place": "89 km ESE of Isangel, Vanuatu"
+    },
+    {
+     "id": "us7000teji",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-11-11T17:07:21.760Z",
+     "place": "158 km E of Kokopo, Papua New Guinea"
+    },
+    {
+     "id": "us7000tefx",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-09-26T21:58:23.474Z",
+     "place": "152 km E of Kuril’sk, Russia"
+    },
+    {
+     "id": "us7000tdw6",
+     "mag": 5.5,
+     "magType": "mb",
+     "updated": "2026-09-28T10:22:05.434Z",
+     "place": "17 km WNW of Jiangyou, China"
+    },
+    {
+     "id": "us7000tdvt",
+     "mag": 6.3,
+     "magType": "mww",
+     "updated": "2026-11-19T11:27:34.514Z",
+     "place": "92 km SSW of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000tdrv",
+     "mag": 6.2,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:45.040Z",
+     "place": "South Sandwich Islands region"
+    },
+    {
+     "id": "us7000tdms",
+     "mag": 5.9,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:45.040Z",
+     "place": "southern East Pacific Rise"
+    },
+    {
+     "id": "us7000tdmp",
+     "mag": 5.6,
+     "magType": "mww",
+     "updated": "2026-11-18T23:24:44.040Z",
+     "place": "104 km WSW of Puerto Madero, Mexico"
+    }
+   ],
+   "explained_by_revision": true
+  },
+  {
+   "threshold": 5.5,
+   "window": "November 2 - November 8",
+   "replayed_count": 8,
+   "settled_label": "7",
+   "settled_exact_count": 7,
+   "gap_settled_minus_replayed": -1,
+   "down_candidates": [
+    {
+     "id": "us7000tx0f",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-11-18T22:58:39.040Z",
+     "place": "south of the Fiji Islands"
+    },
+    {
+     "id": "us7000tw8p",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-15T20:41:24.628Z",
+     "place": "135 km ENE of Thang, India"
+    },
+    {
+     "id": "us7000tvtj",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-25T01:34:11.006Z",
+     "place": "99 km ESE of Kyzyl-Eshme, Kyrgyzstan"
+    },
+    {
+     "id": "us7000tvs3",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-11-16T16:18:08.040Z",
+     "place": "Mid-Indian Ridge"
+    },
+    {
+     "id": "us7000tv4i",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-11-24T10:29:20.316Z",
+     "place": "15 km NW of Chaparral, Colombia"
+    },
+    {
+     "id": "us7000tuxy",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-11-13T20:16:35.040Z",
+     "place": "89 km S of Palekastro, Greece"
+    },
+    {
+     "id": "us7000tuxg",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-11-13T20:16:35.668Z",
+     "place": "43 km W of Huarmey, Peru"
+    },
+    {
+     "id": "us7000tuuy",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-11-24T08:51:09.040Z",
+     "place": "23 km WNW of Tomohon, Indonesia"
+    }
+   ],
+   "up_candidates": [
+    {
+     "id": "us7000tx1f",
+     "mag": 5.7,
+     "magType": "mww",
+     "updated": "2026-11-13T21:50:19.886Z",
+     "place": "106 km ENE of Hasaki, Japan"
+    },
+    {
+     "id": "us7000tx16",
+     "mag": 6.4,
+     "magType": "mww",
+     "updated": "2026-11-13T21:48:31.187Z",
+     "place": "30 km WSW of Lata, Solomon Islands"
+    },
+    {
+     "id": "us7000tyzy",
+     "mag": 5.6,
+     "magType": "mb",
+     "updated": "2026-11-18T22:47:24.570Z",
+     "place": "Kermadec Islands, New Zealand"
+    },
+    {
+     "id": "us7000twt0",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-11-17T14:36:18.429Z",
+     "place": "9 km E of Shinshiro, Japan"
+    },
+    {
+     "id": "us7000twrq",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-11-14T08:40:35.566Z",
+     "place": "77 km NE of Hasaki, Japan"
+    },
+    {
+     "id": "us7000twg9",
+     "mag": 6.1,
+     "magType": "mww",
+     "updated": "2026-11-09T01:14:09.255Z",
+     "place": "144 km SE of Hasaki, Japan"
+    },
+    {
+     "id": "us7000tw8r",
+     "mag": 6.1,
+     "magType": "mww",
+     "updated": "2026-11-19T20:38:55.533Z",
+     "place": "Fiji region"
+    }
+   ],
+   "explained_by_revision": true
+  },
+  {
+   "threshold": 5.5,
+   "window": "October 5 - October 11",
+   "replayed_count": 13,
+   "settled_label": "12",
+   "settled_exact_count": 12,
+   "gap_settled_minus_replayed": -1,
+   "down_candidates": [
+    {
+     "id": "us6000u1mj",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-04T22:44:11.040Z",
+     "place": "149 km W of Gorontalo, Indonesia"
+    },
+    {
+     "id": "us6000u1ld",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-11-02T10:23:26.040Z",
+     "place": "108 km SSW of Severo-Kuril’sk, Russia"
+    },
+    {
+     "id": "us6000u1kt",
+     "mag": 5.3,
+     "magType": "mb",
+     "updated": "2026-10-22T20:41:43.080Z",
+     "place": "28 km SSW of Camaná, Peru"
+    },
+    {
+     "id": "us6000u1i6",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-10-31T04:32:33.296Z",
+     "place": "193 km S of Pelabuhanratu, Indonesia"
+    },
+    {
+     "id": "us6000u1gs",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-11-01T02:58:08.040Z",
+     "place": "southeast of Easter Island"
+    },
+    {
+     "id": "us6000u1cv",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-01T22:18:22.040Z",
+     "place": "136 km E of Bitung, Indonesia"
+    },
+    {
+     "id": "us6000u1cd",
+     "mag": 5.3,
+     "magType": "mb",
+     "updated": "2026-11-21T04:08:32.320Z",
+     "place": "40 km NE of Yigo Village, Guam"
+    },
+    {
+     "id": "us6000u1bu",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-29T03:58:15.040Z",
+     "place": "5 km WSW of Flores, Panama"
+    },
+    {
+     "id": "us6000u1bs",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-10-29T03:08:32.040Z",
+     "place": "127 km E of Bitung, Indonesia"
+    },
+    {
+     "id": "us6000u1az",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-31T04:13:37.618Z",
+     "place": "4 km NE of Río Grande, Panama"
+    },
+    {
+     "id": "us6000u1ay",
+     "mag": 5.4,
+     "magType": "mb",
+     "updated": "2026-10-31T04:04:16.101Z",
+     "place": "6 km SE of Oria Arriba, Panama"
+    },
+    {
+     "id": "us6000u1ax",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-16T23:47:20.040Z",
+     "place": "4 km ESE of La Tronosa, Panama"
+    },
+    {
+     "id": "us6000u1aa",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-04T21:57:18.040Z",
+     "place": "16 km W of Río Grande, Panama"
+    },
+    {
+     "id": "us6000u2tu",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-11-04T21:51:03.040Z",
+     "place": "16 km WNW of Río Grande, Panama"
+    },
+    {
+     "id": "us6000u19t",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-04T19:34:22.040Z",
+     "place": "10 km W of Flores, Panama"
+    },
+    {
+     "id": "us6000u19s",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-04T19:29:29.040Z",
+     "place": "15 km SSW of Tebario, Panama"
+    },
+    {
+     "id": "us6000u19h",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-11-04T18:32:08.821Z",
+     "place": "11 km SE of Río Grande, Panama"
+    },
+    {
+     "id": "us6000u197",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-30T18:24:24.040Z",
+     "place": "8 km SE of Río Grande, Panama"
+    },
+    {
+     "id": "us6000u2td",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-20T11:04:42.040Z",
+     "place": "13 km SE of Río Grande, Panama"
+    },
+    {
+     "id": "us6000u2uw",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-27T07:23:43.040Z",
+     "place": "6 km NNW of El Cortezo, Panama"
+    },
+    {
+     "id": "us6000u2t1",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-10-19T09:22:03.040Z",
+     "place": "2 km ESE of La Mesa, Panama"
+    },
+    {
+     "id": "us6000u2us",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-10-27T07:08:06.040Z",
+     "place": "8 km NNE of Quebro, Panama"
+    },
+    {
+     "id": "us6000u2ud",
+     "mag": 5.3,
+     "magType": "mb",
+     "updated": "2026-11-17T05:23:09.040Z",
+     "place": "3 km SW of Cerro Largo, Panama"
+    },
+    {
+     "id": "us6000u2uc",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-11-17T05:18:55.040Z",
+     "place": "5 km NW of Tonosí, Panama"
+    },
+    {
+     "id": "us6000u15x",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-10-18T19:58:52.040Z",
+     "place": "101 km NE of Norsup, Vanuatu"
+    },
+    {
+     "id": "us6000u153",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-11-05T19:16:08.894Z",
+     "place": "74 km SSW of Colchane, Chile"
+    },
+    {
+     "id": "us6000u13v",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-11-02T15:10:14.347Z",
+     "place": "112 km SE of Bitung, Indonesia"
+    },
+    {
+     "id": "us6000u11v",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-10-20T19:42:56.040Z",
+     "place": "northern Mid-Atlantic Ridge"
+    },
+    {
+     "id": "us6000u0wa",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-28T05:08:13.673Z",
+     "place": "92 km N of Ruteng, Indonesia"
+    },
+    {
+     "id": "us6000u0rr",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-10-15T19:28:44.580Z",
+     "place": "Chagos Archipelago region"
+    },
+    {
+     "id": "us6000u0hz",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-11T14:55:29.040Z",
+     "place": "32 km NW of Bāgeshwar, India"
+    },
+    {
+     "id": "us6000tzwg",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-10-29T16:47:27.336Z",
+     "place": "43 km NNE of Semporna, Malaysia"
+    },
+    {
+     "id": "us6000tzsc",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-18T10:24:20.040Z",
+     "place": "south of the Fiji Islands"
+    },
+    {
+     "id": "us6000tzna",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-11-23T11:02:24.434Z",
+     "place": "183 km ENE of Saipan, Northern Mariana Islands"
+    },
+    {
+     "id": "us6000tzme",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-29T12:40:23.040Z",
+     "place": "67 km E of ‘Ohonua, Tonga"
+    }
+   ],
+   "up_candidates": [
+    {
+     "id": "us6000u1kv",
+     "mag": 6.2,
+     "magType": "mww",
+     "updated": "2026-10-22T21:05:16.992Z",
+     "place": "86 km SSE of Panguna, Papua New Guinea"
+    },
+    {
+     "id": "us6000u1cf",
+     "mag": 6.0,
+     "magType": "mww",
+     "updated": "2026-11-22T03:38:48.180Z",
+     "place": "3 km NW of La Tronosa, Panama"
+    },
+    {
+     "id": "us6000u2un",
+     "mag": 5.6,
+     "magType": "mb",
+     "updated": "2026-11-18T15:57:26.971Z",
+     "place": "12 km NW of Río Grande, Panama"
+    },
+    {
+     "id": "us6000u19w",
+     "mag": 6.6,
+     "magType": "mww",
+     "updated": "2026-11-04T19:58:26.053Z",
+     "place": "13 km WSW of Río Grande, Panama"
+    },
+    {
+     "id": "us6000u18x",
+     "mag": 5.8,
+     "magType": "mb",
+     "updated": "2026-11-03T16:41:37.644Z",
+     "place": "4 km W of Flores, Panama"
+    },
+    {
+     "id": "us6000u18t",
+     "mag": 5.5,
+     "magType": "mb",
+     "updated": "2026-11-03T16:37:53.930Z",
+     "place": "1 km E of La Miel, Panama"
+    },
+    {
+     "id": "us6000u18k",
+     "mag": 7.7,
+     "magType": "mww",
+     "updated": "2026-11-23T16:39:31.631Z",
+     "place": "10 km WSW of Pitaloza Arriba, Panama"
+    },
+    {
+     "id": "us6000u164",
+     "mag": 5.9,
+     "magType": "mww",
+     "updated": "2026-11-19T21:51:36.354Z",
+     "place": "Balleny Islands region"
+    },
+    {
+     "id": "us6000u0xi",
+     "mag": 6.3,
+     "magType": "mww",
+     "updated": "2026-11-23T11:57:51.384Z",
+     "place": "117 km NE of Norsup, Vanuatu"
+    },
+    {
+     "id": "us6000u0x4",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-10-18T06:07:28.300Z",
+     "place": "13 km SW of Burias, Philippines"
+    },
+    {
+     "id": "us6000u0ws",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-10-18T05:46:50.989Z",
+     "place": "west of Macquarie Island"
+    },
+    {
+     "id": "aka2026tuxgky",
+     "mag": 5.5,
+     "magType": "ml",
+     "updated": "2026-11-24T18:44:34.414Z",
+     "place": "92 km NNW of Aleneva, Alaska"
+    },
+    {
+     "id": "us6000u0hy",
+     "mag": 5.8,
+     "magType": "mww",
+     "updated": "2026-10-29T17:57:50.901Z",
+     "place": "275 km SSW of Severo-Kuril’sk, Russia"
+    }
+   ],
+   "explained_by_revision": true
+  },
+  {
+   "threshold": 5.5,
+   "window": "September 14 - September 20",
+   "replayed_count": 4,
+   "settled_label": "7",
+   "settled_exact_count": 7,
+   "gap_settled_minus_replayed": 3,
+   "down_candidates": [
+    {
+     "id": "us7000tiur",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-10-23T04:40:45.040Z",
+     "place": "35 km NNE of Ruteng, Indonesia"
+    },
+    {
+     "id": "us7000titz",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-09-25T23:30:14.040Z",
+     "place": "201 km SSE of Lata, Solomon Islands"
+    },
+    {
+     "id": "us7000tirq",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-10-22T16:51:46.040Z",
+     "place": "103 km W of Hihifo, Tonga"
+    },
+    {
+     "id": "us7000tirh",
+     "mag": 5.4,
+     "magType": "mww",
+     "updated": "2026-10-12T15:35:11.175Z",
+     "place": "60 km NE of Kainantu, Papua New Guinea"
+    },
+    {
+     "id": "us7000tiq2",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-10-03T11:46:42.578Z",
+     "place": "61 km WNW of Cafayate, Argentina"
+    },
+    {
+     "id": "us7000tipl",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-10-01T09:36:44.294Z",
+     "place": "17 km WNW of Naze, Japan"
+    },
+    {
+     "id": "us7000tip2",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-01T07:24:22.040Z",
+     "place": "78 km W of Hihifo, Tonga"
+    },
+    {
+     "id": "us7000tinl",
+     "mag": 5.2,
+     "magType": "mww",
+     "updated": "2026-11-22T03:53:36.637Z",
+     "place": "124 km ESE of Yigo Village, Guam"
+    },
+    {
+     "id": "us7000timy",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-10-06T05:01:46.040Z",
+     "place": "Reykjanes Ridge"
+    },
+    {
+     "id": "us7000tild",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-09-26T15:50:47.040Z",
+     "place": "Reykjanes Ridge"
+    },
+    {
+     "id": "us7000tiju",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-10-14T20:46:02.040Z",
+     "place": "60 km NE of Ruteng, Indonesia"
+    },
+    {
+     "id": "us7000tiis",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-09-30T12:57:42.040Z",
+     "place": "South Sandwich Islands region"
+    },
+    {
+     "id": "us7000tih8",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-10-08T04:17:30.040Z",
+     "place": "209 km WNW of Abepura, Indonesia"
+    },
+    {
+     "id": "us7000tigd",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-10-06T03:48:51.040Z",
+     "place": "Kermadec Islands region"
+    },
+    {
+     "id": "us7000tib8",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-10-22T16:40:39.040Z",
+     "place": "192 km SSW of Pelabuhanratu, Indonesia"
+    },
+    {
+     "id": "us7000ti89",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-10-28T07:11:17.040Z",
+     "place": "Izu Islands, Japan region"
+    },
+    {
+     "id": "us7000thzz",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-09-27T06:47:28.040Z",
+     "place": "South Atlantic Ocean"
+    },
+    {
+     "id": "us7000thzw",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-09-27T06:45:44.040Z",
+     "place": "189 km SE of Mata-Utu, Wallis and Futuna"
+    },
+    {
+     "id": "us7000thzp",
+     "mag": 5.2,
+     "magType": "mb",
+     "updated": "2026-10-28T07:16:34.040Z",
+     "place": "130 km E of Bitung, Indonesia"
+    },
+    {
+     "id": "us7000thz3",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-11-10T22:44:22.040Z",
+     "place": "152 km SSE of Hihifo, Tonga"
+    },
+    {
+     "id": "us6000twws",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-09-22T23:36:29.040Z",
+     "place": "136 km ENE of Georgetown, Saint Helena"
+    },
+    {
+     "id": "us7000thxg",
+     "mag": 5.1,
+     "magType": "mb",
+     "updated": "2026-10-17T14:00:11.040Z",
+     "place": "186 km ESE of Kimbe, Papua New Guinea"
+    },
+    {
+     "id": "us7000thwt",
+     "mag": 5.1,
+     "magType": "mww",
+     "updated": "2026-11-18T18:16:47.227Z",
+     "place": "80 km SSW of San Jose Village, Northern Mariana Islands"
+    },
+    {
+     "id": "us7000thsx",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-11-25T08:47:03.827Z",
+     "place": "162 km ESE of San Jose Village, Northern Mariana Islands"
+    },
+    {
+     "id": "us7000ths9",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-08T06:40:59.040Z",
+     "place": "279 km SSE of Dunhuang, China"
+    },
+    {
+     "id": "us7000thrz",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-10-02T01:09:35.040Z",
+     "place": "71 km SSW of Ocós, Guatemala"
+    },
+    {
+     "id": "us7000thki",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-10-07T23:41:29.040Z",
+     "place": "127 km NW of Lautoka, Fiji"
+    },
+    {
+     "id": "us7000thhd",
+     "mag": 5.0,
+     "magType": "mb",
+     "updated": "2026-10-07T23:02:59.040Z",
+     "place": "68 km NW of Lae, Papua New Guinea"
+    },
+    {
+     "id": "us7000thgs",
+     "mag": 5.3,
+     "magType": "mww",
+     "updated": "2026-10-17T12:23:54.040Z",
+     "place": "off the coast of Michoacan, Mexico"
+    },
+    {
+     "id": "us7000thea",
+     "mag": 5.0,
+     "magType": "mww",
+     "updated": "2026-10-15T19:19:48.040Z",
+     "place": "136 km SE of Gizo, Solomon Islands"
+    },
+    {
+     "id": "us7000thc6",
+     "mag": 5.3,
+     "magType": "mwb",
+     "updated": "2026-10-21T14:08:19.040Z",
+     "place": "210 km SSW of Pelabuhanratu, Indonesia"
+    }
+   ],
+   "up_candidates": [
+    {
+     "id": "us7000tit5",
+     "mag": 5.5,
+     "magType": "mww",
+     "updated": "2026-09-28T16:13:33.234Z",
+     "place": "south of Africa"
+    },
+    {
+     "id": "us7000tiqc",
+     "mag": 6.4,
+     "magType": "mww",
+     "updated": "2026-10-12T16:49:37.977Z",
+     "place": "50 km NNE of Kainantu, Papua New Guinea"
+    },
+    {
+     "id": "us7000ti1p",
+     "mag": 6.5,
+     "magType": "mww",
+     "updated": "2026-11-19T14:30:01.476Z",
+     "place": "170 km W of Nikolski, Alaska"
+    },
+    {
+     "id": "us7000thcs",
+     "mag": 5.6,
+     "magType": "mww",
+     "updated": "2026-10-07T12:54:24.765Z",
+     "place": "79 km NNE of Tobelo, Indonesia"
+    }
+   ],
+   "explained_by_revision": true
+  }
+ ]
+}

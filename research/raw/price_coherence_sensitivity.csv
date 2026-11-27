@@ -1,0 +1,146 @@
+family,event,source_file,price_sum,deviation,coherent,tolerance,n_legs,legs_with_book,legs_with_volume,volume,note
+temperature_main_case,April 2024,data/processed/implied_scores.csv,1.1145,0.1145,True,0.15,5,,,,"temperature main case, month April 2024"
+temperature_main_case,April 2025,data/processed/implied_scores.csv,1.012,0.012,True,0.15,6,,,,"temperature main case, month April 2025"
+temperature_main_case,April 2026,data/processed/implied_scores.csv,0.963,0.037,True,0.15,6,,,,"temperature main case, month April 2026"
+temperature_main_case,August 2024,data/processed/implied_scores.csv,0.9955,0.0045,True,0.15,5,,,,"temperature main case, month August 2024"
+temperature_main_case,August 2025,data/processed/implied_scores.csv,1.053,0.053,True,0.15,6,,,,"temperature main case, month August 2025"
+temperature_main_case,August 2026,data/processed/implied_scores.csv,1.0075,0.0075,True,0.15,6,,,,"temperature main case, month August 2026"
+temperature_main_case,December 2024,data/processed/implied_scores.csv,0.996,0.004,True,0.15,5,,,,"temperature main case, month December 2024"
+temperature_main_case,December 2025,data/processed/implied_scores.csv,1.001,0.001,True,0.15,6,,,,"temperature main case, month December 2025"
+temperature_main_case,February 2025,data/processed/implied_scores.csv,1.004,0.004,True,0.15,6,,,,"temperature main case, month February 2025"
+temperature_main_case,February 2026,data/processed/implied_scores.csv,0.9785,0.0215,True,0.15,6,,,,"temperature main case, month February 2026"
+temperature_main_case,January 2025,data/processed/implied_scores.csv,0.991,0.009,True,0.15,5,,,,"temperature main case, month January 2025"
+temperature_main_case,January 2026,data/processed/implied_scores.csv,0.9965,0.0035,True,0.15,6,,,,"temperature main case, month January 2026"
+temperature_main_case,July 2025,data/processed/implied_scores.csv,0.983,0.017,True,0.15,6,,,,"temperature main case, month July 2025"
+temperature_main_case,July 2026,data/processed/implied_scores.csv,0.918,0.082,True,0.15,6,,,,"temperature main case, month July 2026"
+temperature_main_case,June 2024,data/processed/implied_scores.csv,0.925,0.075,True,0.15,5,,,,"temperature main case, month June 2024"
+temperature_main_case,June 2025,data/processed/implied_scores.csv,0.9955,0.0045,True,0.15,6,,,,"temperature main case, month June 2025"
+temperature_main_case,June 2026,data/processed/implied_scores.csv,1.007,0.007,True,0.15,6,,,,"temperature main case, month June 2026"
+temperature_main_case,March 2025,data/processed/implied_scores.csv,0.9965,0.0035,True,0.15,6,,,,"temperature main case, month March 2025"
+temperature_main_case,March 2026,data/processed/implied_scores.csv,0.996,0.004,True,0.15,6,,,,"temperature main case, month March 2026"
+temperature_main_case,May 2024,data/processed/implied_scores.csv,1.0155,0.0155,True,0.15,6,,,,"temperature main case, month May 2024"
+temperature_main_case,May 2025,data/processed/implied_scores.csv,1.0105,0.0105,True,0.15,6,,,,"temperature main case, month May 2025"
+temperature_main_case,May 2026,data/processed/implied_scores.csv,0.997,0.003,True,0.15,6,,,,"temperature main case, month May 2026"
+temperature_main_case,November 2024,data/processed/implied_scores.csv,0.9285,0.0715,True,0.15,6,,,,"temperature main case, month November 2024"
+temperature_main_case,November 2025,data/processed/implied_scores.csv,0.9995,0.0005,True,0.15,6,,,,"temperature main case, month November 2025"
+temperature_main_case,November 2026,data/processed/implied_scores.csv,1.04,0.04,True,0.15,6,,,,"temperature main case, month November 2026"
+temperature_main_case,October 2024,data/processed/implied_scores.csv,1.019,0.019,True,0.15,6,,,,"temperature main case, month October 2024"
+temperature_main_case,October 2025,data/processed/implied_scores.csv,1.014,0.014,True,0.15,6,,,,"temperature main case, month October 2025"
+temperature_main_case,October 2026,data/processed/implied_scores.csv,0.9535,0.0465,True,0.15,6,,,,"temperature main case, month October 2026"
+temperature_main_case,September 2024,data/processed/implied_scores.csv,1.012,0.012,True,0.15,6,,,,"temperature main case, month September 2024"
+temperature_main_case,September 2025,data/processed/implied_scores.csv,0.9315,0.0685,True,0.15,6,,,,"temperature main case, month September 2025"
+temperature_main_case,September 2026,data/processed/implied_scores.csv,1.0535,0.0535,True,0.15,6,,,,"temperature main case, month September 2026"
+precip_city_monthly,NYC 2025-December,research/raw/precip_city_panel_scores.csv,1.0,0.0,True,0.15,6,,,342548.57,NYC 2025-December
+precip_city_monthly,NYC 2026-January,research/raw/precip_city_panel_scores.csv,1.0045,0.0045,True,0.15,6,,,50584.68,NYC 2026-January
+precip_city_monthly,NYC 2026-February,research/raw/precip_city_panel_scores.csv,1.0035,0.0035,True,0.15,6,,,228114.26,NYC 2026-February
+precip_city_monthly,NYC 2026-March,research/raw/precip_city_panel_scores.csv,1.3015,0.3015,False,0.15,6,,,229537.37,NYC 2026-March
+precip_city_monthly,NYC 2026-April,research/raw/precip_city_panel_scores.csv,1.0045,0.0045,True,0.15,6,,,63934.41,NYC 2026-April
+precip_city_monthly,NYC 2026-May,research/raw/precip_city_panel_scores.csv,1.005,0.005,True,0.15,6,,,17403.44,NYC 2026-May
+precip_city_monthly,NYC 2026-June,research/raw/precip_city_panel_scores.csv,1.2155,0.2155,False,0.15,6,,,8626.62,NYC 2026-June
+precip_city_monthly,NYC 2026-July,research/raw/precip_city_panel_scores.csv,1.1155,0.1155,True,0.15,6,,,49258.43,NYC 2026-July
+precip_city_monthly,NYC 2026-August,research/raw/precip_city_panel_scores.csv,1.002,0.002,True,0.15,6,,,5336.69,NYC 2026-August
+precip_city_monthly,NYC 2026-September,research/raw/precip_city_panel_scores.csv,1.014,0.014,True,0.15,6,,,87518.34,NYC 2026-September
+precip_city_monthly,NYC 2026-October,research/raw/precip_city_panel_scores.csv,1.008,0.008,True,0.15,6,,,48052.65,NYC 2026-October
+precip_city_monthly,Seattle 2025-December,research/raw/precip_city_panel_scores.csv,1.272,0.272,False,0.15,6,,,17111.68,Seattle 2025-December
+precip_city_monthly,Seattle 2026-January,research/raw/precip_city_panel_scores.csv,1.0425,0.0425,True,0.15,7,,,124636.0,Seattle 2026-January
+precip_city_monthly,Seattle 2026-February,research/raw/precip_city_panel_scores.csv,1.016,0.016,True,0.15,7,,,298730.57,Seattle 2026-February
+precip_city_monthly,Seattle 2026-March,research/raw/precip_city_panel_scores.csv,0.968,0.032,True,0.15,7,,,386018.71,Seattle 2026-March
+precip_city_monthly,Seattle 2026-April,research/raw/precip_city_panel_scores.csv,0.97,0.03,True,0.15,7,,,76148.58,Seattle 2026-April
+precip_city_monthly,Seattle 2026-May,research/raw/precip_city_panel_scores.csv,0.97,0.03,True,0.15,7,,,8531.29,Seattle 2026-May
+precip_city_monthly,Seattle 2026-June,research/raw/precip_city_panel_scores.csv,1.269,0.269,False,0.15,7,,,8295.17,Seattle 2026-June
+precip_city_monthly,Seattle 2026-July,research/raw/precip_city_panel_scores.csv,1.101,0.101,True,0.15,7,,,10585.57,Seattle 2026-July
+precip_city_monthly,Seattle 2026-August,research/raw/precip_city_panel_scores.csv,1.313,0.313,False,0.15,7,,,2702.44,Seattle 2026-August
+precip_city_monthly,Seattle 2026-September,research/raw/precip_city_panel_scores.csv,1.0215,0.0215,True,0.15,7,,,64101.46,Seattle 2026-September
+precip_city_monthly,Seattle 2026-October,research/raw/precip_city_panel_scores.csv,1.0025,0.0025,True,0.15,7,,,54007.32,Seattle 2026-October
+precip_city_monthly,London 2026-March,research/raw/precip_city_panel_scores.csv,1.15,0.15,True,0.15,7,,,24209.29,London 2026-March
+precip_city_monthly,London 2026-April,research/raw/precip_city_panel_scores.csv,1.0115,0.0115,True,0.15,7,,,29132.37,London 2026-April
+precip_city_monthly,London 2026-May,research/raw/precip_city_panel_scores.csv,0.98,0.02,True,0.15,7,,,29938.67,London 2026-May
+precip_city_monthly,London 2026-June,research/raw/precip_city_panel_scores.csv,0.6975,0.3025,False,0.15,7,,,12554.4,London 2026-June
+precip_city_monthly,London 2026-July,research/raw/precip_city_panel_scores.csv,0.9965,0.0035,True,0.15,7,,,15141.19,London 2026-July
+precip_city_monthly,London 2026-August,research/raw/precip_city_panel_scores.csv,0.937,0.063,True,0.15,7,,,12381.34,London 2026-August
+precip_city_monthly,London 2026-September,research/raw/precip_city_panel_scores.csv,1.0285,0.0285,True,0.15,7,,,40553.01,London 2026-September
+precip_city_monthly,London 2026-October,research/raw/precip_city_panel_scores.csv,1.0065,0.0065,True,0.15,7,,,58592.79,London 2026-October
+precip_city_monthly,Hong Kong 2026-March,research/raw/precip_city_panel_scores.csv,1.392,0.392,False,0.15,7,,,30715.93,Hong Kong 2026-March
+precip_city_monthly,Hong Kong 2026-April,research/raw/precip_city_panel_scores.csv,1.022,0.022,True,0.15,8,,,152182.28,Hong Kong 2026-April
+precip_city_monthly,Hong Kong 2026-May,research/raw/precip_city_panel_scores.csv,0.847,0.153,False,0.15,8,,,102036.21,Hong Kong 2026-May
+precip_city_monthly,Hong Kong 2026-June,research/raw/precip_city_panel_scores.csv,1.003,0.003,True,0.15,8,,,33564.08,Hong Kong 2026-June
+precip_city_monthly,Hong Kong 2026-July,research/raw/precip_city_panel_scores.csv,1.004,0.004,True,0.15,10,,,58448.18,Hong Kong 2026-July
+precip_city_monthly,Hong Kong 2026-August,research/raw/precip_city_panel_scores.csv,0.9745,0.0255,True,0.15,10,,,19917.01,Hong Kong 2026-August
+precip_city_monthly,Hong Kong 2026-September,research/raw/precip_city_panel_scores.csv,1.0175,0.0175,True,0.15,10,,,27282.32,Hong Kong 2026-September
+precip_city_monthly,Hong Kong 2026-October,research/raw/precip_city_panel_scores.csv,0.9785,0.0215,True,0.15,7,,,63652.32,Hong Kong 2026-October
+precip_city_monthly,Seoul 2026-March,research/raw/precip_city_panel_scores.csv,1.3165,0.3165,False,0.15,8,,,57840.27,Seoul 2026-March
+precip_city_monthly,Seoul 2026-April,research/raw/precip_city_panel_scores.csv,1.2885,0.2885,False,0.15,9,,,49513.01,Seoul 2026-April
+precip_city_monthly,Seoul 2026-May,research/raw/precip_city_panel_scores.csv,0.8915,0.1085,True,0.15,8,,,28029.17,Seoul 2026-May
+precip_city_monthly,Seoul 2026-June,research/raw/precip_city_panel_scores.csv,0.9925,0.0075,True,0.15,8,,,8785.54,Seoul 2026-June
+precip_city_monthly,Seoul 2026-July,research/raw/precip_city_panel_scores.csv,1.003,0.003,True,0.15,8,,,14046.48,Seoul 2026-July
+precip_city_monthly,Seoul 2026-August,research/raw/precip_city_panel_scores.csv,1.151,0.151,False,0.15,8,,,6324.12,Seoul 2026-August
+precip_city_monthly,Seoul 2026-September,research/raw/precip_city_panel_scores.csv,1.003,0.003,True,0.15,8,,,36760.54,Seoul 2026-September
+precip_city_monthly,Seoul 2026-October,research/raw/precip_city_panel_scores.csv,1.004,0.004,True,0.15,7,,,62618.87,Seoul 2026-October
+drought_crop_share,"Percent of Cattle in drought - week of October 13, 2026",research/raw/drought_market_diagnostics.csv,3.31,2.31,False,0.15,6,1,2,30.0,"Percent of Cattle in drought - week of October 13, 2026"
+drought_crop_share,"Percent of Cattle in drought - week of October 20, 2026",research/raw/drought_market_diagnostics.csv,2.97,1.97,False,0.15,6,1,6,330.0,"Percent of Cattle in drought - week of October 20, 2026"
+drought_crop_share,"Percent of Cattle in drought - week of October 6, 2026",research/raw/drought_market_diagnostics.csv,2.2205,1.2205,False,0.15,6,1,6,713.53,"Percent of Cattle in drought - week of October 6, 2026"
+drought_crop_share,"Percent of Corn in drought - week of October 13, 2026",research/raw/drought_market_diagnostics.csv,2.9925,1.9925,False,0.15,6,1,6,102.0,"Percent of Corn in drought - week of October 13, 2026"
+drought_crop_share,"Percent of Corn in drought - week of October 20, 2026",research/raw/drought_market_diagnostics.csv,2.97,1.97,False,0.15,6,1,6,290.0,"Percent of Corn in drought - week of October 20, 2026"
+drought_crop_share,"Percent of Corn in drought - week of October 6, 2026",research/raw/drought_market_diagnostics.csv,2.525,1.525,False,0.15,6,1,6,644.63,"Percent of Corn in drought - week of October 6, 2026"
+drought_crop_share,"Percent of Cotton in drought - week of October 13, 2026",research/raw/drought_market_diagnostics.csv,2.86,1.86,False,0.15,6,1,2,30.0,"Percent of Cotton in drought - week of October 13, 2026"
+drought_crop_share,"Percent of Cotton in drought - week of October 20, 2026",research/raw/drought_market_diagnostics.csv,2.985,1.985,False,0.15,6,1,6,241.0,"Percent of Cotton in drought - week of October 20, 2026"
+drought_crop_share,"Percent of Cotton in drought - week of October 6, 2026",research/raw/drought_market_diagnostics.csv,1.795,0.795,False,0.15,6,1,6,573.23,"Percent of Cotton in drought - week of October 6, 2026"
+drought_crop_share,"Percent of Hay in drought - week of October 13, 2026",research/raw/drought_market_diagnostics.csv,2.99,1.99,False,0.15,6,1,3,45.0,"Percent of Hay in drought - week of October 13, 2026"
+drought_crop_share,"Percent of Hay in drought - week of October 20, 2026",research/raw/drought_market_diagnostics.csv,2.97,1.97,False,0.15,6,1,6,240.0,"Percent of Hay in drought - week of October 20, 2026"
+drought_crop_share,"Percent of Hay in drought - week of October 6, 2026",research/raw/drought_market_diagnostics.csv,2.23,1.23,False,0.15,6,1,6,740.9,"Percent of Hay in drought - week of October 6, 2026"
+drought_crop_share,"Percent of Hogs in drought - week of October 13, 2026",research/raw/drought_market_diagnostics.csv,2.9975,1.9975,False,0.15,6,1,6,100.0,"Percent of Hogs in drought - week of October 13, 2026"
+drought_crop_share,"Percent of Hogs in drought - week of October 20, 2026",research/raw/drought_market_diagnostics.csv,3.005,2.005,False,0.15,6,1,6,335.0,"Percent of Hogs in drought - week of October 20, 2026"
+drought_crop_share,"Percent of Hogs in drought - week of October 6, 2026",research/raw/drought_market_diagnostics.csv,1.5915,0.5915,False,0.15,6,1,6,1236.33,"Percent of Hogs in drought - week of October 6, 2026"
+drought_crop_share,"Percent of Milk Cows in drought - week of October 13, 2026",research/raw/drought_market_diagnostics.csv,2.995,1.995,False,0.15,6,1,2,2015.0,"Percent of Milk Cows in drought - week of October 13, 2026"
+drought_crop_share,"Percent of Milk Cows in drought - week of October 20, 2026",research/raw/drought_market_diagnostics.csv,2.97,1.97,False,0.15,6,1,6,245.0,"Percent of Milk Cows in drought - week of October 20, 2026"
+drought_crop_share,"Percent of Milk Cows in drought - week of October 6, 2026",research/raw/drought_market_diagnostics.csv,1.9785,0.9785,False,0.15,6,1,6,1594.94,"Percent of Milk Cows in drought - week of October 6, 2026"
+drought_crop_share,"Percent of Soybeans in drought - week of October 13, 2026",research/raw/drought_market_diagnostics.csv,2.99,1.99,False,0.15,6,1,3,45.0,"Percent of Soybeans in drought - week of October 13, 2026"
+drought_crop_share,"Percent of Soybeans in drought - week of October 20, 2026",research/raw/drought_market_diagnostics.csv,2.97,1.97,False,0.15,6,1,6,320.0,"Percent of Soybeans in drought - week of October 20, 2026"
+drought_crop_share,"Percent of Soybeans in drought - week of October 6, 2026",research/raw/drought_market_diagnostics.csv,2.045,1.045,False,0.15,6,1,6,604.6,"Percent of Soybeans in drought - week of October 6, 2026"
+drought_crop_share,"Percent of Winter Wheat in drought - week of October 13, 2026",research/raw/drought_market_diagnostics.csv,2.99,1.99,False,0.15,6,1,4,60.0,"Percent of Winter Wheat in drought - week of October 13, 2026"
+drought_crop_share,"Percent of Winter Wheat in drought - week of October 20, 2026",research/raw/drought_market_diagnostics.csv,2.975,1.975,False,0.15,6,1,6,360.0,"Percent of Winter Wheat in drought - week of October 20, 2026"
+drought_crop_share,"Percent of Winter Wheat in drought - week of October 6, 2026",research/raw/drought_market_diagnostics.csv,1.951,0.951,False,0.15,6,1,6,1126.95,"Percent of Winter Wheat in drought - week of October 6, 2026"
+drought_crop_share,What percent of U.S. cattle inventory area will be in drought? (week of Septembe,research/raw/drought_market_diagnostics.csv,0.9875,0.0125,True,0.15,4,1,4,13327.38,What percent of U.S. cattle inventory area will be in drought? (week of Septembe
+drought_crop_share,What percent of U.S. corn production area will be in drought? (week of September,research/raw/drought_market_diagnostics.csv,1.0245,0.0245,True,0.15,4,1,4,6266.15,What percent of U.S. corn production area will be in drought? (week of September
+drought_state_d4_reach,"Will Oregon reach D4 (Exceptional Drought) by August 31, 2026?",research/raw/drought_market_diagnostics.csv,0.9675,0.0325,True,0.15,1,1,0,0.0,"Will Oregon reach D4 (Exceptional Drought) by August 31, 2026?"
+drought_state_d4_reach,"Will Virginia reach D4 (Exceptional Drought) by August 31, 2026?",research/raw/drought_market_diagnostics.csv,0.0105,0.9895,False,0.15,1,0,0,0.0,"Will Virginia reach D4 (Exceptional Drought) by August 31, 2026?"
+drought_states_d4_count,"How many states will be in D4 (Exceptional Drought) — week of August 25, 2026?",research/raw/drought_market_diagnostics.csv,2.9,1.9,False,0.15,6,1,6,2280.16,"How many states will be in D4 (Exceptional Drought) — week of August 25, 2026?"
+drought_states_d4_count,"How many states will be in D4 (Exceptional Drought) — week of October 13, 2026?",research/raw/drought_market_diagnostics.csv,1.564,0.564,False,0.15,6,1,6,89.99,"How many states will be in D4 (Exceptional Drought) — week of October 13, 2026?"
+drought_states_d4_count,"How many states will be in D4 (Exceptional Drought) — week of October 6, 2026?",research/raw/drought_market_diagnostics.csv,2.645,1.645,False,0.15,6,1,6,519.32,"How many states will be in D4 (Exceptional Drought) — week of October 6, 2026?"
+drought_states_d4_count,"How many states will be in D4 (Exceptional Drought) — week of September 1, 2026?",research/raw/drought_market_diagnostics.csv,1.99,0.99,False,0.15,6,1,6,456.66,"How many states will be in D4 (Exceptional Drought) — week of September 1, 2026?"
+drought_states_d4_count,"How many states will be in D4 (Exceptional Drought) — week of September 15, 2026",research/raw/drought_market_diagnostics.csv,2.3915,1.3915,False,0.15,6,1,6,513.37,"How many states will be in D4 (Exceptional Drought) — week of September 15, 2026"
+drought_states_d4_count,"How many states will be in D4 (Exceptional Drought) — week of September 22, 2026",research/raw/drought_market_diagnostics.csv,1.5115,0.5115,False,0.15,6,1,6,106.02,"How many states will be in D4 (Exceptional Drought) — week of September 22, 2026"
+drought_states_d4_count,"How many states will be in D4 (Exceptional Drought) — week of September 29, 2026",research/raw/drought_market_diagnostics.csv,1.5165,0.5165,False,0.15,6,1,6,305.0,"How many states will be in D4 (Exceptional Drought) — week of September 29, 2026"
+drought_states_d4_count,"How many states will be in D4 (Exceptional Drought) — week of September 8, 2026?",research/raw/drought_market_diagnostics.csv,2.2215,1.2215,False,0.15,6,1,6,408.54,"How many states will be in D4 (Exceptional Drought) — week of September 8, 2026?"
+earthquake_weekly_count,M5.5|August 24 - August 30,research/raw/earthquake_weekly_replay.csv,1.0515,0.0515,True,0.15,9,1,,39131.331443,M5.5|August 24 - August 30
+earthquake_weekly_count,M5.5|August 31 - September 6,research/raw/earthquake_weekly_replay.csv,1.0265,0.0265,True,0.15,9,1,,55252.875766,M5.5|August 31 - September 6
+earthquake_weekly_count,M5.5|November 16 - November 22,research/raw/earthquake_weekly_replay.csv,1.104,0.104,True,0.15,9,1,,22018.899306,M5.5|November 16 - November 22
+earthquake_weekly_count,M5.5|November 2 - November 8,research/raw/earthquake_weekly_replay.csv,1.103,0.103,True,0.15,9,1,,24658.723464999995,M5.5|November 2 - November 8
+earthquake_weekly_count,M5.5|November 9 - November 15,research/raw/earthquake_weekly_replay.csv,1.0805,0.0805,True,0.15,9,1,,18720.272702,M5.5|November 9 - November 15
+earthquake_weekly_count,M5.5|October 12 - October 18,research/raw/earthquake_weekly_replay.csv,0.988,0.012,True,0.15,9,1,,31278.681436000003,M5.5|October 12 - October 18
+earthquake_weekly_count,M5.5|October 19 - October 25,research/raw/earthquake_weekly_replay.csv,1.591,0.591,False,0.15,9,1,,26633.322616999998,M5.5|October 19 - October 25
+earthquake_weekly_count,M5.5|October 26 - November 1,research/raw/earthquake_weekly_replay.csv,1.014,0.014,True,0.15,9,1,,37456.51115,M5.5|October 26 - November 1
+earthquake_weekly_count,M5.5|October 5 - October 11,research/raw/earthquake_weekly_replay.csv,1.0555,0.0555,True,0.15,9,1,,36317.733231000006,M5.5|October 5 - October 11
+earthquake_weekly_count,M5.5|September 14 - September 20,research/raw/earthquake_weekly_replay.csv,0.915,0.085,True,0.15,9,1,,54388.491823000004,M5.5|September 14 - September 20
+earthquake_weekly_count,M5.5|September 21 - September 27,research/raw/earthquake_weekly_replay.csv,1.1165,0.1165,True,0.15,9,1,,21312.276350999993,M5.5|September 21 - September 27
+earthquake_weekly_count,M5.5|September 28 - October 4,research/raw/earthquake_weekly_replay.csv,1.1005,0.1005,True,0.15,9,1,,30107.049505,M5.5|September 28 - October 4
+earthquake_weekly_count,M5.5|September 7 - September 13,research/raw/earthquake_weekly_replay.csv,1.06,0.06,True,0.15,9,1,,17076.72418,M5.5|September 7 - September 13
+earthquake_weekly_count,M6.5|August 24 - August 30,research/raw/earthquake_weekly_replay.csv,1.011,0.011,True,0.15,7,2,,46753.19265200001,M6.5|August 24 - August 30
+earthquake_weekly_count,M6.5|August 31 - September 6,research/raw/earthquake_weekly_replay.csv,1.0405,0.0405,True,0.15,7,1,,11986.193391,M6.5|August 31 - September 6
+earthquake_weekly_count,M6.5|November 16 - November 22,research/raw/earthquake_weekly_replay.csv,1.0325,0.0325,True,0.15,7,1,,28044.881075,M6.5|November 16 - November 22
+earthquake_weekly_count,M6.5|November 2 - November 8,research/raw/earthquake_weekly_replay.csv,1.039,0.039,True,0.15,7,1,,16418.386849,M6.5|November 2 - November 8
+earthquake_weekly_count,M6.5|November 9 - November 15,research/raw/earthquake_weekly_replay.csv,1.0375,0.0375,True,0.15,7,1,,6131.04554,M6.5|November 9 - November 15
+earthquake_weekly_count,M6.5|October 12 - October 18,research/raw/earthquake_weekly_replay.csv,1.044,0.044,True,0.15,7,1,,15212.092514,M6.5|October 12 - October 18
+earthquake_weekly_count,M6.5|October 19 - October 25,research/raw/earthquake_weekly_replay.csv,1.34,0.34,False,0.15,7,1,,72605.630619,M6.5|October 19 - October 25
+earthquake_weekly_count,M6.5|October 26 - November 1,research/raw/earthquake_weekly_replay.csv,1.06,0.06,True,0.15,7,1,,19554.003511,M6.5|October 26 - November 1
+earthquake_weekly_count,M6.5|October 5 - October 11,research/raw/earthquake_weekly_replay.csv,1.005,0.005,True,0.15,7,1,,41807.86855,M6.5|October 5 - October 11
+earthquake_weekly_count,M6.5|September 14 - September 20,research/raw/earthquake_weekly_replay.csv,0.969,0.031,True,0.15,7,1,,15877.455922,M6.5|September 14 - September 20
+earthquake_weekly_count,M6.5|September 21 - September 27,research/raw/earthquake_weekly_replay.csv,0.995,0.005,True,0.15,7,1,,15570.193823,M6.5|September 21 - September 27
+earthquake_weekly_count,M6.5|September 28 - October 4,research/raw/earthquake_weekly_replay.csv,1.005,0.005,True,0.15,7,1,,9449.755311,M6.5|September 28 - October 4
+earthquake_weekly_count,M6.5|September 7 - September 13,research/raw/earthquake_weekly_replay.csv,0.992,0.008,True,0.15,7,1,,8884.251474,M6.5|September 7 - September 13
+gsl_lowest_2026,lowest-great-salt-lake-elevation-in-2026,research/raw/water_level_truth_replay.csv,1.0185,0.0185,True,0.15,4,,,,gsl_lowest_2026
+rhine_kaub_return,when-will-the-rhine-river-return-to-normal-levels-20260906,research/raw/water_level_truth_replay.csv,1.0,0.0,True,0.15,4,,,,rhine_kaub_return
+rhine_kaub_return,when-will-the-rhine-river-return-to-normal-levels-1786402709329,research/raw/water_level_truth_replay.csv,1.0,0.0,True,0.15,5,,,,rhine_kaub_return
+rhine_kaub_return,when-will-the-rhine-river-return-to-normal-levels,research/raw/water_level_truth_replay.csv,1.0,0.0,True,0.15,5,,,,rhine_kaub_return
+danube_budapest_return,when-will-the-danube-river-return-to-normal-levels-20260807212534133,research/raw/water_level_truth_replay.csv,1.0,0.0,True,0.15,5,,,,danube_budapest_return
+powell_seasonal_low,how-low-will-lake-powell-drop-1786980780361,research/raw/water_level_truth_replay.csv,1.0035,0.0035,True,0.15,4,,,,powell_seasonal_low

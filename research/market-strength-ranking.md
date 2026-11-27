@@ -279,6 +279,25 @@ threshold is **excluded**, not repaired.
 4. ≥ **24 months of panel span** (or ≥ 3 annual cycles for annual families);
 5. median bid–ask spread ≤ **0.03** on open legs.
 
+**Price-coherence thresholds (added 2026-11-26, ticket `.scratch/ecosystem-service-paths/issues/04`):**
+
+The base thresholds above are all *quantity* thresholds. They cannot tell a genuine distribution apart from a collage of stale prints, so two more conditions were added after the drought family showed the problem: 36 of 36 drought contracts were reproducible in truth, yet the leg prices summed to 2.33 on average and only 3 events were coherent at all.
+
+6. **price-coherence gate**: |Σ leg prices − 1| ≤ **0.15** for a contract to be scored at all. Contracts that fail stay in the diagnostic table; they are never scored. The definition lives in `research/raw/price_coherence.py`, so every family uses one implementation.
+7. **quoted-leg depth**: a family must also report the **median number of legs that carry a quote** (median 1 in both the drought and the earthquake family, and 1 for the water-level ladders) and its **median event volume**. A family whose ladders are coherent but whose books are one leg deep is thin in a way the quantity thresholds do not show.
+
+Measured across every family whose leg prices are stored (`research/raw/price_coherence_sensitivity_summary.json`):
+
+| Family | contracts | coherent @0.05 | @0.15 | @0.30 | median &#124;deviation&#124; | max deviation | median legs with a quote | median event volume |
+|---|---|---|---|---|---|---|---|---|
+| `global_temp_bracket` (main case) | 31 | 24 | **31** | 31 | 0.0120 | 0.1145 | not measured | not measured |
+| `precip_city_monthly` | 46 | 30 | **35** | 41 | 0.0218 | 0.3920 | not measured | USD 38,657 |
+| `drought_us_d4` + crops | 36 | 3 | **3** | 3 | 1.5850 | 2.3100 | 1 | USD 333 |
+| earthquake weekly count | 26 | 14 | **24** | 24 | 0.0423 | 0.5910 | 1 | USD 23,339 |
+| water level (lake, reservoir, river) | 6 | 6 | **6** | 6 | 0.0000 | 0.0185 | not measured | not measured |
+
+The published main case is unaffected: all 31 temperature ladders are coherent at 0.15 (and at 0.30), so the paper's numbers do not depend on the gate. The drought family is unaffected in the other direction — it fails the gate so hard that no threshold rescues it, which is why it stays a data source rather than a market leg.
+
 **Family-specific additions:**
 
 | Family | Extra threshold | Status on 2026-11-12 |

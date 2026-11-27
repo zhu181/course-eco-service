@@ -28,6 +28,49 @@ _LESS_THAN_WORDS = re.compile(r"(?:less|fewer) than\s*{_NUMBER}")
 _MORE_THAN_WORDS = re.compile(r"more than\s*{_NUMBER}".replace("{_NUMBER}", _NUMBER))
 _BARE_NUMBER = re.compile(rf"^\s*{_NUMBER}\s*$")
 
+# Measurement ladders (monthly precipitation) carry their unit in the label:
+# '<2"', '3-4 inches', '<5mm', '190mm+'.  The unit is stripped before the
+# bounds are parsed; the shared ``parse_bucket`` is left untouched so the
+# frozen temperature ladder keeps its exact behaviour.
+_UNIT = re.compile(r"(?<=[\d\s\"])(mm|cm|inches|inch|in)\b", re.IGNORECASE)
+_QUOTE = re.compile(r"\"")
+
+# Temperature ladders carry their unit after the number ("61°F or below",
+# "9°C") and use the ladder wording "or below" / "or higher".
+_TEMPERATURE_UNIT = re.compile(r"(?<=\d)\s*(?:°|º)?\s*[FC]\b", re.IGNORECASE)
+_TEMPERATURE_BELOW = re.compile(r"^(-?\d+(?:\.\d+)?)\s+or\s+(?:below|less)\s*$", re.IGNORECASE)
+_TEMPERATURE_ABOVE = re.compile(r"^(-?\d+(?:\.\d+)?)\s+or\s+(?:higher|more)\s*$", re.IGNORECASE)
+_TEMPERATURE_RANGE = re.compile(
+    r"^(?P<low>-?\d+(?:\.\d+)?)\s*(?:-|to|–|—)\s*(?P<high>-?\d+(?:\.\d+)?)$"
+)
+_TEMPERATURE_NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
+# The shared parser has no notion of a signed number, so the label is shifted
+# into positive territory, parsed, and shifted back.
+_TEMPERATURE_SHIFT = 200.0
+
+
+def strip_measure_unit(label: str) -> str:
+    """Remove a trailing measurement unit from a bracket label.
+
+    Handles ``'<2"'`` (inch, written with a quote sign), ``'3-4 inches'`` and
+    ``'190mm+'``.  The unit may sit before a plus sign, so it is removed
+    anywhere it directly follows a digit, a space or a quote.
+    """
+    text = _QUOTE.sub(" ", label)
+    text = _UNIT.sub(" ", text)
+    return text.replace("ºC", "").replace("°C", "").strip()
+
+
+def parse_measure_bucket(label: str, kind: str = "continuous") -> tuple[float | None, float | None]:
+    """Parse a measurement bracket label into (lower, upper).
+
+    Same contract as :func:`parse_bucket`, but units are stripped first, so
+    ``'<5mm'``, ``'190mm+'`` and ``'3-4 inches'`` parse like their bare
+    counterparts.  ``kind='count'`` keeps the integer convention.
+    """
+    return parse_bucket(strip_measure_unit(label), kind=kind)
+
+
 
 def parse_bucket(label: str, kind: str = "continuous") -> tuple[float | None, float | None]:
     """Parse a bracket label into (lower, upper); None means open-ended.
@@ -76,6 +119,52 @@ def parse_bucket(label: str, kind: str = "continuous") -> tuple[float | None, fl
         return value, value  # an exact single-value bucket
 
     return None, None
+
+
+def parse_temperature_band(label: str) -> tuple[float | None, float | None]:
+    """Parse a temperature ladder label into (lower, upper).
+
+    The city daily high-temperature ladders come in two flavours: the US
+    cities use two-degree bands ("62-63°F"), the European cities use
+    one-degree bands ("9°C"), and both ends of the ladder are written as
+    "61°F or below" and "80°F or higher".
+
+    The unit and the ladder wording are normalised first and the shared
+    :func:`parse_bucket` does the rest, so the bound conventions stay in one
+    place.  ``parse_bucket`` itself is left untouched: the frozen global
+    temperature ladder depends on its exact behaviour.  The only thing the
+    shared parser cannot express is a signed bound ("-5°C or below"), so
+    such labels are shifted into positive territory before the call and
+    shifted back afterwards.
+    """
+    text = _TEMPERATURE_UNIT.sub(" ", label or "")
+    text = re.sub(r"\s+", " ", text).strip()
+    if not text:
+        return None, None
+
+    below = _TEMPERATURE_BELOW.match(text)
+    above = _TEMPERATURE_ABOVE.match(text)
+    span = _TEMPERATURE_RANGE.match(text)
+    if below:
+        text = f"<{below.group(1)}"
+    elif above:
+        text = f"{above.group(1)}+"
+    elif span:
+        text = f"{span.group('low')} - {span.group('high')}"
+    if not _TEMPERATURE_NUMBER.search(text):
+        return None, None
+
+    def shift(match: re.Match[str]) -> str:
+        value = float(match.group(0)) + _TEMPERATURE_SHIFT
+        return str(int(value)) if value == int(value) else str(value)
+
+    shifted = _TEMPERATURE_NUMBER.sub(shift, text)
+    lower, upper = parse_bucket(shifted)
+    if lower is not None:
+        lower -= _TEMPERATURE_SHIFT
+    if upper is not None:
+        upper -= _TEMPERATURE_SHIFT
+    return lower, upper
 
 
 def covers_continuously(

@@ -1,0 +1,2421 @@
+{
+ "queries": [
+  [
+   "heat",
+   "heat regulation / health"
+  ],
+  [
+   "hottest",
+   "heat regulation / health"
+  ],
+  [
+   "heat wave",
+   "heat regulation / health"
+  ],
+  [
+   "temperature record",
+   "heat regulation / health"
+  ],
+  [
+   "days above 95",
+   "heat regulation / health"
+  ],
+  [
+   "air quality",
+   "air quality regulation"
+  ],
+  [
+   "AQI",
+   "air quality regulation"
+  ],
+  [
+   "PM2.5",
+   "air quality regulation"
+  ],
+  [
+   "smog",
+   "air quality regulation"
+  ],
+  [
+   "ozone",
+   "air quality regulation"
+  ],
+  [
+   "snowpack",
+   "water supply"
+  ],
+  [
+   "snow water equivalent",
+   "water supply"
+  ],
+  [
+   "snowfall",
+   "water supply"
+  ],
+  [
+   "river pollution",
+   "water quality / fisheries"
+  ],
+  [
+   "water quality",
+   "water quality / fisheries"
+  ],
+  [
+   "beach closure",
+   "recreation / amenity"
+  ],
+  [
+   "red tide",
+   "fisheries"
+  ],
+  [
+   "fish kill",
+   "fisheries"
+  ],
+  [
+   "power outage",
+   "energy supply reliability"
+  ],
+  [
+   "wildfire smoke",
+   "air quality regulation"
+  ]
+ ],
+ "by_query": {
+  "heat": [
+   "nba-playoffs-cavaliers-vs-heat-series-outcome",
+   "nba-playoffs-cavaliers-vs-heat-to-advance",
+   "nba-dailies-2023-11-06",
+   "nba-dailies-2023-11-03",
+   "highest-temperature-during-burning-man-2026"
+  ],
+  "hottest": [
+   "where-will-2026-rank-among-the-hottest-years-on-record",
+   "november-2026-1st-2nd-or-3rd-hottest-on-record",
+   "will-nasa-record-2023-as-the-hottest-year-on-record",
+   "will-2025-be-the-hottest-year-on-record",
+   "2024-august-hottest-on-record"
+  ],
+  "heat wave": [
+   "paris-heat-wave-by-july-31-20260630174856599"
+  ],
+  "temperature record": [
+   "will-september-2021-average-global-temperature-be-the-highest-september-temperature-on-record",
+   "will-august-2021-average-global-temperature-be-the-highest-august-temperature-on-record",
+   "how-many-all-time-high-temperature-records-will-be-broken-at-us-weather-stations-in-august-2026-20260727161402098"
+  ],
+  "days above 95": [
+   "si-over-under-jun-2026",
+   "silver-si-above-end-of-february"
+  ],
+  "air quality": [
+   "nyc-air-quality-index-below-100-byptptpt-20260717052808748",
+   "chicago-air-quality-index-below-100-byptptpt-20260717130414628",
+   "columbus-air-quality-index-below-100-byptptpt-20260717132724264",
+   "philadelphia-air-quality-index-below-100-byptptpt-20260717132206209",
+   "highest-air-quality-index-at-the-stadium-during-the-world-cup-final-20260717141117378"
+  ],
+  "AQI": [
+   "highest-air-quality-index-at-the-stadium-during-the-world-cup-final-20260717141117378",
+   "nyc-air-quality-index-below-100-byptptpt-20260717052808748",
+   "columbus-air-quality-index-below-100-byptptpt-20260717132724264",
+   "philadelphia-air-quality-index-below-100-byptptpt-20260717132206209",
+   "itf-frans-salim-2026-09-06"
+  ],
+  "PM2.5": [
+   "elon-musk-of-tweets-may-5-may-12",
+   "elon-musk-of-tweets-april-28-may-5",
+   "when-will-gpt-5-be-released",
+   "elon-musk-of-tweets-may-29-june-5",
+   "claude-5-released-by"
+  ],
+  "smog": [
+   "most-first-bloods-at-valorant-champions-2026",
+   "most-kills-at-valorant-champions-2026",
+   "most-kills-on-a-single-map-at-valorant-champions-2026",
+   "highest-acs-at-valorant-champions-2026",
+   "masters-london-2026-mvp-20260610161518365"
+  ],
+  "ozone": [
+   "fncs-major-2-na-central-grand-finals-winner-20260729192744719",
+   "fncs-2026-global-championship-winner"
+  ],
+  "snowpack": [],
+  "snow water equivalent": [
+   "what-song-will-justin-bieber-play-first-at-coachella",
+   "what-will-mrbeast-say-during-nyt-dealbook-summit"
+  ],
+  "snowfall": [
+   "how-many-inches-of-snow-in-nyc-on-tuesday",
+   "first-snow-2026",
+   "which-cities-will-get-more-snow-than-average-this-winter-2026-2027",
+   "where-will-it-snow-first"
+  ],
+  "river pollution": [
+   "next-river-plate-manager",
+   "arg-ros-riv-2025-10-05",
+   "highest-st-johns-river-level-at-cocoa-by-november-30",
+   "cross-river-nigeria-governor-election-winner",
+   "israeli-forces-withdraw-from-beyond-the-litani-river-by-20260607234645733"
+  ],
+  "water quality": [
+   "bachelorette-season-22-winner",
+   "what-will-mrbeast-say-during-nyt-dealbook-summit"
+  ],
+  "beach closure": [
+   "another-biden-beach-day-in-september",
+   "biden-at-the-beach-for-5-workdays-in-september",
+   "cbb-lbst-sutah-2026-11-25",
+   "ppa-tour-2026-newport-beach-open-womens-singles-pro-main-draw-winner",
+   "atp-svajda-tiafoe-2026-02-19"
+  ],
+  "red tide": [
+   "cbb-ala-stjohn-2025-11-08",
+   "cbb-arkst-ala-2026-11-06",
+   "cbb-txtech-ala-2026-03-22",
+   "ncaa-football-2026-national-champion",
+   "college-football-playoff-3-seed"
+  ],
+  "fish kill": [
+   "golf-american-century-championship",
+   "what-will-trump-say-during-events-with-norway-pm-on-april-24",
+   "what-animals-will-trump-say-in-may",
+   "what-will-trump-say-during-his-midterm-rally-in-florida-october-23",
+   "what-will-trump-say-during-his-midterm-rally-in-alaska-october-13"
+  ],
+  "power outage": [
+   "spain-power-outage-caused-by-hack",
+   "cuba-nationwide-internetpower-outage-byptptpt-20260720181729407",
+   "what-technical-failure-caused-the-faas-nationwide-ground-stop"
+  ],
+  "wildfire smoke": [
+   "will-palisades-fire-spread-to-santa-monica-by-sunday",
+   "will-the-palisades-fire-be-contained-by-friday",
+   "will-palisades-fire-spread-to-malibu-by-sunday",
+   "palisades-fire-burns-10000-acres-by-friday",
+   "sunset-wildfire-burns-1k-or-more-acres-by-sunday"
+  ]
+ },
+ "events": [
+  {
+   "title": "Elon Musk # tweets May 5 - May 12, 2026?",
+   "slug": "elon-musk-of-tweets-may-5-may-12",
+   "end_date": "2026-05-12T16:00:00Z",
+   "volume": 10850289.857878996,
+   "legs": 26,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Culture",
+    "Politics",
+    "Tweet Markets",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "description": "This market will resolve according to the number of times Elon Musk (@elonmusk), posts on X from May 5 12:00 PM ET to May 12, 2026 12:00 PM ET.\n\nFor the purposes of this market, only main feed posts, quote posts and reposts will count.\n\nReplies will NOT count towards the total - however, replies on the main feed such as https://x.com/elonmusk/status/1786073478711353576 will be counted by the tracker.\n\nDeleted posts will count as long as they remain available long enough to be captured by the tracker (~5 minutes).\n\nCommunity reposts which are not counted by the tracker not count toward the tota",
+   "resolution_source": "https://x.com/elonmusk",
+   "bracket_labels": [
+    "<20",
+    "20-39",
+    "40-59",
+    "60-79",
+    "80-99",
+    "100-119",
+    "120-139",
+    "140-159",
+    "160-179",
+    "180-199",
+    "200-219",
+    "220-239"
+   ],
+   "queries": [
+    "PM2.5"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Elon Musk # tweets April 28 - May 5, 2026?",
+   "slug": "elon-musk-of-tweets-april-28-may-5",
+   "end_date": "2026-05-05T16:00:00Z",
+   "volume": 10842854.82045399,
+   "legs": 26,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Culture",
+    "Politics",
+    "Tweet Markets",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "description": "This market will resolve according to the number of times Elon Musk (@elonmusk), posts on X from April 28 12:00 PM ET to May 5, 2026 12:00 PM ET.\n\nFor the purposes of this market, only main feed posts, quote posts and reposts will count.\n\nReplies will NOT count towards the total - however, replies on the main feed such as https://x.com/elonmusk/status/1786073478711353576 will be counted by the tracker.\n\nDeleted posts will count as long as they remain available long enough to be captured by the tracker (~5 minutes).\n\nCommunity reposts which are not counted by the tracker not count toward the to",
+   "resolution_source": "https://x.com/elonmusk",
+   "bracket_labels": [
+    "<20",
+    "20-39",
+    "40-59",
+    "60-79",
+    "80-99",
+    "100-119",
+    "120-139",
+    "140-159",
+    "160-179",
+    "180-199",
+    "200-219",
+    "220-239"
+   ],
+   "queries": [
+    "PM2.5"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "GPT-5 released by…?",
+   "slug": "when-will-gpt-5-be-released",
+   "end_date": "2025-06-30T12:00:00Z",
+   "volume": 7254693.841403,
+   "legs": 11,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "OpenAI",
+    "AI",
+    "Science",
+    "Business",
+    "sam altman",
+    "Breaking News",
+    "Tech",
+    "GPT-5"
+   ],
+   "description": "This is a market on predicting the release date of GPT-5.",
+   "resolution_source": "",
+   "bracket_labels": [
+    "March 31",
+    "June 30",
+    "December 31",
+    "April 30",
+    "May 31",
+    "July 31",
+    "August 31",
+    "August 15",
+    "August 10",
+    "August 20",
+    " August 5"
+   ],
+   "queries": [
+    "PM2.5"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Elon Musk # tweets May 29 - June 5, 2026?",
+   "slug": "elon-musk-of-tweets-may-29-june-5",
+   "end_date": "2026-06-05T16:00:00Z",
+   "volume": 5870899.956385,
+   "legs": 26,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Culture",
+    "Politics",
+    "Tweet Markets",
+    "Rewards Automation 100 4.5 50 (1) Deprec"
+   ],
+   "description": "This market will resolve according to the number of times Elon Musk (@elonmusk), posts on X from May 29 12:00 PM ET to June 5, 2026 12:00 PM ET.\n\nFor the purposes of this market, only main feed posts, quote posts and reposts will count.\n\nReplies will NOT count towards the total - however, replies on the main feed such as https://x.com/elonmusk/status/1786073478711353576 will be counted by the tracker.\n\nDeleted posts will count as long as they remain available long enough to be captured by the tracker (~5 minutes).\n\nCommunity reposts which are not counted by the tracker not count toward the tot",
+   "resolution_source": "https://x.com/elonmusk",
+   "bracket_labels": [
+    "<20",
+    "20-39",
+    "40-59",
+    "60-79",
+    "80-99",
+    "100-119",
+    "120-139",
+    "140-159",
+    "160-179",
+    "180-199",
+    "200-219",
+    "220-239"
+   ],
+   "queries": [
+    "PM2.5"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Claude 5 released by…?",
+   "slug": "claude-5-released-by",
+   "end_date": "2026-04-30T00:00:00Z",
+   "volume": 4486659.920309003,
+   "legs": 12,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Claude 5",
+    "AI",
+    "Tech",
+    "Anthropic IPO",
+    "Claude Mythos"
+   ],
+   "description": "This market will resolve to \"Yes\" if Anthropic's Claude 5 model is made available to the general public by December 31, 2025, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nFor this market to resolve to \"Yes,\" Claude 5 must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must be clearly defined and publicly announced by Anthropic as being accessible to the general public. \n\nClaude 5 refers to a product explicitly named Claude 5 (e.g. Claude 5.0 would count), or o",
+   "resolution_source": "",
+   "bracket_labels": [
+    "September 30, 2026",
+    "June 12, 2026",
+    "June 19, 2026",
+    "December 31, 2025",
+    "March 31, 2026",
+    "February 28, 2026",
+    "February 14, 2026",
+    "February 6",
+    "March 15, 2026",
+    "April 30, 2026",
+    "May 31, 2026",
+    "June 30, 2026"
+   ],
+   "queries": [
+    "PM2.5"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Will 2025 be the hottest year on record?",
+   "slug": "will-2025-be-the-hottest-year-on-record",
+   "end_date": "2025-12-31T12:00:00Z",
+   "volume": 4200250.672133,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Science",
+    "climate",
+    "global warming",
+    "Weather",
+    "2025 Predictions",
+    "Culture"
+   ],
+   "description": "This market will resolve to \"Yes\" if the data for the Global Land-Ocean Temperature Index for 2025 shows an increase greater than that of any previously recorded year when it is released. Otherwise, this market will resolve to \"No\".\n\nAn anomaly greater than that of any previously recorded year for 2025 is necessary and sufficient to resolve this market to \"Yes\" immediately once the data becomes available, regardless of whether the figure for 2024 and/or 2025 is later revised.\n\nThe primary resolution source for this market will be the figure found in the table titled \"Land-Ocean Temperature Ind",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Will 2025 be the hottest year on record?"
+   ],
+   "queries": [
+    "hottest"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Where will 2026 rank among the hottest years on record?",
+   "slug": "where-will-2026-rank-among-the-hottest-years-on-record",
+   "end_date": "2027-03-02T04:59:00Z",
+   "volume": 3954940.807246,
+   "legs": 6,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "Weather & Science",
+    "Culture",
+    "Global Temp",
+    "Weather",
+    "Climate & Science"
+   ],
+   "description": "This market will resolve according to the numerical rank of how hot 2026 is when compared against all other years for which the Global Land-Ocean Temperature Index has data.\n\nYears will be ranked in descending order, starting with the hottest as number 1, the second hottest as number 2, etc.\n\nIf 2026 ties with any other year, it will resolve according to the place the year it ties with occupies.\n\nThis market will resolve immediately once the specified data becomes available, regardless of whether the figure for the relevant years is later revised.\n\nThe primary resolution source for this market",
+   "resolution_source": "",
+   "bracket_labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6 or lower"
+   ],
+   "queries": [
+    "hottest"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "2024 August hottest on record?",
+   "slug": "2024-august-hottest-on-record",
+   "end_date": "2024-08-31T12:00:00Z",
+   "volume": 3610313.640029,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Science",
+    "Global Temp"
+   ],
+   "description": "This market will resolve to \"Yes\" if the data for the Global Land-Ocean Temperature Index for August 2024 shows an increase greater than that of any prior August when it is released. Otherwise, this market will resolve to \"No\".\n\nAt the point the data for August 2024 is first released, it will be compared to all previous data points for August, and if 2024 August is higher than all previous data points, this market will resolve to \"Yes\".\n\nNote: If 2024 August is tied for highest with another year, it will NOT suffice to resolve this market to \"Yes\" - it must be higher.\n\nThe primary resolution s",
+   "resolution_source": null,
+   "bracket_labels": [
+    "2024 August hottest on record?"
+   ],
+   "queries": [
+    "hottest"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Bachelorette Season 22 Winner",
+   "slug": "bachelorette-season-22-winner",
+   "end_date": "2026-12-01T04:59:00Z",
+   "volume": 2488004.073668999,
+   "legs": 49,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "Culture",
+    "Reality TV",
+    "Celebrities"
+   ],
+   "description": "This market will resolve according to the winner of The Bachelorette Season 22. \n\nThe winner is defined as the contestant who receives the final rose from the Bachelorette. Any changes in relationship status after the final rose ceremony including the \"After the Final Rose\" segment will not be considered. \n\nIf no rose is given, or the finale ends without a final rose ceremony, this market will resolve to \"Other\". \n\nIf the final episode of the bachelorette is not publicly available by November 30, 2026, 11:59 PM ET, this market will resolve to \"Other\". \n\nThe official resolution source will be t",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Aaron Kahng",
+    "Brad Ledford",
+    "Brandon Perce",
+    "Casey Hux",
+    "Christopher Wood",
+    "Clayton Johnson",
+    "Conrad Ukropina",
+    "Doug Mason",
+    "Johnnie LaRossa",
+    "Josh Harward",
+    "Kevin Montero",
+    "Lew Evans"
+   ],
+   "queries": [
+    "water quality"
+   ],
+   "service_link": "water quality / fisheries"
+  },
+  {
+   "title": "NCAA Football: 2027 National Champion",
+   "slug": "ncaa-football-2026-national-champion",
+   "end_date": "2027-02-09T04:59:00Z",
+   "volume": 1639101.426071,
+   "legs": 109,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "National Championship",
+    "Sports",
+    "football",
+    "NCAA",
+    "college football",
+    "CFB",
+    "CFP",
+    "CFB Gameday"
+   ],
+   "description": "This market will resolve to \"Yes\" if the listed club is determined as the national champion of the 2026-27 College Football Playoff. Otherwise, it will resolve to \"No\".\n\nIf at any point it becomes impossible for a listed participant to be named as the national champion of 2026-27 NCAA Football Division 1 season per the rules of NCAA (e.g., participant is eliminated), the corresponding market will resolve to \"No\".\n\nIf multiple teams are declared winners, this market will resolve in favor of the team whose listed name comes first alphabetically.\n\nIf this event is cancelled, postponed after Febru",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Ohio State Buckeyes",
+    "Notre Dame Fighting Irish",
+    "Texas Longhorns",
+    "Indiana Hoosiers",
+    "Oregon Ducks",
+    "Georgia Bulldogs",
+    "Miami Hurricanes",
+    "LSU Tigers",
+    "Texas Tech Red Raiders",
+    "Texas A&M Aggies",
+    "Alabama Crimson Tide",
+    "Mississippi Rebels"
+   ],
+   "queries": [
+    "red tide"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "Israeli forces withdraw from beyond the Litani River by…?",
+   "slug": "israeli-forces-withdraw-from-beyond-the-litani-river-by-20260607234645733",
+   "end_date": "2027-04-01T03:59:00Z",
+   "volume": 1407800.3909580004,
+   "legs": 8,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "Israel",
+    "Litani",
+    "Lebanon",
+    "Politics",
+    "Geopolitics",
+    "Middle East",
+    "Israel x Iran",
+    "Rewards 50, 4.5, 20",
+    "Peace Deal"
+   ],
+   "description": "This market will resolve to \"Yes\" if Israel announces it has withdrawn all ground forces from Lebanese territory beyond the Litani River by the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor this market to resolve to \"Yes\" it is sufficient that Israel announces its ground forces have withdrawn from all Lebanese territory beyond the Litani River, regardless of if some specified territory remains under their control or ground incursions by Israeli forces continue. However, an announcement of a planned or future withdrawal will not suffice.\n\nThe primary resolution ",
+   "resolution_source": "",
+   "bracket_labels": [
+    "June 15",
+    "June 30",
+    "July 31",
+    "December 31",
+    "August 31",
+    "September 30",
+    "October 31",
+    "March 31"
+   ],
+   "queries": [
+    "river pollution"
+   ],
+   "service_link": "water quality / fisheries"
+  },
+  {
+   "title": "Will NASA record 2023 as the hottest year on record? (1.03°C or higher)",
+   "slug": "will-nasa-record-2023-as-the-hottest-year-on-record",
+   "end_date": "2023-12-31T00:00:00Z",
+   "volume": 668039.759919,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "All",
+    "Weather",
+    "Science",
+    "climate",
+    "record temperatures",
+    "global warming",
+    "nasa"
+   ],
+   "description": "This market will resolve to \"Yes\" if the data for the Global Land-Ocean Temperature Index for 2023 shows an increase of 1.03°C or greater when it is released. Otherwise, this market will resolve to \"No\".\n\nAn anomaly of 1.03°C or greater for 2023 will be sufficient to resolve this market to \"Yes\" regardless of whether prior years' figures are revised. \n\nThe primary resolution source for this market will be the figure found in the table titled \"Land-Ocean Temperature Index (C)\" under the column \"No_Smoothing\" in the row \"2023\" (https://data.giss.nasa.gov/gistemp/graphs/graph_data/Global_Mean_Est",
+   "resolution_source": "https://data.giss.nasa.gov/gistemp/graphs/graph_data/Global_Mean_Estimates_based_on_Land_and_Ocean_Data/graph.txt",
+   "bracket_labels": [
+    "Will NASA record 2023 as the hottest year on record? (1.03°C or higher)"
+   ],
+   "queries": [
+    "hottest"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Delray Beach Open: Zachary Svajda vs Frances Tiafoe",
+   "slug": "atp-svajda-tiafoe-2026-02-19",
+   "end_date": "2026-02-26T15:00:00Z",
+   "volume": 621843.968216,
+   "legs": 10,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "description": "This market refers on the tennis match between Zachary Svajda and Frances Tiafoe in the Delray Beach Open, scheduled for February 19 at 10:00AM ET.\n\nThis market will resolve to 'Svajda' if Zachary Svajda advances against Frances Tiafoe.\n\nThis market will resolve to 'Tiafoe' if Frances Tiafoe advances against Zachary Svajda.\n\nIf the match is canceled (not played at all), ends in a tie, or is delayed beyond 7 days from the scheduled date without a winner determined, this market will resolve to 50-50.\n\nIf the match begins but is not completed, and one player advances due to the opponent's retirem",
+   "resolution_source": "https://www.atptour.com/en/scores/current",
+   "bracket_labels": [
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Set 1 O/U 8.5",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Set 1 Winner",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Match O/U 21.5",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Total Sets: O/U 2.5",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Match O/U 22.5",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Set 1 O/U 9.5",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Match O/U 23.5",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Set 1 O/U 10.5",
+    "Delray Beach Open: Zachary Svajda vs Frances Tiafoe Set Handicap +/-1.5"
+   ],
+   "queries": [
+    "beach closure"
+   ],
+   "service_link": "recreation / amenity"
+  },
+  {
+   "title": "NBA Playoffs: Cavaliers vs. Heat series outcome",
+   "slug": "nba-playoffs-cavaliers-vs-heat-series-outcome",
+   "end_date": "2025-05-05T12:00:00Z",
+   "volume": 539359.279245,
+   "legs": 8,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "NBA",
+    "Sports",
+    "NBA Playoffs",
+    "heat",
+    "cavaliers"
+   ],
+   "description": "This is a market on the outcome of the 2024-2025 NBA Playoffs first round matchup between the Cleveland Cavaliers and Miami Heat.",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Cavaliers win 4-0",
+    "Cavaliers win 4-1",
+    "Cavaliers win 4-2",
+    "Cavaliers win 4-3",
+    "Heat win 4-0",
+    "Heat win 4-1",
+    "Heat win 4-2",
+    "Heat win 4-3"
+   ],
+   "queries": [
+    "heat"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Alabama Crimson Tide vs. St. John's Red Storm",
+   "slug": "cbb-ala-stjohn-2025-11-08",
+   "end_date": "2025-11-08T17:00:00Z",
+   "volume": 470641.979085,
+   "legs": 10,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "Basketball",
+    "NCAA",
+    "Games",
+    "NCAA Basketball"
+   ],
+   "description": "This event is for the CBB game between Alabama Crimson Tide and St. John's Red Storm on November 8 at 12:00 PM ET.\n\nIf the game is postponed, this market will remain open until the game has been completed.\n\nIf the game is canceled entirely, with no make-up game, this market will resolve 50-50.",
+   "resolution_source": "https://www.ncaa.com/",
+   "bracket_labels": [
+    "Alabama Crimson Tide vs. St. John's Red Storm",
+    "Spread -6.5",
+    "O/U 168.5",
+    "O/U 169.5",
+    "Spread -5.5",
+    "O/U 171.5",
+    "O/U 170.5",
+    "O/U 172.5",
+    "Spread -4.5",
+    "O/U 173.5"
+   ],
+   "queries": [
+    "red tide"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "Silver (SI) above ___ end of June?",
+   "slug": "si-over-under-jun-2026",
+   "end_date": "2026-06-30T17:30:00Z",
+   "volume": 370646.11702599993,
+   "legs": 12,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Trade War",
+    "Finance",
+    "COMEX Silver Futures",
+    "Hide From New",
+    "Commodities",
+    "Silver"
+   ],
+   "description": "This market will resolve to \"Yes\" if the official CME settlement price for the Active Month of Silver futures on the final trading day of June 2026 is higher than the listed price. Otherwise, the market will resolve to \"No\".\n\nFor CME Silver (SI) futures contracts, the Active Month is the nearest of CME's designated delivery-cycle months (March, May, July, September, December) that is not the spot month. The Active Month becomes a non-active month effective on its First Position Date, at which point the next eligible contract month becomes the Active Month.\n\nOnly the Active Month's official set",
+   "resolution_source": "https://www.cmegroup.com/markets/metals/precious/silver.settlements.html",
+   "bracket_labels": [
+    "$140",
+    "$120",
+    "$110",
+    "$100",
+    "$95",
+    "$90",
+    "$85",
+    "$80",
+    "$75",
+    "$70",
+    "$65",
+    "$60"
+   ],
+   "queries": [
+    "days above 95"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Spain power outage caused by hack?",
+   "slug": "spain-power-outage-caused-by-hack",
+   "end_date": "2025-05-05T12:00:00Z",
+   "volume": 222932.208048,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "iberia",
+    "Portugal",
+    "grid",
+    "electricity"
+   ],
+   "description": "This market will resolve to “Yes” if it is discovered that the April 28, 2025 power outage affecting Spain and Portugal was caused by a hack by May 5, 2025, 11:59 PM ET. Otherwise this market will resolve to “No”.\n\n\"A hack\" encompasses intentional, malicious activity which caused the power outage.\n\nThe primary resolution source for this market will be official statements from the governments of Spain or Portugal, or from relevant national grid operators (e.g., Red Eléctrica de España, E-Redes). However, a consensus of credible reporting may also be used.",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Spain power outage caused by hack?"
+   ],
+   "queries": [
+    "power outage"
+   ],
+   "service_link": "energy supply reliability"
+  },
+  {
+   "title": "What will Trump say during events with Norway PM on April 24?",
+   "slug": "what-will-trump-say-during-events-with-norway-pm-on-april-24",
+   "end_date": "2025-04-24T12:00:00Z",
+   "volume": 179963.885978,
+   "legs": 16,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Trump",
+    "Mentions",
+    "Politics"
+   ],
+   "description": "Donald Trump is scheduled to participate in Bilateral Meeting and Press Conference events with Jonas Gahr Støre, the Prime Minister of Norway, on April 24, 2025. You can read more about that here: https://www.reuters.com/world/europe/norways-prime-minister-meet-us-president-trump-thursday-2025-04-21/\n\nThis market will resolve to \"Yes\" if Donald Trump says the listed term during his appearance at this event. Otherwise, the market will resolve to \"No\".\n\nAny usage of the term regardless of context will count toward the resolution of this market.\n\nPluralization/possessive of the term will count to",
+   "resolution_source": "https://www.youtube.com/watch?v=hMl-S6b7mNs",
+   "bracket_labels": [
+    "Million / Billion / Trillion 10+ times",
+    "Norway 7+ times",
+    "Tariff 5+ times",
+    "Joe / Biden 5+ times",
+    "Ukraine 3+ times",
+    "COVID / China virus",
+    "NATO",
+    "Fish",
+    "Prize",
+    "Investment",
+    "King",
+    "El Salvador"
+   ],
+   "queries": [
+    "fish kill"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "Will Palisades wildfire spread to Santa Monica by Sunday?",
+   "slug": "will-palisades-fire-spread-to-santa-monica-by-sunday",
+   "end_date": "2025-01-12T12:00:00Z",
+   "volume": 159072.84592,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Weather",
+    "Science",
+    "Breaking News",
+    "California",
+    "wildfirezz",
+    "Los Angeles",
+    "Wildfire"
+   ],
+   "description": "This market will resolve to “Yes” if the Palisades fire in California spreads to Santa Monica by January 12, 2025, 11:59 PM PT (Pacific Time). Otherwise this market will resolve to “No.”\n\nThe fire will be considered to have spread to Santa Monica if it spreads across Santa Monica's official boundary (see: https://maps.app.goo.gl/1d5Hp6eHzSs2Ggga7) \n\nThe Primary resolution source is official updates from the fire map at https://www.fire.ca.gov/. However, a consensus of credible reporting or video/photo evidence released before the resolution date confirming the fire has spread to Santa Monica m",
+   "resolution_source": null,
+   "bracket_labels": [
+    "Will Palisades wildfire spread to Santa Monica by Sunday?"
+   ],
+   "queries": [
+    "wildfire smoke"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Will the Palisades wildfire be contained by Friday?",
+   "slug": "will-the-palisades-fire-be-contained-by-friday",
+   "end_date": "2025-01-10T12:00:00Z",
+   "volume": 149190.130784,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Weather",
+    "Science",
+    "wildfirezz",
+    "LA",
+    "California",
+    "Wildfire"
+   ],
+   "description": "This market will resolve to “Yes” if the Palisades fire in California is 90% contained or more by January 10, 2025, 11:59 PM PT (Pacific Time). Otherwise this market will resolve to “No.”\n\nThe resolution source is official updates from https://www.fire.ca.gov/. However, a consensus of credible reporting will also be used.",
+   "resolution_source": null,
+   "bracket_labels": [
+    "Will the Palisades wildfire be contained by Friday?"
+   ],
+   "queries": [
+    "wildfire smoke"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Will Palisades wildfire spread to Malibu by Sunday?",
+   "slug": "will-palisades-fire-spread-to-malibu-by-sunday",
+   "end_date": "2025-01-12T12:00:00Z",
+   "volume": 115110.908436,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Science",
+    "Wildfire",
+    "Weather",
+    "California",
+    "LA",
+    "Los Angeles"
+   ],
+   "description": "This market will resolve to “Yes” if the Palisades fire in California spreads to Malibu by January 12, 2025, 11:59 PM PT (Pacific Time). Otherwise this market will resolve to “No.”\n\nEast Malibu will not count as Malibu for the purposes of this market. Only Malibu's official boundary west of the Malibu creek/lagoon will count (see:https://maps.app.goo.gl/H3sMfYLwPQTbsCvd6) \n\nThe Primary resolution source is official updates from the fire map at https://www.fire.ca.gov/. However, a consensus of credible reporting or video/photo evidence released before the resolution date confirming the fire has",
+   "resolution_source": null,
+   "bracket_labels": [
+    "Will Palisades wildfire spread to Malibu by Sunday?"
+   ],
+   "queries": [
+    "wildfire smoke"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "What animals will Trump say in May?",
+   "slug": "what-animals-will-trump-say-in-may",
+   "end_date": "2026-05-31T00:00:00Z",
+   "volume": 107114.59919100002,
+   "legs": 29,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Trump",
+    "Politics",
+    "Mentions"
+   ],
+   "description": "This market will resolve to “Yes” if Donald Trump mentions the listed term between May 1, 2026, 12:00 AM ET and May 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nPlural and possessive forms of the listed term will count toward the resolution of this market regardless of context; however, other forms will NOT count.\n\nInstances where the term is used in a compound word will count regardless of context (e.g. joyful is not a compound word for \"joy,\" however \"killjoy\" is a compounding of the words \"kill\" and \"joy\").\n\nIf this market requires a specified number of mentions of a",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Dog",
+    "Cat",
+    "Bird",
+    "Fish",
+    "Eagle",
+    "Hawk",
+    "Giraffe",
+    "Mosquito",
+    "Tiger",
+    "Rabbit / Bunny",
+    "Hippo / Hippopotamus",
+    "Lion"
+   ],
+   "queries": [
+    "fish kill"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "What technical failure caused the FAA's nationwide ground stop?",
+   "slug": "what-technical-failure-caused-the-faas-nationwide-ground-stop",
+   "end_date": "2026-12-01T04:59:00Z",
+   "volume": 97880.789979,
+   "legs": 7,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "FAA",
+    "Tech",
+    "hack",
+    "outage",
+    "Flights",
+    "Politics",
+    "aviation",
+    "Ground Stop"
+   ],
+   "description": "This market will resolve according to the cause or causes to which the U.S. government officially attributes the FAA's nationwide ground stop on November 13, 2026, between market creation and November 30, 2026, 11:59 PM ET.\n\nEach market will resolve to \"Yes\" if the U.S. government officially attributes the ground stop to the listed cause within this timeframe. Otherwise, this market will resolve to \"No\". More than one market may resolve to \"Yes\".\n\nThe ground stop refers to the nationwide departure ground stop the Federal Aviation Administration (FAA) issued on November 13, 2026. A cause qualif",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Equipment or system failure",
+    "Maintenance or upgrade work",
+    "Cable cut or physical damage",
+    "Software or configuration error",
+    "Telecom carrier or contractor fault",
+    "SMART AI system",
+    "EMP"
+   ],
+   "queries": [
+    "power outage"
+   ],
+   "service_link": "energy supply reliability"
+  },
+  {
+   "title": "Silver (SI) above ___ end of February?",
+   "slug": "silver-si-above-end-of-february",
+   "end_date": "2026-02-28T00:00:00Z",
+   "volume": 76784.13036100002,
+   "legs": 12,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Hide From New",
+    "Finance",
+    "Trade War",
+    "Silver",
+    "Commodities",
+    "COMEX Silver Futures"
+   ],
+   "description": "This market will resolve to \"Yes\" if the official CME settlement price for the Active Month of Silver futures on the final trading day of February 2026 is higher than the listed price. Otherwise, the market will resolve to \"No\".\n\nFor CME Silver (SI) futures contracts, the Active Month is the nearest of CME's designated delivery-cycle months (March, May, July, September, December) that is not the spot month. The Active Month becomes a non-active month effective on its First Position Date, at which point the next eligible contract month becomes the Active Month.\n\nOnly the Active Month's official",
+   "resolution_source": "https://www.cmegroup.com/markets/metals/precious/silver.settlements.html",
+   "bracket_labels": [
+    "$120",
+    "$110",
+    "$100",
+    "$95",
+    "$90",
+    "$85",
+    "$80",
+    "$75",
+    "$70",
+    "$65",
+    "$55",
+    "$40"
+   ],
+   "queries": [
+    "days above 95"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Where will it snow first?",
+   "slug": "where-will-it-snow-first",
+   "end_date": "2026-05-01T00:00:00Z",
+   "volume": 74312.150072,
+   "legs": 5,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Weather",
+    "Precipitation"
+   ],
+   "description": "This market will resolve according to the first listed city that records a daily snowfall of at least 0.1 inches, as recorded by the National Weather Service (NWS).\n\nThis market will use a daily timeframe. If two or more cities record a snowfall of at least 0.1 inches on the same day, they will be treated as tied, regardless of when the snowfall occurred or was reported.\n\nIf two or more cities tie for the first snowfall day, this market will resolve according to the city with the highest snowfall on that day. If two or more tied cities also record the same amount of snowfall, this market will ",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Chicago",
+    "New York City",
+    "Detroit",
+    "St. Louis",
+    "Other"
+   ],
+   "queries": [
+    "snowfall"
+   ],
+   "service_link": "water supply"
+  },
+  {
+   "title": "What song will Justin Bieber play first at Coachella?",
+   "slug": "what-song-will-justin-bieber-play-first-at-coachella",
+   "end_date": "2026-04-18T00:00:00Z",
+   "volume": 74182.254753,
+   "legs": 28,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "coachella",
+    "Culture",
+    "Music",
+    "Celebrities"
+   ],
+   "description": "Justin Bieber is scheduled to perform at Coachella on April 11 and April 18, 2026. \n\nThis market will resolve according to the first song played by Justin Bieber at Coachella.\n\nTo qualify as \"played\" a Justin Bieber must sing at least some of the lyrics of a specified song during this event.\n\nIf this event is cancelled or otherwise delayed beyond April 30, 2026, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe primary resolution source for this market will be footage of the 2026 Coachella Valley Music and Arts Festival, however a consensus of credible reporting will also be used.",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Cold Water",
+    "Let Me Love You",
+    "Peaches",
+    "10,000 Hours",
+    "Ghost",
+    "Sorry",
+    "What Do You Mean?",
+    "Baby",
+    "Love Yourself",
+    "Where Are Ü Now",
+    "Boyfriend",
+    "Beauty and a Beat"
+   ],
+   "queries": [
+    "snow water equivalent"
+   ],
+   "service_link": "water supply"
+  },
+  {
+   "title": "First snow of the 2026 season",
+   "slug": "first-snow-2026",
+   "end_date": "2026-12-04T04:59:00Z",
+   "volume": 71337.51773300002,
+   "legs": 31,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "SNOW",
+    "Weather",
+    "climate",
+    "snowfall",
+    "First Snow"
+   ],
+   "description": "This market will resolve to \"Yes\" for each listed city that records any snowfall, including trace, between market creation and the listed deadline, 11:59 PM local time. Otherwise, this market will resolve to \"No\".\n\nThe observation day is each station's National Weather Service climate day (midnight to midnight local time). Each market resolves as soon as its outcome is determined - \"Yes\" as soon as a report shows snowfall, or \"No\" as soon as a report has been published for every day of its window. Because the final climate report for a day is issued the following morning, each market carries a",
+   "resolution_source": "https://forecast.weather.gov/product_sites.php?site=NWS&product=CLI",
+   "bracket_labels": [
+    "Buffalo, NY by October 31",
+    "Denver, CO by October 31",
+    "Minneapolis, MN by October 31",
+    "Salt Lake City, UT by October 31",
+    "Boston, MA by November 15",
+    "Buffalo, NY by November 15",
+    "Chicago, IL by November 15",
+    "Denver, CO by November 15",
+    "Detroit, MI by November 15",
+    "Indianapolis, IN by November 15",
+    "Kansas City, MO by November 15",
+    "Minneapolis, MN by November 15"
+   ],
+   "queries": [
+    "snowfall"
+   ],
+   "service_link": "water supply"
+  },
+  {
+   "title": "What will MrBeast say during NYT DealBook Summit?",
+   "slug": "what-will-mrbeast-say-during-nyt-dealbook-summit",
+   "end_date": "2025-12-03T00:00:00Z",
+   "volume": 68255.656649,
+   "legs": 16,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "MrBeast",
+    "YouTube",
+    "Celebrities",
+    "Mentions"
+   ],
+   "description": "MrBeast (Jimmy Donaldson) is scheduled to participate in NYT DealBook Summit on December 3, 2025 (https://www.nytco.com/press/the-new-york-times-announces-lineup-at-annual-dealbook-summit-on-dec-3/).\n\nThis market will resolve to \"Yes\" if MrBeast (Jimmy Donaldson) says the listed term during his appearance at the named event. Otherwise, the market will resolve to \"No\".\n\nPluralization/possessive of the listed term will count toward the resolution of this market.\n\nInstances where the term is used in a compound word will count regardless of context (e.g. joyful is not a compound word for \"joy,\" ho",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Youtube / Youtuber 10+",
+    "Feastable / Chocolate 8+",
+    "Million / Billion 7+",
+    "Burger / Hamburger",
+    "Team Water",
+    "Polymarket / Betting",
+    "Ronaldo / Neymar",
+    "Creating Content",
+    "West Africa",
+    "Reality Show",
+    "Crohn's",
+    "Walmart"
+   ],
+   "queries": [
+    "snow water equivalent",
+    "water quality"
+   ],
+   "service_link": "water supply"
+  },
+  {
+   "title": "Palisades wildfire burns 10,000 acres by Friday?",
+   "slug": "palisades-fire-burns-10000-acres-by-friday",
+   "end_date": "2025-01-10T12:00:00Z",
+   "volume": 66391.855309,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Wildfire",
+    "Science",
+    "California",
+    "LA",
+    "Los Angeles",
+    "wildfirezz"
+   ],
+   "description": "This market will resolve to “Yes” if the Palisades fire in California burns 10,000 or more acres by January 10, 2025, 11:59 PM PT (Pacific Time). Otherwise this market will resolve to “No.”\n\nThe resolution source is official updates from https://www.fire.ca.gov/. If the website for the California Department of Forestry and Fire Protection becomes unavailable, another credible source will be used.",
+   "resolution_source": null,
+   "bracket_labels": [
+    "Palisades wildfire burns 10,000 acres by Friday?"
+   ],
+   "queries": [
+    "wildfire smoke"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "What will Trump say during his Midterm Rally in Florida?",
+   "slug": "what-will-trump-say-during-his-midterm-rally-in-florida-october-23",
+   "end_date": "2026-10-23T18:05:00Z",
+   "volume": 63199.134263,
+   "legs": 24,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Trump",
+    "Culture",
+    "Mentions",
+    "Midterms",
+    "Politics",
+    "Trump Speech"
+   ],
+   "description": "Donald Trump is scheduled to give remarks during his Midterm Rally in Fort Myers, Florida on October 23, 2026 at 2:00 PM ET. (https://events.gop.com/events/midterm-rally-in-fort-myers-fl-president-donald-j-trump-djt47)\n\nThis market will resolve to \"Yes\" if Donald Trump says the listed term during the specified appearance. Otherwise, the market will resolve to \"No\".\n\nThis market is explicitly about Trump's remarks at the Midterm Rally in Florida on October 23, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\n",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Hell 15+ times",
+    "Tariff 6+ times",
+    "Transgender 5+ times",
+    "Democrat 5+ times",
+    "Iran 5+ times",
+    "SI / Super Intelligence",
+    "AI / Artificial Intelligence",
+    "Ass",
+    "Jacksonville",
+    "Space / Moon",
+    "Fish / Fisher / Fishing",
+    "Drill Baby Drill"
+   ],
+   "queries": [
+    "fish kill"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "What will Trump say during his Midterm Rally in Alaska?",
+   "slug": "what-will-trump-say-during-his-midterm-rally-in-alaska-october-13",
+   "end_date": "2026-10-13T23:35:00Z",
+   "volume": 58662.961832999994,
+   "legs": 24,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Trump",
+    "Culture",
+    "Mentions",
+    "Politics",
+    "Trump Speech"
+   ],
+   "description": "Donald Trump is scheduled to give remarks during his Midterm Rally in Wasilla, Alaska on October 13, 2026 at 7:30 PM ET. (https://events.gop.com/events/midterm-rally-in-wasilla-alaska-president-donald-j-trump)\n\nThis market will resolve to \"Yes\" if Donald Trump says the listed term during the specified appearance. Otherwise, the market will resolve to \"No\".\n\nThis market is explicitly about Trump's remarks at the Midterm Rally in Alaska on October 13, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolu",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Oil / Gas / Gasoline 15+ times",
+    "Hell 15+ times",
+    "Joe / Biden 10+ times",
+    "Iran 5+ times",
+    "Transgender 5+ times",
+    "SI / Super Intelligence 3+ times",
+    "AI / Artificial Intelligence",
+    "Fish / Fishing / Fisherman",
+    "Spoiler",
+    "Reagan",
+    "Japan",
+    "Healthcare"
+   ],
+   "queries": [
+    "fish kill"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "NYC Air Quality Index below 100 by...?",
+   "slug": "nyc-air-quality-index-below-100-byptptpt-20260717052808748",
+   "end_date": "2026-07-21T00:00:00Z",
+   "volume": 54893.178721,
+   "legs": 4,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "nyc",
+    "AQI",
+    "Air Quality",
+    "Weather",
+    "climate",
+    "pollution",
+    "air",
+    "Wildfire"
+   ],
+   "description": "This market will resolve to \"Yes\" if the \"New York City region\" has a PM2.5 Air Quality Index of below 100 between July 17, 2026 and the specified date. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be https://www.airnow.gov/state/?name=new-york. To get to the figures used to resolve this market, select the \"Historical Air Quality\" tab, then find the finalized figure in the \"New York City Region\" row under the \"Daily AQI for PM2.5\" column.\n\nThis market may remain open for two days after the specified date to confirm the daily AQI figures for the specified t",
+   "resolution_source": "https://www.airnow.gov/state/?name=new-york",
+   "bracket_labels": [
+    "July 18",
+    "July 19",
+    "July 20",
+    "July 21"
+   ],
+   "queries": [
+    "air quality",
+    "AQI"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Another Biden beach day in September?",
+   "slug": "another-biden-beach-day-in-september",
+   "end_date": "2024-09-30T12:00:00Z",
+   "volume": 54662.951756,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Biden",
+    "beach",
+    "Politics"
+   ],
+   "description": "This market will resolve to \"Yes\" if US President Joe Biden at least one day in Rehoboth Beach, Delaware, between September 10 and September 30, 2024. Otherwise, this market will resolve to \"No\". Note that only Rehoboth Beach will count for this market.\n\nIf any portion of a day is spent in Rehoboth Beach, Delaware, according to this market's resolution source, this market will count it as a day spent \"at the beach.\"\n\nNote: any day within this market's timeframe will count toward this market's resolution, including weekend days.\n\nThe resolution source for this market will be rollcall.com (speci",
+   "resolution_source": null,
+   "bracket_labels": [
+    "Another Biden beach day in September?"
+   ],
+   "queries": [
+    "beach closure"
+   ],
+   "service_link": "recreation / amenity"
+  },
+  {
+   "title": "Golf – American Century Championship winner",
+   "slug": "golf-american-century-championship",
+   "end_date": "2025-07-13T00:00:00Z",
+   "volume": 50179.122136,
+   "legs": 51,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Golf",
+    "American Century Championship",
+    "Hide From New"
+   ],
+   "description": "This market will resolve according to the player who wins the 2025 American Century Championship.\n\nIf the listed player is eliminated from contention based on the official rules of the American Century Championship, the relevant market will resolve to \"No\".\n\nIn the event of a tie, this market will resolve according to the official winner as determined by the tournament’s rules. If the tournament does not declare a single winner, then for the purposes of this market, it will resolve in favor of the player whose last name comes first alphabetically.\n\nIf no winner is announced by December 31, 202",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Mardy Fish",
+    "Steph Curry",
+    "Joe Pavelski",
+    "Tony Romo",
+    "John Smoltz",
+    "Charles Barkley",
+    "Annika Sorenstam",
+    "Mark Mulder",
+    "Austin Reaves",
+    "Derek Lowe",
+    "Taylor Twellman",
+    "Adam Thielen"
+   ],
+   "queries": [
+    "fish kill"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "Most First Bloods at VALORANT Champions 2026",
+   "slug": "most-first-bloods-at-valorant-champions-2026",
+   "end_date": "2026-11-18T04:59:00Z",
+   "volume": 49537.73591899996,
+   "legs": 87,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "VCT",
+    "Sports",
+    "Esports",
+    "Valorant",
+    "Hide From New"
+   ],
+   "description": "This market will resolve according to which player records the most first bloods across all maps played during VALORANT Champions 2026 (also known as VCT Champions 2026), currently scheduled for September 24 to October 18, 2026, in Shanghai, China. A first blood is the first kill of a round, recorded as a First Kill (FK) in the official statistics.\n\nFirst bloods recorded in overtime rounds count. Only completed maps count.\n\nIf two or more players are tied for the most first bloods, this market will resolve to the player with the fewer first deaths (FD) across the entire event. If a tie persist",
+   "resolution_source": "https://www.vlr.gg/event/stats/2766/valorant-champions-2026",
+   "bracket_labels": [
+    "Asuna",
+    "bang",
+    "Cryocells",
+    "vora",
+    "Timotino",
+    "jkuro",
+    "BerLIN",
+    "Yuicaw",
+    "zhe",
+    "crownfisher",
+    "sociablEE",
+    "yetujey"
+   ],
+   "queries": [
+    "smog"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Sunset wildfire burns 1k or more acres by Sunday?",
+   "slug": "sunset-wildfire-burns-1k-or-more-acres-by-sunday",
+   "end_date": "2025-01-12T12:00:00Z",
+   "volume": 39198.026286,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Wildfire",
+    "California"
+   ],
+   "description": "This market will resolve to “Yes” if the Sunset fire in California burns 1,000 or more acres by January 12, 2025, 11:59 PM PT (Pacific Time). Otherwise this market will resolve to “No.”\n\nThe resolution source is official updates from https://www.fire.ca.gov/. If the website for the California Department of Forestry and Fire Protection becomes unavailable, another credible source will be used.",
+   "resolution_source": null,
+   "bracket_labels": [
+    "Sunset wildfire burns 1k or more acres by Sunday?"
+   ],
+   "queries": [
+    "wildfire smoke"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Will September 2021 average global temperature be the highest September temperature on record?",
+   "slug": "will-september-2021-average-global-temperature-be-the-highest-september-temperature-on-record",
+   "end_date": "2021-10-01T00:00:00Z",
+   "volume": 38593.364071,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "All"
+   ],
+   "description": "In Response to Trader Inquiry: At the time of this market’s inception, the record high for September was +0.95 °C above the 20th century average. This value will continue to be used as the benchmark for this market, i.e. if September 2021 reports a value of +0.95 °C or higher, the market will resolve to “Yes,” otherwise “No.” Retroactive modification of past values will have no bearing on this market’s resolution.\n\nThis is a market on whether the average global land and ocean surface temperature for September 2021 will be the highest September temperature since global records began in 1880.\nTh",
+   "resolution_source": "https://www.ncdc.noaa.gov/sotc/global/2021 & https://www.ncdc.noaa.gov/cag/global/time-series/globe/land_ocean/1/9/1880-2021",
+   "bracket_labels": [
+    "Will September 2021 average global temperature be the highest September temperature on record?"
+   ],
+   "queries": [
+    "temperature record"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "College Football Playoff: #3 Seed ",
+   "slug": "college-football-playoff-3-seed",
+   "end_date": "2025-12-07T00:00:00Z",
+   "volume": 38169.515816,
+   "legs": 19,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "CFB",
+    "NCAA Football",
+    "College Football Playoff",
+    "college football"
+   ],
+   "description": "This market will resolve according to the team that is officially announced to be the #3 seed in the 2025-26 College Football Playoff.\n\nIf the College Football Playoff is canceled or the seedings for the playoff are not completed by April 30, 2026, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be the announcement of the finalized College Football Playoff bracket selections from the College Football Playoff Committee.",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Ohio State",
+    "Indiana",
+    "Georgia",
+    "Texas Tech",
+    "Oregon",
+    "Ole Miss",
+    "Texas A&M",
+    "Oklahoma",
+    "Alabama",
+    "Notre Dame",
+    "BYU",
+    "Miami"
+   ],
+   "queries": [
+    "red tide"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "Most Kills at VALORANT Champions 2026",
+   "slug": "most-kills-at-valorant-champions-2026",
+   "end_date": "2026-11-18T04:59:00Z",
+   "volume": 35971.098994,
+   "legs": 87,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "VCT",
+    "Sports",
+    "Esports",
+    "Valorant",
+    "Hide From New"
+   ],
+   "description": "This market will resolve according to which player records the most total kills across all maps played during VALORANT Champions 2026 (also known as VCT Champions 2026), currently scheduled for September 24 to October 18, 2026, in Shanghai, China.\n\nKills recorded in overtime rounds count. Kills recorded in maps that are forfeited or not completed do not count unless they appear in the official statistics.\n\nIf two or more players are tied for the most kills, this market will resolve to the player with the higher ACS (Average Combat Score) across the entire event. If a tie persists, this market ",
+   "resolution_source": "https://www.vlr.gg/event/stats/2766/valorant-champions-2026",
+   "bracket_labels": [
+    "Asuna",
+    "bang",
+    "Cryocells",
+    "vora",
+    "Timotino",
+    "jkuro",
+    "BerLIN",
+    "Yuicaw",
+    "zhe",
+    "crownfisher",
+    "sociablEE",
+    "yetujey"
+   ],
+   "queries": [
+    "smog"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Most Kills on a Single Map at VALORANT Champions 2026",
+   "slug": "most-kills-on-a-single-map-at-valorant-champions-2026",
+   "end_date": "2026-11-18T04:59:00Z",
+   "volume": 32576.05158999999,
+   "legs": 87,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "VCT",
+    "Sports",
+    "Esports",
+    "Valorant",
+    "Hide From New"
+   ],
+   "description": "This market will resolve according to the player that records the most kills on any single map played during VALORANT Champions 2026 (also known as VCT Champions 2026), currently scheduled for September 24 to October 18, 2026, in Shanghai, China.\n\nOvertime rounds will be counted for the purposes of this market. Only completed maps count.\n\nIf two or more players are tied for the most kills on a single map, this market will resolve to the player with the higher ACS (Average Combat Score) on the map on which they recorded that kill total. If a tie persists, this market will resolve to the player ",
+   "resolution_source": "https://www.vlr.gg/event/stats/2766/valorant-champions-2026",
+   "bracket_labels": [
+    "Asuna",
+    "bang",
+    "Cryocells",
+    "vora",
+    "Timotino",
+    "jkuro",
+    "BerLIN",
+    "Yuicaw",
+    "zhe",
+    "crownfisher",
+    "sociablEE",
+    "yetujey"
+   ],
+   "queries": [
+    "smog"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Highest ACS at VALORANT Champions 2026",
+   "slug": "highest-acs-at-valorant-champions-2026",
+   "end_date": "2026-10-20T03:59:00Z",
+   "volume": 29973.71563399999,
+   "legs": 86,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "VCT",
+    "Sports",
+    "Esports",
+    "Valorant",
+    "Hide From New"
+   ],
+   "description": "This market will resolve according to which player records the highest ACS (Average Combat Score) across all maps played during VALORANT Champions 2026 (also known as VCT Champions 2026), currently scheduled for September 24 to October 18, 2026, in Shanghai, China.\n\nOnly players who play at least 8 maps at VALORANT Champions 2026 are eligible for this market. Players who play fewer than 8 maps are excluded regardless of their ACS, and this market will resolve according to the highest ACS among eligible players.\n\nIf two or more players are tied for the highest ACS, this market will resolve to t",
+   "resolution_source": "https://www.vlr.gg/event/stats/2766/valorant-champions-2026",
+   "bracket_labels": [
+    "Asuna",
+    "Cryocells",
+    "Timotino",
+    "vora",
+    "bang",
+    "jkuro",
+    "Yuicaw",
+    "zhe",
+    "BerLIN",
+    "crownfisher",
+    "yetujey",
+    "xeus"
+   ],
+   "queries": [
+    "smog"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Next River Plate Manager?",
+   "slug": "next-river-plate-manager",
+   "end_date": "2026-12-31T00:00:00Z",
+   "volume": 29326.962314999997,
+   "legs": 34,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "Soccer",
+    "Argentina",
+    "CARP",
+    "Club Atletico River Plate"
+   ],
+   "description": "Marcello Gallardo announced his resignation as River Plate’s manager on February 23, 2026 (see: https://www.beinsports.com/en-us/soccer/liga-profesional-argentina/articles/official-marcelo-gallardo-will-step-down-as-river-plate-manager-this-week-2026-02-24)\n\nThis market will resolve according to the person who is appointed as the next permanent manager of Club Atletico River Plate by December 31, 2026, 11:59 PM ET.\n\nIf no next permanent manager of Club Atletico River Plate is appointed by December 31, 2026, 11:59 PM ET, the market will resolve to \"Other.\"\n\nAppointments of 'interim,' 'caretaker",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Hernán Crespo",
+    "Pablo Aimar",
+    "Ariel Holan",
+    "Santiago Solari",
+    "Eduardo Coudet",
+    "Marcelo Escudero",
+    "Ramón Díaz",
+    "Jorge Sampaoli",
+    "Gabriel Milito",
+    "Person C",
+    "Person D",
+    "Person E"
+   ],
+   "queries": [
+    "river pollution"
+   ],
+   "service_link": "water quality / fisheries"
+  },
+  {
+   "title": "NBA Playoffs: Cavaliers vs. Heat (To Advance)",
+   "slug": "nba-playoffs-cavaliers-vs-heat-to-advance",
+   "end_date": "2025-05-05T12:00:00Z",
+   "volume": 26263.764478,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "NBA",
+    "heat",
+    "cavaliers",
+    "NBA Playoffs"
+   ],
+   "description": "This market refers to the 2025 NBA Eastern Conference Playoffs First Round matchup between the Cleveland Cavaliers and Miami Heat.\n\nIf the Cleveland Cavaliers advance to the next round of the Eastern Conference Playoffs, this market will resolve to “Cavaliers.”\n\nIf the Miami Heat advance to the next round of the Eastern Conference Playoffs, this market will resolve to “Heat.”\n\nIf the series is canceled or postponed beyond May 20, 2025, 11:59 PM ET, this market will resolve 50-50.\n\nThe resolution source for this market will be official information from the NBA.",
+   "resolution_source": "",
+   "bracket_labels": [
+    "NBA Playoffs: Cavaliers vs. Heat (To Advance)"
+   ],
+   "queries": [
+    "heat"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Masters London 2026 MVP",
+   "slug": "masters-london-2026-mvp-20260610161518365",
+   "end_date": "2026-06-23T03:59:00Z",
+   "volume": 25789.342821999995,
+   "legs": 63,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "VCT",
+    "Sports",
+    "Esports",
+    "Valorant",
+    "Rewards 50, 4.5, 20"
+   ],
+   "description": "This market will resolve to the player who wins the 2026 Masters London Most Valuable Player award for the 2026 Masters London.\n\nIn the event of a tie, this market will resolve according to the official winner as determined by VCT rules. If multiple winners are announced then this market will resolve to the player whose listed name comes first alphabetically.\n\nIf the 2026 Masters London is cancelled, postponed after December 31, 2026, 11:59 PM ET, or there is otherwise no winner declared within that timeframe, this market will resolve to “Other”.\n\nThe resolution source for this market will be ",
+   "resolution_source": "liquipedia.net",
+   "bracket_labels": [
+    "Boo",
+    "koshmaras",
+    "Wo0t",
+    "RieNs",
+    "benjyfishy",
+    "Chronicle",
+    "Derke",
+    "PROFEK",
+    "Jamppi",
+    "Sayonara",
+    "sociablEE",
+    "yetujey"
+   ],
+   "queries": [
+    "smog"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Chicago Air Quality Index below 100 by...?",
+   "slug": "chicago-air-quality-index-below-100-byptptpt-20260717130414628",
+   "end_date": "2026-07-21T00:00:00Z",
+   "volume": 21974.139012000003,
+   "legs": 4,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "air",
+    "Chicago",
+    "Weather",
+    "climate",
+    "Wildfire",
+    "pollution",
+    "Weather & Science",
+    "climate & weather",
+    "Air Quality"
+   ],
+   "description": "This market will resolve to \"Yes\" if \"Chicago\" has a PM2.5 Air Quality Index of below 100 between July 17, 2026 and the specified date. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be https://www.airnow.gov/state/?name=illinois. To get to the figures used to resolve this market, select the \"Historical Air Quality\" tab, then find the finalized figure for the\"Chicago\" row under the \"Daily AQI for PM2.5\" column.\n\nThis market may remain open for two days after the specified date to confirm the daily AQI figures for the specified timeframe. If the figures remai",
+   "resolution_source": "https://www.airnow.gov/state/?name=illinois",
+   "bracket_labels": [
+    "July 18",
+    "July 19",
+    "July 20",
+    "July 21"
+   ],
+   "queries": [
+    "air quality"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "FNCS Major 2: Na Central - Grand Finals: Winner",
+   "slug": "fncs-major-2-na-central-grand-finals-winner-20260729192744719",
+   "end_date": null,
+   "volume": 20491.627904,
+   "legs": 61,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "fncs",
+    "Sports",
+    "Esports",
+    "Fortnite"
+   ],
+   "description": "This market will resolve according to the winner of the FNCS 2026 Major 2: NA Central Grand Finals, currently scheduled for August 1 to August 2, 2026.\n\nIf this tournament is postponed after August 16, 2026, 11:59 PM ET, canceled, or a winner has not been declared within this timeframe, this market will resolve to \"Other.\"\n\nThe winner is the duo that finishes first in the official final standings, as determined by total points (placement and eliminations) across the Grand Finals. If multiple duos are declared winner or are tied for first, this market will resolve in favor of the duo whose list",
+   "resolution_source": "",
+   "bracket_labels": [
+    "slepzi + Doniee",
+    "Xavi + Aminished",
+    "Cyrzr + Stax",
+    "Okis + Zandaa",
+    "Jargue + Kirillian",
+    "Hcube + vleccks",
+    "Ritual + Cold",
+    "Jemitty + Olk",
+    "josh + Eomzo",
+    "Visxals + Threats",
+    "Muz + Rise",
+    "Klixey + AidenKBM"
+   ],
+   "queries": [
+    "ozone"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Long Beach State Beach vs. Southern Utah Thunderbirds",
+   "slug": "cbb-lbst-sutah-2026-11-25",
+   "end_date": "2026-11-25T18:00:00Z",
+   "volume": 19534.044722000002,
+   "legs": 55,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "Basketball",
+    "NCAA",
+    "Games",
+    "NCAA Basketball"
+   ],
+   "description": "In the upcoming CBB game between Long Beach State Beach and Southern Utah Thunderbirds, originally scheduled for Wednesday, November 25, 2026 at 1:00 PM ET (as of creation of the first market related to the event):\n\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Friday, November 27, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+   "resolution_source": "https://www.ncaa.com/",
+   "bracket_labels": [
+    "Long Beach State Beach vs. Southern Utah Thunderbirds",
+    "Spread -1.5",
+    "Spread -3.5",
+    "Spread -2.5",
+    "Spread -5.5",
+    "Spread -4.5",
+    "Spread -7.5",
+    "Spread -6.5",
+    "Spread -9.5",
+    "Spread -8.5",
+    "Spread -11.5",
+    "Spread -10.5"
+   ],
+   "queries": [
+    "beach closure"
+   ],
+   "service_link": "recreation / amenity"
+  },
+  {
+   "title": "Will August 2021 average global temperature be the highest August temperature on record?",
+   "slug": "will-august-2021-average-global-temperature-be-the-highest-august-temperature-on-record",
+   "end_date": "2021-09-01T00:00:00Z",
+   "volume": 18159.27734,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "All"
+   ],
+   "description": "This is a market on whether the average global land and ocean surface temperature for August 2021 will be the highest August temperature since global records began in 1880.\nThe resolution source for this market will be the Global Climate Report for August 2021, published by NOAA's National Centers for Environmental Information (https://www.ncdc.noaa.gov/sotc/global/2021). \n\nThis market will resolve to “Yes” if, for the month of August 2021 averaged as a whole, global land and ocean surface temperature anomaly, as measured by U.S. National Oceanic and Atmospheric Administration, will be greater",
+   "resolution_source": "https://www.ncdc.noaa.gov/sotc/global/2021 & https://www.ncdc.noaa.gov/cag/global/time-series/globe/land_ocean/1/8/1880-2021",
+   "bracket_labels": [
+    "Will August 2021 average global temperature be the highest August temperature on record?"
+   ],
+   "queries": [
+    "temperature record"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "How many inches of snow in NYC on Tuesday?",
+   "slug": "how-many-inches-of-snow-in-nyc-on-tuesday",
+   "end_date": "2024-02-13T00:00:00Z",
+   "volume": 17700.875162,
+   "legs": 6,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "All",
+    "nyc",
+    "Weather",
+    "snowfall",
+    "forecast",
+    "climate",
+    "Science",
+    "predictions"
+   ],
+   "description": "qqqq",
+   "resolution_source": "https://www.weather.gov/wrh/climate?wfo=okx",
+   "bracket_labels": [
+    "<3.5",
+    "3.5-4.5",
+    "4.5-5.5",
+    "6.5-7.5",
+    ">7.5",
+    "5.5-6.5"
+   ],
+   "queries": [
+    "snowfall"
+   ],
+   "service_link": "water supply"
+  },
+  {
+   "title": "CA Rosario Central vs. CA River Plate",
+   "slug": "arg-ros-riv-2025-10-05",
+   "end_date": "2025-10-06T00:15:00Z",
+   "volume": 15299.79579,
+   "legs": 3,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "Games",
+    "Soccer",
+    "Argentina Primera División"
+   ],
+   "description": "This event is for the upcoming Primera División Argentina game, scheduled for Sunday, October 5, 2025 between CA Rosario Central and CA River Plate.",
+   "resolution_source": "https://www.afa.com.ar/es/liga-profesional-de-futbol",
+   "bracket_labels": [
+    "CA Rosario Central",
+    "Draw (CA Rosario Central vs. CA River Plate)",
+    "CA River Plate"
+   ],
+   "queries": [
+    "river pollution"
+   ],
+   "service_link": "water quality / fisheries"
+  },
+  {
+   "title": "Cuba nationwide internet/power outage by...?",
+   "slug": "cuba-nationwide-internetpower-outage-byptptpt-20260720181729407",
+   "end_date": "2026-12-31T23:59:00Z",
+   "volume": 14570.553688,
+   "legs": 3,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Cuba",
+    "Power",
+    "Politics",
+    "internet",
+    "electricity"
+   ],
+   "description": "This market will resolve to “Yes” if Cloudflare reports a Nationwide internet outage in Cuba, caused by a power outage, which begins any time between market creation and the specified date, 11:59 PM UTC. Otherwise, this market will resolve to “No”.\n\nA qualifying outage must be labeled by Cloudflare on its Cuba page (https://radar.cloudflare.com/traffic/cu), under the Internet Outages section with Type “Nationwide” and Cause “Power Outage”. However, if Cloudflare changes its reporting terminology or organization, an entry with equivalent labels indicating a nationwide internet outage caused by ",
+   "resolution_source": "",
+   "bracket_labels": [
+    "July 31",
+    "August 31",
+    "December 31"
+   ],
+   "queries": [
+    "power outage"
+   ],
+   "service_link": "energy supply reliability"
+  },
+  {
+   "title": "November 2026 1st, 2nd, or 3rd hottest on record?",
+   "slug": "november-2026-1st-2nd-or-3rd-hottest-on-record",
+   "end_date": "2026-12-29T05:00:00Z",
+   "volume": 13882.816870999997,
+   "legs": 4,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "Science",
+    "Weather",
+    "Recurring",
+    "Global Temp"
+   ],
+   "description": "This market will resolve based on the data for the Global Land-Ocean Temperature Index for November 2026 versus the data points available for all other Novembers on record.\n\nNote: If November 2026 is tied for first, second, or third hottest with another year, it will qualify for the bracket it ties with.\n\nThe primary resolution source for this market will be the figures found in the table titled \"GLOBAL Land-Ocean Temperature Index in 0.01 degrees Celsius\" under the column for the relevant month (https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.txt). If NASA's \"Global Temperature In",
+   "resolution_source": "",
+   "bracket_labels": [
+    "1st hottest",
+    "2nd hottest",
+    "3rd hottest",
+    "4th or lower "
+   ],
+   "queries": [
+    "hottest"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Biden at the beach for 5+ workdays in September?",
+   "slug": "biden-at-the-beach-for-5-workdays-in-september",
+   "end_date": "2024-09-30T12:00:00Z",
+   "volume": 12093.151248,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Biden",
+    "Politics",
+    "beach"
+   ],
+   "description": "This market will resolve to \"Yes\" if US President Joe Biden spends 5 or more workdays in Rehoboth Beach, Delaware, between September 1 and September 30, 2024. Otherwise, this market will resolve to \"No\". Note that only Rehoboth Beach will count for this market, and only Monday - Friday counts.\n\nIf any portion of a day is spent in Rehoboth Beach, Delaware, according to this market's resolution source, this market will count it as a day spent \"at the beach.\"\n\nThe resolution source for this market will be rollcall.com (specifically https://rollcall.com/factbase/biden/topic/calendar/). If this sou",
+   "resolution_source": null,
+   "bracket_labels": [
+    "Biden at the beach for 5+ workdays in September?"
+   ],
+   "queries": [
+    "beach closure"
+   ],
+   "service_link": "recreation / amenity"
+  },
+  {
+   "title": "Arkansas State Red Wolves vs. Alabama Crimson Tide",
+   "slug": "cbb-arkst-ala-2026-11-06",
+   "end_date": "2026-11-07T00:30:00Z",
+   "volume": 11827.499297,
+   "legs": 7,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "Basketball",
+    "NCAA",
+    "Games",
+    "NCAA Basketball"
+   ],
+   "description": "In the upcoming CBB game between Arkansas State Red Wolves and Alabama Crimson Tide, originally scheduled for Friday, November 6, 2026 at 7:30 PM ET (as of creation of the first market related to the event):\n\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Sunday, November 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+   "resolution_source": "https://www.ncaa.com/",
+   "bracket_labels": [
+    "Arkansas State Red Wolves vs. Alabama Crimson Tide",
+    "Spread -25.5",
+    "O/U 173.5",
+    "O/U 174.5",
+    "O/U 175.5",
+    "O/U 176.5",
+    "O/U 177.5"
+   ],
+   "queries": [
+    "red tide"
+   ],
+   "service_link": "fisheries"
+  },
+  {
+   "title": "Columbus Air Quality Index below 100 by...?",
+   "slug": "columbus-air-quality-index-below-100-byptptpt-20260717132724264",
+   "end_date": "2026-07-21T00:00:00Z",
+   "volume": 10872.016465999997,
+   "legs": 4,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "AQI",
+    "air",
+    "nyc",
+    "Weather",
+    "climate",
+    "Wildfire",
+    "pollution",
+    "Air Quality"
+   ],
+   "description": "This market will resolve to \"Yes\" if \"Columbus\" has a PM2.5 Air Quality Index of below 100 between July 17, 2026 and the specified date. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be https://www.airnow.gov/state/?name=ohio. To get to the figures used to resolve this market, select the \"Historical Air Quality\" tab, then find the finalized figure in the \"Columbus\" row under the \"Daily AQI for PM2.5\" column.\n\nThis market may remain open for two days after the specified date to confirm the daily AQI figures for the specified timeframe. If the figures remain ",
+   "resolution_source": "https://www.airnow.gov/state/?name=ohio",
+   "bracket_labels": [
+    "July 18",
+    "July 19",
+    "July 20",
+    "July 21"
+   ],
+   "queries": [
+    "air quality",
+    "AQI"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Highest temperature during Burning Man 2026?",
+   "slug": "highest-temperature-during-burning-man-2026",
+   "end_date": "2026-09-08T07:59:00Z",
+   "volume": 9462.196739,
+   "legs": 7,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "heat",
+    "Burning Man",
+    "temperature",
+    "Weather",
+    "climate",
+    "Climate & Science"
+   ],
+   "description": "This market will resolve to the temperature range that contains the highest temperature recorded during Burning Man 2026 at the Black Rock City Airport weather station. Temperatures are recorded in degrees Fahrenheit and will be rounded to the nearest whole degree when resolving this market, rounding up on a half (e.g., a reading of 90.5°F resolves as 91°F).\n\nThe resolution period is the full run of Burning Man 2026: August 30, 2026 through September 7, 2026. The market resolves based on the single highest temperature recorded across all of these days. \n\nThe resolution source is the \"Black Roc",
+   "resolution_source": "https://www.wunderground.com/dashboard/pws/KNVLOVEL7",
+   "bracket_labels": [
+    "86°F or below",
+    "87-88°F",
+    "89-90°F",
+    "91-92°F",
+    "93-94°F",
+    "95-96°F",
+    "97°F or above"
+   ],
+   "queries": [
+    "heat"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Philadelphia Air Quality Index below 100 by...?",
+   "slug": "philadelphia-air-quality-index-below-100-byptptpt-20260717132206209",
+   "end_date": "2026-07-21T00:00:00Z",
+   "volume": 7591.198444000001,
+   "legs": 4,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "AQI",
+    "nyc",
+    "Weather",
+    "climate",
+    "Air Quality"
+   ],
+   "description": "This market will resolve to \"Yes\" if \"Philadelphia\" has a PM2.5 Air Quality Index of below 100 between July 17, 2026 and the specified date. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be https://www.airnow.gov/state/?name=pennsylvania. To get to the figures used to resolve this market, select the \"Historical Air Quality\" tab, then find the finalized figure in the \"Philadelphia\" row under the \"Daily AQI for PM2.5\" column.\n\nThis market may remain open for two days after the specified date to confirm the daily AQI figures for the specified timeframe. If the",
+   "resolution_source": "https://www.airnow.gov/state/?name=pennsylvania",
+   "bracket_labels": [
+    "July 18",
+    "July 19",
+    "July 20",
+    "July 21"
+   ],
+   "queries": [
+    "air quality",
+    "AQI"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Highest St. Johns River level at Cocoa by November 30?",
+   "slug": "highest-st-johns-river-level-at-cocoa-by-november-30",
+   "end_date": "2026-12-01T04:59:00Z",
+   "volume": 6738.456687000001,
+   "legs": 5,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "Flood",
+    "Florida",
+    "Weather",
+    "climate",
+    "Natural Disaster",
+    "Weather & Science"
+   ],
+   "description": "This market will resolve according to the highest gage height (river stage), in feet, recorded at the St. Johns River near Cocoa, FL streamgage (USGS site 02232400, NWS gauge COCF1) between market creation and November 30, 2026, 11:59 PM ET, as published by the United States Geological Survey (USGS) for parameter code 00065 in its Instantaneous Values service. Exactly one outcome in this market will resolve to \"Yes\". Each bracket includes both of its listed bounds.\n\nThe single highest reading in the window decides this market; the level does not need to be sustained. Values will be used exactl",
+   "resolution_source": "https://waterservices.usgs.gov/nwis/iv/?sites=02232400&parameterCd=00065&period=P30D&format=rdb",
+   "bracket_labels": [
+    "Below 18.30 ft",
+    "18.30 to 18.49 ft",
+    "18.50 to 18.69 ft",
+    "18.70 to 18.99 ft",
+    "19.00 ft or more"
+   ],
+   "queries": [
+    "river pollution"
+   ],
+   "service_link": "water quality / fisheries"
+  },
+  {
+   "title": "Highest Air Quality Index at the stadium during the World Cup Final?",
+   "slug": "highest-air-quality-index-at-the-stadium-during-the-world-cup-final-20260717141117378",
+   "end_date": "2026-07-19T23:59:00Z",
+   "volume": 6414.230962000001,
+   "legs": 6,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "AQI",
+    "nyc",
+    "climate",
+    "pollution",
+    "world cup",
+    "Air Quality"
+   ],
+   "description": "The World Cup Final match between Spain and Argentina is expected to be played at MetLife Stadium in East Rutherford, New Jersey, beginning at 3:00PM ET. \n\nThis market will resolve to \"Yes\" if the highest PM2.5 Air Quality Index recorded in East Rutherford, New Jersey, between the opening kickoff and the end of gameplay in the World Cup Final, including any potential overtime and penalty kicks that may determine the winner of the World Cup is at least equal or higher than the listed figure. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be the Current Air Qu",
+   "resolution_source": "",
+   "bracket_labels": [
+    "60+",
+    "90+",
+    "120+",
+    "150+",
+    "180+",
+    "210+"
+   ],
+   "queries": [
+    "air quality",
+    "AQI"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim",
+   "slug": "itf-frans-salim-2026-09-06",
+   "end_date": "2026-09-13T02:00:00Z",
+   "volume": 6099.851889,
+   "legs": 16,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Tennis",
+    "Sports",
+    "Games"
+   ],
+   "description": "This market refers to the tennis match between Ethan Jake Frans and Renaldi Aqila A Salim in the M15 Bali, Qualifying, originally scheduled for September 5, 2026 at 10:00PM ET.\n\nThis market will resolve to 'Ethan Jake Frans' if Ethan Jake Frans advances against Renaldi Aqila A Salim.\n\nThis market will resolve to 'Renaldi Aqila A Salim' if Renaldi Aqila A Salim advances against Ethan Jake Frans.\n\nIf the match is canceled (not played at all), ends in a tie, or a winner has not been determined by September 19, 2026, 11:59 PM ET (14 days after the scheduled start), this market will resolve to 50-5",
+   "resolution_source": "https://www.itftennis.com/en/tournament-calendar/",
+   "bracket_labels": [
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim",
+    "Completed Match",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Set 1 Winner",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Match O/U 21.5",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Set 1 O/U 8.5",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Set 2 O/U 8.5",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Set 2 Winner",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Set Handicap +/-1.5",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Total Sets: O/U 2.5",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Set 2 O/U 9.5",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Set 1 O/U 9.5",
+    "M15 Bali: Ethan Jake Frans vs Renaldi Aqila A Salim Match O/U 22.5"
+   ],
+   "queries": [
+    "AQI"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "FNCS 2026 Global Championship: Winner",
+   "slug": "fncs-2026-global-championship-winner",
+   "end_date": "2026-09-29T03:59:00Z",
+   "volume": 6044.511536999996,
+   "legs": 56,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "fncs",
+    "Sports",
+    "Esports",
+    "Fortnite",
+    "Hide From New"
+   ],
+   "description": "This market will resolve according to the winner of the FNCS 2026 Global Championship Grand Finals, currently scheduled for September 26 to September 27, 2026 in Antwerp, Belgium.\n\nIf this tournament is postponed after October 27, 2026, 11:59 PM ET, canceled, or a winner has not been declared within this timeframe, this market will resolve to \"Other.\"\n\nThe winner is the duo that finishes first in the official final standings, as determined by total points (placement and eliminations) across the Grand Finals. If multiple duos are declared winner or are tied for first, this market will resolve i",
+   "resolution_source": "https://liquipedia.net/fortnite/Fortnite_Champion_Series/2026",
+   "bracket_labels": [
+    "vic0 + Malibuca",
+    "Peterbot + Pollo",
+    "shxrk + t3eny",
+    "Sky + Scroll",
+    "Acorn + Boltz",
+    "Kingaling + Kraez",
+    "Reet + Cooper",
+    "Shadow + Vergo",
+    "SwizzY + Pixie",
+    "Darm + Demus",
+    "Syaaz + Scary",
+    "FoCuS + Th0masHD"
+   ],
+   "queries": [
+    "ozone"
+   ],
+   "service_link": "air quality regulation"
+  },
+  {
+   "title": "Cross River, Nigeria Governor Election Winner",
+   "slug": "cross-river-nigeria-governor-election-winner",
+   "end_date": "2027-02-07T04:59:00Z",
+   "volume": 5827.40736,
+   "legs": 29,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "africa",
+    "Nigeria",
+    "Politics",
+    "Elections",
+    "Main Election",
+    "Global Elections",
+    "Nigerian Election",
+    "Nigerian Governor Election"
+   ],
+   "description": "Gubernatorial elections are currently scheduled to be held in Cross River State, Nigeria, on February 6, 2027. If the election is officially rescheduled, this market will resolve based on the election held to choose the Governor for the term beginning in 2027.\n\nThis market will resolve according to the listed candidate who wins the 2027 Cross River State gubernatorial election. Any interim, acting, or caretaker Governor will not qualify.\n\nIf the results are not known definitively by October 31, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nTo be elected Governor, a candidate must sa",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Otu Bassey Edet",
+    "Arthur Jarvis",
+    "Candidate A",
+    "Candidate B",
+    "Candidate C",
+    "Candidate D",
+    "Candidate E",
+    "Candidate F",
+    "Candidate G",
+    "Candidate H",
+    "Candidate I",
+    "Candidate J"
+   ],
+   "queries": [
+    "river pollution"
+   ],
+   "service_link": "water quality / fisheries"
+  },
+  {
+   "title": "Which cities will get more snow than average this winter?",
+   "slug": "which-cities-will-get-more-snow-than-average-this-winter-2026-2027",
+   "end_date": "2027-04-30T12:00:00Z",
+   "volume": 5046.784107000001,
+   "legs": 5,
+   "closed": false,
+   "active": true,
+   "tags": [
+    "SNOW",
+    "Weather",
+    "snowfall",
+    "Snow Storm",
+    "Precipitation",
+    "Climate & Science"
+   ],
+   "description": "This event contains five separate markets, one per city. Each market will resolve to “Yes” if the city’s season-to-date snowfall exceeds its season-to-date normal as of April 30, 2027. Otherwise, it will resolve to “No”. Every market in this event may resolve to “No”.\n\nThe qualifying data is the “SINCE JUL 1” line under “SNOWFALL (IN)” in the National Weather Service Daily Climate Report (CLI) for the city’s station covering April 30, 2027. A market resolves “Yes” if the OBSERVED value on that line is greater than the NORMAL value on that line. A tie, or a trace (“T”) observed value, resolves ",
+   "resolution_source": "",
+   "bracket_labels": [
+    "New York City",
+    "Chicago",
+    "Philadelphia",
+    "Salt Lake City",
+    "Minneapolis"
+   ],
+   "queries": [
+    "snowfall"
+   ],
+   "service_link": "water supply"
+  },
+  {
+   "title": "How many all-time high temperature records will be broken at US weather stations in August 2026?",
+   "slug": "how-many-all-time-high-temperature-records-will-be-broken-at-us-weather-stations-in-august-2026-20260727161402098",
+   "end_date": "2026-09-15T03:59:00Z",
+   "volume": 2618.581385,
+   "legs": 5,
+   "closed": true,
+   "active": true,
+   "tags": [],
+   "description": "This market resolves to the number shown in the \"BROKEN\" column of NOAA's Daily Weather Records tool when filtered to all-time record highs for August 2026. Tied records do not count. The tool is located at https://www.ncdc.noaa.gov/cdo-web/datatools/records. \n\nThe Timescale will be All-Time Records\", \"Highest Max Temperature\" for Parameter, and the month of August 2026 for the Date Range. The number in the \"BROKEN\" column is the resolution value. Only records broken in the United States will resolve this market.\n\nFull documentation of the GHCN-Daily dataset is available at https://www.ncei.no",
+   "resolution_source": "",
+   "bracket_labels": [
+    "0-20",
+    "21-60",
+    "61-100",
+    "101-150",
+    "151+"
+   ],
+   "queries": [
+    "temperature record"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "2026 PPA: Newport Beach Open (Women's Singles) Winner",
+   "slug": "ppa-tour-2026-newport-beach-open-womens-singles-pro-main-draw-winner",
+   "end_date": "2026-03-22T17:00:00Z",
+   "volume": 1622.08,
+   "legs": 55,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "Pickleball",
+    "PPA"
+   ],
+   "description": "This market will resolve to the player that wins the 2026 PPA: Newport Beach Open Women's Singles Tournament.\n\nIf at any point it becomes impossible for a listed player to win the 2026 PPA: Newport Beach Open Women's Singles Tournament per the rules of the tournament, the corresponding market will resolve to \"No\".\n\nIf the 2026 PPA: Newport Beach Open Women's Singles Tournament is cancelled, postponed after March 22, 2026 ET, or there is otherwise no winner declared within that timeframe, this market will resolve to \"Other\".\n\nThe primary resolution source will be official information from the P",
+   "resolution_source": "https://ppatour.com/",
+   "bracket_labels": [
+    "Aiko Yoshitomi",
+    "Albie Huang",
+    "Alexandra Valenstein",
+    "Allison Phillips",
+    "Angie Walker",
+    "Anna Leigh Waters",
+    "Ashley Griffith",
+    "Audrey Adele Brown",
+    "Averee Beck",
+    "Brooke Buckner",
+    "Cade Pierson",
+    "Cailyn Campbell"
+   ],
+   "queries": [
+    "beach closure"
+   ],
+   "service_link": "recreation / amenity"
+  },
+  {
+   "title": "Paris heat wave by July 31?",
+   "slug": "paris-heat-wave-by-july-31-20260630174856599",
+   "end_date": "2026-07-31T23:59:00Z",
+   "volume": 856.377489,
+   "legs": 1,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Paris",
+    "Weather",
+    "temperature"
+   ],
+   "description": "This market will resolve to \"Yes\" if the highest temperature recorded at the Paris-Le Bourget Airport Station is greater than or equal to 35 degrees Celsius for all of 3 consecutive calendar days by July 31, 2026. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market will be information from Wunderground, specifically the highest temperature recorded for all times on the relevant days for the Paris-Le Bourget Airport Station, available here: https://www.wunderground.com/history/daily/fr/bonneuil-en-france/LFPB.\n\nTo toggle between Fahrenheit and Celsius, click the ",
+   "resolution_source": "",
+   "bracket_labels": [
+    "Paris heat wave by July 31?"
+   ],
+   "queries": [
+    "heat wave"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "NBA",
+   "slug": "nba-dailies-2023-11-06",
+   "end_date": "2023-11-06T00:00:00Z",
+   "volume": 208.231555,
+   "legs": 12,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "knicks",
+    "clippers",
+    "Basketball",
+    "76ers",
+    "wizards",
+    "bucks",
+    "nets",
+    "magic",
+    "mavericks",
+    "jazz",
+    "bulls",
+    "rockets",
+    "kings",
+    "spurs",
+    "pacers",
+    "heat",
+    "lakers",
+    "hawks",
+    "thunder",
+    "pistons",
+    "warriors",
+    "timberwolves",
+    "celtics",
+    "pelicans",
+    "nuggets",
+    "All"
+   ],
+   "description": "This is a market group for NBA games happening on 2023-11-06",
+   "resolution_source": null,
+   "bracket_labels": [
+    "76ers vs. Wizards",
+    "Pacers vs. Spurs",
+    "Magic vs. Mavericks",
+    "Pistons vs. Warriors",
+    "Nets vs. Bucks",
+    "Knicks vs. Clippers",
+    "Heat vs. Lakers",
+    "Timberwolves vs. Celtics",
+    "Rockets vs. Kings",
+    "Bulls vs. Jazz",
+    "Thunder vs. Hawks",
+    "Nuggets vs. Pelicans"
+   ],
+   "queries": [
+    "heat"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "NBA",
+   "slug": "nba-dailies-2023-11-03",
+   "end_date": "2023-11-03T00:00:00Z",
+   "volume": 136.654561,
+   "legs": 7,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "Basketball",
+    "knicks",
+    "bucks",
+    "grizzlies",
+    "trail blazers",
+    "wizards",
+    "heat",
+    "cavaliers",
+    "pacers",
+    "nuggets",
+    "mavericks",
+    "nets",
+    "bulls",
+    "All",
+    "thunder",
+    "warriors"
+   ],
+   "description": "This is a market group for NBA games happening on 2023-11-03",
+   "resolution_source": null,
+   "bracket_labels": [
+    "Pacers vs. Cavaliers",
+    "Bucks vs. Knicks",
+    "Thunder vs. Warriors",
+    "Heat vs. Wizards",
+    "Bulls vs. Nets",
+    "Nuggets vs. Mavericks",
+    "Trail Blazers vs. Grizzlies"
+   ],
+   "queries": [
+    "heat"
+   ],
+   "service_link": "heat regulation / health"
+  },
+  {
+   "title": "Texas Tech Red Raiders vs. Alabama Crimson Tide",
+   "slug": "cbb-txtech-ala-2026-03-22",
+   "end_date": "2026-03-22T16:00:00Z",
+   "volume": 0.0,
+   "legs": 17,
+   "closed": true,
+   "active": true,
+   "tags": [
+    "Sports",
+    "Basketball",
+    "NCAA",
+    "Games",
+    "NCAA Basketball",
+    "March Madness"
+   ],
+   "description": "This event is for the CBB game between Texas Tech Red Raiders and Alabama Crimson Tide on March 22 at 12:00 PM ET.\n\nIf the game is postponed, this market will remain open until the game has been completed.\n\nIf the game is canceled entirely, with no make-up game, this market will resolve 50-50.",
+   "resolution_source": "https://www.ncaa.com/",
+   "bracket_labels": [
+    "Texas Tech Red Raiders vs. Alabama Crimson Tide",
+    "Spread -1.5",
+    "O/U 165.5",
+    "Spread -1.5",
+    "O/U 164.5",
+    "O/U 160.5",
+    "O/U 163.5",
+    "Spread -10.5",
+    "Spread -11.5",
+    "O/U 162.5",
+    "Spread -12.5",
+    "Spread -18.5"
+   ],
+   "queries": [
+    "red tide"
+   ],
+   "service_link": "fisheries"
+  }
+ ],
+ "counts": {
+  "unique_events": 69,
+  "total_volume_usd": 61600938.73008899,
+  "open_events": 69,
+  "closed_events": 59
+ }
+}

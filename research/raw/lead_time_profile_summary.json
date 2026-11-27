@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-11-26T01:39:27",
+  "tolerance": 0.15,
+  "families": {
+    "earthquake_weekly": {
+      "open_median3d": {
+        "windows": 26,
+        "with_price_set": 26,
+        "coherent": 23,
+        "coherence_rate": 0.8846,
+        "median_abs_overround": 0.0958,
+        "max_abs_overround": 0.665,
+        "scored": 23,
+        "mean_market_brier": 0.7566,
+        "mean_climatology_brier": 0.7896,
+        "mean_market_log_score": 1.6763,
+        "market_beats_climatology": 13,
+        "mean_prob_on_truth_bucket": 0.2322
+      },
+      "at_window_start_median3d": {
+        "windows": 26,
+        "with_price_set": 23,
+        "coherent": 18,
+        "coherence_rate": 0.7826,
+        "median_abs_overround": 0.1122,
+        "max_abs_overround": 0.5875,
+        "scored": 18,
+        "mean_market_brier": 0.7625,
+        "mean_climatology_brier": 0.8256,
+        "mean_market_log_score": 1.7239,
+        "market_beats_climatology": 12,
+        "mean_prob_on_truth_bucket": 0.2171
+      },
+      "at_window_start_last": {
+        "windows": 26,
+        "with_price_set": 23,
+        "coherent": 21,
+        "coherence_rate": 0.913,
+        "median_abs_overround": 0.0935,
+        "max_abs_overround": 0.6,
+        "scored": 21,
+        "mean_market_brier": 0.7737,
+        "mean_climatology_brier": 0.8343,
+        "mean_market_log_score": 1.7308,
+        "market_beats_climatology": 13,
+        "mean_prob_on_truth_bucket": 0.2186
+      },
+      "mid_window_median3d": {
+        "windows": 26,
+        "with_price_set": 26,
+        "coherent": 21,
+        "coherence_rate": 0.8077,
+        "median_abs_overround": 0.0523,
+        "max_abs_overround": 0.7303,
+        "scored": 21,
+        "mean_market_brier": 0.3948,
+        "mean_climatology_brier": 0.7962,
+        "mean_market_log_score": 0.9861,
+        "market_beats_climatology": 18,
+        "mean_prob_on_truth_bucket": 0.519
+      },
+      "at_window_end_last": {
+        "windows": 26,
+        "with_price_set": 26,
+        "coherent": 22,
+        "coherence_rate": 0.8462,
+        "median_abs_overround": 0.029,
+        "max_abs_overround": 0.591,
+        "scored": 22,
+        "mean_market_brier": 0.394,
+        "mean_climatology_brier": 0.7727,
+        "mean_market_log_score": 0.8784,
+        "market_beats_climatology": 19,
+        "mean_prob_on_truth_bucket": 0.56
+      },
+      "settle": {
+        "windows": 26,
+        "with_price_set": 26,
+        "coherent": 24,
+        "coherence_rate": 0.9231,
+        "median_abs_overround": 0.0423,
+        "max_abs_overround": 0.591,
+        "scored": 24,
+        "mean_market_brier": 0.4273,
+        "mean_climatology_brier": 0.8008,
+        "mean_market_log_score": 1.1333,
+        "market_beats_climatology": 20,
+        "mean_prob_on_truth_bucket": 0.6507
+      }
+    },
+    "city_precipitation_monthly": {
+      "open_median3d": {
+        "months_with_price_set": 8,
+        "coherent_months": 1
+      },
+      "at_month_start_median3d": {
+        "months_with_price_set": 4,
+        "coherent_months": 0
+      },
+      "nowcast_month_end": {
+        "months_with_price_set": 8,
+        "coherent_months": 6
+      },
+      "settle": {
+        "months_with_price_set": 8,
+        "coherent_months": 6
+      }
+    }
+  },
+  "precipitation_family_reference": {
+    "open_median3d": {
+      "months_with_price_set": 8,
+      "coherent_months": 1
+    },
+    "at_month_start_median3d": {
+      "months_with_price_set": 4,
+      "coherent_months": 0
+    },
+    "nowcast_month_end": {
+      "months_with_price_set": 8,
+      "coherent_months": 6
+    },
+    "settle": {
+      "months_with_price_set": 8,
+      "coherent_months": 6
+    }
+  },
+  "truth_source": "USGS FDSN event count endpoint, contract window 12:00 AM - 11:59 PM ET; climatology is the 2016-2025 distribution over the same calendar window",
+  "caveats": [
+    "coherence is a necessary, not sufficient, condition for a distribution reading",
+    "prints are daily-resolution (fidelity=1440) and can be stale single fills",
+    "the earthquake ladder is settled on the window end; the settlement read is the same as the window-end read for most windows"
+  ]
+}

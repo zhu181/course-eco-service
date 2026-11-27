@@ -99,6 +99,20 @@ def resolve_snapshot(snapshot: str | None, family: str = "temperature") -> Path:
     return latest_snapshot(family)
 
 
+def resolve_family_snapshot(family: str) -> Path:
+    """The newest snapshot of a family other than the frozen temperature one.
+
+    The temperature case replays the snapshot recorded in
+    ``data/processed/panel_summary.json`` so the published numbers stay
+    byte-for-byte reproducible.  The families added later have no published
+    artefacts yet, so they replay their newest snapshot on disk.
+    """
+    sys.path.insert(0, str(REPO / "src"))
+    from course_eco_service.analysis.datasets import latest_snapshot  # noqa: PLC0415
+
+    return latest_snapshot(family)
+
+
 def as_repo_path(path: Path) -> str:
     """Path relative to the repository root, so artefacts stay machine-independent."""
     try:
@@ -205,6 +219,21 @@ def main() -> None:
         help="replay the Atlantic hurricane season extension case",
     )
     parser.add_argument(
+        "--with-precip-family",
+        action="store_true",
+        help="replay the monthly city precipitation family (needs a snapshot of that family)",
+    )
+    parser.add_argument(
+        "--with-earthquake-family",
+        action="store_true",
+        help="replay the weekly earthquake count family (needs a snapshot of that family)",
+    )
+    parser.add_argument(
+        "--with-temp-daily-family",
+        action="store_true",
+        help="replay the city daily high-temperature family (needs a snapshot of that family; off by default)",
+    )
+    parser.add_argument(
         "--without-phase2",
         action="store_true",
         help="skip the second-phase stages (scenario map and dual-channel decomposition)",
@@ -228,6 +257,39 @@ def main() -> None:
     if args.with_collect:
         run_step("collect temperature", ["course_eco_service.pipeline.collect", "--family", "temperature"])
         run_step("collect storm_count", ["course_eco_service.pipeline.collect", "--family", "storm_count"])
+
+    if args.with_precip_family:
+        precip_snapshot = resolve_family_snapshot("precip_city_monthly")
+        run_step(
+            "monthly city precipitation family",
+            [
+                "course_eco_service.pipeline.precip_family",
+                "--snapshot", as_repo_path(precip_snapshot),
+            ],
+        )
+
+    if args.with_earthquake_family:
+        earthquake_snapshot = resolve_family_snapshot("earthquake_weekly")
+        run_step(
+            "weekly earthquake count family",
+            [
+                "course_eco_service.pipeline.earthquake_family",
+                "--snapshot", as_repo_path(earthquake_snapshot),
+            ],
+        )
+
+    if args.with_temp_daily_family:
+        temp_daily_snapshot = resolve_family_snapshot("temp_daily_high")
+        run_step(
+            "city daily high-temperature family",
+            [
+                "course_eco_service.pipeline.temp_daily_family",
+                "--snapshot", as_repo_path(temp_daily_snapshot),
+                "--reading", "day_open", "--reading", "end_date",
+                "--truth", "research/raw/heat_daily_family/truth_table.csv",
+                "--climatology", "research/raw/heat_daily_family/climatology_table.csv",
+            ],
+        )
 
     run_step(
         "panel",
