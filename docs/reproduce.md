@@ -83,6 +83,21 @@ $env:PYTHONPATH = "src"
 .venv\Scripts\python.exe -m course_eco_service.reproduce --with-storm
 ```
 
+### 读法约定（读数窗口）
+
+`implied` 阶段默认按 `at_end_date`（合约截止时刻读价）计算，这是论文正文的口径。除该默认口径外，
+`pipeline/implied.py` 支持三种读法枚举（`pre_publication` / `at_end_date` / `post_publication`）：
+
+```powershell
+# 只换读法、另存产物，不覆盖冻结产物
+.venv\Scripts\python.exe -m course_eco_service.pipeline.implied --reading-convention post_publication
+```
+
+非默认读法**禁止**覆盖 `data/processed/implied_scores.csv`（冻结产物），只写到另存路径，
+并在产物里带上 `reading_convention` / `release_proxy` / `window_offset_days` / `echo_upper_bound` 四列。
+`post_publication` 只作**回声上限**报告，不是市场表现陈述；其读法与发布时刻代理偏差的量化见
+`research/gistemp-release-proxy-bias.md`，读法约定的纪律见论文附录 F 与 `research/raw/reading_convention/`。
+
 完整重放的耗时尚未在本次整理中实测，按既往记录约 90–150 秒。
 
 ## 4. 需要联网的步骤（可选）

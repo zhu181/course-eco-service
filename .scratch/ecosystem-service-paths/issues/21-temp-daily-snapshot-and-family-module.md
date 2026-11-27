@@ -49,3 +49,11 @@ Status: resolved
 **5. 采集脚本归属：`collect.py` 新增 `SlugPanelFamily` 与 `temp_daily_high` Family，slug 是稳定发现键。** 理由写在代码注释里：路径 J 是「每天长出一条」的面板族 —— 没有单一标签、没有稳定的检索结果集、也没有「抓完」的时刻；标签爬取或自由文本检索只能返回任意切片，不能在中断后续跑、不能按日滚动、还会反复下载同一条阶梯。Gamma 的 `?slug=` 查询让 (城市, 日期) 精确映射到一个 slug，于是扫描是**增量的**（`--resume-from` 把已有快照的 slug 带入跳过集）、**去重的**（按事件 id + slug）、**可按日滚动**的；标题正则留作守卫，防止别的市场占用同一 slug。`collect.py` 现有 `Family.matches` 的标题正则模式可以承载这个族，但发现机制不能，故另立 `SlugPanelFamily`（同一 `matches` 语义：`is_partial_ladder` 过滤 + 标题正则）。
 
 **包内模块在新冻结快照上的实测数字**（`data/processed/temp_daily_family_summary.json`，读法 `--reading day_open --reading end_date`）：契约 290 / 已结算 290 / 划分检查通过 290 / 真值命中 290 / 真值冲突 0；族计数 wu 70、ts 70、aw 150，族级结算复现 **wu 70/70、ts 70/70、aw 150/150**；aw 族（150 事件面板）两种读法自洽 146/150 与 147/150，market Brier **0.5910487525430259 / 0.5741838063349481**（按市场自己的结算档打分），truth Brier 同值（真值全部落在赢家档），气候学 1.1663752732367267 / 1.1682878963044874，胜 132/150 与 133/150 —— 与研究侧 `research/raw/heat_daily_sample/window_1110_1124/summary.json` **逐位一致**。wu 族 70/70，Brier 0.6941050628998201 / 0.670176376085791，气候学 1.0277662856538412，胜 58/70 与 57/70。
+
+（2026-11-28，第六轮续，全量快照可行性实测）
+
+* 全量 1762 事件 × 11 腿 = **19,382 腿**；`prices-history` 需 `interval=max&fidelity=1440`（日频），无批量端点（POST 返回 405）⇒ 每腿 1 次 GET；单腿响应 ≈81 B。
+* 体积：全量 `histories.json` 2.90 MB 原始 / 1.09 MB gzip，`events.json` 17.57 MB / 2.33 MB gzip，整包 ≈5.2 MB / 3.4 MB（2026-11-01→11-24 子集：240 事件、2640 腿、≈3.4 MB / 0.48 MB）。
+* 成本：8 并发 ≈9 req/s，全量 ≈36 分钟，子集 ≈5 分钟；未见 429，失败为代理侧 TLS 错误（需退避重试）。
+* 键：`events.json` 只有 `clob_token_ids`（index 0 = YES，与 `pipeline/collect.py` 的 `yes_token_id()` 一致），**没有** `conditionId`/gamma id ⇒ 历史须按 `clob_token_ids[0]` 取；1.8% 腿为空。
+* 结论：全量可行，但本轮不纳入（独立 PR），票 21 保持 resolved。

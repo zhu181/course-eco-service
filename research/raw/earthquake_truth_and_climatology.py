@@ -175,8 +175,21 @@ def main() -> None:
         climatology_rows.append({"title": title, "probs": json.dumps([m / total for m in masses])})
 
     args.cache.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    # As-of semantics (ticket 12): the count of each window is a replay against
+    # the *current* USGS catalogue, because no settlement-time snapshot of the
+    # catalogue is archived.  ``as_of`` therefore names the vintage the replay
+    # used and ``source_checked_at`` records when the count was fetched; the two
+    # must not be read as "the value as published at settlement" (ADR-0001).
+    checked_at = datetime.fromtimestamp(args.cache.stat().st_mtime).isoformat(timespec="seconds")
+    as_of = "current-catalog replay of the settlement window (counts are revised upstream)"
+    for row in truth_rows:
+        row["as_of"] = as_of
+        row["source_checked_at"] = checked_at
     with args.truth_out.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["title", "count", "count_source"])
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=["title", "count", "count_source", "as_of", "source_checked_at"],
+        )
         writer.writeheader()
         writer.writerows(truth_rows)
     with args.climatology_out.open("w", newline="", encoding="utf-8") as handle:

@@ -1,27 +1,27 @@
-title,count,count_source
-How many 5.5 or above earthquakes worldwide August 24 - August 30?,6,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide August 31 - September 6?,10,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide November 16 - November 22?,11,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide November 2 - November 8?,8,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide November 9 - November 15?,6,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide October 12 - October 18?,9,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide October 19 - October 25?,19,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide October 26 - November 1?,14,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide October 5 - October 11?,13,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide September 14 - September 20?,4,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide September 21 - September 27?,4,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide September 28 - October 4?,6,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 5.5 or above earthquakes worldwide September 7 - September 13?,3,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide  September 14 - September 20?,1,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide  September 21 - September 27?,1,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide  September 28 - October 4?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide  September 7 - September 13?,1,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide August 24 - August 30?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide August 31 - September 6?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide November 16 - November 22?,4,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide November 2 - November 8?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide November 9 - November 15?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide October 12 - October 18?,3,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide October 19 - October 25?,3,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide October 26 - November 1?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
-How many 6.5 or above earthquakes worldwide October 5 - October 11?,2,"USGS FDSN count endpoint, daylight-saving-aware Eastern window"
+title,count,count_source,as_of,source_checked_at
+How many 5.5 or above earthquakes worldwide August 24 - August 30?,6,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide August 31 - September 6?,10,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide November 16 - November 22?,11,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide November 2 - November 8?,8,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide November 9 - November 15?,6,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide October 12 - October 18?,9,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide October 19 - October 25?,19,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide October 26 - November 1?,14,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide October 5 - October 11?,13,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide September 14 - September 20?,4,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide September 21 - September 27?,4,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide September 28 - October 4?,6,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 5.5 or above earthquakes worldwide September 7 - September 13?,3,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide  September 14 - September 20?,1,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide  September 21 - September 27?,1,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide  September 28 - October 4?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide  September 7 - September 13?,1,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide August 24 - August 30?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide August 31 - September 6?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide November 16 - November 22?,4,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide November 2 - November 8?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide November 9 - November 15?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide October 12 - October 18?,3,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide October 19 - October 25?,3,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide October 26 - November 1?,0,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12
+How many 6.5 or above earthquakes worldwide October 5 - October 11?,2,"USGS FDSN count endpoint, daylight-saving-aware Eastern window",current-catalog replay of the settlement window (counts are revised upstream),2026-11-26T14:06:12

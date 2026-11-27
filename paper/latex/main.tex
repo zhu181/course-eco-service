@@ -158,6 +158,8 @@ p_k=\frac{u_k}{\sum_j u_j},\qquad \text{保留离散桶质量与分段常数 CDF
 \begin{itemize}
 \item \textbf{Dirichlet-multinomial 只给区间。} 先验 Dirichlet($\kappa\cdot\hat{p}$) 用于给出各档概率的边际区间，不作为点估计。
 \end{itemize}
+\textbf{读数窗口（reading convention）}：上述 $u_k$ 的读取时刻是\textbf{合约截止时刻}，即该合约 \texttt{endDate} 之前最后一笔成交（读法记为 \texttt{at\_end\_date}），而不是真值发布之后的成交。读法约定分三档：\texttt{pre\_publication}（真值发布前最后一笔成交，诚实的预报读法）、\texttt{at\_end\_date}（合约截止，介于两者之间，\textbf{必须逐族确认合约截止相对发布时刻的位置}）、\texttt{post\_publication}（真值发布之后，只能作为\textbf{回声上限}报告，\textbf{不得}作为市场表现的陈述）。主案例取 \texttt{at\_end\_date}：在 28 个有 GISTEMP 首发快照的月份中，\textbf{27 个月的合约 \texttt{endDate} 早于该值的首现时刻}（中位提前 12.36 天，最大 64.34 天），只有 August 2024 晚 4.87 天，而该月两种读法取到同一条成交价、数字完全相同 —— 因此主案例价格\textbf{不含结算回声}。这里的「首现时刻」是代理而非官方发布时刻，其偏差方向与量级、以及由此产生的不可判定月份，在附录 F(6) 中显式说明。两种读法下的数字与逐族正反例见附录 F。
+
 \textbf{档位完备性检查}：腿数不足或档位之间存在缺口/重叠的阶梯\textbf{不进入任何分析}（计数阶梯用整数邻接判据，温度阶梯用 0.05 °C 的容差）。这一检查在扩展案例中直接淘汰了一个两腿阶梯（§4.5）。
 
 \subsubsection{3.2 三层校正（到风险中性概率为止）}
@@ -942,6 +944,51 @@ python -m course_eco_service.reproduce --with-exports
 ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺失的 2 个月（2026-09、2026-10）与 1 个疑似假象月（2026-07）；Tierney/IPCC 碳反馈系数的具体取值（相关页面 403，改用本地回归）；EUA/EEX 拍卖价的可下载链接（当前 404，影子价格因此改用 World Bank 与 Global Carbon Council 的口径区间）；InVEST 旧版本是否存在 NPP 模型；\texttt{fidelity=60} 小时序列在已结算腿上的行为（仅单例验证，且本文不使用小时序列）；\textbf{本项目不使用需付费或授权的 CME 数据（作者决定），因此油价腿的公开序列核对止于基差容差}，§4.7 的门槛在「合约结构不变」的条件下成立，若平台出现更细档位需重算；World Bank 碳定价看板的公开接口与首页在本机返回 403（Cloudflare 质询页），欧委会 EU ETS 拍卖页与 IEA 碳价页返回 404，故未取得该口径的公开聚合序列，已改用 ICAP 公开接口（§4.8(3)）
 
 \textbf{第二期新增未核实项}：平台油价腿的\textbf{结算基准原文}（Pyth/CME 近月与 EIA 近月结算的对应关系）未能取得，2026-06 分档阶梯因此无法判定是口径差异还是结算记录问题；CME 原始结算文件按作者决定不再纳入；ICAP EUA 拍卖数据有约 6 个月发布滞后，本文只使用 2025 年拍卖均价；NGFS 影子碳价区间为 US\$2010 口径，本文用美国 GDP 平减指数折算到 2025 年美元（因子 1.4380），该换算为假设 A12，只做了 ±20\% 的检验；CME 原始结算文件与 EIA 2024-05 之后的近月结算价按作者决定不再追取；这构成本文的审计性边界，而不是待补数据。
+
+\subsubsection{F. 读数窗口敏感性（读法约定的检验）}
+\textbf{（1）为什么必须做这个检验。} §3.1 的读数约定把主案例的价格读取时刻定在\textbf{合约截止时刻}。这个时刻相对于 GISTEMP 发布时刻的位置，决定了价格向量里有没有「答案已知」的成分：若合约在真值发布之后才结束，则截止前最后一笔成交价可能已经收敛到已知答案，或已含结算印价（结算把赢家腿打成 1.0）。本文的头条数字（Brier 0.295878、胜者概率 0.661906、30/30 胜气候学）既然读自这个时刻，就必须显式检验它。
+
+\textbf{（2）读数窗口的实测位置。} 用 \texttt{data/first\_release/gistemp\_first\_release.csv} 的 \texttt{first\_release\_snapshot} 逐月比较合约 \texttt{endDate} 与该值的首现时刻：28 个月有首发快照，其中 \textbf{27 个月的 \texttt{endDate} 早于首现时刻}（中位提前 \textbf{12.36} 天，最大提前 \textbf{64.34} 天）；只有 \textbf{August 2024} 的 \texttt{endDate} 晚 \textbf{4.87} 天，而该月两种读法取到同一条成交价，数字完全相同。三个未结算月份（2026 年 9/10/11 月）尚无首现时刻。
+
+\textbf{（3）两种读法下的数字。} 在同一冻结快照（\texttt{data/raw/20261113T100627Z}）、同一套包内估计器与同一份气候学基线上读两次（脚本 \texttt{research/raw/main\_case\_reading\_sensitivity.py}；\texttt{post\_publication} 在脚本中记为 \texttt{post\_release}）：
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+读法 & 打分月数 & 通过价格自洽闸门 & 市场 Brier（结算档） & 市场 Brier（真值档） & 胜者概率均值 & 胜气候学 \\
+\midrule
+\texttt{at\_end\_date}（合约截止，发布前） & 30 & 30 & \textbf{0.295878} & 0.451229 & \textbf{0.661906} & \textbf{30/30} \\
+\texttt{post\_publication}（发布之后，回声上限） & 28 & 27 & 0.049195 & 0.392651 & 0.890159 & 28/28 \\
+\bottomrule
+\end{tabular}
+}
+
+\caption{表 20：主案例在合约截止读法与发布后读法下的数字（同一冻结快照、同一估计器）}
+\label{tab:20}
+\end{table}
+气候学 Brier 均值 1.946929（与 \texttt{data/processed/calibration\_tests.json} 一致）。\texttt{at\_end\_date} 一行与已发布产物\textbf{逐位一致}（Brier 0.295878、胜者概率 0.661906、30/30 胜气候学），说明该读法就是本文全部头条数字的来源。
+
+\textbf{（4）结论方向：偏保守，而不是被污染。} 发布之后的价格已经包含真值信息（此时市场 Brier 0.049195、胜者概率 0.890159），因此这一读法的数字只作为\textbf{回声上限}报告，不用于任何关于市场表现的陈述。本文使用的是发布前读法，因此本文的头条数字\textbf{不含结算回声}，并且在方向上\textbf{偏保守}：它没有把「市场在知道答案之后有多准」计入对市场表现的刻画。\texttt{post\_publication} 一行因此只作为回声上限报告，不得读作市场表现的陈述，也不得把 \texttt{post\_publication} 行与 §4.2 的市场臂数字并列比较。
+
+\textbf{（5）三个正反例：这条约定跨族不安全。} 主案例的正例必须与两个反例一起读，否则「合约截止读价」会被当成一条可以照搬的通用口径。
+
+\begin{itemize}
+\item \textbf{正例（温度主案例）}：合约 \texttt{endDate} 在 GISTEMP 发布\textbf{之前}（27/28 个月），因此截止读价不含结算回声。
+\end{itemize}
+\begin{itemize}
+\item \textbf{反例一（城市月降水族）}：该族的 \texttt{end\_date} 读法受\textbf{结算印价污染} —— 结算把赢家腿打成 1.0，价格向量里混进的是结算本身的信息而不是预测：通过价格自洽闸门的合约 \textbf{39/51}，低于月末读法的 \textbf{43/51}；按结算档打分的 Brier \textbf{0.133538} 也差于月末读法的 \textbf{0.067538}。这一族诚实的读法是月末读法。
+\end{itemize}
+\begin{itemize}
+\item \textbf{反例二（温度排名族 \texttt{month\_ordinal}）}：这些合约在 GISTEMP 发布\textbf{之后}才结束，\texttt{settle} 读法因而含回声 —— 其 Brier \textbf{0.0774} 反而\textbf{差于} \texttt{release} 读法的 \textbf{0.1079}；同一族的 \texttt{month\_binary} 子族次序相反（\texttt{settle} 0.0636 对 \texttt{release} 0.0304），因为那些合约在发布前就截止，读到的信息更少。
+\end{itemize}
+由此得到的纪律是：\textbf{「在结算时刻读价」这条约定跨族不安全}。任何以合约截止时刻读价为口径的族，都必须逐族确认合约截止相对真值发布时刻的位置。主案例已逐月确认（27/28 个月在发布前），其余族不得照搬这一结论。
+
+\textbf{（6）发布时刻代理及其偏差。} 上文的「发布时刻」用的是 \texttt{first\_release\_snapshot}，即\textbf{该值第一次出现在本仓库 GISTEMP 快照里的时刻}，不是官方发布时刻 —— 官方发布日期在本仓库资产中\textbf{不可得}（\texttt{data/first\_release/gistemp\_first\_release.csv} 只记首现时刻，不记官方日期）。以\textbf{有声明的近似}（GISTEMP 月度更新的常规发布日规则：次月 8 日 00:00 UTC）衡量，该代理在 28 个可测月份中\textbf{全部偏晚}，中位滞后 \textbf{8.95 天}、最大 \textbf{57.50 天}（17 个月超过 7 天；极端值来自归档在该月发布窗口内未抓到文件的两个月）。代理偏晚使「\texttt{endDate} 在发布前」的判定\textbf{偏保守（更容易成立）}：按代理判定为「发布前」的是 \textbf{27/28} 个月，按名义发布日判定则是 \textbf{17/28} 个月 —— 即最多 \textbf{10 个月}仅凭代理滞后才被判为「发布前」，这 10 个月的读价成交恰在名义发布日之后 1 至 2 天（September 2024 为 7 天），是回声最可能出现的位置。以归档密度（携带该值的快照数）粗估抓取滞后后，28 个月中 \textbf{19 个月可判定为确定不含回声、1 个月（August 2024）确定含回声、8 个月不可判定}，其中只有 \textbf{5 个月}（≤ 18\%）既晚于名义发布日、归档又无法排除回声 —— 不可判定集中在哪几个月取决于代理与归档覆盖，不能被忽略，也不能被夸大。
+
+另一项\textbf{与发布日无关}的检查给出更锐利的证据：主案例读到的成交价在 \textbf{28/28 个月都早于代理首现时刻}（最多早 0.63 天，中位约 13 天），因此主案例读法与严格 \texttt{pre\_publication} 读法在全部 28 个月取到\textbf{同一条成交价}（逐列核对零差异），\textbf{代理偏差不改变本文的任何已发布数字}。因此，本文关于「截止读价不含结算回声」的陈述只在\textbf{「首现时刻」口径}下成立：严格地说，它是「28 个月读到的都是发布前成交」这一可核事实，而不是「逐月与官方发布时刻一致」的主张。代理偏差的完整量化见 \texttt{research/gistemp-release-proxy-bias.md}。
 
 \medskip
 \subsection{参考文献}

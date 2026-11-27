@@ -1,7 +1,7 @@
 # 稿件提交前一致性检查报告
 
-- 稿件：`D:/source/course-eco-service/paper/draft.md`
-- 图：5 个；表：19 个；标题：39 个
+- 稿件：`D:/sources/course-eco-service/paper/draft.md`
+- 图：5 个；表：20 个；标题：40 个
 
 ## 一、严重度统计
 
@@ -9,7 +9,7 @@
 |---|---|
 | ERROR | 0 |
 | WARN | 0 |
-| INFO | 19 |
+| INFO | 20 |
 
 ## 图编号一致性（检查组 A）
 
@@ -19,25 +19,26 @@
 
 | 严重度 | 位置 | 问题 | 建议 |
 |---|---|---|---|
-| INFO | D:/source/course-eco-service/paper/draft.md:118 | 表 3 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:151 | 表 4 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:187 | 表 5 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:210 | 表 6 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:238 | 表 7 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:253 | 表 8 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:286 | 表 9 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:298 | 表 10 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:308 | 表 11 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:340 | 表 12 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:369 | 表 13 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:381 | 表 14 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:394 | 表 15 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:406 | 表 16 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:422 | 表 17 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:46 | 表 1 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:460 | 表 18 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:474 | 表 19 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/source/course-eco-service/paper/draft.md:68 | 表 2 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:120 | 表 3 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:153 | 表 4 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:189 | 表 5 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:212 | 表 6 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:240 | 表 7 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:255 | 表 8 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:288 | 表 9 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:300 | 表 10 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:310 | 表 11 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:342 | 表 12 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:371 | 表 13 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:383 | 表 14 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:396 | 表 15 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:408 | 表 16 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:424 | 表 17 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:46 | 表 1 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:462 | 表 18 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:476 | 表 19 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:68 | 表 2 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:686 | 表 20 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
 
 ## 货币与数学卫生（检查组 C）
 

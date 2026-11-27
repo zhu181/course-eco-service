@@ -51,3 +51,9 @@ Status: open
 * 新增 `scripts/regress.py` 与 `data/reference/regression_baseline.sha256`：把「主案例 58 个产物逐位一致」从人工程序变成一条命令（`python scripts/regress.py --check` → `OK: 58/58 artefacts match the baseline`，任何差异返回码 1；负例已测：改一个月份标签 → `FAILED: 57/58 artefacts agree, 1 differ`）。哈希规则 = 文本产物 LF 归一、二进制产物（PDF/PNG）按原字节 → 基线在 Windows 与 Linux 上相同。基线覆盖 `data/processed/` + `figures/` + `tables/` 的已提交产物，**不含**路径 J 新族的两个产物（它们对着研究侧核验，见 `scripts/verify_family_alignment.py`）。
 * 基线文件落 `data/reference/**` → 进 checksums 清单，清单由 70 行变为 **71 行（只 +1 行）**。
 * 顺带一条可复用的实测：**当前工作树的 58 个产物与已提交的 git blob 逐字节相同（LF 归一后 0 处差异）** —— 即主案例在本次全部改动（`collect.py` 增量逻辑、三个族模块 docstring、新脚本）之后**没有任何行为改动**。
+
+（2026-11-28，第六轮续，本轮只做 as-of 语义）
+
+* **本轮范围：只做第 2 问的 as-of 语义。** 真值表新增 `as_of` 与 `source_checked_at` 两列，显式区分「结算落档」与「当前发布」：`research/raw/earthquake_truth_and_climatology.py` 与 `research/raw/precip_side_tables.py` 写出这两列（`source_checked_at` = 缓存文件的 mtime，`as_of` = 结算窗口在当前目录上的重放 / 区域产品当前序列），两张真值表（地震 26 行、降水 51 行）随之增列，**真值数值本身不变**。
+* **第 1/3/4/5 问仍 deferred，触发条件不变**（「论文采用该族数字」）。本轮论文未采用任何新族数字 ⇒ 不搬真值侧、不扩 checksums 清单、`export/check.py` 不加新规则、气候学基线不入包。
+* 本轮对 `data/reference/CHECKSUMS.sha256` 的唯一改动是新增口径登记表一行（`data/reference/resolution_sources.json`），其余行逐字节不变；`python scripts/checksums.py --check` → "OK: 67 files match the manifest"。

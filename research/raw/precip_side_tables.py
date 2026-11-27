@@ -32,6 +32,7 @@ import csv
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -109,6 +110,16 @@ def main() -> None:
         writer.writerows(climatology_rows)
 
     months = {name: index + 1 for index, name in enumerate(panel.MONTHS)}
+    # As-of semantics (ticket 12): the truth value of a month is the series as
+    # fetched from the area product, not a snapshot of the source as published at
+    # settlement (ADR-0001).  ``as_of`` names that vintage and
+    # ``source_checked_at`` records when the series was fetched.
+    checked_at = (
+        datetime.fromtimestamp(args.cache.stat().st_mtime).isoformat(timespec="seconds")
+        if args.cache.exists()
+        else ""
+    )
+    as_of = "series as fetched from the area product (no settlement-time snapshot archived)"
     truth_rows: list[dict[str, Any]] = []
     with args.legs.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
@@ -116,18 +127,30 @@ def main() -> None:
             year = (row.get("year") or "").strip()
             if month is None or not year:
                 continue
+            truth_value = (row.get("truth_value") or "").strip()
             truth_rows.append(
                 {
                     "city": (row.get("city") or "").strip(),
                     "month": f"{int(year):04d}-{month:02d}",
-                    "truth_value": (row.get("truth_value") or "").strip(),
+                    "truth_value": truth_value,
                     "truth_kind": (row.get("truth_kind") or "").strip(),
                     "truth_source": (row.get("truth_source") or "").strip(),
+                    "as_of": as_of if truth_value else "",
+                    "source_checked_at": checked_at if truth_value else "",
                 }
             )
     with args.truth_out.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(
-            handle, fieldnames=["city", "month", "truth_value", "truth_kind", "truth_source"]
+            handle,
+            fieldnames=[
+                "city",
+                "month",
+                "truth_value",
+                "truth_kind",
+                "truth_source",
+                "as_of",
+                "source_checked_at",
+            ],
         )
         writer.writeheader()
         writer.writerows(truth_rows)

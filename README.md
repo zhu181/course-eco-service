@@ -82,7 +82,7 @@ data/reference/            离线参考缓存（外部数据）+ CHECKSUMS.sha25
 data/processed/            面板、隐含分布、评分与各期 summary JSON/CSV
 figures/ tables/           生成的图与表
 paper/                     draft.md（唯一真源）、latex/、slides/、submission-check.md
-docs/                      reproduce.md、data-availability.md、adr/、agents/
+docs/                      reproduce.md、data-sources.md、data-availability.md、adr/、agents/
 scripts/checksums.py       生成/校验 SHA-256 清单
 research/                  研究笔记与原始抓取证据（不进论文正文）
 ```
@@ -95,7 +95,7 @@ research/                  研究笔记与原始抓取证据（不进论文正�
 ```
 
 清单覆盖 `data/raw/**`、`data/reference/**`（不含清单自身）、`figures/**`、`tables/**` 与
-`data/processed/` 中的已提交 summary JSON；当前共 61 个文件（具体数量以脚本实际输出为准）。
+`data/processed/` 中的已提交 summary JSON；当前共 67 个文件（具体数量以脚本实际输出为准）。
 
 ## 参考文献
 

@@ -1,0 +1,16 @@
+{
+ "months_total": 28,
+ "months_scored": 28,
+ "reading_convention": "pre_publication",
+ "echo_upper_bound_only": false,
+ "months_with_release_proxy": 28,
+ "ground_truth": "settled bucket (Polymarket resolution outcome)",
+ "vintage_conflict_months": 6,
+ "current_value_outside_ladder_months": 0,
+ "mean_market_brier": 0.315661,
+ "mean_climatology_brier": 1.944589,
+ "mean_overround": -0.004964,
+ "months_market_beats_climatology": 28,
+ "months_top_bucket_equals_realised": 23,
+ "mean_prob_on_realised_bucket": 0.64607
+}
