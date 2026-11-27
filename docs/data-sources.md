@@ -34,11 +34,10 @@ docstring 都引用本文件。
 | 粒度级 | 同一产品不同观测粒度 | 高温族 8/30 翻档（ACIS `maxt` 日极值代替例行整点观测） | 已修（换成例行整点观测），8/30 → 0/30 |
 | 时间级 | 窗口 / 时区 / 夏令时错位 | 地震族固定 −4h 偏移在 11 月窗口错 1 小时 | 已修（包内按边界读偏移），计数无一改变 |
 | 族别级 | 同一族里多套结算口径，用错族的源重建 | 高温族合同族随月份切换（wu / ts / aw） | 包内按 `resolutionSource` 判族，族级结果分列 |
-| 观测集合级 | 源对了，但按取数方便裁剪了观测集合 | 高温族 7 月窗口 5 例假冲突（`report_type=3` 裁掉离整点常规观测） | 已修（取 `report_type=3`+`=4`，再按常规发布分钟筛），5 → 0 |
+| 观测集合级 | 源对了，但按取数方便裁剪了观测集合 | 高温族 7 月窗口 5 例假冲突（`report_type=3` 裁掉离整点常规观测） | 已修（三族都取 `report_type=3`+`=4`，aw 再按常规发布分钟筛），5 → 0 |
 
-**缓存键必须带口径版本**：缓存目录从 `research/_cache/iem_family/` 拆成 `iem_family_rt3/`（aw，
-routine）与 `iem_family_rt34/`（ts/wu，routine + special）后，旧缓存不会再被新口径复用 —— 缓存掩盖口径变更，
-是这类错误最难发现的传播路径。
+**缓存键必须带口径版本**：缓存目录按**取数的 report-type 集合**命名（`research/_cache/iem_family_rt34/`，即
+report_type 3+4 的组合），换口径即换缓存键 —— 缓存掩盖口径变更，是这类错误最难发现的传播路径。
 
 ## 三、口径 id 登记
 
@@ -48,22 +47,36 @@ routine）与 `iem_family_rt34/`（ts/wu，routine + special）后，旧缓存�
 | 族 | 口径 id | 产品 | 粒度 | 窗口 |
 |---|---|---|---|---|
 | aw | `aviationweather_metar_routine` | AWC METAR 列表（合同引用的结算源） | 常规整点 METAR 的 hourly temperature remark（十分之一摄氏度） | 次日 + 30 小时（结算：次日首条观测发布或次日 23:59 ET 孰早） |
-| aw | `iem_asos_report_type_3` | IEM ASOS（`asos.py`） | 名义整点例行报文 | 观测日 UTC |
-| aw | `iem_asos_report_type_4` | IEM ASOS（`asos.py`） | 离整点报文（含 specials 与离整点例行观测） | 观测日 UTC |
+| 三族共用 | `iem_asos_report_type_3` | IEM ASOS（`asos.py`） | 名义整点例行报文（**只当源池的一半，不单独用**） | 观测日 UTC |
+| 三族共用 | `iem_asos_report_type_4` | IEM ASOS（`asos.py`） | 离整点报文（含 specials 与离整点例行观测） | 观测日 UTC |
+| aw | `iem_regular_minute_rule` | 仓内规则 `regular_minute_rows` | 落在该站常规发布分钟上的报文（阈值 = 最忙分钟次数的一半，下限 2 条） | 观测日（站点当地日，含夏令时） |
 | ts | `nws_timeseries_temp_daily` | weather.gov/wrh/timeseries 的 Temp 列 | 当日全部时刻 | 观测日（站点当地日） |
 | wu | `wunderground_daily_observations` | Wunderground 日观测表 | 当日全部观测 | 观测日（站点当地日） |
-| 降水 | `acis_area_sewthr` / `acis_area_nycthr` / `acis_area_seathr` | ACIS 区域产品（`Xthr`） | 区域月汇总 | 合约月（结算时区见合同） |
-| 降水 | `acis_station_usw00094728` | ACIS 站点产品（纽约中央公园） | 站点日降水（in） | 合约月 |
-| 降水 | `metoffice_heathrow_text` | Met Office Heathrow 站点文本 | 月降水（mm，发布时临时值） | 合约月 |
+| 降水 | `acis_area_sewthr`（**在用**） | ACIS 区域产品（`Xthr`） | 区域月汇总 | 合约月（结算时区见合同） |
+| 降水 | `acis_area_nycthr`、`acis_area_seathr`（**只是同族例子**） | ACIS 区域产品 id 族 | 区域月汇总 | —— |
+| 降水 | `acis_station_usw00094728`（**在用**） | ACIS 站点产品（纽约中央公园） | 站点日降水（in） | 合约月 |
+| 降水 | `metoffice_heathrow_text`（**在用**） | Met Office Heathrow 站点文本 | 月降水（mm，发布时临时值） | 合约月 |
 | 地震 | `usgs_fdsn_count` | USGS FDSN `event/1/count` | 固定震级阈值下的全球计数 | 美东时区窗口（夏令时感知边界） |
+
+**三族的实际取数方式**（口径 id 之外的组合，务必按这条走）：
+
+* **aw**：`rt3 + rt4` 全取 → 再按**常规发布分钟**筛（`iem_regular_minute_rule`）。
+* **ts / wu**：`rt3 + rt4` 全取，**不再筛**（合同就是「当日全部时刻」）。
+* **三族都不单独用 `rt3`**：对 ts/wu，单独 rt3 会丢掉离整点观测（七月窗口 5 例假冲突）；对 aw，单独 rt3 会丢掉
+  离整点发布的常规报文（韩国每半小时一次 → Seoul 2026-11-15 少算一档）。
+* **降水的区域 id 族（`Xthr`）只有一个在用**：Seattle 合同引用的是 Seattle City Area → `SEWthr`；
+  纽约合同用的是**站点产品** `USW00094728`（`NYCthr` 是同族例子）；`SEAthr` 是更宽的都会区系列，
+  登记在册是为了让它永远不会被悄悄替换。
 
 ## 四、已登记的坑（细则）
 
 1. **合同判 SPECIAL 看报文文本首部，不看 `report_type`。** IEM 把离整点例行观测归到 `report_type=4`，
-   而合同定义与 IEM 的分类不是一回事；两种朴素做法各错一族：按 `=3` 取会漏掉韩国的半小时常规报，
-   按 `=3,4` 全取会多算美国的临时报文。
+   而合同定义与 IEM 的分类不是一回事；两种朴素做法各错一族：按 `=3` 取会漏掉韩国的半小时常规报
+   （Seoul 2026-11-15：市场赢家档 16 °C，`150530Z` 的正文温度组 `16/07` 算常规，而只取 rt3 会得 15 °C），
+   按 `=3,4` 全取又会多算美国的临时报文 → 正确做法是「全取 + 按常规发布分钟筛」。
 2. **常规观测的判据是「该站常规发布分钟」**，不是标签：取全部报文，保留发布分钟构成该站常规节奏的那些，
-   阈值 = 当日最忙发布分钟出现次数的一半（`REGULAR_MINUTE_SHARE = 0.5`）。
+   阈值 = 当日最忙发布分钟出现次数的一半（`REGULAR_MINUTE_SHARE = 0.5`，下限 2 条，
+   即 `max(2, 0.5 × 最忙分钟次数)`）。
 3. **ACIS 区域产品只能用 id 查**：区域产品 id 形如 `Xthr`（`SEWthr` = Seattle City Area、
    `NYCthr` = New York City Central Park Area、`SEAthr` = Seattle Tacoma Area），用区域**名称**查返回
    “no data available”。
@@ -95,5 +108,7 @@ routine）与 `iem_family_rt34/`（ts/wu，routine + special）后，旧缓存�
 - **写进论文方法学到什么程度**（票 20 第四问）：本文件是仓库内的工程纪律；是否在方法学里加一段
   「真值复现的五层误差」，措辞需核对 `paper/wording-check.md` 的红线，尚未决。
 - **包内看不到观测集合本身**：包内只以 `--truth` 外部真值表接入，看到的是按口径标注的 `truth_kind`
-  （`aw_aw_remark_max_then_convert` / `wu_wu_observed_whole_degrees` / `ts_ts_observed_whole_degrees`），
+  （`aw_aw_remark_max_then_convert` / `wu_wu_observed_whole_degrees` / `ts_ts_observed_whole_degrees`，
+  写进 `data/processed/temp_daily_family_scores.csv` 的 `truth_kind` 列，形态是 `<族>_<规则>`），
+  对应的研究侧实现是 `research/raw/heat_daily_truth.py` 的族规则与 `contract_family()`，
   所以「观测集合级」这一条在包内**无法自证**。
