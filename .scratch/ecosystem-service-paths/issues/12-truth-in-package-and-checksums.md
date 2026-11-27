@@ -45,3 +45,9 @@ Status: open
 * 票 20 第 2 问的口径 id 登记落在 `data/reference/resolution_sources.json`（14 条：合约族 / 产品 id / 粒度 / 窗口 / 备注 + 证据指针 + `known_gaps`）。该文件属 `data/reference/**` → **进 checksums 清单**，清单由 69 行变为 **70 行（只 +1 行）**，其余 69 行逐字节不变（`python scripts/checksums.py --check` → "OK: 70 files match the manifest"）。这条给票 02 的清单规则补了一个新样本：**参考文件进清单、新族数字不进清单**，两者的分界是「是不是参考表」而不是「是不是新族的产物」。
 * 新增 `scripts/verify_family_alignment.py` 把「包内 = 研究侧」脚本化（逐字段比对，不一致非零退出；120 项一致 / 1 项跳过）。它落在 `scripts/`，**不进** checksums 清单；`export/check.py` 本轮**未加新规则** —— 新族数字尚未被论文采用，不触发「论文采用该族数字」这个进入校验清单的触发条件。
 * 三个族模块的 docstring 现在各引用 `docs/data-sources.md`（五问清单与已登记的坑），行为未变。
+
+（2026-11-26 续，主案例冻结回归一键化）
+
+* 新增 `scripts/regress.py` 与 `data/reference/regression_baseline.sha256`：把「主案例 58 个产物逐位一致」从人工程序变成一条命令（`python scripts/regress.py --check` → `OK: 58/58 artefacts match the baseline`，任何差异返回码 1；负例已测：改一个月份标签 → `FAILED: 57/58 artefacts agree, 1 differ`）。哈希规则 = 文本产物 LF 归一、二进制产物（PDF/PNG）按原字节 → 基线在 Windows 与 Linux 上相同。基线覆盖 `data/processed/` + `figures/` + `tables/` 的已提交产物，**不含**路径 J 新族的两个产物（它们对着研究侧核验，见 `scripts/verify_family_alignment.py`）。
+* 基线文件落 `data/reference/**` → 进 checksums 清单，清单由 70 行变为 **71 行（只 +1 行）**。
+* 顺带一条可复用的实测：**当前工作树的 58 个产物与已提交的 git blob 逐字节相同（LF 归一后 0 处差异）** —— 即主案例在本次全部改动（`collect.py` 增量逻辑、三个族模块 docstring、新脚本）之后**没有任何行为改动**。

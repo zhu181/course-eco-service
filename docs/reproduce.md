@@ -120,6 +120,17 @@ git diff --stat                 # 期望：无输出
 `scripts/checksums.py` 覆盖 `data/raw/**`、`data/reference/**`（不含清单自身）、`figures/**`、`tables/**`
 与 `data/processed/` 中的已提交 summary JSON；重新计算清单用同一脚本不带 `--check`。
 
+主案例的**冻结回归**另有一层：`data/reference/regression_baseline.sha256` 记录 58 个已提交产物
+（`data/processed/`、`figures/`、`tables/`）的哈希，`scripts/regress.py --check` 逐个核对，任何差异都返回码 1：
+
+```powershell
+.venv\Scripts\python.exe scripts\regress.py --check   # 期望：OK: 58/58 artefacts match the baseline
+```
+
+文本产物按 LF 归一后哈希（Windows 上 pipeline 写出 CRLF，而仓库存 LF），二进制产物（PDF/PNG）按原字节哈希。
+路径 J 新族的产物**不在**这份基线里（它们对着研究侧核验，见 `scripts/verify_family_alignment.py`）。
+基线只在**有意**改动产物时才用 `--write` 重录。
+
 ## 6. 编译 PDF（可选，需 MiKTeX/TeX Live）
 
 ```powershell
