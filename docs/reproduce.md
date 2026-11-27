@@ -131,6 +131,24 @@ git diff --stat                 # 期望：无输出
 路径 J 新族的产物**不在**这份基线里（它们对着研究侧核验，见 `scripts/verify_family_alignment.py`）。
 基线只在**有意**改动产物时才用 `--write` 重录。
 
+### 5.1 一条命令跑完四项检查
+
+```powershell
+.venv\Scripts\python.exe scripts\check_all.py   # 期望：OK: 4 checks passed
+```
+
+四项检查都只用标准库、不联网：清单核对（`scripts/checksums.py --check`）、主案例冻结回归
+（`scripts/regress.py --check`）、包内与研究侧逐位对齐（`scripts/verify_family_alignment.py`）、
+口径登记表与源码一致（`scripts/check_convention_registry.py`）。
+CI（`.github/workflows/checks.yml`）跑的就是这一条，任何一项失败都返回码 1。
+
+### 5.2 改清单时的顺序（踩过的坑）
+
+**先提交内容改动 → 再把行尾还原成 LF → 最后重算清单。**
+还原行尾用的是 `git checkout-index -f -- <paths>`，它会把**未提交**的改动一起还原掉，
+所以只对本次没改过的路径用；否则刚改好的 `data/reference/**` 会被冲掉。
+
+
 ## 6. 编译 PDF（可选，需 MiKTeX/TeX Live）
 
 ```powershell
@@ -155,4 +173,5 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex   # 第二遍解析 \re
 | XeLaTeX 控制台出现字体回退警告（`Font shape ... undefined` / `Missing character`） | 字体回退噪声，通常不影响 PDF 内容 | 用 `\IfFontExistsTF` 已内置的回退链（Times New Roman → DejaVu Serif → Liberation Serif）；若出现 `Missing character` 且影响排版，安装对应字体后重编 |
 | `xelatex` 无法识别 | 未加入 `PATH` | 把 MiKTeX 的 `miktex\bin\x64` 加入 `PATH`（本机路径：`C:\Users\30922\AppData\Local\Programs\MiKTeX\miktex\bin\x64\`），或在终端里用完整路径调用 |
 | `export.check` 报 ERROR/WARN 非零 | 手稿与产物不一致（图号/表号/公式/引用/数字） | 按 `paper/submission-check.md` 的定位逐条修正 `paper/draft.md`，不要直接改生成物 |
+| `scripts/check_convention_registry.py` 报 `not named in data-sources.md` 或 `evidence path does not exist` | 口径登记表与 `docs/data-sources.md` 或源码对不上（多半是登记表改了、文档没改，或证据指向了被 gitignore 的临时目录） | 以源码为准改登记表，并同步 `docs/data-sources.md` 的第三节；证据只指向**入库**的文件 |
 | `git status` 出现 `paper/latex/main.tex` 差异 | `export.latex` 输出与提交版本不一致 | 说明 `paper/draft.md` 已被修改而未重生成；重跑 `--with-exports` 后再提交（手稿本身是唯一真源） |

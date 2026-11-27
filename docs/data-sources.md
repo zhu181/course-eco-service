@@ -44,6 +44,9 @@ report_type 3+4 的组合），换口径即换缓存键 —— 缓存掩盖口�
 登记表：`data/reference/resolution_sources.json`。字段 = 合约族 / 产品 id / 粒度 / 窗口 / 备注。
 下面的表是它的摘要，**细节以 JSON 为准**。
 
+改完这张表（或改了取数代码）要跑 `python scripts/check_convention_registry.py`：它检查每条证据指向的文件还在、
+每条口径 id 在两处都在、三个族模块的 docstring 还指着本文档。CI 也跑这一条。
+
 | 族 | 口径 id | 产品 | 粒度 | 窗口 |
 |---|---|---|---|---|
 | aw | `aviationweather_metar_routine` | AWC METAR 列表（合同引用的结算源） | 常规整点 METAR 的 hourly temperature remark（十分之一摄氏度） | 次日 + 30 小时（结算：次日首条观测发布或次日 23:59 ET 孰早） |
@@ -57,6 +60,9 @@ report_type 3+4 的组合），换口径即换缓存键 —— 缓存掩盖口�
 | 降水 | `acis_station_usw00094728`（**在用**） | ACIS 站点产品（纽约中央公园） | 站点日降水（in） | 合约月 |
 | 降水 | `metoffice_heathrow_text`（**在用**） | Met Office Heathrow 站点文本 | 月降水（mm，发布时临时值） | 合约月 |
 | 地震 | `usgs_fdsn_count` | USGS FDSN `event/1/count` | 固定震级阈值下的全球计数 | 美东时区窗口（夏令时感知边界） |
+| 基线 | `acis_maxt_daily_maximum` | ACIS `maxt` | **日极值**（与合同的例行整点观测粒度不同） | 各族的基线期 |
+| 基线 | `open_meteo_era5` | Open-Meteo ERA5 | **日极值**（同上，粒度不同） | 各族的基线期 |
+| 基线 | `usgs_fdsn_count_baseline` | USGS FDSN `event/1/count` | 固定震级阈值下的周计数 | 2016–2025 |
 
 **三族的实际取数方式**（口径 id 之外的组合，务必按这条走）：
 

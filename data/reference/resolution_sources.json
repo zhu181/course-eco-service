@@ -101,7 +101,7 @@
    "window": "observation day, UTC",
    "status": "part-of-pool",
    "note": "The contract judges a special by the leading text of the report, not by the report_type classification, so report_type=3 and report_type=4 together are the source pool and the regular-minute rule does the filtering for aw: keep the reports published on the station's routine minute, with the threshold at half the busiest publishing minute of that day. The ts and wu families take the whole pool.",
-   "evidence": "research/raw/heat_daily_truth.py regular_minute_rows; research/_cache/iem_family_rt34"
+   "evidence": "research/raw/heat_daily_truth.py regular_minute_rows; research/raw/heat_daily_truth.py (the cache key is built from the report-type set, not from the family)"
   },
   {
    "family": "temp_daily_aw",
