@@ -78,6 +78,17 @@
 - **真值口径必须只有一个实现（2026-11-26）。** 理由：族级复核器 `heat_daily_family_truth.py` 与样本面板重放 `heat_daily_sample_replay.py` 若各写一套取数逻辑，口径修一次要改两处，必然分叉（本次已经出现过：样本重放仍按城市默认站取数 → 11 月窗口 36 例假冲突 `acis_maxt_substitute`）。现抽出 `research/raw/heat_daily_truth.py`（含 `FAMILY_REPORTS`、`family_observations`、`truth_for_event`）作为唯一实现，两个脚本共用。
 - **缓存键必须带口径版本（2026-11-26）。** 理由：缓存目录从 `research/_cache/iem_family/` 拆成 `iem_family_rt3/`（aw，routine）与 `iem_family_rt34/`（ts/wu，routine + special）后，旧缓存不会再被新口径复用 —— 缓存掩盖口径变更，是这类错误最难发现的传播路径。
 
+
+- **2026-11-26（第五轮续，票 19/21）：路径 J 进包内，成为第三个包内族。** 形态与降水族、地震族同形：`pipeline/temp_daily_family.py`（读快照 + 外部真值表 → 族计数 / 按读法的自洽率 / 两种 Brier / truth hits 与 conflicts）、`collect.py` 新增 `temp_daily_high` Family、`reproduce.py` 新增默认关闭的 `--with-temp-daily-family`。快照落在 `data/raw/20261126T130920Z/`（三个结算窗口 290 事件 / 3190 腿），`data/reference/CHECKSUMS.sha256` 重算（66 → 69 行，只新增该快照的 3 行）。
+- **2026-11-26（第五轮续，票 21）：本族快照的重头是 Gamma 元数据，不是 CLOB 成交历史** —— 这条推翻了票据 21 的原假设。实测：日频历史 92 B/腿，全季 19,368 腿仅约 1.78 MB；而 Gamma 事件体 45–95 KB/事件，**2026-06 整月 292 事件实测 52,511 B/事件**（14.62 MB），去掉逐腿 `description`/`image`/`icon` 的投影体为 **38,640 B/事件**（10.76 MB，**省 26.4%**）→ 全季外推原始体约 92.5 MB、投影体约 68.1 MB。（先前写的「逐腿正文占原始载荷 83%」来自研究侧白名单探针，不是采集器的投影，已订正。）因此冻结快照取**三个结算窗口 + 投影体**（保留事件级正文），全量 1762 不收；采集器支持按日滚动增量（`--window`、`--resume-from`），实测续跑**只查 4 次、跳过 4 次**，且写出的快照是上一轮与新阶梯的**并集**（8 事件 / 88 腿 / 88 历史，slug 与事件 id 无重复），面板可逐日追加而不必一次收全。附带两条实测坑：CLOB `/prices-history` 拒绝 `endTs`（HTTP 400），截断只能在客户端做；小时频在**已结算的旧市场返回空序列**，故全季快照不能靠小时采样。
+- **2026-11-26（第五轮续，票 21）：面板族的稳定发现机制是 slug，不是标签或检索。** 路径 J 每天长出一条阶梯：没有单一标签、没有稳定检索结果集、也没有「抓完」的时刻，标签爬取只能得到任意切片、不能续跑、不能按日滚动。Gamma 的 `?slug=` 让 (城市, 日期) 精确映射到一个 slug，于是扫描是增量的、去重的（事件 id + slug）、可按日滚动的；标题正则留作守卫。实现为 `collect.py` 的 `SlugPanelFamily`（与既有 `Family.matches` 同语义）。
+- **2026-11-26（第五轮续，票 21）：读法是包内估计器的必需输入，不是默认约定。** `--reading` 为 `required`（`day_open` / `end_date`，可重复），当地日界由 `contract_time.local_day_start_utc` 给；`contract_time` 新增 10 个路径 J 城市时区。附带一条分辨率上的限定：**在日频序列上两种读法只对巴黎/首尔取到不同的点**（其余城市的当地开盘与结算时刻都落在观测日同一个 00:00Z 点），因此 146/150 与 147/150 的差别主要来自欧洲城市 —— 想看城内的日内重定价必须用小时频，而小时频对已结算老市场为空。
+- **2026-11-26（第五轮续，票 19/21）：包内族模块必须把两种估计量分开报。** `mean_market_brier`（对市场自己的结算档打分）与 `mean_truth_brier`（对真值档打分）在摘要里分列，并在 `estimands` 字段写明各自分数比较的对象。本族 290 个事件上两者**完全相等**（真值 290/290 落在赢家档），所以「市场自洽」在本族不是独立于真值的信息 —— 这本身就是一条结论。
+- **2026-11-27（第六轮续）：口径登记表必须逐条对回源码，否则它自己就是新的误差源。** 把 `docs/data-sources.md` 与 `data/reference/resolution_sources.json` 的每条断言对回源码后发现三处事实错误：①登记表把 IEM `report_type=3` 写成 aw 族的取法，实际**三族都取 3+4**、aw 再按常规发布分钟筛（`FAMILY_REPORTS` 三族都是 `ALL_REPORTS`，`regular_minute_rows` 只对 aw 生效）；②缓存目录不是 `rt3`/`rt34` 两套，而是按 report-type 集合命名的一套；③降水的 `Xthr` 区域 id 族里**只有 `SEWthr` 在用**，纽约走站点产品 `USW00094728`。同一根问题还暴露出 `research/raw/heat_daily_truth.py` 的模块 docstring 仍写着「aw 只取 rt3」，与实现相反 → 一并订正（**只改注释，行为未动**）。登记表新增 `status` 字段（`active` / `part-of-pool` / `example`）与一条 `iem_regular_minute_rule`，共 15 条。教训写下来：**「登记」不是「抄一遍记忆」，每条断言都要有一个可点的证据指针。**
+- **2026-11-26（第五轮续，票 20 第 1/2 问）：口径纪律的落点是「一份清单 + 一份机器可读登记」。** 「取真值前必须回答的五问」写成 `docs/data-sources.md`（新建），而不是塞进 `docs/agents/domain.md` —— 后者是**领域词汇与 ADR 的消费指南**（`GLOSSARY.md` + `docs/adr/`），而五问是**取数前的动作清单**，与 `docs/data-availability.md`（数据从哪来）、`docs/reproduce.md`（怎么跑）同属一份「怎么做事」的文档。口径 id 落 `data/reference/resolution_sources.json`（字段 = `convention_id` / 合约族 / 产品 id / 粒度 / 窗口 / 备注 + 证据指针 + `known_gaps`），这样取数脚本不再各写各的；三个族模块的 docstring 各加一行引用（只改 docstring，行为不变）。代价要说清：该文件落在 `data/reference/**` → **进 checksums 清单**（69 → 70 行，只 +1 行）。
+- **2026-11-26（第五轮续）：「主案例逐位一致」要有一条命令，而不是一次人工程序。** 2026-11-26 这轮改了三处（`collect.py` 的增量/续跑逻辑、三个族模块的 docstring、两个新脚本），每次都要手工比对 58 个产物；现在有了 `scripts/regress.py` + `data/reference/regression_baseline.sha256`（`--check` 逐个核对，差异即非零退出）。哈希规则选「文本 LF 归一、二进制按原字节」，理由是 Windows 工作树写出的文本是 CRLF 而仓库存 LF —— 归一后基线跨平台一致，PDF/PNG 逐字节比。附带一条实测：当前工作树的 58 个产物与已提交的 git blob **逐字节相同**，即这轮全部改动**零行为改动**。
+- **2026-11-26（第五轮续）：「包内 = 研究侧」不能只靠人记得复算，要脚本化。** 新增 `scripts/verify_family_alignment.py`：包内 `data/processed/temp_daily_family_summary.json` 与研究侧 `research/raw/heat_daily_sample/window_*/summary.json`、`research/raw/heat_daily_family_truth/window_*/summary.json` 逐字段比对，不一致则**非零退出**（并附负例测试）。当前 **120 项一致 / 1 项跳过**（ts 族无研究侧价格级重放，只在结算级比对，脚本显式报出而非隐藏）。顺带查出一处口径差异并写进脚本：包内 `mean_price_sum` 的分母是**自洽行**（11 月 aw 窗口 146 行），研究侧是**至少一条腿有成交的行**（同窗口 148 行）—— 两个数本就该不同，但所有被打分的值一致，差异只来自分母。
+
 ## Fog
 * 温度排名族的历史名次真值带 as-of 问题：结算语义要求「只用结算时点已存在的年份」，而 GISTEMP 现行 vintage 会事后修订（仓库已记录 6 个 vintage 冲突月）→ 排名真值该用首发值还是现行值，与票 12 的真值 as-of 问题是同一类。
 * `first_release_snapshot` 是「该值第一次出现在本仓库快照里的时刻」，不是官方发布时刻（2024-04 的值到 2024-05-11 才出现在快照里，而常规发布是次月 8 日左右）→ 快照滞后会让「endDate 在发布前」的判定偏保守，需要量化这个代理误差。
@@ -148,4 +159,16 @@
 
 * `pipeline/precip_family.py` 新增 `truth_bucket_index`（与腿序无关的真值档查找）；Seattle 真值改用区域产品 `SEWthr`（`truth_kind="exact"`），包内摘要重算后 `truth_in_winner_bucket` 30、`truth_conflicts` 0。
 
+* `src/course_eco_service/pipeline/temp_daily_family.py` — 城市日最高温族（面板族；读法 `--reading` 必需；族计数 wu/ts/aw；两种 Brier 分列；真值档查找与腿序无关）。
+* `src/course_eco_service/pipeline/buckets.py` 新增 `parse_temperature_band`（2 °F 档 / 1 °C 档 / 负值 / 单位剥离；`parse_bucket` 未动）。
+* `src/course_eco_service/pipeline/contract_time.py` 新增路径 J 10 城的时区与 `local_day_start_utc`（当地日界）。
+* `collect.py` 新增 `SlugPanelFamily` 与 Family `temp_daily_high`（slug 模板扫描 + 增量去重 + 逐腿副本投影；`--resume-from` **续跑写并集**（旧事件与旧价格历史一并带入，只补新阶梯的价格），manifest 记 `sweep`（查询数/跳过数/命中数）与 `raw_events_bytes`/`projected_events_bytes`）。实测：整月 300 次 slug 查询命中 292 事件（缺的 8 个正是 2026-06-18），续跑只查 4 次、跳过 4 次并写出 8 事件 / 88 腿 / 88 历史的自洽快照）。
+* `reproduce.py` 新增开关（默认关闭）：`--with-temp-daily-family`。
+* `research/raw/heat_daily_family_tables.py` — 把三个结算窗口的既有研究产物合并成包内可读的真值表与气候学表（`research/raw/heat_daily_family/truth_table.csv` 290 行、`climatology_table.csv` 290 行）。
+
 * `research/raw/heat_daily_truth.py` — 路径 J 真值口径的**唯一实现**（族 → 站点 / 观测集合 / 取整顺序；`FAMILY_REPORTS`、`family_observations`、`truth_for_event`）。族级复核器与样本重放共用它。
+
+* `docs/data-sources.md` — 「取真值前必须回答的五问」清单 + 五类取数误差的实证表 + 已登记的坑（ACIS 区域产品只能按 id 查、合同判 SPECI 看报文文本首部、常规发布分钟判据、缓存键带口径版本、气候学基线非同源）。三个族模块的 docstring 引用它。
+* `data/reference/resolution_sources.json` — 口径 id 的机器可读登记（合约族 / 产品 id / 粒度 / 窗口 / 备注 / 证据指针 + `known_gaps`）：降水 5 条、地震 1 条、高温 4 条、气候学基线 3 条。落 `data/reference/**` → 进 checksums 清单。
+* `scripts/verify_family_alignment.py` — 包内族摘要 vs 研究侧 summary 的逐字段比对（不一致非零退出；含负例自测）。当前 120 项一致、1 项跳过（ts 族无价格级重放）。
+* `scripts/regress.py` + `data/reference/regression_baseline.sha256` — 主案例冻结回归一键化：58 个已提交产物的哈希基线（文本 LF 归一、二进制按原字节），`--check` 不一致即非零退出；基线**不含**路径 J 新族产物（那部分由 `verify_family_alignment.py` 对研究侧核验）。

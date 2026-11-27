@@ -21,23 +21,27 @@ import it so that the two never disagree about what the truth is.
 Two details decide whether a reconstruction lands in the bracket the market
 resolved to:
 
-* the **observation set**.  Each family has its own source and therefore its
-  own set of observations:
-  - the ``aw`` shape names the AviationWeather METAR listing, where a
-    report counts as routine unless its line *begins* with ``SPECI``.  The
-    IEM archive separates the two by report type, so the ``aw`` shape takes
-    the routine reports only (``report_type=3``).  Taking the specials as
-    well overstates the day by one degree on the days when a peak-wind or
-    thunderstorm report carries the highest reading; that single case
-    explained the one residual conflict in the November window.
+* the **observation set**.  The IEM archive separates routine reports from
+  off-hour ones by report type (``3`` and ``4``), but the contract does not
+  use that classification: the ``aw`` shape calls a report routine when its
+  listing line does not begin with ``SPECI``, and the IEM feed carries no
+  such label.  The source pool is therefore always ``report_type=3``
+  **and** ``report_type=4``, and the family then filters that pool:
+  - the ``aw`` shape keeps the reports published on the station's regular
+    publishing minutes (see :func:`regular_minute_rows`).  Taking the
+    routine reports only (``report_type=3``) would drop the off-hour
+    routine reports, which the contract does not exclude -- the Seoul
+    station's half-hourly ``:30`` reports are the known case.  Taking
+    every report without the minute rule overstates the day by one degree
+    on the days when a peak-wind or thunderstorm report carries the
+    highest reading.
   - the ``ts`` and ``wu`` shapes resolve on a *table of all times* of the
     day -- the NWS timeseries page and the Wunderground daily observations
-    table both list every observation of the day, specials included.  They
-    therefore take the routine and the special reports together
-    (``report_type=3`` and ``report_type=4``).  Asking for the routine
-    reports alone drops the off-hour observations, which is where the
-    hottest value of a convective day usually sits; that error alone
-    produced five spurious one-degree conflicts in the July window.
+    table both list every observation of the day, specials included -- so
+    they keep the whole pool.  Asking for the routine reports alone drops
+    the off-hour observations, which is where the hottest value of a
+    convective day usually sits; that error alone produced five spurious
+    one-degree conflicts in the July window.
 * the **rounding order**.  The ``aw`` shape rounds once, after converting
   the tenth of a degree Celsius; the ``ts``/``wu`` shapes round each
   observed whole-degree value.

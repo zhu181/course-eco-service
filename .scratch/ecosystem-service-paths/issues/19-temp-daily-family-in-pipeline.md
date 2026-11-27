@@ -1,7 +1,7 @@
 # 路径 J（城市日最高温阶梯）：入库边界、服务侧逐日流量接口写到什么程度
 
 Type: task
-Status: open
+Status: resolved
 
 ## Question
 
@@ -24,4 +24,22 @@ Status: open
 
 ## Answer
 
-（待答）
+（2026-11-26，票 19；配套实测见票 21）
+
+**1. 入库边界：进。** 路径 J 现在是包内第三族，与降水族、地震族同形：
+
+* `src/course_eco_service/pipeline/temp_daily_family.py`（新）—— 读快照 + 外部真值表 → 与既有族同形状的摘要（族计数、按读法的自洽率、两种 Brier、truth hits / conflicts），读法 `--reading` 是必需输入；
+* `src/course_eco_service/pipeline/collect.py` —— 新增 `SlugPanelFamily` 与 `temp_daily_high` Family，slug 模板扫描 + 事件 id 去重 + `--resume-from` 增量（发现机制与理由见票 21 第 5 点与代码注释）；
+* `src/course_eco_service/reproduce.py` —— 新增 `--with-temp-daily-family`，**默认关闭**，与 `--with-precip-family` / `--with-earthquake-family` 一致；
+* `src/course_eco_service/pipeline/contract_time.py` —— 新增 10 个路径 J 城市的时区与 `local_day_start_utc`（当地日界），既有城市行为不变；
+* `src/course_eco_service/pipeline/buckets.py` —— 新增 `parse_temperature_band`（2 °F 档 / 1 °C 档 / 负值 / 单位剥离），`parse_bucket` 一字未动。
+
+快照粒度：**三个结算窗口（290 事件 / 3190 腿）**，不收全量 1762 —— 实测全量投影体仍有 60 MB 量级，而三窗口已覆盖「族级结算复现 210/210」与「150 事件面板」两处验收证据，且采集器支持按日滚动增量。冻结快照落在 `data/raw/20261126T130920Z/`（events.json 11.73 MB + histories.json 294 KB），已重算 `data/reference/CHECKSUMS.sha256`（新增 3 行，其余 66 行不变）。
+
+**2. 真值侧放哪：留在 `research/`（票 02 不变），包内只以 `--truth` / `--climatology` CSV 接入。** IEM / AviationWeather 的抓取逻辑**没有**搬进包内：合同同源产品的抓取有 IEM 429 限流、有缓存与产品级口径（`report_type=3` 例行 / `report_type=4` 含 special / 合同判 SPECI 看报文文本首部），它属于口径纪律的一部分，而口径纪律本身还没定清单与口径 id 的登记位置（票 20）。本次只在研究侧新增 `research/raw/heat_daily_family_tables.py`：把三个窗口的既有研究产物合并成包内可读的真值表与气候学表（`research/raw/heat_daily_family/truth_table.csv` 290 行、`climatology_table.csv` 290 行，九月基线按同一套 ACIS `maxt` / ERA5 口径补齐以保证三族可比）。**口径 id 登记（`data/reference/resolution_sources.json`）本次不做**，留在票 20。
+
+**3. 服务侧写到哪一步：本票不写服务侧。** 服务侧乘接（剂量反应系数 × 人群暴露 × 逐日超额暴露概率）需要两个仓库外的量，且与路径 A 的终止条件差异、以及暴露量口径偏差（城市单点最高温 vs 人口加权暴露）都还需要人工决断；这类分歧按分工停在票 18/22，不在本票自行扩大范围。本票只保证包内**给出了逐日超额暴露概率所需的输入**：按读法自洽的市场隐含分布（`day_open` 是当日开盘前的诚实 nowcast 读法）与同源的外部真值表。
+
+**4. 是否进论文正文：不进。** 新族数字按票 02 不进论文正文、不进 `data/processed/` 的 checksums 清单；本族数字的正文采用（含 nowcast 读法与「优势相对气候学只是中等」的限定句）等票 18/22 的路线决断。
+
+**验收证据**（`data/processed/temp_daily_family_summary.json`，快照 `data/raw/20261126T130920Z/`，读法 day_open + end_date）：契约 290 / 已结算 290 / 划分通过 290 / 真值命中 290 / 真值冲突 0；族计数 wu 70、ts 70、aw 150，族级结算复现 **wu 70/70、ts 70/70、aw 150/150**；aw 族 150 事件面板自洽 146/150 与 147/150，market Brier **0.5910487525430259 / 0.5741838063349481**，truth Brier 同值，气候学 1.1663752732367267 / 1.1682878963044874，胜 132/150 与 133/150 —— 与研究侧 `research/raw/heat_daily_sample/window_1110_1124/summary.json` 逐位一致。主案例冻结回归：改动前后 `reproduce.py` 默认路径 58 个产物全部一致（`data/processed/implied_scores.csv` 32 行逐位一致，即 31/31 行）。

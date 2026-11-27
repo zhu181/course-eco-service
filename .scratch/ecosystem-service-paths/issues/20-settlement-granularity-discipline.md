@@ -20,4 +20,28 @@ Status: open
 
 ## Answer
 
-（待答）
+（2026-11-26，部分可答 —— 票 19/21 的落地把其中两条纪律变成了包内可检查的形式，但清单落点与口径 id 登记仍未决，票保持 open）
+
+**已经落地（本次）：**
+
+* **族别级**：包内族模块按合同的 `resolutionSource` 判定结算族（`aviationweather.gov` → aw、`weather.gov/wrh/timeseries` → ts、`wunderground.com` → wu），并把族计数、族级真值命中（wu 70/70、ts 70/70、aw 150/150）与族级读法统计分开写进摘要。**用错族的源重建**因此在包内是可查的字段，而不是靠人记。
+* **观测集合级**：仍由研究侧实现（`research/raw/heat_daily_truth.py` 的 `regular_minute_rows()` 与 `FAMILY_REPORTS`），包内只以 `--truth` 外部真值表接入；包内因此**看不到**观测集合本身，只看到按口径标注的 `truth_kind`（`aw_aw_remark_max_then_convert` / `wu_wu_observed_whole_degrees` / `ts_ts_observed_whole_degrees`）——这既是票 02 的边界，也说明「观测集合级」这一条在包内**无法自证**。
+* **粒度级 / 产品级 / 时间级**：本次没有新增机制。基线仍用 ACIS `maxt` 与 ERA5（粒度不同），所以气候学比较是「非同源基线」比较；模块摘要的 `estimands` 字段逐条写明每个 Brier 的比较对象，是这条纪律在**结论措辞**上的落地，而不是在**取数**上的落地。
+
+**仍未决（本票其余部分）：**
+
+1. 「取真值前必须回答的五问」清单落在哪里（`docs/agents/domain.md` 还是新建 `docs/data-sources.md`），以及是否在每个族模块的 docstring 里引用 —— 本次未写。
+2. 口径 id 登记（`data/reference/resolution_sources.json`：合约族 / 产品 id / 粒度 / 窗口 / 备注）—— 本次未做。已知的必须登记项：IEM `report_type=3` 与 `report_type=4`、合同判 SPECI 看报文文本首部而非 `report_type`、AviationWeather METAR 的「次日 + 30 小时」窗口、ACIS 区域产品 id 只能用 id 查。
+3. 真值侧（取数 + 缓存 + 口径 id）是否落地成包内模块（`pipeline/truth_sources.py`）—— 本次明确**不搬**：高温族真值要 IEM 限流退避、要三套缓存，而票 02 已定「真值侧暂留 research/」；在清单与口径 id 落地之前搬进包内，等于把口径纪律散落进包内代码。
+
+（2026-11-26 续，第 1、2 问已决；票保持 open）
+
+**第 1 问：清单落在 `docs/data-sources.md`（新建），不在 `docs/agents/domain.md`。** 理由：`docs/agents/domain.md` 是**领域词汇与 ADR 的消费指南**（指向 `GLOSSARY.md` 与 `docs/adr/`），而五问是**取数前的动作清单**，与 `docs/data-availability.md`（数据从哪来）、`docs/reproduce.md`（怎么跑）同属一份「怎么做事」的文档 —— 放进 domain.md 会把「动作」与「术语」混在一处。新文件含：一句话摘要、五问表（每问带本仓库的反例）、五类取数误差与已发生的损失表（含缓存键必须带口径版本）、口径 id 登记摘要表、已登记的坑 7 条（合同判 SPECI 看报文文本首部而不看 `report_type`；常规观测判据是「该站常规发布分钟」、阈值 = 当日最忙发布分钟的一半；ACIS 区域产品只能用 id 查；AWC METAR 列表默认即常规集且 `type=SPECI`/`type=METAR` 返回 400；aw 的 T 组温度格式；气候学基线非同源；ts/wu 是等价重建）、包内引用点、边界。**三个族模块的 docstring 各加一行引用**（`pipeline/temp_daily_family.py`、`pipeline/precip_family.py`、`pipeline/earthquake_family.py`；**只改 docstring，行为不变**，主案例未动）。
+
+**第 2 问：口径 id 落 `data/reference/resolution_sources.json`。** 字段 = `convention_id` / 合约族 / 产品 id / 粒度 / 窗口 / 备注 + 证据指针（研究侧文件或文档行）+ 顶层 `known_gaps` + `status`（`active` 在用 / `part-of-pool` 只是源池的一半 / `example` 同 id 族的例子）。现有 15 条：降水 5（`SEWthr` 区域产品在用，`NYCthr` / `SEAthr` 只是同 id 族的例子，`USW00094728` 站点产品在用，Met Office Heathrow 文本在用）、地震 1（USGS FDSN count + 夏令时感知边界 + 研究重放固定 −4h 偏移只在 11 月窗口差 1 小时）、高温 5（AWC METAR 常规集、IEM `report_type=3`、IEM `report_type=4`、仓内规则 `iem_regular_minute_rule`、NWS timeseries、Wunderground 日观测）、气候学基线 3（ACIS `maxt`、Open-Meteo ERA5、USGS 2016–2025）。**代价**：`data/reference/**` 全树在 `scripts/checksums.py` 覆盖内 → 清单 **69 → 70 行（只 +1 行）**。
+
+**第 2 问的第二次订正（2026-11-27，事实核对）**：把登记表的每条断言逐条对回源码后，改了三处事实错误 ——（a）`report_type=3` **不是** aw 族的取法：三族实际都取 `3+4`，aw 再按**常规发布分钟**筛（`FAMILY_REPORTS` 三族都是 `ALL_REPORTS`，`regular_minute_rows` 只对 aw 生效），只取 rt3 会丢韩国的半小时常规报（Seoul 2026-11-15：市场赢家档 16 °C vs 我方 15 °C）；（b）缓存目录不是 `iem_family_rt3/` + `iem_family_rt34/` 两套，而是**按 report-type 集合命名**的一套（现为 `research/_cache/iem_family_rt34/`）；（c）降水的 `Xthr` 区域 id 族里**只有 `SEWthr` 在用**（纽约走站点产品 `USW00094728`），`NYCthr` / `SEAthr` 降级为 `status: example`。同时修正了 `research/raw/heat_daily_truth.py` 的模块 docstring —— 它还写着「aw 只取 report_type=3」，与实现相反（**只改注释，行为未动**）。
+
+**同时把「包内 = 研究侧」脚本化。** 新增 `scripts/verify_family_alignment.py`：包内 `data/processed/temp_daily_family_summary.json` 与研究侧 `research/raw/heat_daily_sample/window_*/summary.json`、`research/raw/heat_daily_family_truth/window_*/summary.json` 逐字段比对，**不一致非零退出**（已跑负例：改一个 `mean_market_brier` → `FAILED: 1 comparison(s) differ`，退出码 1）。当前 **120 项一致 / 1 项跳过**；跳过项是 ts 族（九月窗口没有研究侧价格级重放，只在结算级比对），脚本**显式报出**而不是隐藏。顺带查出并记录一处口径差异：包内 `mean_price_sum` 的分母是**自洽行**（11 月 aw 窗口 146 行），研究侧是**至少一条腿有成交的行**（同窗口 148 行）—— 差异只来自分母，所有被打分的值一致。
+
+**仍未决：** 第 3 问（真值侧是否落成包内模块 `pipeline/truth_sources.py`）与第 4 问（写进论文方法学到什么程度，措辞需核对 `paper/wording-check.md` 的红线）**本轮不决** —— 前者与票 02 的边界一致（真值侧暂留 `research/`），后者需人工决断。另需说明：本轮把清单与口径 id 落地后，「观测集合级」这一条在包内**仍无法自证**（包内只看到按口径标注的 `truth_kind`），这一点已写进 `resolution_sources.json` 的 `known_gaps`。

@@ -18,7 +18,7 @@ are written out explicitly.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 MONTH_NAMES = {
     "january": 1,
@@ -98,7 +98,42 @@ def city_offset_hours(city: str, moment: datetime) -> int:
         return 8
     if city == "seoul":
         return 9
+    # The city daily high-temperature ladders (path J) settle in ten more
+    # cities: four US eastern, three central, one mountain, one pacific,
+    # one European and Seoul. They use the same rules as the cities above.
+    if city in {"atlanta", "miami"}:
+        return -4 if _us_is_dst(moment) else -5
+    if city in {"chicago", "dallas", "houston"}:
+        return -5 if _us_is_dst(moment) else -6
+    if city == "denver":
+        return -6 if _us_is_dst(moment) else -7
+    if city in {"los angeles", "los-angeles"}:
+        return -7 if _us_is_dst(moment) else -8
+    if city == "paris":
+        return 2 if _eu_is_dst(moment) else 1
     raise ValueError(f"unknown settlement city: {city}")
+
+
+def local_day_start_utc(city: str, day: date) -> datetime:
+    """The UTC instant at which the local calendar day ``day`` starts in ``city``.
+
+    The city daily high-temperature ladders (path J) are read at two points:
+    the local open of the observation day and the contract's own end date.
+    The first one needs the local day boundary, so it is derived here from the
+    same city offsets the rest of the analysis layer uses.
+
+    The offset is the one in force at the local midnight itself, so a day that
+    contains a daylight-saving switch is resolved by a second pass.
+    """
+    naive = datetime(day.year, day.month, day.day, tzinfo=timezone.utc)
+    offset = city_offset_hours(city, naive)
+    for _ in range(2):
+        candidate = naive - timedelta(hours=offset)
+        offset_at_candidate = city_offset_hours(city, candidate)
+        if offset_at_candidate == offset:
+            break
+        offset = offset_at_candidate
+    return naive - timedelta(hours=offset)
 
 
 def local_date(moment: datetime, city: str) -> datetime:

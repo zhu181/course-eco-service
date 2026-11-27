@@ -1,0 +1,152 @@
+{
+  "contracts": 290,
+  "settled": 290,
+  "partition_ok": 290,
+  "truth_available": 290,
+  "truth_in_winner_bucket": 290,
+  "truth_conflicts": 0,
+  "family_counts": {
+    "wu": 70,
+    "aw": 150,
+    "ts": 70
+  },
+  "family_truth": {
+    "wu": {
+      "contracts": 70,
+      "truth_available": 70,
+      "truth_hits": 70,
+      "truth_conflicts": 0
+    },
+    "aw": {
+      "contracts": 150,
+      "truth_available": 150,
+      "truth_hits": 150,
+      "truth_conflicts": 0
+    },
+    "ts": {
+      "contracts": 70,
+      "truth_available": 70,
+      "truth_hits": 70,
+      "truth_conflicts": 0
+    }
+  },
+  "family_readings": {
+    "aw": {
+      "day_open": {
+        "complete": 148,
+        "coherent": 146,
+        "scored": 146,
+        "mean_price_sum": 1.0283287671232877,
+        "mean_market_brier": 0.5910487525430259,
+        "mean_truth_brier": 0.5910487525430259,
+        "mean_climatology_brier": 1.1663752732367267,
+        "mean_climatology_truth_brier": 1.1663752732367267,
+        "beats_climatology": 132,
+        "beats_climatology_market_estimate": 132
+      },
+      "end_date": {
+        "complete": 150,
+        "coherent": 147,
+        "scored": 147,
+        "mean_price_sum": 1.0261938775510204,
+        "mean_market_brier": 0.5741838063349481,
+        "mean_truth_brier": 0.5741838063349481,
+        "mean_climatology_brier": 1.1682878963044874,
+        "mean_climatology_truth_brier": 1.1682878963044874,
+        "beats_climatology": 133,
+        "beats_climatology_market_estimate": 133
+      }
+    },
+    "ts": {
+      "day_open": {
+        "complete": 70,
+        "coherent": 70,
+        "scored": 70,
+        "mean_price_sum": 1.0368857142857142,
+        "mean_market_brier": 0.6493028529804891,
+        "mean_truth_brier": 0.6493028529804891,
+        "mean_climatology_brier": 1.0981340511002715,
+        "mean_climatology_truth_brier": 1.0981340511002715,
+        "beats_climatology": 59,
+        "beats_climatology_market_estimate": 59
+      },
+      "end_date": {
+        "complete": 70,
+        "coherent": 70,
+        "scored": 70,
+        "mean_price_sum": 1.034,
+        "mean_market_brier": 0.6455995121831101,
+        "mean_truth_brier": 0.6455995121831101,
+        "mean_climatology_brier": 1.0981340511002715,
+        "mean_climatology_truth_brier": 1.0981340511002715,
+        "beats_climatology": 59,
+        "beats_climatology_market_estimate": 59
+      }
+    },
+    "wu": {
+      "day_open": {
+        "complete": 70,
+        "coherent": 70,
+        "scored": 70,
+        "mean_price_sum": 1.0384357142857144,
+        "mean_market_brier": 0.6941050628998201,
+        "mean_truth_brier": 0.6941050628998201,
+        "mean_climatology_brier": 1.0277662856538412,
+        "mean_climatology_truth_brier": 1.0277662856538412,
+        "beats_climatology": 58,
+        "beats_climatology_market_estimate": 58
+      },
+      "end_date": {
+        "complete": 70,
+        "coherent": 70,
+        "scored": 70,
+        "mean_price_sum": 1.0300714285714285,
+        "mean_market_brier": 0.670176376085791,
+        "mean_truth_brier": 0.670176376085791,
+        "mean_climatology_brier": 1.0277662856538412,
+        "mean_climatology_truth_brier": 1.0277662856538412,
+        "beats_climatology": 57,
+        "beats_climatology_market_estimate": 57
+      }
+    }
+  },
+  "readings": {
+    "day_open": {
+      "complete": 288,
+      "coherent": 286,
+      "scored": 286,
+      "mean_price_sum": 1.0328968531468532,
+      "mean_market_brier": 0.6305303216185435,
+      "mean_truth_brier": 0.6305303216185435,
+      "mean_climatology_brier": 1.1157475995291959,
+      "mean_climatology_truth_brier": 1.1157475995291959,
+      "beats_climatology": 249,
+      "beats_climatology_market_estimate": 249
+    },
+    "end_date": {
+      "complete": 290,
+      "coherent": 287,
+      "scored": 287,
+      "mean_price_sum": 1.0290435540069687,
+      "mean_market_brier": 0.6150150930664127,
+      "mean_truth_brier": 0.6150150930664127,
+      "mean_climatology_brier": 1.1169036387789113,
+      "mean_climatology_truth_brier": 1.1169036387789113,
+      "beats_climatology": 249,
+      "beats_climatology_market_estimate": 249
+    }
+  },
+  "estimands": {
+    "mean_market_brier": "market implied distribution scored against the market's own settlement band (the winning leg)",
+    "mean_truth_brier": "market implied distribution scored against the truth band (the band that contains the reconstructed observation)",
+    "mean_climatology_brier": "climatology distribution scored against the market's own settlement band",
+    "mean_climatology_truth_brier": "climatology distribution scored against the truth band"
+  },
+  "reading_convention": {
+    "day_open": "price at the local open of the observation day, before the day produced its own weather (honest nowcast reading)",
+    "end_date": "price at the contract settlement instant (contaminated by the settlement print on the winning leg)"
+  },
+  "snapshot": "data\\raw\\20261126T130920Z",
+  "truth_table": "research\\raw\\heat_daily_family\\truth_table.csv",
+  "climatology_table": "research\\raw\\heat_daily_family\\climatology_table.csv"
+}

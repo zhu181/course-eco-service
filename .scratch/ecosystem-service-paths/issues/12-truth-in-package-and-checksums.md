@@ -27,3 +27,27 @@ Status: open
 * 本票与票 02 的关系：票 02 resolved 时写明「若论文以后采用新族的数字，需再开一票把真值侧搬进包内并补校验规则」——本票就是那一张。
 
 ## Comments
+
+## Answer
+
+（2026-11-26，部分可答 —— 票 19/21 的落地让「checksums 规则」这一条有了一个新样本，但「真值侧搬进包内」仍未决，票保持 open）
+
+**已经明确的部分（本次）：**
+
+* 新族产物 `data/processed/temp_daily_family_scores.csv` 与 `data/processed/temp_daily_family_summary.json` **不进** `scripts/checksums.py` 的清单（`PROCESSED_FILES` 仍是固定的 11 个已采用摘要，本次未增删），符合票 02「新族数字不进正文、不进 checksums 清单」的决定；`export/check.py` 本次也未加新规则（新族数字尚未被论文采用）。
+* 但**快照必须进**：路径 J 的冻结快照落在 `data/raw/20261126T130920Z/`，属 `data/raw/**` 全覆盖范围，故 `data/reference/CHECKSUMS.sha256` 已重算 —— 从 66 行变成 69 行，**只新增该快照的 3 行，其余 66 行逐字节不变**（`python scripts/checksums.py --check` → "OK: 69 files match the manifest"）。这条实测给出一个可复用的注意点：清单必须按 **LF 归一化后的内容**计算（在 Windows 工作树里 pipeline 写出的文件是 CRLF，而仓库里已提交的清单对应的是 LF/git blob 内容），否则会整份清单抖动。
+* 真值表与气候学表留在 `research/raw/heat_daily_family/`（`truth_table.csv` 290 行、`climatology_table.csv` 290 行），包内以 `--truth` / `--climatology` 读取 —— 与票 02 一致，且**没有**把 IEM / AviationWeather 的抓取搬进包内。
+
+**仍未决：** 真值侧（取数 + 缓存 + 口径 id + 多年基线）是否落地为包内模块（票 20 第 3 问），以及新族数字何时被论文采用、届时 `export/check.py` 需要补哪几条一致性规则。这两项都需要人工决断，本次不自行扩大范围。
+
+（2026-11-26 续，口径 id 登记落地）
+
+* 票 20 第 2 问的口径 id 登记落在 `data/reference/resolution_sources.json`（14 条：合约族 / 产品 id / 粒度 / 窗口 / 备注 + 证据指针 + `known_gaps`）。该文件属 `data/reference/**` → **进 checksums 清单**，清单由 69 行变为 **70 行（只 +1 行）**，其余 69 行逐字节不变（`python scripts/checksums.py --check` → "OK: 70 files match the manifest"）。这条给票 02 的清单规则补了一个新样本：**参考文件进清单、新族数字不进清单**，两者的分界是「是不是参考表」而不是「是不是新族的产物」。
+* 新增 `scripts/verify_family_alignment.py` 把「包内 = 研究侧」脚本化（逐字段比对，不一致非零退出；120 项一致 / 1 项跳过）。它落在 `scripts/`，**不进** checksums 清单；`export/check.py` 本轮**未加新规则** —— 新族数字尚未被论文采用，不触发「论文采用该族数字」这个进入校验清单的触发条件。
+* 三个族模块的 docstring 现在各引用 `docs/data-sources.md`（五问清单与已登记的坑），行为未变。
+
+（2026-11-26 续，主案例冻结回归一键化）
+
+* 新增 `scripts/regress.py` 与 `data/reference/regression_baseline.sha256`：把「主案例 58 个产物逐位一致」从人工程序变成一条命令（`python scripts/regress.py --check` → `OK: 58/58 artefacts match the baseline`，任何差异返回码 1；负例已测：改一个月份标签 → `FAILED: 57/58 artefacts agree, 1 differ`）。哈希规则 = 文本产物 LF 归一、二进制产物（PDF/PNG）按原字节 → 基线在 Windows 与 Linux 上相同。基线覆盖 `data/processed/` + `figures/` + `tables/` 的已提交产物，**不含**路径 J 新族的两个产物（它们对着研究侧核验，见 `scripts/verify_family_alignment.py`）。
+* 基线文件落 `data/reference/**` → 进 checksums 清单，清单由 70 行变为 **71 行（只 +1 行）**。
+* 顺带一条可复用的实测：**当前工作树的 58 个产物与已提交的 git blob 逐字节相同（LF 归一后 0 处差异）** —— 即主案例在本次全部改动（`collect.py` 增量逻辑、三个族模块 docstring、新脚本）之后**没有任何行为改动**。

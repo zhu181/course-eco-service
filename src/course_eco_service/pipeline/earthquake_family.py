@@ -1,5 +1,10 @@
 """Weekly earthquake count ladders: window arithmetic and the read-time profile.
 
+The truth conventions behind this family (contract family, product id,
+granularity, window) are registered in ``data/reference/resolution_sources.json``;
+the five questions to answer before calling a truth conflict a market error
+are written down in ``docs/data-sources.md``.
+
 The weekly count ladders ask how many earthquakes above a magnitude threshold
 occurred worldwide inside a one-week window, and settle against the USGS
 catalogue.  Two properties of this family make it the most instructive one in
