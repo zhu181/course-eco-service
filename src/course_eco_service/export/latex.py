@@ -1110,7 +1110,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.check_only:
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(tex, encoding="utf-8")
+        out.write_text(tex, encoding="utf-8", newline="\n")
 
     print("latex export")
     print("  source      : %s" % report["draft"])

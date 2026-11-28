@@ -1566,7 +1566,7 @@ def write_report(result: dict[str, Any], out_path: str | Path) -> Path:
             )
         lines.append("")
 
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return out
 
 

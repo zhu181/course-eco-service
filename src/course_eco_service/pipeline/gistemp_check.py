@@ -56,7 +56,7 @@ def fetch_gistemp(force_download: bool = False) -> tuple[dict[tuple[int, int], f
         with urllib.request.urlopen(request, timeout=60) as response:
             text = response.read().decode("utf-8", errors="replace")
         GISTEMP_CACHE.parent.mkdir(parents=True, exist_ok=True)
-        GISTEMP_CACHE.write_text(text, encoding="utf-8")
+        GISTEMP_CACHE.write_text(text, encoding="utf-8", newline="\n")
 
     monthly: dict[tuple[int, int], float] = {}
     annual: dict[int, float] = {}
@@ -165,7 +165,7 @@ def main() -> None:
         ),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(
         json.dumps(
             {

@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import warnings
 from pathlib import Path
@@ -111,7 +112,20 @@ def save_figure(fig: Any, name: str) -> None:
             metadata = {"CreationDate": None, "ModDate": None}
         try:
             with matplotlib.rc_context(overrides):
-                fig.savefig(path, metadata=metadata)
+                # write text formats through a handle with LF newlines so the
+                # artefacts stay byte-identical to the committed ones on
+                # Windows (matplotlib opens SVG files in text mode)
+                if fmt == "svg":
+                    # matplotlib writes SVG as bytes; decode and write the text
+                    # with LF newlines so the bytes match the committed
+                    # artefacts on Windows (a text-mode savefig would emit CRLF)
+                    buffer = io.BytesIO()
+                    fig.savefig(buffer, format="svg", metadata=metadata)
+                    path.write_text(
+                        buffer.getvalue().decode("utf-8"), encoding="utf-8", newline="\n"
+                    )
+                else:
+                    fig.savefig(path, metadata=metadata)
         except Exception as exc:  # pragma: no cover - depends on matplotlib build
             warnings.warn(
                 f"skipping {fmt} export for {name}: {exc}",
@@ -532,7 +546,9 @@ def _write_csv_and_md(path: Path, rows: list[dict[str, Any]], title: str) -> Non
     headers = list(rows[0].keys())
     rendered = [{header: _format_cell(header, row.get(header, "")) for header in headers} for row in rows]
     with path.with_suffix(".csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=headers)
+        # LF line endings keep the table bytes identical to the committed
+        # artefacts (the csv module would otherwise emit CRLF)
+        writer = csv.DictWriter(handle, fieldnames=headers, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     lines = [f"# {title}", ""]
@@ -543,7 +559,7 @@ def _write_csv_and_md(path: Path, rows: list[dict[str, Any]], title: str) -> Non
     lines.append("| " + " | ".join("---" for _ in headers) + " |")
     for row in rendered:
         lines.append("| " + " | ".join(str(row.get(header, "")) for header in headers) + " |")
-    path.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> None:

@@ -283,8 +283,7 @@ def write_outputs(rows: list[dict[str, Any]], summary: dict[str, Any], out: Path
         writer.writeheader()
         writer.writerows(rows)
     (out / "carbon_chain_scenarios_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
 
 def main() -> None:

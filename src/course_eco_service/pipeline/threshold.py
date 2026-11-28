@@ -1115,12 +1115,11 @@ def write_outputs(
     """Write the summary JSON, the sweep CSV and the Table 6 files."""
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "threshold_summary.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+        json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
     rows = sweep_rows(payload)
     with (out_dir / "threshold_sweep.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
@@ -1129,7 +1128,7 @@ def write_outputs(
     with (tables_dir / "table6_market_channel_threshold.csv").open(
         "w", newline="", encoding="utf-8"
     ) as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(table_rows[0].keys()))
+        writer = csv.DictWriter(handle, fieldnames=list(table_rows[0].keys()), lineterminator='\n')
         writer.writeheader()
         writer.writerows(table_rows)
 
@@ -1156,8 +1155,7 @@ def write_outputs(
         "share is 5%."
     )
     (tables_dir / "table6_market_channel_threshold.md").write_text(
-        "\n".join(lines) + "\n", encoding="utf-8"
-    )
+        "\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> None:

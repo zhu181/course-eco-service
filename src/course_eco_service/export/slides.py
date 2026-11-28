@@ -426,7 +426,7 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out)
     if not args.check_only:
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(doc, encoding="utf-8")
+        out.write_text(doc, encoding="utf-8", newline="\n")
 
     print("slides export")
     print("  source      : %s" % report["source"])

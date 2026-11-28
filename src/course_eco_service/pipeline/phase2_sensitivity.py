@@ -100,7 +100,7 @@ def write_table(rows: list[dict[str, Any]], tables: Path) -> None:
         "(30 USD/tCO2 midpoint); the market/no-market ratio is invariant because "
         "the shadow price scales both sides of the ratio."
     )
-    (tables / "table5_scenario_sensitivity.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (tables / "table5_scenario_sensitivity.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -116,7 +116,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     csv_path = args.out / "phase2_sensitivity.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
     write_table(rows, args.tables)
