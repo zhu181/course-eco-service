@@ -113,3 +113,27 @@ A contract that settles on the **price of a service or environmental good** rath
 ## Event-level deduplication
 
 The rule that one hazard event reported by several administrative units is counted once, not once per unit. Administrative loss records are unit-level, so summing them across units multiplies a single storm by the number of reporting jurisdictions. Deduplication changes the observation unit from "unit-event" to "event", which changes both the sample size and the meaning of the reported rate. See "Damage function (DDF)".
+
+## Reading convention
+
+The convention fixing **when a contract's price is read** along its own timeline. This project uses three settings: `pre_publication` (the last print before the source publishes), `at_end_date` (the contract's own end date), and `post_publication` (after the source publishes, reportable only as an echo ceiling). Reading the price "at settlement" is **not safe across families**: settlement stamps the winning leg at 1.0, so a settlement-time reading mixes settlement information into what is supposed to be a forecast. See "Price-coherence gate" and "Settlement-time truth".
+
+## Settlement granularity
+
+The difference in granularity between the way a contract settles and the way its truth can be read by machine — a regional-area product against an airport station, or a routine hourly observation against a daily extreme. A truth conflict must first be checked against this gap and the sampling-granularity error excluded before it may be called a market error. See "Settlement-time truth".
+
+## Nested monotonicity gate
+
+The second price gate, for nested ladders (a series of dated legs such as "cleared by day d"), as opposed to the partition test carried by the "Price-coherence gate". It requires the cumulative probability by date to be non-decreasing across legs and the legs to be additive. A ladder that violates it does not price a distribution, whatever its leg count. See "Price-coherence gate".
+
+## Service-flow present value
+
+The discounted value, over a multi-year service period, of a flow of ecosystem-service benefits. It is **not** the same framework as gross avoided loss: a gross avoided loss is an undiscounted upper bound on the benefits of a stated event or period, while a service-flow present value additionally requires a defined service area, a service period and a discount rate. In this project the service-flow present value is not estimable for the urban-precipitation path. See "Ecosystem service value" and "Path termination condition".
+
+## Gross avoided loss
+
+The undiscounted dollar amount of damage avoided by a stated ecosystem service, computed as the market-implied probability distribution multiplied by a damage function. It is an **upper bound** on the value of the service, because it takes the most favourable loss setting and prices the event as if it were certain to occur. It is **not** a service-flow present value (that would need a defined service area, service period and discount rate) and **not** a market price of the service. See "Service-flow present value", "Damage function (DDF)" and "Path termination condition".
+
+## Path termination condition
+
+A condition under which a research path is closed, as opposed to a task still to be done. For example, if the gross avoided loss cannot buy the physical asset it is meant to replace, the path terminates with what is legitimately deliverable rather than with a service valuation. This is a statement about a **path**; "Service-flow present value" is the **object** whose estimability such a condition may settle. See "Service-flow present value" and "Damage function (DDF)".

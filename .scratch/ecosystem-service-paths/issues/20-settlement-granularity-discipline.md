@@ -45,3 +45,9 @@ Status: open
 **同时把「包内 = 研究侧」脚本化。** 新增 `scripts/verify_family_alignment.py`：包内 `data/processed/temp_daily_family_summary.json` 与研究侧 `research/raw/heat_daily_sample/window_*/summary.json`、`research/raw/heat_daily_family_truth/window_*/summary.json` 逐字段比对，**不一致非零退出**（已跑负例：改一个 `mean_market_brier` → `FAILED: 1 comparison(s) differ`，退出码 1）。当前 **120 项一致 / 1 项跳过**；跳过项是 ts 族（九月窗口没有研究侧价格级重放，只在结算级比对），脚本**显式报出**而不是隐藏。顺带查出并记录一处口径差异：包内 `mean_price_sum` 的分母是**自洽行**（11 月 aw 窗口 146 行），研究侧是**至少一条腿有成交的行**（同窗口 148 行）—— 差异只来自分母，所有被打分的值一致。
 
 **仍未决：** 第 3 问（真值侧是否落成包内模块 `pipeline/truth_sources.py`）与第 4 问（写进论文方法学到什么程度，措辞需核对 `paper/wording-check.md` 的红线）**本轮不决** —— 前者与票 02 的边界一致（真值侧暂留 `research/`），后者需人工决断。另需说明：本轮把清单与口径 id 落地后，「观测集合级」这一条在包内**仍无法自证**（包内只看到按口径标注的 `truth_kind`），这一点已写进 `resolution_sources.json` 的 `known_gaps`。
+
+（2026-11-28，第六轮续，第 3、4 问已决）
+
+* **第 3 问：真值侧仍留 `research/raw/`，不建 `pipeline/truth_sources.py`。** 理由与票 02、票 19 一致：真值侧搬进包内会连带把外部口径漂移（USGS 目录事后修订、IEM 限流）与取数纪律一起搬进来，而本轮论文并未采用新族数字；包内继续以 `--truth` / `--climatology` 外部真值表接入，取数纪律的清单与口径 id 已在 `docs/data-sources.md` 与 `data/reference/resolution_sources.json` 两处落地。
+* **第 4 问：「五层真值误差」不进论文方法学。** 理由：它是一份取数纪律清单，不是本研究的估计量；写进正文会引入「论文声称了并未使用的方法」这一风险，与 `paper/wording-check.md` 的红线冲突。本轮论文新增的内容只有读数窗口声明与读法敏感性附录（票 14），纪律清单留在仓库文档与研究记录里。
+* 本轮不写 ADR：以上裁决不满足 ADR 的三个条件（难以逆转、跨系统架构影响、无可替代方案）。

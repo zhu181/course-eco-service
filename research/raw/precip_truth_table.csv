@@ -1,52 +1,52 @@
-city,month,truth_value,truth_kind,truth_source
-NYC,2026-11,,exact,ACIS USW00094728
-NYC,2025-12,3.38,exact,ACIS USW00094728
-NYC,2026-01,2.7,exact,ACIS USW00094728
-NYC,2026-02,2.6,exact,ACIS USW00094728
-NYC,2026-03,3.6,exact,ACIS USW00094728
-NYC,2026-04,2.48,exact,ACIS USW00094728
-NYC,2026-05,3.05,exact,ACIS USW00094728
-NYC,2026-06,3.39,exact,ACIS USW00094728
-NYC,2026-07,4.89,exact,ACIS USW00094728
-NYC,2026-08,8.64,exact,ACIS USW00094728
-NYC,2026-09,5.31,exact,ACIS USW00094728
-NYC,2026-10,2.22,exact,ACIS USW00094728
-Seattle,2026-11,,exact,ACIS SEWthr
-Seattle,2025-12,6.63,exact,ACIS SEWthr
-Seattle,2026-01,3.19,exact,ACIS SEWthr
-Seattle,2026-02,2.45,exact,ACIS SEWthr
-Seattle,2026-03,5.53,exact,ACIS SEWthr
-Seattle,2026-04,2.94,exact,ACIS SEWthr
-Seattle,2026-05,0.9,exact,ACIS SEWthr
-Seattle,2026-06,1.51,exact,ACIS SEWthr
-Seattle,2026-07,0.23,exact,ACIS SEWthr
-Seattle,2026-08,0.62,exact,ACIS SEWthr
-Seattle,2026-09,1.57,exact,ACIS SEWthr
-Seattle,2026-10,1.22,exact,ACIS SEWthr
-London,2026-11,,exact,Met Office heathrowdata.txt
-London,2026-03,27.4,exact,Met Office heathrowdata.txt
-London,2026-04,4.8,exact,Met Office heathrowdata.txt
-London,2026-05,4.2,exact,Met Office heathrowdata.txt
-London,2026-06,81.6,exact,Met Office heathrowdata.txt
-London,2026-07,0.0,exact,Met Office heathrowdata.txt
-London,2026-08,12.0,exact,Met Office heathrowdata.txt
-London,2026-09,26.2,exact,Met Office heathrowdata.txt
-London,2026-10,81.2,exact,Met Office heathrowdata.txt
-Hong Kong,2026-11,,unresolved,unresolved
-Hong Kong,2026-03,,unresolved,unresolved
-Hong Kong,2026-04,,unresolved,unresolved
-Hong Kong,2026-05,,unresolved,unresolved
-Hong Kong,2026-06,,unresolved,unresolved
-Hong Kong,2026-07,,unresolved,unresolved
-Hong Kong,2026-08,,unresolved,unresolved
-Hong Kong,2026-09,,unresolved,unresolved
-Hong Kong,2026-10,,unresolved,unresolved
-Seoul,2026-11,,unresolved,unresolved
-Seoul,2026-03,,unresolved,unresolved
-Seoul,2026-04,,unresolved,unresolved
-Seoul,2026-05,,unresolved,unresolved
-Seoul,2026-06,,unresolved,unresolved
-Seoul,2026-07,,unresolved,unresolved
-Seoul,2026-08,,unresolved,unresolved
-Seoul,2026-09,,unresolved,unresolved
-Seoul,2026-10,,unresolved,unresolved
+city,month,truth_value,truth_kind,truth_source,as_of,source_checked_at
+NYC,2026-11,,exact,ACIS USW00094728,,
+NYC,2025-12,3.38,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-01,2.7,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-02,2.6,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-03,3.6,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-04,2.48,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-05,3.05,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-06,3.39,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-07,4.89,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-08,8.64,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-09,5.31,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+NYC,2026-10,2.22,exact,ACIS USW00094728,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-11,,exact,ACIS SEWthr,,
+Seattle,2025-12,6.63,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-01,3.19,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-02,2.45,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-03,5.53,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-04,2.94,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-05,0.9,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-06,1.51,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-07,0.23,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-08,0.62,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-09,1.57,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Seattle,2026-10,1.22,exact,ACIS SEWthr,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+London,2026-11,,exact,Met Office heathrowdata.txt,,
+London,2026-03,27.4,exact,Met Office heathrowdata.txt,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+London,2026-04,4.8,exact,Met Office heathrowdata.txt,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+London,2026-05,4.2,exact,Met Office heathrowdata.txt,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+London,2026-06,81.6,exact,Met Office heathrowdata.txt,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+London,2026-07,0.0,exact,Met Office heathrowdata.txt,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+London,2026-08,12.0,exact,Met Office heathrowdata.txt,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+London,2026-09,26.2,exact,Met Office heathrowdata.txt,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+London,2026-10,81.2,exact,Met Office heathrowdata.txt,series as fetched from the area product (no settlement-time snapshot archived),2026-11-26T14:06:12
+Hong Kong,2026-11,,unresolved,unresolved,,
+Hong Kong,2026-03,,unresolved,unresolved,,
+Hong Kong,2026-04,,unresolved,unresolved,,
+Hong Kong,2026-05,,unresolved,unresolved,,
+Hong Kong,2026-06,,unresolved,unresolved,,
+Hong Kong,2026-07,,unresolved,unresolved,,
+Hong Kong,2026-08,,unresolved,unresolved,,
+Hong Kong,2026-09,,unresolved,unresolved,,
+Hong Kong,2026-10,,unresolved,unresolved,,
+Seoul,2026-11,,unresolved,unresolved,,
+Seoul,2026-03,,unresolved,unresolved,,
+Seoul,2026-04,,unresolved,unresolved,,
+Seoul,2026-05,,unresolved,unresolved,,
+Seoul,2026-06,,unresolved,unresolved,,
+Seoul,2026-07,,unresolved,unresolved,,
+Seoul,2026-08,,unresolved,unresolved,,
+Seoul,2026-09,,unresolved,unresolved,,
+Seoul,2026-10,,unresolved,unresolved,,

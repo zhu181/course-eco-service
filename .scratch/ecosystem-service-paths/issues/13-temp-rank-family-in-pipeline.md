@@ -1,7 +1,8 @@
 # 温度排名族（路径 H）是否进管线，以及序数化能否作为跨族稳健性证据
 
 Type: task
-Status: open
+Status: resolved
+Decided: 不进包内族模块，出口是上游稳健性证据（问法不变性）；底档标签坑记在 research/，不进包内。
 
 ## Question
 
@@ -21,4 +22,8 @@ Status: open
 
 ## Answer
 
-（待答）
+**不进包内族模块**：`pipeline/temp_rank_family.py` 不建，`data/processed/temp_rank_family_*` 不建。本族的出口是**上游稳健性证据**——区间问法与序数问法是否指向同一档、价格是否与问法无关（一句「问法不变性」证据）；它不构成独立证据，不报 p 值（§9 样本量纪律）。
+
+底档标签坑（部分事件底档 `groupItemTitle` 只有 `Lower`，按标签取类会失败并把整事件当二元，price_sum = 4.0）作为**已知实现陷阱**记录在 `research/`，不进包内。
+
+**PR #2 冻结**：本轮结束后不再向 PR #2 加新路径；路线一/二/三各自独立 PR，路径 J 的包内落地另开 PR #3。 本票不产生任何包内文件。

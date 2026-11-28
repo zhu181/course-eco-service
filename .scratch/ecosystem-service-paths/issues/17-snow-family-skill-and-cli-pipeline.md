@@ -1,7 +1,8 @@
 # 路径 I（降雪族）：技能为负的对照要不要写进论文，以及季节累积降雪那条合约的 CLI 管线
 
 Type: task
-Status: open
+Status: deferred
+Deferral: 负技能对照留 research/ 已定；事件 2 复现脚本与嵌套闸门随路线二。
 
 ## Question
 
@@ -27,4 +28,9 @@ Status: open
 
 ## Answer
 
-（待答）
+1. 负技能对照**留 `research/`，不进正文**（单事件、单城、描述性，无 p 值）。
+2. 样本量限制（§9）只写在 `research/`。
+3. 第二个事件（`First snow of the 2026 season`，31 腿）的复现脚本与嵌套闸门（与票 15 共用同一闸门）—— deferred 到路线二 PR。
+4. 第三个事件（季节累计雪 vs 常年，$5,046.78）不建 NWS CLI 解析管线 —— deferred。
+
+**PR #2 冻结**：本轮结束后不再向 PR #2 加新路径；路线一/二/三各自独立 PR，路径 J 的包内落地另开 PR #3。 实施随路线二（独立 PR）。

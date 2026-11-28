@@ -16,9 +16,23 @@ settled against the value published first. Months whose current value no
 longer falls in the bucket that won are flagged and excluded from scoring;
 the counts are reported so the paper can state the vintage sensitivity.
 
+READING WINDOW: the reading convention is explicit.  ``at_end_date`` (the
+default, and the main case) reads the price vector at the contract's
+endDate; ``pre_publication`` reads the last trade before the GISTEMP
+release proxy, never after the contract's endDate; ``post_publication``
+reads the price vector after the release proxy and is only ever reported
+as an *echo upper bound* (its artefacts carry the ``echo_upper_bound``
+marker).  Every row also carries ``window_offset_days`` = endDate -
+release proxy, in days (negative when the contract ended before the
+release).  The release proxy is late by construction; its bias is
+quantified in ``research/gistemp-release-proxy-bias.md``.
+
 Usage::
 
     python -m course_eco_service.pipeline.implied --snapshot data/raw/<stamp>
+    python -m course_eco_service.pipeline.implied --snapshot data/raw/<stamp> \\
+        --reading-convention post_publication \\
+        --out data/processed/implied_scores_post_publication.csv
 """
 
 from __future__ import annotations
@@ -33,6 +47,15 @@ from typing import Any
 
 from course_eco_service.pipeline.buckets import parse_bucket
 from course_eco_service.pipeline.gistemp_check import fetch_gistemp, month_key
+from course_eco_service.pipeline.reading_convention import (
+    DEFAULT_RELEASE_PROXY_CSV,
+    ReadingConvention,
+    cutoff_for,
+    load_release_proxies,
+    window_offset_days,
+)
+
+FROZEN_OUTPUT = Path("data/processed/implied_scores.csv")
 
 
 def last_price_before(history: list[dict[str, float]], cutoff: float | None) -> float | None:
@@ -114,8 +137,40 @@ def outcome_price_yes(market: dict[str, Any]) -> float | None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", required=True, type=Path)
-    parser.add_argument("--out", default="data/processed/implied_scores.csv", type=Path)
+    parser.add_argument("--out", default=None, type=Path)
+    parser.add_argument(
+        "--reading-convention",
+        default=ReadingConvention.AT_END_DATE.value,
+        choices=[convention.value for convention in ReadingConvention],
+        help=(
+            "reading window of the price vector: pre_publication (last trade "
+            "before the GISTEMP release proxy), at_end_date (main case: the "
+            "contract's end date), post_publication (after the release proxy; "
+            "settlement echo, echo upper bound only)"
+        ),
+    )
+    parser.add_argument(
+        "--release-proxy",
+        default=DEFAULT_RELEASE_PROXY_CSV,
+        type=Path,
+        help="first-release table used as the GISTEMP release proxy",
+    )
     args = parser.parse_args()
+
+    convention = ReadingConvention(args.reading_convention)
+    if args.out is None:
+        args.out = (
+            FROZEN_OUTPUT
+            if convention is ReadingConvention.AT_END_DATE
+            else FROZEN_OUTPUT.with_name(f"implied_scores_{convention.value}.csv")
+        )
+    if args.out == FROZEN_OUTPUT and convention is not ReadingConvention.AT_END_DATE:
+        raise SystemExit(
+            "refusing to overwrite the frozen main-case artefact "
+            f"{FROZEN_OUTPUT} with a {convention.value} reading; pass --out"
+        )
+
+    releases = load_release_proxies(args.release_proxy)
 
     events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
@@ -147,13 +202,22 @@ def main() -> None:
             )
 
         cutoff = None
+        end_date = None
         if event.get("endDate"):
             try:
-                cutoff = datetime.fromisoformat(
+                end_date = datetime.fromisoformat(
                     str(event["endDate"]).replace("Z", "+00:00")
-                ).timestamp()
+                )
             except ValueError:
-                cutoff = None
+                end_date = None
+        if convention is ReadingConvention.AT_END_DATE:
+            # Main case: unchanged behaviour -- read at the end date, or at
+            # the last observed price when the contract carries no end date.
+            cutoff = end_date.timestamp() if end_date is not None else None
+        else:
+            cutoff = cutoff_for(convention, end_date, releases.get(key))
+            if cutoff is None:
+                continue  # no release proxy: this convention has no reading
 
         prices = [
             last_price_before(histories.get(bucket["market_id"], []) or [], cutoff)
@@ -176,6 +240,8 @@ def main() -> None:
         vintage_conflict = realised_current is not None and realised_current != winning
         outside_range = realised_current is None
 
+        release = releases.get(key)
+        offset = window_offset_days(end_date, release)
         row: dict[str, Any] = {
             "month": month,
             "legs": len(buckets),
@@ -197,6 +263,10 @@ def main() -> None:
             row["climatology_brier"] = multiclass_brier(climatology, realised)
             row["climatology_log_score"] = log_score(climatology, realised)
             row["climatology_top_bucket"] = max(range(len(climatology)), key=lambda i: climatology[i])
+        row["reading_convention"] = convention.value
+        row["release_proxy"] = release.first_appearance.isoformat() if release else ""
+        row["window_offset_days"] = offset if offset is not None else ""
+        row["echo_upper_bound"] = convention.is_echo_upper_bound
         output_rows.append(row)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -210,6 +280,9 @@ def main() -> None:
     summary = {
         "months_total": len(output_rows),
         "months_scored": len(scored),
+        "reading_convention": convention.value,
+        "echo_upper_bound_only": convention.is_echo_upper_bound,
+        "months_with_release_proxy": sum(1 for r in output_rows if r["release_proxy"]),
         "ground_truth": "settled bucket (Polymarket resolution outcome)",
         "vintage_conflict_months": sum(1 for r in output_rows if r["vintage_conflict"]),
         "current_value_outside_ladder_months": sum(1 for r in output_rows if r["current_value_outside_ladder"]),
