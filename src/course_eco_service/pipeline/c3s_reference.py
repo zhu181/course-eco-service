@@ -150,8 +150,7 @@ def model_climatology(
             },
             indent=1,
         ),
-        encoding="utf-8",
-    )
+        encoding="utf-8", newline="\n")
     return climatology, members
 
 
@@ -319,7 +318,7 @@ def main() -> None:
             print("computing the hindcast diagnostic")
             diagnostic = hindcast_diagnostic(gistemp, climatology, members)
             payload["hindcast_diagnostic"] = diagnostic
-            CLIMATOLOGY_FILE.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+            CLIMATOLOGY_FILE.write_text(json.dumps(payload, indent=1), encoding="utf-8", newline="\n")
 
     client = client or _client()
 
@@ -422,8 +421,7 @@ def main() -> None:
             writer.writeheader()
             writer.writerows(rows)
         (args.out / "c3s_member_anomalies.json").write_text(
-            json.dumps(member_anomalies, indent=1), encoding="utf-8"
-        )
+            json.dumps(member_anomalies, indent=1), encoding="utf-8", newline="\n")
 
     scored = len(rows)
     summary = {
@@ -455,8 +453,7 @@ def main() -> None:
         ),
     }
     (args.out / "c3s_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 

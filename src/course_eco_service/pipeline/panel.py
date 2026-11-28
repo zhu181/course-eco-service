@@ -229,8 +229,7 @@ def main() -> None:
         "partition_failures": [item for item in partitions if not item["is_partition"]],
     }
     (args.out / "panel_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 

@@ -312,6 +312,7 @@ def write_table(rows: list[dict[str, Any]], out_dir: Path) -> None:
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(
             handle,
+            lineterminator='\n',
             fieldnames=[
                 "scenario",
                 "label",
@@ -342,7 +343,7 @@ def write_table(rows: list[dict[str, Any]], out_dir: Path) -> None:
         f"the US GDP deflator (factor {PRICE_VINTAGE['factor']:.4f}, FRED GDPDEF), "
         "assumption A12; the conversion is tested at +/-20%."
     )
-    md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    md_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -398,8 +399,7 @@ def main() -> None:
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "scenario_price_map.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+        json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     write_table(baseline, args.tables)
     print(json.dumps(variants["baseline"]["summary"], ensure_ascii=False, indent=1))
     print(json.dumps(oil["weights"], ensure_ascii=False))

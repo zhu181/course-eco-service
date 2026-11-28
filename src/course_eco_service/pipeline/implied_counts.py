@@ -262,8 +262,7 @@ def main() -> None:
         "rows": rows,
     }
     (args.out / "storm_count_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, ensure_ascii=False, indent=1))
 
 

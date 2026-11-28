@@ -137,3 +137,15 @@ The undiscounted dollar amount of damage avoided by a stated ecosystem service, 
 ## Path termination condition
 
 A condition under which a research path is closed, as opposed to a task still to be done. For example, if the gross avoided loss cannot buy the physical asset it is meant to replace, the path terminates with what is legitimately deliverable rather than with a service valuation. This is a statement about a **path**; "Service-flow present value" is the **object** whose estimability such a condition may settle. See "Service-flow present value" and "Damage function (DDF)".
+
+## Service interface
+
+A point where an ecosystem-service quantity can be attached to a market-implied distribution: a service whose input is a climate or disaster driver that the market prices, and whose output is a service flow that can be valued. Interfaces differ in whether they are **closed** (market distribution → service flow → money, with every step defined) or **open** (a step is missing, e.g. no damage function, no defined service area). The paper maps ten candidate interfaces and reports which are open and where they terminate. See "Path termination condition", "Scenario layer" and "Claimable boundary".
+
+## Scenario layer
+
+The layer of an ecosystem-service valuation that a prediction market can legitimately inform: the central, dated distribution of the physical driver (e.g. daily excess heat, monthly precipitation). The market moves the **central scenario**, not the risk and not the monetisation — the dispersion it carries produces only a fraction of a percent change in the certainty equivalent, and monetisation is dominated by external assumptions. The scenario layer is the **only** layer the market is used for. See "Two-channel decomposition", "Shadow price" and "Claimable boundary".
+
+## Claimable boundary
+
+The statement of what a given result may and may not be used to assert, given the evidence behind it. In this project it is set per family by three gates: **truth replayable**, **price informative (or a necessary negative result)**, **supporting the paper's scenario-layer spine**. A result that fails a gate is not suppressed — it is filed in the research report as a row with its reason, so that the boundary of the claim is auditable rather than implied. See "Service interface", "Scenario layer" and "Path termination condition".

@@ -326,7 +326,7 @@ def main() -> None:
             else None,
         }
     args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 
