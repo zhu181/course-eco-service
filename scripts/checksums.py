@@ -41,12 +41,15 @@ PROCESSED_FILES = (
     "data/processed/carbon_chain_scenarios_summary.json",
     "data/processed/carbon_chain_summary.json",
     "data/processed/c3s_summary.json",
+    "data/processed/earthquake_family_summary.json",
     "data/processed/gistemp_check.json",
     "data/processed/persistence_summary.json",
     "data/processed/panel_summary.json",
+    "data/processed/precip_family_summary.json",
     "data/processed/scenario_price_map.json",
     "data/processed/sensitivity_summary.json",
     "data/processed/storm_count_summary.json",
+    "data/processed/temp_daily_family_summary.json",
     "data/processed/threshold_summary.json",
 )
 

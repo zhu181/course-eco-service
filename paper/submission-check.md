@@ -72,4 +72,17 @@
 | data/processed/threshold_summary.json | `knob_mispricing_sigma.sigma_star_mean_share` | 市场误价门槛 σ* | 0.384674072265625 | 0.385 | ✓ 一致 |
 | data/processed/threshold_summary.json | `knob_pi_dispersion.f_star_mean_share` | 影子价格离散压缩门槛 f* | 0.015046150970458985 | 0.015 | ✓ 一致 |
 | data/processed/scenario_price_map.json | `price_vintage.factor` | 价格年份换算因子（A12） | 1.438 | 1.4380 | ✓ 一致 |
+| data/processed/precip_family_summary.json | `truth_in_winner_bucket` | 降水族真值落档数（路径 A） | 30.0 | 30 | ✓ 一致 |
+| data/processed/precip_family_summary.json | `readings.month_end.coherent` | 降水族月末读法自洽阶梯数（路径 A） | 43.0 | 43 | ✓ 一致 |
+| data/processed/precip_family_summary.json | `readings.month_end.mean_market_brier` | 降水族月末读法市场 Brier（路径 A） | 0.067538 | 0.067538 | ✓ 一致 |
+| data/processed/precip_family_summary.json | `readings.month_end.mean_climatology_brier` | 降水族月末读法气候学 Brier（路径 A） | 0.764691 | 0.7647 | ✓ 一致 |
+| data/processed/earthquake_family_summary.json | `truth_available` | 地震族真值可得阶梯数（路径 C） | 26.0 | 26 | ✓ 一致 |
+| data/processed/earthquake_family_summary.json | `readings.window_end.mean_truth_brier` | 地震族窗口终点真值档 Brier（路径 C） | 0.427308 | 0.4273 | ✓ 一致 |
+| data/processed/earthquake_family_summary.json | `readings.window_end.mean_climatology_truth_brier` | 地震族窗口终点真值档气候学 Brier（路径 C） | 1.6625 | 1.6625 | ✓ 一致 |
+| data/processed/earthquake_family_summary.json | `readings.window_end.mean_market_brier` | 地震族窗口终点市场档 Brier（路径 C） | 0.276675 | 0.2767 | ✓ 一致 |
+| data/processed/earthquake_family_summary.json | `readings.window_end.mean_climatology_brier` | 地震族窗口终点市场档气候学 Brier（路径 C） | 1.6875 | 1.6875 | ✓ 一致 |
+| data/processed/temp_daily_family_summary.json | `family_readings.aw.day_open.coherent` | 日高温族 11 月窗口自洽事件数（路径 J） | 146.0 | 146 | ✓ 一致 |
+| data/processed/temp_daily_family_summary.json | `family_readings.aw.day_open.mean_market_brier` | 日高温族 11 月窗口市场 Brier（路径 J） | 0.5910487525430259 | 0.5910 | ✓ 一致 |
+| data/processed/temp_daily_family_summary.json | `family_readings.aw.day_open.mean_climatology_brier` | 日高温族 11 月窗口气候学 Brier（路径 J） | 1.1663752732367267 | 1.1664 | ✓ 一致 |
+| data/processed/temp_daily_family_summary.json | `family_readings.aw.day_open.beats_climatology` | 日高温族 11 月窗口胜气候学事件数（路径 J） | 132.0 | 132 | ✓ 一致 |
 
