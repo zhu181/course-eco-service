@@ -209,6 +209,80 @@ ARTEFACT_CHECKS: tuple[ArtefactCheck, ...] = (
         "price_vintage.factor",
         "价格年份换算因子（A12）",
     ),
+    # --- ecosystem-service families cited in section 4.6 ------------------
+    # The paper now states family-level numbers, so each adopted headline
+    # number is pinned to the artefact that produces it (ticket 12,
+    # question 3: the trigger "the paper uses this family's numbers").
+    ArtefactCheck(
+        "data/processed/precip_family_summary.json",
+        "truth_in_winner_bucket",
+        "降水族真值落档数（路径 A）",
+        extra_forms=("30/30",),
+    ),
+    ArtefactCheck(
+        "data/processed/precip_family_summary.json",
+        "readings.month_end.coherent",
+        "降水族月末读法自洽阶梯数（路径 A）",
+        extra_forms=("43/51",),
+    ),
+    ArtefactCheck(
+        "data/processed/precip_family_summary.json",
+        "readings.month_end.mean_market_brier",
+        "降水族月末读法市场 Brier（路径 A）",
+    ),
+    ArtefactCheck(
+        "data/processed/precip_family_summary.json",
+        "readings.month_end.mean_climatology_brier",
+        "降水族月末读法气候学 Brier（路径 A）",
+    ),
+    ArtefactCheck(
+        "data/processed/earthquake_family_summary.json",
+        "truth_available",
+        "地震族真值可得阶梯数（路径 C）",
+        extra_forms=("26/26",),
+    ),
+    ArtefactCheck(
+        "data/processed/earthquake_family_summary.json",
+        "readings.window_end.mean_truth_brier",
+        "地震族窗口终点真值档 Brier（路径 C）",
+    ),
+    ArtefactCheck(
+        "data/processed/earthquake_family_summary.json",
+        "readings.window_end.mean_climatology_truth_brier",
+        "地震族窗口终点真值档气候学 Brier（路径 C）",
+    ),
+    ArtefactCheck(
+        "data/processed/earthquake_family_summary.json",
+        "readings.window_end.mean_market_brier",
+        "地震族窗口终点市场档 Brier（路径 C）",
+    ),
+    ArtefactCheck(
+        "data/processed/earthquake_family_summary.json",
+        "readings.window_end.mean_climatology_brier",
+        "地震族窗口终点市场档气候学 Brier（路径 C）",
+    ),
+    ArtefactCheck(
+        "data/processed/temp_daily_family_summary.json",
+        "family_readings.aw.day_open.coherent",
+        "日高温族 11 月窗口自洽事件数（路径 J）",
+        extra_forms=("146/150",),
+    ),
+    ArtefactCheck(
+        "data/processed/temp_daily_family_summary.json",
+        "family_readings.aw.day_open.mean_market_brier",
+        "日高温族 11 月窗口市场 Brier（路径 J）",
+    ),
+    ArtefactCheck(
+        "data/processed/temp_daily_family_summary.json",
+        "family_readings.aw.day_open.mean_climatology_brier",
+        "日高温族 11 月窗口气候学 Brier（路径 J）",
+    ),
+    ArtefactCheck(
+        "data/processed/temp_daily_family_summary.json",
+        "family_readings.aw.day_open.beats_climatology",
+        "日高温族 11 月窗口胜气候学事件数（路径 J）",
+        extra_forms=("132/150",),
+    ),
 )
 
 
