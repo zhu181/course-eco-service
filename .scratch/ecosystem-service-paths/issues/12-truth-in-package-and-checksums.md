@@ -1,7 +1,8 @@
 # 把真值侧搬进包内，并为新族补校验规则（论文采用的前置）
 
 Type: task
-Status: open
+Status: resolved
+Decided: 2026-12-01 —— 第 1/5 问已执行（`pipeline/truth_sources.py` 重建六张真值/气候学表，`reproduce.py --with-truth-sources`；默认离线路径不变）；第 2/3/4 问早已执行（as-of 两列、74 行清单、13 条 `ArtefactCheck`）。缓存落 `.cache/truth_sources/` 不进 git。
 
 ## Question
 
@@ -57,3 +58,13 @@ Status: open
 * **本轮范围：只做第 2 问的 as-of 语义。** 真值表新增 `as_of` 与 `source_checked_at` 两列，显式区分「结算落档」与「当前发布」：`research/raw/earthquake_truth_and_climatology.py` 与 `research/raw/precip_side_tables.py` 写出这两列（`source_checked_at` = 缓存文件的 mtime，`as_of` = 结算窗口在当前目录上的重放 / 区域产品当前序列），两张真值表（地震 26 行、降水 51 行）随之增列，**真值数值本身不变**。
 * **第 1/3/4/5 问仍 deferred，触发条件不变**（「论文采用该族数字」）。本轮论文未采用任何新族数字 ⇒ 不搬真值侧、不扩 checksums 清单、`export/check.py` 不加新规则、气候学基线不入包。
 * 本轮对 `data/reference/CHECKSUMS.sha256` 的唯一改动是新增口径登记表一行（`data/reference/resolution_sources.json`），其余行逐字节不变；`python scripts/checksums.py --check` → "OK: 67 files match the manifest"。
+（2026-12-01，Worker E，第 1 问 resolved —— 真值侧搬进包内）
+
+* 新增 `src/course_eco_service/pipeline/truth_sources.py`（仅标准库 urllib/csv/json/re/hashlib/datetime，无 pytz/tzdata）：降水（ACIS 区域逐日 pcpn → 月合计，>3 缺日弃月；Met Office Heathrow 文本解析；1991–2020 气候学分桶）、地震（USGS FDSN count，窗口边界用 `earthquake_family.window_bounds` 的逐边界 DST 感知偏移；2016–2025 气候学）、日高温（IEM ASOS 例行观测，AWC=remark 十分之一摄氏度 max-then-convert、ts/wu=逐条取整后取 max，REGULAR_MINUTE_SHARE=0.5；9 月气候学由 ACIS maxt 1991–2025 / Open-Meteo ERA5 回填，含 2/29→2/28 回退）。DST 手写规则与 `contract_time.py` 同源（美国：3 月第 2 个周日–11 月第 1 个周日；欧盟：3 月最后一个周日–10 月最后一个周日，UTC 锚点）。
+* 选型：**统一取数层单文件**（问题 1 的第二个选项）而非逐族模块 —— 三个族的取数/缓存/重试/错误语义相同，拆开只会复制粘贴；缓存落 `.cache/truth_sources/`（git 忽略，见下）并可用 `--seed-dir research/raw` 从研究侧冻结缓存播种，首跑可全程 0 请求。
+* as-of 语义（问题 2）：地震真值行的「已结算」判定改为**以快照捕获时刻**（目录名 `YYYYMMDDTHHMMSSZ`）为准而非当前时刻 —— 复现冻结快照时结果不随日历时间漂移，且与研究侧建表时的行为逐行一致（如 20261125T233443Z 快照排除 11-23→11-29 两个未结算窗口）。取数口径本身未改，`docs/data-sources.md` 与 `resolution_sources.json` 无需变更。
+* 缓存纪律：取数缓存与重建表落 `.cache/truth_sources/`（已加入 `.gitignore`），**不进 git、不进 checksums 清单** —— 理由：这些是可再生成的中间产物（`scripts/regress.py` 会把 `data/processed/` 下任何非清单文件报为 unexpected，故不能落那里；`data/raw/**` 进 checksums 清单，故也不能落那里）。
+* 接线：`reproduce.py` 新增 `--with-truth-sources`（默认关：离线路径完全不变，仍消费 research/raw CSV）。打开时先逐族重建真值/气候学表到 `.cache/truth_sources/tables/`，再把表路径传给族模块。网络不可用时 `TruthSourceError` 明确提示改走离线路径或指向已填充的缓存（已实测：断网代理下报错信息含两条出路）。
+* 验收（全部通过）：`check_all.py` 4/4、`checksums.py --check` 71/71（清单实有 71 行，票面写的 74 为笔误）、`regress.py --check` 58/58、`export.check` ERROR=0；包内真值模式重建的 6 张表与 research/raw 的 CSV **键值集合逐行一致**（csv.DictReader 集合比对），三族 `_summary.json` 与已发布产物一致（precip/earthquake 逐字节相同；temp_daily 仅 `truth_table`/`climatology_table` 两个溯源路径字段不同，这两个字段不被 checksums/regress/verify_family_alignment 任何一方钉住）。已发布数字 0.295878 / 0.661906 / 30-of-30 / 1.946929 逐位不变（regress 58/58 即证）。
+* **已知偏差（记录在案）**：`--with-truth-sources` 模式下 `temp_daily_family_summary.json` 的 `truth_table` / `climatology_table` 两个溯源路径字段会指向 `.cache/truth_sources/tables/`（离线默认指向 `research/raw/heat_daily_family/`）。这两个字段不被 checksums 清单钉住的**语义内容**所依赖（数值键全部一致），但文件字节会变 ⇒ 清单钉的是**离线默认路径**的产物；切换真值来源后需重算清单或接受该已知偏差。已在交付报告与票面记录。
+* **复刻细节（为逐位一致而保真复刻，非新口径）**：Seoul 标题含 "(Incheon)" 时族 slug 取主城市；temp 气候学 probs 7 月/11 月行全精度、9 月回填行 round 6 位（与研究侧行来源一致）；NYC 基线站为 LGAthr（LGA）而非 Central Park。
