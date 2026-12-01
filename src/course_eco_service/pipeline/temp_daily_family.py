@@ -63,6 +63,7 @@ from course_eco_service.pipeline.buckets import covers_continuously, parse_tempe
 from course_eco_service.pipeline.contract_time import local_day_start_utc
 from course_eco_service.pipeline.coherence import coherence
 from course_eco_service.pipeline.implied import last_price_before, log_score, multiclass_brier, outcome_price_yes
+from course_eco_service.pipeline.snapshot import read_events
 
 # The contract title: "Highest temperature in Atlanta on November 10?" and
 # "Highest temperature in Seoul (Incheon) on November 10?".
@@ -208,7 +209,7 @@ def main() -> None:
 
     readings = list(dict.fromkeys(args.reading))
     snapshot = Path(args.snapshot)
-    events = json.loads((snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(snapshot)
     histories = json.loads((snapshot / "histories.json").read_text(encoding="utf-8"))
     truths = read_table(args.truth, ("city", "observation_date"))
     climatologies = read_table(args.climatology, ("city", "observation_date"))

@@ -40,6 +40,7 @@ from typing import Any
 
 from course_eco_service.pipeline.buckets import parse_bucket
 from course_eco_service.pipeline.gistemp_check import fetch_gistemp
+from course_eco_service.pipeline.snapshot import read_events
 
 # GML: one ppm of atmospheric CO2 corresponds to 2.12 GtC (Prather 2012).
 PPM_TO_PGC = 2.12
@@ -233,7 +234,7 @@ def main() -> None:
     parser.add_argument("--carbon-price", type=float, default=None)
     args = parser.parse_args()
 
-    events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(args.snapshot)
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
     gistemp, _, _ = fetch_gistemp()
 

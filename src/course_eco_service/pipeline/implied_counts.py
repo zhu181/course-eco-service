@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from course_eco_service.pipeline.buckets import covers_continuously, parse_bucket
+from course_eco_service.pipeline.snapshot import read_events
 
 # Official NHC/NOAA season counts (named storms). Source:
 # https://www.nhc.noaa.gov/data/tcr/index.php?season=<year>&basin=atl
@@ -145,7 +146,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(args.snapshot)
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
     season_counts = load_season_counts(args.season_counts)
 

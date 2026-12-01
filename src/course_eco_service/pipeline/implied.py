@@ -54,6 +54,7 @@ from course_eco_service.pipeline.reading_convention import (
     load_release_proxies,
     window_offset_days,
 )
+from course_eco_service.pipeline.snapshot import read_events
 
 FROZEN_OUTPUT = Path("data/processed/implied_scores.csv")
 
@@ -172,7 +173,7 @@ def main() -> None:
 
     releases = load_release_proxies(args.release_proxy)
 
-    events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(args.snapshot)
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
     gistemp_monthly, _, _ = fetch_gistemp()
 

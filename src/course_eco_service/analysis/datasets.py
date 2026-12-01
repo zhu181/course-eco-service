@@ -12,6 +12,12 @@ from pathlib import Path
 
 import pandas as pd
 
+from course_eco_service.pipeline.snapshot import (
+    has_events,
+    read_events,
+    read_histories,
+)
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA = REPO_ROOT / "data"
 PROCESSED = DATA / "processed"
@@ -32,7 +38,7 @@ def snapshot_family(snapshot: Path) -> str:
 def latest_snapshot(family: str | None = None) -> Path:
     """Most recent snapshot directory, optionally filtered by family."""
     candidates = sorted(
-        path for path in RAW.iterdir() if path.is_dir() and (path / "events.json").exists()
+        path for path in RAW.iterdir() if path.is_dir() and has_events(path)
     )
     if family:
         candidates = [path for path in candidates if snapshot_family(path) == family]
@@ -52,13 +58,17 @@ def manifest(snapshot: Path) -> dict:
 
 
 def events(snapshot: Path) -> list[dict]:
-    """Raw Gamma event payloads of one snapshot."""
-    return json.loads((snapshot / "events.json").read_text(encoding="utf-8"))
+    """Raw Gamma event payloads of one snapshot.
+
+    Large snapshots store the payload gzip-compressed (``events.json.gz``),
+    the rest keep ``events.json``; the shared reader handles both.
+    """
+    return read_events(snapshot)
 
 
 def histories(snapshot: Path) -> dict[str, list[dict[str, float]]]:
     """Per-leg CLOB price history of one snapshot, keyed by market id."""
-    return json.loads((snapshot / "histories.json").read_text(encoding="utf-8"))
+    return read_histories(snapshot)
 
 
 def price_frame(snapshot: Path, events_payload: list[dict] | None = None) -> pd.DataFrame:

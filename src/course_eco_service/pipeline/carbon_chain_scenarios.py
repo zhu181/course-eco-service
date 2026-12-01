@@ -57,6 +57,7 @@ from course_eco_service.pipeline.scenario_map import (
     summarise,
 )
 from course_eco_service.pipeline.oil_reference import fetch_cl_monthly
+from course_eco_service.pipeline.snapshot import read_events
 
 # Phase-1 constant shadow price, kept as the reference line.
 PHASE1_CARBON_PRICE = 30.0  # midpoint of the phase-1 range (15, 45) USD/tCO2
@@ -97,7 +98,7 @@ def compute(
     elasticity perturbation; ``deflator_multiplier`` scales the price-vintage
     conversion of the NGFS bands (assumption A12).
     """
-    events = json.loads((snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(snapshot)
     histories = json.loads((snapshot / "histories.json").read_text(encoding="utf-8"))
     gistemp, _, _ = fetch_gistemp()
 

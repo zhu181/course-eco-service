@@ -43,6 +43,7 @@ from typing import Any
 from course_eco_service.pipeline.buckets import parse_bucket
 from course_eco_service.pipeline.gistemp_check import fetch_gistemp
 from course_eco_service.pipeline.implied import last_price_before, outcome_price_yes
+from course_eco_service.pipeline.snapshot import read_events
 
 COLLECTION = "seasonal-monthly-single-levels"
 CENTRE = "ecmwf"
@@ -287,7 +288,7 @@ def main() -> None:
     parser.add_argument("--bias-correct", action="store_true", help="apply the regression-based bias correction")
     args = parser.parse_args()
 
-    events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(args.snapshot)
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
     gistemp, _, _ = fetch_gistemp()
     offsets = baseline_offsets(gistemp)
