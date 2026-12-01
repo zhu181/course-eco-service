@@ -1,0 +1,987 @@
+{
+ "event": {
+  "slug": "first-snow-2026",
+  "title": "First snow of the 2026 season",
+  "creation_date_gamma": "2026-09-02T20:31:03.917952Z",
+  "creation_date_task_claim": "2026-11-21",
+  "discrepancy_note": "Gamma creationDate is 2026-09-02T20:28:10Z, earlier than the 2026-11-21 quoted in the routing task; this script uses the Gamma value and flags the discrepancy for review.",
+  "end_date": "2026-12-04T04:59:00Z",
+  "n_markets": 31,
+  "description_trace_clause": "any snowfall, including trace"
+ },
+ "status": "STRUCTURAL CHECK ONLY — truth acceptance is pending settlement (outer limit 2026-12-04).",
+ "truth_acceptance_todo": "TODO(run after 2026-12-04): for each city fetch ACIS elems=snow from the creation date to the deadline; count any snowfall incl. 'T' trace; flag trace-only Yes legs as 'limited reproducibility on trace days'; compare with the resolved outcomes.",
+ "reproducibility_caveats": [
+  "Trace days: contract counts trace ('T') as snowfall, but trace is unmeasurable (< 0.1 in) — limited reproducibility on trace days.",
+  "Window starts at market creation (Gamma creationDate)."
+ ],
+ "n_legs": 31,
+ "cities": [
+  "Boston",
+  "Buffalo",
+  "Chicago",
+  "Cincinnati",
+  "Dallas",
+  "Denver",
+  "Detroit",
+  "Indianapolis",
+  "Kansas City",
+  "Minneapolis",
+  "Nashville",
+  "New York City",
+  "Philadelphia",
+  "Pittsburgh",
+  "Salt Lake City",
+  "St. Louis",
+  "Washington"
+ ],
+ "per_city_nested_gate": {
+  "Boston": {
+   "labels": [
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.795,
+    0.55
+   ],
+   "coherent": false,
+   "violations": [
+    "staircase:November 30-November 15=-0.2450"
+   ],
+   "as_row": {
+    "labels": [
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.795,
+     0.55
+    ],
+    "increments": [
+     0.0,
+     -0.245
+    ],
+    "min_increment": -0.245,
+    "max_p_by": 0.795,
+    "coherent": false,
+    "tolerance": 0.0,
+    "n_legs": 2,
+    "violations": [
+     "staircase:November 30-November 15=-0.2450"
+    ],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Buffalo": {
+   "labels": [
+    "October 31",
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.05,
+    0.73,
+    0.6165
+   ],
+   "coherent": false,
+   "violations": [
+    "staircase:November 30-November 15=-0.1135"
+   ],
+   "as_row": {
+    "labels": [
+     "October 31",
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.05,
+     0.73,
+     0.6165
+    ],
+    "increments": [
+     0.0,
+     0.68,
+     -0.1135
+    ],
+    "min_increment": -0.1135,
+    "max_p_by": 0.73,
+    "coherent": false,
+    "tolerance": 0.0,
+    "n_legs": 3,
+    "violations": [
+     "staircase:November 30-November 15=-0.1135"
+    ],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Chicago": {
+   "labels": [
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.0095,
+    0.27
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.0095,
+     0.27
+    ],
+    "increments": [
+     0.0,
+     0.2605
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.27,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 2,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Cincinnati": {
+   "labels": [
+    "November 30"
+   ],
+   "prices": [
+    0.185
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 30"
+    ],
+    "p_by": [
+     0.185
+    ],
+    "increments": [
+     0.0
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.185,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 1,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Dallas": {
+   "labels": [
+    "November 30"
+   ],
+   "prices": [
+    0.0965
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 30"
+    ],
+    "p_by": [
+     0.0965
+    ],
+    "increments": [
+     0.0
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.0965,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 1,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Denver": {
+   "labels": [
+    "October 31",
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.125,
+    0.2865,
+    0.9705
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "October 31",
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.125,
+     0.2865,
+     0.9705
+    ],
+    "increments": [
+     0.0,
+     0.1615,
+     0.684
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.9705,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 3,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Detroit": {
+   "labels": [
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.495,
+    0.75
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.495,
+     0.75
+    ],
+    "increments": [
+     0.0,
+     0.255
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.75,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 2,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Indianapolis": {
+   "labels": [
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.006,
+    0.8745
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.006,
+     0.8745
+    ],
+    "increments": [
+     0.0,
+     0.8685
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.8745,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 2,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Kansas City": {
+   "labels": [
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.0225,
+    0.4585
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.0225,
+     0.4585
+    ],
+    "increments": [
+     0.0,
+     0.436
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.4585,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 2,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Minneapolis": {
+   "labels": [
+    "October 31",
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.033,
+    0.465,
+    0.483
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "October 31",
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.033,
+     0.465,
+     0.483
+    ],
+    "increments": [
+     0.0,
+     0.432,
+     0.018
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.483,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 3,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Nashville": {
+   "labels": [
+    "November 30"
+   ],
+   "prices": [
+    0.615
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 30"
+    ],
+    "p_by": [
+     0.615
+    ],
+    "increments": [
+     0.0
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.615,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 1,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "New York City": {
+   "labels": [
+    "November 30"
+   ],
+   "prices": [
+    0.141
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 30"
+    ],
+    "p_by": [
+     0.141
+    ],
+    "increments": [
+     0.0
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.141,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 1,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Philadelphia": {
+   "labels": [
+    "November 30"
+   ],
+   "prices": [
+    0.37
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 30"
+    ],
+    "p_by": [
+     0.37
+    ],
+    "increments": [
+     0.0
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.37,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 1,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Pittsburgh": {
+   "labels": [
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.615,
+    0.91
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.615,
+     0.91
+    ],
+    "increments": [
+     0.0,
+     0.295
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.91,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 2,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Salt Lake City": {
+   "labels": [
+    "October 31",
+    "November 15",
+    "November 30"
+   ],
+   "prices": [
+    0.042,
+    0.073,
+    0.9465
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "October 31",
+     "November 15",
+     "November 30"
+    ],
+    "p_by": [
+     0.042,
+     0.073,
+     0.9465
+    ],
+    "increments": [
+     0.0,
+     0.031,
+     0.8735
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.9465,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 3,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "St. Louis": {
+   "labels": [
+    "November 30"
+   ],
+   "prices": [
+    0.77
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 30"
+    ],
+    "p_by": [
+     0.77
+    ],
+    "increments": [
+     0.0
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.77,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 1,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  },
+  "Washington": {
+   "labels": [
+    "November 30"
+   ],
+   "prices": [
+    0.1
+   ],
+   "coherent": true,
+   "violations": [],
+   "as_row": {
+    "labels": [
+     "November 30"
+    ],
+    "p_by": [
+     0.1
+    ],
+    "increments": [
+     0.0
+    ],
+    "min_increment": 0.0,
+    "max_p_by": 0.1,
+    "coherent": true,
+    "tolerance": 0.0,
+    "n_legs": 1,
+    "violations": [],
+    "note": "snow event 2 deadline staircase"
+   }
+  }
+ },
+ "nested_gate": {
+  "tolerance": 0.0,
+  "tolerance_rationale": "Strict 0.0: legs are independent binary markets, but a decrease across a strictly nested deadline pair is a re-pricing failure at any sane tolerance; the same strict choice reproduces the published 9/16 on the AQI family (see research/raw/aqi_nested_gate_replay).",
+  "n_cities": 17,
+  "n_violated_cities": 2,
+  "violations": [
+   {
+    "city": "Boston",
+    "violations": [
+     "staircase:November 30-November 15=-0.2450"
+    ]
+   },
+   {
+    "city": "Buffalo",
+    "violations": [
+     "staircase:November 30-November 15=-0.1135"
+    ]
+   }
+  ]
+ },
+ "nested_sensitivity": {
+  "Boston": {
+   "coherent_0": false,
+   "coherent_0.01": false,
+   "coherent_0.05": false
+  },
+  "Buffalo": {
+   "coherent_0": false,
+   "coherent_0.01": false,
+   "coherent_0.05": false
+  },
+  "Chicago": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Cincinnati": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Dallas": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Denver": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Detroit": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Indianapolis": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Kansas City": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Minneapolis": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Nashville": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "New York City": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Philadelphia": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Pittsburgh": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Salt Lake City": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "St. Louis": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  },
+  "Washington": {
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true
+  }
+ },
+ "price_gate": {
+  "n_fail": 0,
+  "failures": [],
+  "note": "YES prices must lie in [0,1]; the event is a per-city binary panel, so no divisibility (sum-to-1) gate applies across cities at a fixed deadline."
+ },
+ "legs": [
+  {
+   "city": "Buffalo",
+   "deadline": "October 31",
+   "market_id": "4170998",
+   "token_id": "50936671924399806848861285976954286552809076039881715948479023158739283381549",
+   "last_price": 0.05,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Denver",
+   "deadline": "October 31",
+   "market_id": "4170999",
+   "token_id": "47026600041416044088319347407443544086313127665778553268915582495517311659236",
+   "last_price": 0.125,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Minneapolis",
+   "deadline": "October 31",
+   "market_id": "4171000",
+   "token_id": "51010665586997970034974445056794719327057469034424452884844540268732182819665",
+   "last_price": 0.033,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Salt Lake City",
+   "deadline": "October 31",
+   "market_id": "4171001",
+   "token_id": "54395245373812298502793374294010952288671785656506066276753455600878452219614",
+   "last_price": 0.042,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Boston",
+   "deadline": "November 15",
+   "market_id": "4171002",
+   "token_id": "55563866989244061642371547750113871418770798623043702233514606856660484595772",
+   "last_price": 0.795,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Buffalo",
+   "deadline": "November 15",
+   "market_id": "4171003",
+   "token_id": "89638172405874350569478403485615391244977451789158082216002361449744676443832",
+   "last_price": 0.73,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Chicago",
+   "deadline": "November 15",
+   "market_id": "4171004",
+   "token_id": "75415650810516075797177290282334452311240312044313360627743315766470720849906",
+   "last_price": 0.0095,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Denver",
+   "deadline": "November 15",
+   "market_id": "4171005",
+   "token_id": "71010088952646995886826651928204321845017351523004557970626808995099679767756",
+   "last_price": 0.2865,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Detroit",
+   "deadline": "November 15",
+   "market_id": "4171006",
+   "token_id": "1337964438025969303738831122077199612241954306260146426388449992807120490457",
+   "last_price": 0.495,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Indianapolis",
+   "deadline": "November 15",
+   "market_id": "4171007",
+   "token_id": "22718142133315717309686020594171330138487351615835881132961310267721031980236",
+   "last_price": 0.006,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Kansas City",
+   "deadline": "November 15",
+   "market_id": "4171008",
+   "token_id": "71490995860966278836523537690521257943714338060316396877972613528065964162127",
+   "last_price": 0.0225,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Minneapolis",
+   "deadline": "November 15",
+   "market_id": "4171009",
+   "token_id": "23764528502889429036101586057183194055409079777217044883604105143313193552981",
+   "last_price": 0.465,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Pittsburgh",
+   "deadline": "November 15",
+   "market_id": "4171010",
+   "token_id": "86415388259038116595840814474370687769897248986133744764694612394912710342531",
+   "last_price": 0.615,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Salt Lake City",
+   "deadline": "November 15",
+   "market_id": "4171011",
+   "token_id": "40653263749239627805806670680326610156667297707208455685003101801800889447672",
+   "last_price": 0.073,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Boston",
+   "deadline": "November 30",
+   "market_id": "4171012",
+   "token_id": "41656961802609442446252071180984254818448968065099231211924026094797751321292",
+   "last_price": 0.55,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Buffalo",
+   "deadline": "November 30",
+   "market_id": "4171013",
+   "token_id": "69423765497719560167285943197390191909064364559893741753919260366973353927480",
+   "last_price": 0.6165,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Chicago",
+   "deadline": "November 30",
+   "market_id": "4171014",
+   "token_id": "16673609436819138592634622259245436825681989771583090896810678022368215193088",
+   "last_price": 0.27,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Cincinnati",
+   "deadline": "November 30",
+   "market_id": "4171015",
+   "token_id": "39468516853757954980928909288656565289611052142118426750555009705498158905410",
+   "last_price": 0.185,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Dallas",
+   "deadline": "November 30",
+   "market_id": "4171016",
+   "token_id": "104480463169763838939471230173917418427525463446090312011237961771376816427936",
+   "last_price": 0.0965,
+   "closed": false,
+   "resolved": null
+  },
+  {
+   "city": "Denver",
+   "deadline": "November 30",
+   "market_id": "4171017",
+   "token_id": "18729702782446011293348148947348477816021413258195089678757654743841099895044",
+   "last_price": 0.9705,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Detroit",
+   "deadline": "November 30",
+   "market_id": "4171018",
+   "token_id": "6311067412339371508891792588812782032424680789756096588418055134306673261714",
+   "last_price": 0.75,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Indianapolis",
+   "deadline": "November 30",
+   "market_id": "4171019",
+   "token_id": "43868283328714384918341407067479992086368534725028340703550344303842100900261",
+   "last_price": 0.8745,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Kansas City",
+   "deadline": "November 30",
+   "market_id": "4171020",
+   "token_id": "59194203130063423743069639329846682028432582037758026920277197547178164670962",
+   "last_price": 0.4585,
+   "closed": false,
+   "resolved": null
+  },
+  {
+   "city": "Minneapolis",
+   "deadline": "November 30",
+   "market_id": "4171021",
+   "token_id": "108369593061533361922028062744849171258174888197089147463367999604803735047498",
+   "last_price": 0.483,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Nashville",
+   "deadline": "November 30",
+   "market_id": "4171022",
+   "token_id": "56206512986490528407481734398694467720557269089480648522301604664944492820881",
+   "last_price": 0.615,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "New York City",
+   "deadline": "November 30",
+   "market_id": "4171023",
+   "token_id": "57077921369969887238974603107343421036735105375479359491038342025237777184639",
+   "last_price": 0.141,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Philadelphia",
+   "deadline": "November 30",
+   "market_id": "4171024",
+   "token_id": "105010010381702019582636442103555091856726848722320880127246713957541220496912",
+   "last_price": 0.37,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Pittsburgh",
+   "deadline": "November 30",
+   "market_id": "4171025",
+   "token_id": "73650389075518161730569333120531242488871634873159702328516098757626417572256",
+   "last_price": 0.91,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Salt Lake City",
+   "deadline": "November 30",
+   "market_id": "4171026",
+   "token_id": "60567504153221029219118982533930627551650459280400331874280172789100301374130",
+   "last_price": 0.9465,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "St. Louis",
+   "deadline": "November 30",
+   "market_id": "4171027",
+   "token_id": "63211907550586020006704631591654499589417898027958672268844676016926561049907",
+   "last_price": 0.77,
+   "closed": true,
+   "resolved": null
+  },
+  {
+   "city": "Washington",
+   "deadline": "November 30",
+   "market_id": "4171028",
+   "token_id": "33607981496366832649831394024996607226537817393917350001690928177287039906266",
+   "last_price": 0.1,
+   "closed": false,
+   "resolved": null
+  }
+ ]
+}

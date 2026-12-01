@@ -24,10 +24,16 @@ definition.
 from __future__ import annotations
 
 import statistics
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 DEFAULT_TOLERANCE = 0.15
 SENSITIVITY_THRESHOLDS = (0.05, 0.15, 0.30)
+
+# The nested gate's default tolerance is 0 (strict non-decreasing); see the
+# module comment on ``nested_coherence`` for why.  These are the brackets the
+# research replay reports alongside the default.
+DEFAULT_NESTED_TOLERANCE = 0.0
+NESTED_SENSITIVITY_THRESHOLDS = (0.0, 0.01, 0.05)
 
 
 @dataclass
@@ -111,6 +117,115 @@ def coherence_from_sum(
         tolerance=tolerance,
         **kwargs,
     )
+
+
+@dataclass
+class NestedCoherence:
+    """The verdict for one nested ladder (a series of dated legs)."""
+
+    labels: list[str] = field(default_factory=list)
+    p_by: list[float] = field(default_factory=list)
+    increments: list[float] = field(default_factory=list)
+    min_increment: float = 0.0
+    max_p_by: float = 0.0
+    coherent: bool = False
+    tolerance: float = DEFAULT_NESTED_TOLERANCE
+    n_legs: int = 0
+    violations: list[str] = field(default_factory=list)
+    note: str = ""
+
+    def as_row(self) -> dict:
+        return {
+            "labels": list(self.labels),
+            "p_by": [round(value, 6) for value in self.p_by],
+            "increments": [round(value, 6) for value in self.increments],
+            "min_increment": round(self.min_increment, 6),
+            "max_p_by": round(self.max_p_by, 6),
+            "coherent": self.coherent,
+            "tolerance": self.tolerance,
+            "n_legs": self.n_legs,
+            "violations": list(self.violations),
+            "note": self.note,
+        }
+
+
+def nested_coherence(
+    p_by: list[float],
+    tolerance: float = DEFAULT_NESTED_TOLERANCE,
+    *,
+    labels: list[str] | None = None,
+    note: str = "",
+) -> NestedCoherence:
+    """The second price gate: nested ladders (ticket 15).
+
+    A partition ladder (``coherence``) prices one distribution when its
+    mutually exclusive brackets add up to one.  A nested ladder — a series of
+    dated legs such as "cleared by day d", or one city's "snowed by Nov 15"
+    deadlines — prices a cumulative distribution ``P(event by leg i)``
+    instead, and the test that applies is different:
+
+    1. **Non-decreasing staircase**: ``p_by[i] - p_by[i-1] >= -tolerance``
+       for every adjacent pair.  The increments are the implied interval
+       probabilities; a negative increment means two legs of the same ladder
+       are priced so that no probability distribution can produce them.
+    2. **Additivity / range**: each ``p_by[i]`` must lie in ``[0, 1]`` and the
+       increments must sum to ``p_by[-1] <= 1``.  A staircase that leaves
+       ``[0, 1]`` is not a distribution either.
+
+    The default tolerance is 0 (strict), not the partition gate's 0.15, for
+    three recorded reasons: (a) the figure already published for path G —
+    9 of 16 (city × reading) combinations violating monotonicity — was
+    computed strictly, and the gate must reproduce it; (b) nested legs are
+    independent binary markets whose quotes are single daily CLOB prints,
+    so intra-leg noise is at the tick scale (0.001–0.01), and *any* decrease
+    in a staircase, however small, means the price set is not a CDF — a
+    slack allowance would silently convert a re-pricing failure into a
+    passing ladder (e.g. Chicago d3 drops 0.005, NYC d4 drops 0.012);
+    (c) the violation that decides the family is structural (Columbus d2
+    drops 0.310), so it survives every tolerance in the sensitivity set.
+    Callers pass a positive tolerance only as a sensitivity bracket.
+    """
+    labels = labels or [str(i) for i in range(1, len(p_by) + 1)]
+    values = [float(value) for value in p_by]
+    violations: list[str] = []
+    if not values:
+        return NestedCoherence(labels=labels, note=note or "no prices", coherent=False,
+                               tolerance=tolerance)
+    if len(labels) != len(values):
+        violations.append("label/price length mismatch")
+    for label, value in zip(labels, values):
+        if value < -tolerance or value > 1 + tolerance:
+            violations.append(f"range:{label}={value:.4f}")
+    increments = [0.0] + [values[i] - values[i - 1] for i in range(1, len(values))]
+    for i in range(1, len(values)):
+        if values[i] - values[i - 1] < -tolerance:
+            violations.append(
+                f"staircase:{labels[i]}-{labels[i - 1]}={values[i] - values[i - 1]:+.4f}"
+            )
+    return NestedCoherence(
+        labels=labels,
+        p_by=values,
+        increments=increments,
+        min_increment=min(increments),
+        max_p_by=max(values),
+        coherent=not violations,
+        tolerance=tolerance,
+        n_legs=len(values),
+        violations=violations,
+        note=note,
+    )
+
+
+def nested_sensitivity(
+    p_by: list[float],
+    thresholds: tuple[float, ...] = NESTED_SENSITIVITY_THRESHOLDS,
+    **kwargs,
+) -> dict:
+    """Nested coherence of one ladder under several tolerances."""
+    return {
+        f"coherent_{t:g}": nested_coherence(p_by, t, **kwargs).coherent
+        for t in thresholds
+    }
 
 
 def admits(verdict: Coherence) -> bool:

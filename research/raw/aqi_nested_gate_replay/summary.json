@@ -1,0 +1,308 @@
+{
+ "gate": "course_eco_service.pipeline.coherence.nested_coherence",
+ "default_tolerance": 0.0,
+ "sensitivity_tolerances": [
+  0.0,
+  0.01,
+  0.05
+ ],
+ "n_combinations": 16,
+ "violated_at_default": 9,
+ "violated_list": [
+  [
+   "NYC",
+   "d4"
+  ],
+  [
+   "NYC",
+   "settle"
+  ],
+  [
+   "Chicago",
+   "d3"
+  ],
+  [
+   "Chicago",
+   "settle"
+  ],
+  [
+   "Columbus",
+   "d2"
+  ],
+  [
+   "Columbus",
+   "d4"
+  ],
+  [
+   "Columbus",
+   "settle"
+  ],
+  [
+   "Philadelphia",
+   "d3"
+  ],
+  [
+   "Philadelphia",
+   "d4"
+  ]
+ ],
+ "violated_at_0.01": 4,
+ "violated_at_0.05": 1,
+ "structural_violations_surviving_all_tolerances": [
+  [
+   "Columbus",
+   "d2"
+  ]
+ ],
+ "published_figure": "9/16 (research report §17.4)",
+ "reproduced": true,
+ "cached_vs_refetched_mismatches": [],
+ "rows": [
+  {
+   "city": "NYC",
+   "reading": "d2",
+   "p_by": [
+    0.165,
+    0.625,
+    0.845,
+    0.875
+   ],
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": []
+  },
+  {
+   "city": "NYC",
+   "reading": "d3",
+   "p_by": [
+    0.0105,
+    0.885,
+    0.92,
+    0.935
+   ],
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": []
+  },
+  {
+   "city": "NYC",
+   "reading": "d4",
+   "p_by": [
+    0.005,
+    0.973,
+    0.9885,
+    0.9765
+   ],
+   "coherent_0": false,
+   "coherent_0.01": false,
+   "coherent_0.05": true,
+   "violations_0": [
+    "staircase:2026-07-21-2026-07-20=-0.0120"
+   ]
+  },
+  {
+   "city": "NYC",
+   "reading": "settle",
+   "p_by": [
+    0.005,
+    0.9885,
+    0.995,
+    0.99
+   ],
+   "coherent_0": false,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": [
+    "staircase:2026-07-21-2026-07-20=-0.0050"
+   ]
+  },
+  {
+   "city": "Chicago",
+   "reading": "d2",
+   "p_by": [
+    0.48,
+    0.76,
+    0.865,
+    0.905
+   ],
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": []
+  },
+  {
+   "city": "Chicago",
+   "reading": "d3",
+   "p_by": [
+    0.52,
+    0.865,
+    0.885,
+    0.88
+   ],
+   "coherent_0": false,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": [
+    "staircase:2026-07-21-2026-07-20=-0.0050"
+   ]
+  },
+  {
+   "city": "Chicago",
+   "reading": "d4",
+   "p_by": [
+    0.0075,
+    0.0285,
+    0.458,
+    0.62
+   ],
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": []
+  },
+  {
+   "city": "Chicago",
+   "reading": "settle",
+   "p_by": [
+    0.0065,
+    0.008,
+    0.0005,
+    0.9985
+   ],
+   "coherent_0": false,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": [
+    "staircase:2026-07-20-2026-07-19=-0.0075"
+   ]
+  },
+  {
+   "city": "Columbus",
+   "reading": "d2",
+   "p_by": [
+    0.75,
+    0.44,
+    0.83,
+    0.555
+   ],
+   "coherent_0": false,
+   "coherent_0.01": false,
+   "coherent_0.05": false,
+   "violations_0": [
+    "staircase:2026-07-19-2026-07-18=-0.3100",
+    "staircase:2026-07-21-2026-07-20=-0.2750"
+   ]
+  },
+  {
+   "city": "Columbus",
+   "reading": "d3",
+   "p_by": [
+    0.963,
+    0.9715,
+    0.98,
+    0.984
+   ],
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": []
+  },
+  {
+   "city": "Columbus",
+   "reading": "d4",
+   "p_by": [
+    0.988,
+    0.9835,
+    0.984,
+    0.984
+   ],
+   "coherent_0": false,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": [
+    "staircase:2026-07-19-2026-07-18=-0.0045"
+   ]
+  },
+  {
+   "city": "Columbus",
+   "reading": "settle",
+   "p_by": [
+    0.9975,
+    0.9915,
+    0.9875,
+    0.987
+   ],
+   "coherent_0": false,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": [
+    "staircase:2026-07-19-2026-07-18=-0.0060",
+    "staircase:2026-07-20-2026-07-19=-0.0040",
+    "staircase:2026-07-21-2026-07-20=-0.0005"
+   ]
+  },
+  {
+   "city": "Philadelphia",
+   "reading": "d2",
+   "p_by": [
+    0.49,
+    0.675,
+    0.82,
+    0.835
+   ],
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": []
+  },
+  {
+   "city": "Philadelphia",
+   "reading": "d3",
+   "p_by": [
+    0.0155,
+    0.9,
+    0.87,
+    0.905
+   ],
+   "coherent_0": false,
+   "coherent_0.01": false,
+   "coherent_0.05": true,
+   "violations_0": [
+    "staircase:2026-07-20-2026-07-19=-0.0300"
+   ]
+  },
+  {
+   "city": "Philadelphia",
+   "reading": "d4",
+   "p_by": [
+    0.0155,
+    0.955,
+    0.9705,
+    0.95
+   ],
+   "coherent_0": false,
+   "coherent_0.01": false,
+   "coherent_0.05": true,
+   "violations_0": [
+    "staircase:2026-07-21-2026-07-20=-0.0205"
+   ]
+  },
+  {
+   "city": "Philadelphia",
+   "reading": "settle",
+   "p_by": [
+    0.0155,
+    0.9665,
+    0.9875,
+    0.9945
+   ],
+   "coherent_0": true,
+   "coherent_0.01": true,
+   "coherent_0.05": true,
+   "violations_0": []
+  }
+ ],
+ "note": "Tolerance rationale is recorded on nested_coherence(): the published 9/16 was strict; nested legs are independent binary markets with single daily prints, so any decrease is a re-pricing failure, and the structural gap (Columbus d2, -0.310) survives every bracket."
+}
