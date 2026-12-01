@@ -46,6 +46,14 @@ The accounting framework (e.g. SEEA, NCAVES) that supplies biophysical service f
 
 The function mapping a physical climate or hazard quantity to an estimated loss in a service flow. It is external to the prediction market and is the largest modelling assumption in the chain.
 
+## Dose-response unit value
+
+A service-side unit value read as a **dose-response function**: a change in deaths or morbidity per 10 µg/m³ of PM2.5, multiplied by exposed population and a baseline mortality rate. It is preferred over a benefit-per-ton figure for the air-quality path because it describes the regulating service itself rather than an avoided-loss price, and because a per-ton value bundles in sector apportionment assumptions that the service flow does not need. In this project the adopted function is Krewski et al. (2009), all-cause mortality, RR = 1.06 per 10 µg/m³; its calibration domain is roughly 5-30 µg/m³, so smoke days near 500 µg/m³ are an extrapolation and the resulting gross value is a structural upper bound. See "Damage function (DDF)", "Gross avoided loss" and "Regional-maximum exposure proxy".
+
+## Regional-maximum exposure proxy
+
+The substitution of the contract's own resolution quantity — the regional maximum daily AQI across monitors — for population-weighted exposure when computing a health-damage gross value. Because a maximum is at least the population-weighted average, the substituted concentration overstates exposure, so the damage is an **overestimate** and the gross value is an **upper bound**. The direction is declared as an assumption, not tested. See "Gross avoided loss" and "Dose-response unit value".
+
 ## Overround
 
 The amount by which the prices of a set of mutually exclusive contracts sum above (or below) 1. In a neg-risk market it is a **cost wedge**, not evidence of an inconsistent implied distribution: no-arbitrage requires the probabilities to sum to 1, and the excess is the cost of trading the bundle. For settled contracts the sum is exactly 1, so historical overround must be reconstructed from prices observed before settlement.

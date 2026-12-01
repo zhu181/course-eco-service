@@ -1,8 +1,8 @@
 # 路径 G（空气质量阶梯）：入管线，还是只作服务侧接口的样板
 
 Type: task
-Status: deferred
-Deferral: Q1 理由已定（不进包内，结构性失败）；嵌套单调性闸门与「仅作方法学对照」的正文定位随路线二实施。
+Status: resolved
+Resolved: 2026-12-01（路线二）。闸门进包内；G 只作方法学对照（论文 §4.6.3）；AirNow 留研究侧缓存。
 
 ## Question
 
@@ -37,3 +37,15 @@ Deferral: Q1 理由已定（不进包内，结构性失败）；嵌套单调性�
 5. 类比池锚点窗口 ±3 天敏感性 —— 记「无可用基线」并停止，deferred。
 
 **PR #2 冻结**：本轮结束后不再向 PR #2 加新路径；路线一/二/三各自独立 PR，路径 J 的包内落地另开 PR #3。 本票的实施全部随路线二（独立 PR）。
+
+## Implementation（2026-12-01，路线二）
+
+1. **嵌套单调性闸门已进包内**：`src/course_eco_service/pipeline/coherence.py` 新增 `nested_coherence()` / `nested_sensitivity()` / `NestedCoherence`，默认 `DEFAULT_NESTED_TOLERANCE = 0.0`，敏感性括号 `(0.0, 0.01, 0.05)`；容差依据写在 docstring 与研究报告 §26.1（严格 0.0 复现已发布 9/16；tick 噪声 0.001–0.01 解释不了 −0.310 的结构缺口；划分闸的 0.15 语义不同不可继承）。
+2. **研究侧复算**：`research/raw/aqi_nested_gate_replay.py` → `research/raw/aqi_nested_gate_replay/summary.json`，16 组合违反数 9/4/1，与缓存 legs.csv 对照 mismatches = 0，违反清单逐条一致。
+3. **AirNow 不进 `data/raw/`**：留在 git-ignored `research/_cache/aqi_daily/`；非 CLOB 数据、冻结体系无对应快照类型（理由记录于研究报告 §26.2）。
+4. **正文定位已落地**：`paper/draft.md` 新增 §4.6.3「三种乘接形式与接口可测性：一个失败样板」——路径 G 作为「接口形式对而输入全缺」的失败样板。
+5. **±3 天锚点敏感性已做**：`research/raw/aqi_gross_value.py` 中锚点 7/14、7/17、7/20 的条件类比池分别 NYC 0/0/1、Chicago 1/0/0、Columbus 0/1/0、Philadelphia 0/0/1 → 「无可用基准」不是锚点宽度的伪影。
+
+**遗留**：§17.2 的 Chicago 暴露天数（6）与本轮复算（5）不一致，已记录未改正文（发布数字红线），建议今次触及 §17 时复核。
+
+**PR #2 冻结**：本票实施在路线二独立 PR。

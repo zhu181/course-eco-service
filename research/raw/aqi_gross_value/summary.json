@@ -1,0 +1,269 @@
+{
+ "unit_value": {
+  "dose_response": "Krewski et al. (2009) ACS cohort, all-cause mortality, RR = 1.06 per 10 µg/m³ PM2.5 (EPA BenMAP-Box central CRF); beta = ln(1.06)/10 per µg/m³ = 0.005827",
+  "counterfactual_concentration_ug": 5.0,
+  "counterfactual_source": "WHO 2021 annual AQ guideline (declared assumption)",
+  "aqi_to_concentration": "EPA 2024 PM2.5-24hr AQI breakpoints (March 2024 revision), linear within band",
+  "vsl_2015_usd": 8705114.0,
+  "vsl_source": "EPA (2024) Estimating PM2.5- and Ozone-Attributable Health Benefits: 2024 Update, Table 22 (same value as path J)",
+  "crude_death_rate_per_1000": 9.2,
+  "crude_death_rate_source": "World Bank WDI SP.DYN.CDRT.IN, USA 2023 (same as path J)",
+  "benefit_per_ton_comparison": "EPA Technical Support Document 'Estimating the Benefit per Ton of Reducing PM2.5 and Ozone Precursors from 21 Sectors' — cited as the avoided-loss comparison only, NOT adopted as the unit value (ticket 16 answer)"
+ },
+ "proxy_bias": "Regional maximum AQI >= population-weighted exposure => concentration overstates the population's exposure => gross value is an UPPER BOUND. Direction declared, not tested (ticket 16 answer).",
+ "crf_extrapolation_caveat": "The Krewski CRF was validated on ambient annual means (roughly 5-30 µg/m³). The 2026 Chicago smoke days reach ~505 µg/m³ (AQI 511), far outside that range, and the exponential form is extrapolated linearly in log-risk. The reported gross values are therefore structural upper bounds illustrating path G's boundary, NOT usable service-flow estimates (path-A-type termination).",
+ "termination_condition": "Same type as path A (§2.5.1): gross avoided damage is not the present value of the service flow; no service-flow PV computed.",
+ "exposure_2026": {
+  "NYC": {
+   "exposure_days": [
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-18"
+   ],
+   "n_exposure_days": 4,
+   "peak_aqi": 189,
+   "peak_day": "2026-07-16",
+   "daily": {
+    "2026-07-15": 146,
+    "2026-07-16": 189,
+    "2026-07-17": 155,
+    "2026-07-18": 158
+   }
+  },
+  "Chicago": {
+   "exposure_days": [
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-18",
+    "2026-07-19",
+    "2026-07-20"
+   ],
+   "n_exposure_days": 5,
+   "peak_aqi": 511,
+   "peak_day": "2026-07-16",
+   "daily": {
+    "2026-07-16": 511,
+    "2026-07-17": 220,
+    "2026-07-18": 117,
+    "2026-07-19": 157,
+    "2026-07-20": 141
+   }
+  },
+  "Columbus": {
+   "exposure_days": [
+    "2026-07-16",
+    "2026-07-17"
+   ],
+   "n_exposure_days": 2,
+   "peak_aqi": 266,
+   "peak_day": "2026-07-17",
+   "daily": {
+    "2026-07-16": 153,
+    "2026-07-17": 266
+   }
+  },
+  "Philadelphia": {
+   "exposure_days": [
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-18"
+   ],
+   "n_exposure_days": 4,
+   "peak_aqi": 244,
+   "peak_day": "2026-07-17",
+   "daily": {
+    "2026-07-15": 102,
+    "2026-07-16": 214,
+    "2026-07-17": 244,
+    "2026-07-18": 167
+   }
+  }
+ },
+ "gross_value": {
+  "NYC": {
+   "population": 19940274,
+   "population_source": "Wikidata Q683705 P1082 (path J convention)",
+   "base_daily_deaths": 502.6,
+   "n_exposure_days": 4,
+   "peak_aqi": 189,
+   "peak_day": "2026-07-16",
+   "daily": [
+    {
+     "day": "2026-07-15",
+     "aqi": 146,
+     "pm25_ug": 53.8,
+     "excess_deaths": 165.2117,
+     "gross_usd": 1438186686.68
+    },
+    {
+     "day": "2026-07-16",
+     "aqi": 189,
+     "pm25_ug": 129.1,
+     "excess_deaths": 533.1616,
+     "gross_usd": 4641232314.49
+    },
+    {
+     "day": "2026-07-17",
+     "aqi": 155,
+     "pm25_ug": 63.2,
+     "excess_deaths": 203.1038,
+     "gross_usd": 1768041491.27
+    },
+    {
+     "day": "2026-07-18",
+     "aqi": 158,
+     "pm25_ug": 69.1,
+     "excess_deaths": 227.4049,
+     "gross_usd": 1979585186.37
+    }
+   ],
+   "total_excess_deaths": 1128.882,
+   "gross_usd": 9827045678.81,
+   "gross_per_exposure_day_usd": 2456761419.7
+  },
+  "Chicago": {
+   "population": 10055638,
+   "population_source": "Wikidata Q1754965 P1082 (path J convention)",
+   "base_daily_deaths": 253.46,
+   "n_exposure_days": 5,
+   "peak_aqi": 511,
+   "peak_day": "2026-07-16",
+   "daily": [
+    {
+     "day": "2026-07-16",
+     "aqi": 511,
+     "pm25_ug": 514.2,
+     "excess_deaths": 4672.7604,
+     "gross_usd": 40676911756.74
+    },
+    {
+     "day": "2026-07-17",
+     "aqi": 220,
+     "pm25_ug": 169.7,
+     "excess_deaths": 408.185,
+     "gross_usd": 3553296909.86
+    },
+    {
+     "day": "2026-07-18",
+     "aqi": 117,
+     "pm25_ug": 42.0,
+     "excess_deaths": 60.978,
+     "gross_usd": 530820468.17
+    },
+    {
+     "day": "2026-07-19",
+     "aqi": 157,
+     "pm25_ug": 67.1,
+     "excess_deaths": 110.5464,
+     "gross_usd": 962319086.54
+    },
+    {
+     "day": "2026-07-20",
+     "aqi": 141,
+     "pm25_ug": 51.7,
+     "excess_deaths": 79.353,
+     "gross_usd": 690776939.53
+    }
+   ],
+   "total_excess_deaths": 5331.823,
+   "gross_usd": 46414125160.84,
+   "gross_per_exposure_day_usd": 9282825032.17
+  },
+  "Columbus": {
+   "population": 2138926,
+   "population_source": "Wikidata Q5149985 (Columbus metropolitan area) P1082",
+   "base_daily_deaths": 53.91,
+   "n_exposure_days": 2,
+   "peak_aqi": 266,
+   "peak_day": "2026-07-17",
+   "daily": [
+    {
+     "day": "2026-07-16",
+     "aqi": 153,
+     "pm25_ug": 59.4,
+     "excess_deaths": 20.0968,
+     "gross_usd": 174945355.5
+    },
+    {
+     "day": "2026-07-17",
+     "aqi": 266,
+     "pm25_ug": 216.1,
+     "excess_deaths": 130.5356,
+     "gross_usd": 1136327209.72
+    }
+   ],
+   "total_excess_deaths": 150.632,
+   "gross_usd": 1311272565.22,
+   "gross_per_exposure_day_usd": 655636282.61
+  },
+  "Philadelphia": {
+   "population": 6245051,
+   "population_source": "Wikidata Q1925894 (Philadelphia metropolitan area) P1082, largest claim",
+   "base_daily_deaths": 157.41,
+   "n_exposure_days": 4,
+   "peak_aqi": 244,
+   "peak_day": "2026-07-17",
+   "daily": [
+    {
+     "day": "2026-07-15",
+     "aqi": 102,
+     "pm25_ug": 35.9,
+     "excess_deaths": 31.0602,
+     "gross_usd": 270382654.88
+    },
+    {
+     "day": "2026-07-16",
+     "aqi": 214,
+     "pm25_ug": 163.6,
+     "excess_deaths": 239.2592,
+     "gross_usd": 2082778993.56
+    },
+    {
+     "day": "2026-07-17",
+     "aqi": 244,
+     "pm25_ug": 193.9,
+     "excess_deaths": 315.7807,
+     "gross_usd": 2748906953.72
+    },
+    {
+     "day": "2026-07-18",
+     "aqi": 167,
+     "pm25_ug": 86.5,
+     "excess_deaths": 95.6617,
+     "gross_usd": 832746181.48
+    }
+   ],
+   "total_excess_deaths": 681.762,
+   "gross_usd": 5934814783.65,
+   "gross_per_exposure_day_usd": 1483703695.91
+  }
+ },
+ "gross_total_usd": 63487258188.52,
+ "anchor_sensitivity": {
+  "note": "Conditional analog pool = smoke episodes (2019-2025 June-Aug, from aqi_analog_baseline) still active on the anchor day. Baseline anchor is July 17 (the day the contracts were created); ±3 days widen it.",
+  "pools": {
+   "jul_14": {
+    "NYC": 0,
+    "Chicago": 1,
+    "Columbus": 0,
+    "Philadelphia": 0
+   },
+   "jul_17_baseline": {
+    "NYC": 0,
+    "Chicago": 0,
+    "Columbus": 1,
+    "Philadelphia": 0
+   },
+   "jul_20": {
+    "NYC": 1,
+    "Chicago": 0,
+    "Columbus": 0,
+    "Philadelphia": 1
+   }
+  },
+  "conclusion": "Even widened to ±3 days the conditional pool stays near zero (each city <= a handful of episodes in 7 years), so no calibration statement becomes available; the 'no usable baseline' finding is not an artifact of the anchor width."
+ },
+ "airnow_not_in_data_raw": "AirNow archives stay in the git-ignored research/_cache/aqi_daily/ tree; they are not CLOB data and the frozen-snapshot system has no snapshot type for them (ticket 15 Q3 answer)."
+}
