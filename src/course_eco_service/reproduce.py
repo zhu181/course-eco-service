@@ -27,6 +27,13 @@ Network stages are optional and off by default:
   not need it),
 * ``--with-storm`` replays the Atlantic hurricane season extension case.
 
+* ``--with-truth-sources`` rebuilds the three family side tables (truth and
+  climatology) inside the package from the primary sources (ACIS, Met
+  Office, USGS, IEM, Open-Meteo) before the family stages run -- needs the
+  network unless the truth cache (``.cache/truth_sources/``, seeded from
+  ``research/raw``) already answers every request.  The default path stays
+  fully offline: it consumes the frozen research CSVs as before.
+
 The GISTEMP table is cached under ``data/reference/GLB.Ts+dSST.txt``, so a
 replay needs no network at all.
 
@@ -35,6 +42,8 @@ Usage::
     python -m course_eco_service.reproduce
     python -m course_eco_service.reproduce --snapshot data/raw/20261113T100627Z
     python -m course_eco_service.reproduce --with-storm
+    python -m course_eco_service.reproduce --with-truth-sources \
+        --with-precip-family --with-earthquake-family --with-temp-daily-family
 """
 
 from __future__ import annotations
@@ -244,11 +253,73 @@ def main() -> None:
         help="skip the third-phase stage (market-channel threshold)",
     )
     parser.add_argument(
+        "--with-truth-sources",
+        action="store_true",
+        help="rebuild the family truth/climatology tables in-package from the "
+        "primary sources (network; cached under .cache/truth_sources)",
+    )
+    parser.add_argument(
+        "--truth-cache-dir",
+        type=Path,
+        default=None,
+        help="truth-source cache directory (default .cache/truth_sources)",
+    )
+    parser.add_argument(
+        "--truth-seed-dir",
+        type=Path,
+        default=None,
+        help="directory with research-side caches to seed from (default research/raw)",
+    )
+    parser.add_argument(
         "--with-exports",
         action="store_true",
         help="also regenerate the LaTeX manuscript and the reveal.js slides (offline)",
     )
     args = parser.parse_args()
+
+    truth_tables: dict[str, tuple[str, str]] = {}
+    if args.with_truth_sources:
+        from course_eco_service.pipeline.truth_sources import default_cache_dir
+
+        cache_dir = args.truth_cache_dir or default_cache_dir()
+        seed_dir = args.truth_seed_dir or (REPO / "research" / "raw")
+        # Under .cache (git-ignored): the tables are regenerable side
+        # artefacts, and scripts/regress.py treats anything unexpected under
+        # data/processed as an unpinned new artefact.
+        truth_out_dir = default_cache_dir() / "tables"
+        truth_jobs: list[tuple[str, str]] = []
+        if args.with_precip_family:
+            truth_jobs.append(("precip", "precip_city_monthly"))
+        if args.with_earthquake_family:
+            truth_jobs.append(("earthquake", "earthquake_weekly"))
+        if args.with_temp_daily_family:
+            truth_jobs.append(("temp_daily", "temp_daily_high"))
+        if not truth_jobs:
+            truth_jobs = [
+                ("precip", "precip_city_monthly"),
+                ("earthquake", "earthquake_weekly"),
+                ("temp_daily", "temp_daily_high"),
+            ]
+        for family, family_name in truth_jobs:
+            family_snapshot = resolve_family_snapshot(family_name)
+            truth_out = truth_out_dir / f"{family}_truth_table.csv"
+            climatology_out = truth_out_dir / f"{family}_climatology_table.csv"
+            run_step(
+                f"truth sources: {family}",
+                [
+                    "course_eco_service.pipeline.truth_sources",
+                    "--family", family,
+                    "--snapshot", as_repo_path(family_snapshot),
+                    "--cache-dir", as_repo_path(cache_dir),
+                    "--seed-dir", as_repo_path(seed_dir),
+                    "--truth-out", as_repo_path(truth_out),
+                    "--climatology-out", as_repo_path(climatology_out),
+                ],
+            )
+            truth_tables[family] = (
+                as_repo_path(truth_out),
+                as_repo_path(climatology_out),
+            )
 
     snapshot = resolve_snapshot(args.snapshot)
     snapshot_arg = as_repo_path(snapshot)
@@ -260,34 +331,41 @@ def main() -> None:
 
     if args.with_precip_family:
         precip_snapshot = resolve_family_snapshot("precip_city_monthly")
-        run_step(
-            "monthly city precipitation family",
-            [
-                "course_eco_service.pipeline.precip_family",
-                "--snapshot", as_repo_path(precip_snapshot),
-            ],
-        )
+        step_args = [
+            "course_eco_service.pipeline.precip_family",
+            "--snapshot", as_repo_path(precip_snapshot),
+        ]
+        if "precip" in truth_tables:
+            step_args += ["--truth", truth_tables["precip"][0],
+                          "--climatology", truth_tables["precip"][1]]
+        run_step("monthly city precipitation family", step_args)
 
     if args.with_earthquake_family:
         earthquake_snapshot = resolve_family_snapshot("earthquake_weekly")
-        run_step(
-            "weekly earthquake count family",
-            [
-                "course_eco_service.pipeline.earthquake_family",
-                "--snapshot", as_repo_path(earthquake_snapshot),
-            ],
-        )
+        step_args = [
+            "course_eco_service.pipeline.earthquake_family",
+            "--snapshot", as_repo_path(earthquake_snapshot),
+        ]
+        if "earthquake" in truth_tables:
+            step_args += ["--truth", truth_tables["earthquake"][0],
+                          "--climatology", truth_tables["earthquake"][1]]
+        run_step("weekly earthquake count family", step_args)
 
     if args.with_temp_daily_family:
         temp_daily_snapshot = resolve_family_snapshot("temp_daily_high")
+        if "temp_daily" in truth_tables:
+            truth_csv, climatology_csv = truth_tables["temp_daily"]
+        else:
+            truth_csv = "research/raw/heat_daily_family/truth_table.csv"
+            climatology_csv = "research/raw/heat_daily_family/climatology_table.csv"
         run_step(
             "city daily high-temperature family",
             [
                 "course_eco_service.pipeline.temp_daily_family",
                 "--snapshot", as_repo_path(temp_daily_snapshot),
                 "--reading", "day_open", "--reading", "end_date",
-                "--truth", "research/raw/heat_daily_family/truth_table.csv",
-                "--climatology", "research/raw/heat_daily_family/climatology_table.csv",
+                "--truth", truth_csv,
+                "--climatology", climatology_csv,
             ],
         )
 

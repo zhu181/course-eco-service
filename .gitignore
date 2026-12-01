@@ -34,3 +34,6 @@ paper/latex/*.toc
 
 # Regenerable family enumerations (the compressed copy is committed instead)
 research/raw/heat_daily_family/events.json
+
+# In-package truth-source fetch cache (regenerable; seeded from research/raw).
+.cache/
