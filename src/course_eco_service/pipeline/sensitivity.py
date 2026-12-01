@@ -38,6 +38,7 @@ from pathlib import Path
 from typing import Any
 
 from course_eco_service.pipeline.buckets import parse_bucket
+from course_eco_service.pipeline.snapshot import read_events
 
 FEE_RATE = 0.05  # Polymarket weather taker fee: fee = rate * p * (1 - p)
 
@@ -96,7 +97,7 @@ def sign_flip_test(differences: list[float], permutations: int = 20000, seed: in
 
 def build_months(snapshot: Path) -> list[dict[str, Any]]:
     """One record per ladder month with prices, bounds and the settled bucket."""
-    events = json.loads((snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(snapshot)
     histories = json.loads((snapshot / "histories.json").read_text(encoding="utf-8"))
 
     months: list[dict[str, Any]] = []

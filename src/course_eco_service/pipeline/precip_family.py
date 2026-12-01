@@ -63,6 +63,7 @@ from course_eco_service.pipeline.implied import (
     multiclass_brier,
     outcome_price_yes,
 )
+from course_eco_service.pipeline.snapshot import read_events
 
 TITLE = re.compile(r"^Precipitation in (?P<city>[A-Za-z ]+?) in (?P<month>[A-Za-z]+)\?$")
 UNIT_MM = re.compile(r"mm", re.IGNORECASE)
@@ -168,7 +169,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(args.snapshot)
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
     truths = read_table(args.truth, ("city", "month"))
     climatologies = read_table(args.climatology, ("city", "month"))

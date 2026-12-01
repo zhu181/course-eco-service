@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from course_eco_service.pipeline.buckets import covers_continuously, parse_bucket
+from course_eco_service.pipeline.snapshot import read_events
 
 # Bracket labels look like "<1.35ºC", "1.35-1.40ºC", ">1.49ºC".
 _NUMBER = r"(\d+(?:\.\d+)?)"
@@ -199,7 +200,7 @@ def main() -> None:
     parser.add_argument("--out-name", default="ladder_panel.csv")
     args = parser.parse_args()
 
-    events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(args.snapshot)
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
     manifest_path = args.snapshot / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}

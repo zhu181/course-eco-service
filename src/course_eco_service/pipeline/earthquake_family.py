@@ -47,6 +47,7 @@ from course_eco_service.pipeline.implied import (
     multiclass_brier,
     outcome_price_yes,
 )
+from course_eco_service.pipeline.snapshot import read_events
 
 TITLE = re.compile(
     # Four of the 6.5 ladders carry a double space in the title
@@ -128,7 +129,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    events = json.loads((args.snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(args.snapshot)
     histories = json.loads((args.snapshot / "histories.json").read_text(encoding="utf-8"))
     truths = read_truth(args.truth)
     climatologies = read_truth(args.climatology)

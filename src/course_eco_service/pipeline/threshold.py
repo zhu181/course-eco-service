@@ -86,6 +86,7 @@ from course_eco_service.pipeline.scenario_map import (
     scenario_price_map,
     summarise,
 )
+from course_eco_service.pipeline.snapshot import read_events
 
 REPO = Path(__file__).resolve().parents[3]
 
@@ -168,7 +169,7 @@ def build_base(snapshot: Path) -> dict[str, Any]:
     geometry can express.
     """
     snapshot = Path(snapshot)
-    events = json.loads((snapshot / "events.json").read_text(encoding="utf-8"))
+    events = read_events(snapshot)
     histories = json.loads((snapshot / "histories.json").read_text(encoding="utf-8"))
     gistemp, _, _ = fetch_gistemp()
 

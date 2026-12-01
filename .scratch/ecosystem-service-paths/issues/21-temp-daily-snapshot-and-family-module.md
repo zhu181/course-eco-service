@@ -57,3 +57,14 @@ Status: resolved
 * 成本：8 并发 ≈9 req/s，全量 ≈36 分钟，子集 ≈5 分钟；未见 429，失败为代理侧 TLS 错误（需退避重试）。
 * 键：`events.json` 只有 `clob_token_ids`（index 0 = YES，与 `pipeline/collect.py` 的 `yes_token_id()` 一致），**没有** `conditionId`/gamma id ⇒ 历史须按 `clob_token_ids[0]` 取；1.8% 腿为空。
 * 结论：全量可行，但本轮不纳入（独立 PR），票 21 保持 resolved。
+
+（2026-12-01，全量已收入库，独立 PR）
+
+* 依据用户裁决「收全量 1762 事件」执行，快照落在 `data/raw/20261201T100900Z/`（与 `20261126T130920Z/` 同构、同一投影体；事件体按裁决以 gzip 入库）：**1762 事件 / 19,382 腿 / 19,382 条腿历史**，`events.json.gz` **8.64 MiB**（未压缩的投影体 65.97 MiB）+ `histories.json` 1.58 MiB + `manifest.json` 0.09 MiB，快照合计 10.3 MiB。采集 48 分 18 秒、并发 8、slug 查询 1770 次、腿历史 GET 19,382 次，**sweep 失败 0 / 历史失败 0**（未观测到 429）。
+* 采集入口：`collect.py` 新增 `--all-season`（`temp_daily_high` 的 2026-06-01..2026-11-24 窗口）、`--concurrency N`（slug 扫描与腿历史并行，`N=1` 保持串行）、`--dry-run`（只枚举）；`_get_json` 改为 5 次指数退避并要求 429 尊重 `Retry-After`，新增 `OSError` 捕获以覆盖代理侧 TLS `SSLEOFError`；`manifest` 记录 `sweep_failures` / `history_failures` / `concurrency`。`--resume-from` 的跳过条件收紧为「该 slug 的每条腿都有历史条目」，使「事件已收、历史失败」的腿在续跑时重取。
+* dry-run 与研究侧枚举 `research/raw/heat_daily_family/events.json.gz` 对齐：全季 slug 队列 1770 = 1762 个真实事件 + `2026-06-18` 的 8 个美国城市空位（研究侧 1762 个 slug 全部在队列内，每事件 11 腿）。
+* 三窗口验收证据在全量快照上**逐位复现**：把新快照按三窗口切出 290 事件 / 3190 腿后用**未改动的** `temp_daily_family` 复算，与 `data/processed/temp_daily_family_summary.json` 的每个字段（含 6 个族×读法字典、总体读法、族计数、族真值）**完全相等**；aw `day_open` Brier 0.5910487525430259、气候学 1.1663752732367267、自洽 146/148、胜 132；aw `end_date` Brier 0.5741838063349481、气候学 1.1682878963044874、自洽 147/150、胜 133。切窗后 `histories.json` 与旧快照**逐字节相同**；`events.json` 的差异仅限 `series` 块里的活字段（`updatedAt`/`volume`/`volume24hr`/`liquidity`），分析层不读。
+* `CHECKSUMS.sha256` 74 → 77 行（追加新快照三文件，旧 74 行逐字节不变）；`check_all.py` 4/4、`checksums --check` 77/77、`regress --check` 58/58、族对齐 120 项一致。
+* 全量面板描述性统计（本次主要增量）：成交额合计 **$116,326,147.41**（与 §20.1 一致）；结算源分族 wu 824 / $71,453,756.07、ts 608 / $32,915,164.63、aw 330 / $11,957,226.71；空历史腿 47/19,382（0.24%，低于先前估计的 1.8%）；腿历史点数均值 2.30（中位 2，最大 4）；逐城逐月分布见 `_worker_f_delivery_report.md`。
+* 体量裁决（2026-12-01，协调者）：未压缩的 `events.json` 65.97 MiB 触发「单文件 > 50 MB 须先报告」红线，报后裁决为**只存 gzip**（不是 Git LFS）。理由：仓库纪律是零第三方依赖，LFS 需要额外客户端支持且 `.gitattributes` 会影响所有快照路径；`gzip` 是标准库，8.64 MiB 也在校验清单可控范围。实现：新模块 `pipeline/snapshot.py` 提供 `read_events()`（优先 `.json.gz`、回退 `.json`）、`has_events()`、`read_histories()`、`events_text()`、`write_events(..., compress=True)`；压缩先按 LF 序列化文本再以固定 gzip 头（`mtime=0`、无文件名）压缩，**逐字节确定性**（重写两次 SHA-256 相同，便于 CHECKSUMS 稳定）。`collect_panel()` 写 gzip 并在 `manifest` 记 `events_file`；tag 族仍写明文 `events.json`（同样经 `write_events`）。读取端统一：`analysis/datasets.py` 与 12 个 `pipeline/*` 模块改用 `read_events()`，`--resume-from` 亦支持从 gzip 快照续跑；旧 `.json` 快照**逐字节未动**。验收在 gzip 快照上重跑，`temp_daily_family` 输出除 `snapshot` 路径字段外与冻结产物逐字段相等、scores.csv 逐单元格相等；`checksums --check` 77/77。
+* 遗留：`temp_daily_family` 无窗口参数，全量快照上直接跑会把三族全季混算（本次未加，以保口径不变）。
