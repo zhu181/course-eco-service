@@ -74,6 +74,16 @@ report_type 3+4 的组合），换口径即换缓存键 —— 缓存掩盖口�
   纽约合同用的是**站点产品** `USW00094728`（`NYCthr` 是同族例子）；`SEAthr` 是更宽的都会区系列，
   登记在册是为了让它永远不会被悄悄替换。
 
+* **空气质量（路径 G，research 侧，不进包内族模块）**：AirNow 逐日档案
+  `https://files.airnowtech.org/airnow/<年>/<YYYYMMDD>/daily_data_v2.dat`。AQI 是 `split('|')[8]`（第 9 列，
+  0 起算第 8）；只取第 4 列以 `PM2.5` 开头的行；区域读数 = 该区域成员县 FIPS（`split('|')[1][:5]`）上的**最大**
+  日 AQI（合同自身的结算量）。已入 `data/raw/` 冻结快照体系：`data/raw/<utc stamp>_airnow/`，family =
+  `"airnow_daily"`，逐日一份原始字节 `<YYYYMMDD>_daily_data_v2.dat` + `manifest.json`（记 URL 模板、覆盖日期、
+  每文件 SHA-256、区域县表、列号与区域最大口径）；读取入口在
+  `src/course_eco_service/pipeline/snapshot.py`（`read_airnow_daily` 等）。重放脚本
+  `research/raw/aqi_gross_value.py --snapshot <dir>` 优先读登记快照，找不到才回退 git-ignored 的
+  `research/_cache/aqi_daily/`（缓存即快照的降级路径，不再是无快照类型的例外）。2018 及更早年份 404。
+
 ## 四、已登记的坑（细则）
 
 1. **合同判 SPECIAL 看报文文本首部，不看 `report_type`。** IEM 把离整点例行观测归到 `report_type=4`，

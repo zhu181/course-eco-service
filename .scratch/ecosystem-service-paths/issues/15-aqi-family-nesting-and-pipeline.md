@@ -2,7 +2,18 @@
 
 Type: task
 Status: resolved
-Resolved: 2026-12-01（路线二）。闸门进包内；G 只作方法学对照（论文 §4.6.3）；AirNow 留研究侧缓存。
+Resolved: 2026-12-01（路线二）。闸门进包内；G 只作方法学对照（论文 §4.6.3）；AirNow 已入 data/raw 快照体系（2026-12-02 更新，见文末）。
+
+补充（2026-12-02，票 15 遗留项）：**AirNow 档案已入 `data/raw/` 冻结快照体系**。新增 `airnow_daily` 快照类型：
+`data/raw/20261202T110108Z_airnow/`，逐日一份原始字节 `<YYYYMMDD>_daily_data_v2.dat`（2026-07-14…28，共 15 文件）
++ `manifest.json`（family/URL 模板/覆盖日期/每文件 SHA-256 与记录数/区域县表/AQI 列号与区域最大口径）。
+包内读取入口 `src/course_eco_service/pipeline/snapshot.py`（`latest_airnow_daily` / `airnow_daily_path` /
+`read_airnow_daily` / `region_max`）。`research/raw/aqi_gross_value.py` 加 `--snapshot`，优先读登记快照、
+找不到才回退 `research/_cache/aqi_daily/`。**验收数字**：`--snapshot data/raw/20261202T110108Z_airnow` 复现
+路径 G 合计 **USD 63,487,258,188.52**（NYC 9,827,045,678.81 / Chicago 46,414,125,160.84 /
+Columbus 1,311,272,565.22 / Philadelphia 5,934,814,783.65），四个城值逐项与原一致；
+`scripts/checksums.py --check` OK（清单 77 → 90 行）；`check_all.py`、`regress.py --check`、
+`export.check` 全部 OK。上文第 3 条「AirNow 不进 data/raw」自本轮起作废。
 
 ## Question
 

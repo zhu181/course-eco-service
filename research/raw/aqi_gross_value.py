@@ -35,25 +35,31 @@ Also does the ±3-day analog-anchor sensitivity (ticket 15 question 5):
 recomputes the conditional analog pool at anchors July 14 / 17 / 20 from the
 episode lists in ``research/raw/aqi_analog_baseline/summary.json``.
 
-AirNow daily archives are cached in the git-ignored ``research/_cache/aqi_daily/``
-tree; they do **not** enter ``data/raw/`` (ticket 15 question 3: they are not
-CLOB data, and the frozen-snapshot system has no type for them — recorded in
-the research report §26).
+AirNow daily archives enter the frozen-snapshot system as family
+``"airnow_daily"`` snapshots under ``data/raw/<utc stamp>_airnow/`` (ticket 15
+question 3, resolved): one byte-for-byte ``<YYYYMMDD>_daily_data_v2.dat`` per
+UTC day plus a ``manifest.json``.  The replay prefers the registered snapshot
+(passed via ``--snapshot`` or auto-discovered as the newest
+``data/raw/*_airnow`` directory) and only falls back to the git-ignored
+``research/_cache/aqi_daily/`` tree when no snapshot exists.
 
 Outputs land in ``research/raw/aqi_gross_value/``.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from aqi_city_probe import REGIONS, daily_pm25, region_max  # noqa: E402
+from course_eco_service.pipeline import snapshot as snapshot_io  # noqa: E402
 
 # --- external unit values --------------------------------------------------
 VSL_2015_USD = 8_705_114.0
@@ -102,13 +108,68 @@ def aqi_to_ug(aqi: int) -> float:
     raise ValueError(f"AQI {aqi} out of range")
 
 
+def days_in_range(start: date, end: date) -> list[date]:
+    out, day = [], start
+    while day <= end:
+        out.append(day)
+        day += timedelta(days=1)
+    return out
+
+
+def series_from_snapshot(snapshot_dir: Path, start: date, end: date) -> dict[str, dict[str, int]]:
+    """Build the per-day county AQI map from a registered ``airnow_daily`` snapshot."""
+    files = snapshot_io.airnow_daily_files(snapshot_dir)
+    missing = [d.isoformat() for d in days_in_range(start, end) if d.isoformat() not in files]
+    if missing:
+        raise FileNotFoundError(
+            f"snapshot {snapshot_dir} does not cover: {', '.join(missing)}")
+    return {day: snapshot_io.parse_airnow_daily(path.read_bytes())
+            for day, path in files.items() if start.isoformat() <= day <= end.isoformat()}
+
+
+def resolve_snapshot_dir(explicit: str | None) -> Path | None:
+    """Explicit ``--snapshot`` wins; else the newest ``data/raw/*_airnow``."""
+    if explicit:
+        return Path(explicit)
+    try:
+        return snapshot_io.latest_airnow_daily()
+    except FileNotFoundError:
+        return None
+
+
+def snapshot_label(snapshot_dir: Path) -> str:
+    """Repo-relative POSIX path when possible (keeps summary.json portable)."""
+    try:
+        return snapshot_dir.resolve().relative_to(Path(__file__).resolve().parents[2]).as_posix()
+    except ValueError:
+        return snapshot_dir.as_posix()
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--snapshot", default=None,
+        help="AirNow daily snapshot directory under data/raw (default: the newest "
+             "data/raw/*_airnow directory; falls back to research/_cache/aqi_daily)")
+    args = parser.parse_args()
+
     out_dir = Path(__file__).resolve().parent / "aqi_gross_value"
     out_dir.mkdir(parents=True, exist_ok=True)
-    cache = Path("research/_cache/aqi_daily")
 
     # --- exposure segments from the AirNow archive (recomputed) ----------
-    series = daily_pm25(date(2026, 7, 14), date(2026, 7, 28), cache)
+    start, end = date(2026, 7, 14), date(2026, 7, 28)
+    snapshot_dir = resolve_snapshot_dir(args.snapshot)
+    if snapshot_dir is not None:
+        series = series_from_snapshot(snapshot_dir, start, end)
+        airnow_input = {
+            "mode": "registered_snapshot",
+            "snapshot": snapshot_label(snapshot_dir),
+            "family": snapshot_io.manifest(snapshot_dir).get("family"),
+        }
+    else:
+        cache = Path("research/_cache/aqi_daily")
+        series = daily_pm25(start, end, cache)
+        airnow_input = {"mode": "cache_fallback", "cache": str(cache)}
     exposure: dict[str, dict] = {}
     for city, membership in REGIONS.items():
         region = {day: region_max(counties, membership["core"]) for day, counties in series.items()}
@@ -228,9 +289,13 @@ def main() -> None:
                           "statement becomes available; the 'no usable baseline' finding is "
                           "not an artifact of the anchor width.",
         },
-        "airnow_not_in_data_raw": "AirNow archives stay in the git-ignored research/_cache/aqi_daily/ "
-                                  "tree; they are not CLOB data and the frozen-snapshot system has "
-                                  "no snapshot type for them (ticket 15 Q3 answer).",
+        "airnow_input": airnow_input,
+        "airnow_snapshot_note": "AirNow archives enter data/raw/ as family 'airnow_daily' "
+                                  "snapshots (one byte-for-byte <YYYYMMDD>_daily_data_v2.dat per "
+                                  "UTC day + manifest.json); this replay prefers the registered "
+                                  "snapshot and only falls back to the git-ignored "
+                                  "research/_cache/aqi_daily/ tree when no snapshot exists "
+                                  "(ticket 15 Q3, resolved).",
     }
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
