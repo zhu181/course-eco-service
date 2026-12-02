@@ -1,6 +1,8 @@
 
 （2026-11-30，触发条件成立：论文已采用族级数字）
 
+Status: resolved (superseded by 12-truth-in-package-and-checksums.md)
+
 * **触发条件「论文采用该族数字」已成立**：2026-11-28 的范围决定把路径 F/A/C/J 写进 `paper/draft.md` §4.6（十条族三闸门表）与 §2.2，主案例以外的族级数字首次进入正文 ⇒ 第 3 问的两件事本轮执行：
   * **checksums 清单扩容**：`scripts/checksums.py` 的 `PROCESSED_FILES` 增加 `precip_family_summary.json`、`earthquake_family_summary.json`、`temp_daily_family_summary.json` 三个已采用摘要，清单由 71 行变为 **74 行（只 +3 行）**，其余 71 行逐字节不变（`python scripts/checksums.py --check` → "OK: 74 files match the manifest"）。逐族明细 CSV（`*_family_scores.csv`）仍不进清单 —— 正文只引用摘要级数字。
   * **`export/check.py` 加「论文数字—产物一致」规则**：新增 13 条 `ArtefactCheck`（降水族 4 条、地震族 5 条、日高温族 4 条），把 §4.6 表里被采用的每个族级数字钉到产生它的键上（真值落档 30、月末自洽 43、市场/气候学 Brier 0.0675/0.7647、真值档与市场档两对 Brier、11 月窗口自洽 146、胜 132 等）；`export.check` → ERROR=0 WARN=0 INFO=13，`paper/submission-check.md` 的产物表新增 13 行且全部「✓ 一致」。
