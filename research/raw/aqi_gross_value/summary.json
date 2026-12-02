@@ -265,5 +265,10 @@
   },
   "conclusion": "Even widened to ±3 days the conditional pool stays near zero (each city <= a handful of episodes in 7 years), so no calibration statement becomes available; the 'no usable baseline' finding is not an artifact of the anchor width."
  },
- "airnow_not_in_data_raw": "AirNow archives stay in the git-ignored research/_cache/aqi_daily/ tree; they are not CLOB data and the frozen-snapshot system has no snapshot type for them (ticket 15 Q3 answer)."
+ "airnow_input": {
+  "mode": "registered_snapshot",
+  "snapshot": "data/raw/20261202T110108Z_airnow",
+  "family": "airnow_daily"
+ },
+ "airnow_snapshot_note": "AirNow archives enter data/raw/ as family 'airnow_daily' snapshots (one byte-for-byte <YYYYMMDD>_daily_data_v2.dat per UTC day + manifest.json); this replay prefers the registered snapshot and only falls back to the git-ignored research/_cache/aqi_daily/ tree when no snapshot exists (ticket 15 Q3, resolved)."
 }

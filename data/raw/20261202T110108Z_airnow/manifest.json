@@ -1,0 +1,216 @@
+{
+ "family": "airnow_daily",
+ "source_base": "https://files.airnowtech.org/airnow",
+ "url_template": "{source_base}/{year}/{yyyymmdd}/daily_data_v2.dat",
+ "fetched_at_utc": "2026-12-02T11:01:08Z",
+ "coverage": {
+  "start": "2026-07-14",
+  "end": "2026-07-28",
+  "n_days": 15,
+  "days": [
+   "2026-07-14",
+   "2026-07-15",
+   "2026-07-16",
+   "2026-07-17",
+   "2026-07-18",
+   "2026-07-19",
+   "2026-07-20",
+   "2026-07-21",
+   "2026-07-22",
+   "2026-07-23",
+   "2026-07-24",
+   "2026-07-25",
+   "2026-07-26",
+   "2026-07-27",
+   "2026-07-28"
+  ]
+ },
+ "files": [
+  {
+   "day": "2026-07-14",
+   "file": "20260714_daily_data_v2.dat",
+   "bytes": 666582,
+   "sha256": "d7be866d0970f0f0064c548141215f61b017be3c51a3f89c3fd16a966c9f07f2",
+   "records": 4979,
+   "stations": 2099
+  },
+  {
+   "day": "2026-07-15",
+   "file": "20260715_daily_data_v2.dat",
+   "bytes": 668685,
+   "sha256": "c0f07a1d0873472477dc62d561c4db290c9e55dddbeb03784458cb7bcfd1ca4d",
+   "records": 4991,
+   "stations": 2091
+  },
+  {
+   "day": "2026-07-16",
+   "file": "20260716_daily_data_v2.dat",
+   "bytes": 665717,
+   "sha256": "11184e2d9124692d4cb57b2c5325f303636df736d457463dcd2e0c4610cb0513",
+   "records": 4970,
+   "stations": 2080
+  },
+  {
+   "day": "2026-07-17",
+   "file": "20260717_daily_data_v2.dat",
+   "bytes": 669501,
+   "sha256": "e51604e210f6814a3943acf4d5a99572602322e0774af7eed9d500c683bce972",
+   "records": 4995,
+   "stations": 2082
+  },
+  {
+   "day": "2026-07-18",
+   "file": "20260718_daily_data_v2.dat",
+   "bytes": 669792,
+   "sha256": "25a97490f35280976035b998b9b2c7689aa66394bf8b400424e999014b3c2bb6",
+   "records": 4997,
+   "stations": 2083
+  },
+  {
+   "day": "2026-07-19",
+   "file": "20260719_daily_data_v2.dat",
+   "bytes": 668010,
+   "sha256": "688bf1d18680555cc8531afdec6c54f8f0d103d8591cf78c92ba887b62ba16d8",
+   "records": 4986,
+   "stations": 2079
+  },
+  {
+   "day": "2026-07-20",
+   "file": "20260720_daily_data_v2.dat",
+   "bytes": 666340,
+   "sha256": "ac782bb5a92ba33d9712a1270975d819c98adf88706f78012fd7c1a56c99877a",
+   "records": 4970,
+   "stations": 2089
+  },
+  {
+   "day": "2026-07-21",
+   "file": "20260721_daily_data_v2.dat",
+   "bytes": 663086,
+   "sha256": "fa57435d378b52ee28cd3820186f139c8a4d1e65ee250b74c69024c9de397304",
+   "records": 4947,
+   "stations": 2090
+  },
+  {
+   "day": "2026-07-22",
+   "file": "20260722_daily_data_v2.dat",
+   "bytes": 665915,
+   "sha256": "6b1cadabd93e06beb003b35bf721e19026deb83f23effaeafbbfbc9a02f7e6df",
+   "records": 4972,
+   "stations": 2088
+  },
+  {
+   "day": "2026-07-23",
+   "file": "20260723_daily_data_v2.dat",
+   "bytes": 670415,
+   "sha256": "29efa5a76ea5e0f4cf60ab63d4db6713c280e2c9a42773f6ec932a43b9d22243",
+   "records": 5007,
+   "stations": 2096
+  },
+  {
+   "day": "2026-07-24",
+   "file": "20260724_daily_data_v2.dat",
+   "bytes": 671786,
+   "sha256": "ee7207eb70d21f471536dfe25130ca912b6f596f7b03204b9f2f0c7a5acf0432",
+   "records": 5017,
+   "stations": 2095
+  },
+  {
+   "day": "2026-07-25",
+   "file": "20260725_daily_data_v2.dat",
+   "bytes": 667495,
+   "sha256": "8ca4847e98d4bbcc16b6d6aa2438863bcd6bc71c114fd7ae5270266fbb3dcf38",
+   "records": 4978,
+   "stations": 2089
+  },
+  {
+   "day": "2026-07-26",
+   "file": "20260726_daily_data_v2.dat",
+   "bytes": 666153,
+   "sha256": "a4a1dce62337d12da12881625bd17ddad7710447a91501e57b249403c83d7435",
+   "records": 4973,
+   "stations": 2080
+  },
+  {
+   "day": "2026-07-27",
+   "file": "20260727_daily_data_v2.dat",
+   "bytes": 661603,
+   "sha256": "ebbb20265f7a2439c78c6ffb651104b8fd5e5073abeac5e17f8e5fff159271de",
+   "records": 4940,
+   "stations": 2092
+  },
+  {
+   "day": "2026-07-28",
+   "file": "20260728_daily_data_v2.dat",
+   "bytes": 662805,
+   "sha256": "07609324aa178c89dc0b382f0080b7220330b711bd1e5164b87c645954835308",
+   "records": 4949,
+   "stations": 2085
+  }
+ ],
+ "regions": {
+  "NYC": {
+   "core": [
+    "36005",
+    "36047",
+    "36061",
+    "36081",
+    "36085"
+   ],
+   "extended": [
+    "36005",
+    "36047",
+    "36061",
+    "36081",
+    "36085",
+    "36029"
+   ]
+  },
+  "Chicago": {
+   "core": [
+    "17031"
+   ],
+   "extended": [
+    "17031",
+    "17037",
+    "17089",
+    "17097",
+    "17113",
+    "17197"
+   ]
+  },
+  "Columbus": {
+   "core": [
+    "39049"
+   ],
+   "extended": [
+    "39049",
+    "39041",
+    "39047",
+    "39089",
+    "39097",
+    "39137",
+    "39117",
+    "39199"
+   ]
+  },
+  "Philadelphia": {
+   "core": [
+    "42101"
+   ],
+   "extended": [
+    "42101",
+    "42009",
+    "42023",
+    "42029",
+    "42045"
+   ]
+  }
+ },
+ "notes": {
+  "aqi_column": "split('|')[8] (0-based column 8 = daily AQI); keep rows where split('|')[3] starts with 'PM2.5'; skip non-integer or negative AQI",
+  "regional_reading": "region reading = MAX daily PM2.5 AQI across the region's county FIPS (county = split('|')[1][:5]); county membership in 'regions' (core is the settled set, extended the robustness set)",
+  "storage": ".dat files are byte-for-byte copies of the served files (no re-serialisation); one file per UTC day, named <YYYYMMDD>_daily_data_v2.dat",
+  "replay": "research/raw/aqi_gross_value.py --snapshot data/raw/20261202T110108Z_airnow reproduces path G gross total 63,487,258,188.52 USD",
+  "station_list": "per-file record and station counts are listed above; the full station rows live inside the .dat files themselves"
+ }
+}
