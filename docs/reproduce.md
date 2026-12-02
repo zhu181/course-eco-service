@@ -144,6 +144,9 @@ git diff --stat                 # 期望：无输出
 
 文本产物按 LF 归一后哈希（Windows 上 pipeline 写出 CRLF，而仓库存 LF），二进制产物（PDF/PNG）按原字节哈希。
 路径 J 新族的产物**不在**这份基线里（它们对着研究侧核验，见 `scripts/verify_family_alignment.py`）。
+日高温族模块 `course_eco_service.pipeline.temp_daily_family` 支持窗口选择：`--window wu|ts|aw|all`（预设
+三结算窗口）或 `--date-window START:END`（可重复，含端点的本地日期），在全量快照
+（`data/raw/20261201T100900Z`）上切出对应窗口的事件；不带窗口参数时行为与未过滤完全一致。
 基线只在**有意**改动产物时才用 `--write` 重录。
 
 ### 5.1 一条命令跑完四项检查
