@@ -36,6 +36,28 @@ The two estimands are reported separately and never mixed:
     the band that contains the independently reconstructed observation.  This
     is the estimand that says something about the weather.
 
+``--date-window`` / ``--window``
+
+    optional selection of the settlement windows.  The family is a panel:
+    the same eleven-leg ladder grows one day at a time across the whole
+    season, and the three contract families settle in three disjoint local
+    date windows (wu 2026-07-20→07-26, ts 2026-09-15→09-21, aw
+    2026-11-10→11-24).  Running the module over the full-season snapshot
+    without windows would mix three families with different settlement
+    windows and station conventions into one aggregate, which is why the
+    selection exists.
+
+    ``--date-window START:END`` (repeatable) keeps the events whose
+    observation day falls in the inclusive local date range; ``--window
+    NAME`` (repeatable) expands a named preset (``wu``, ``ts``, ``aw``) to
+    the same range.  A window filters events only: inside a window the
+    family identification, the price readings, the coherence gate and the
+    Brier scoring run exactly as without it.  With no selection the output
+    is identical to the unfiltered run (and the summary carries no
+    ``date_windows`` key).  With a selection the summary gains a
+    ``date_windows`` field that reports, per window, the contract and leg
+    counts with the family breakdown.
+
 Truth and climatology come from outside the package as CSV tables
 (``--truth``, ``--climatology``); the fetching and reconstruction of the
 observations stays in ``research/raw`` (see ticket 02).
@@ -56,6 +78,7 @@ import csv
 import json
 import re
 from datetime import date, datetime, timezone
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -63,7 +86,7 @@ from course_eco_service.pipeline.buckets import covers_continuously, parse_tempe
 from course_eco_service.pipeline.contract_time import local_day_start_utc
 from course_eco_service.pipeline.coherence import coherence
 from course_eco_service.pipeline.implied import last_price_before, log_score, multiclass_brier, outcome_price_yes
-from course_eco_service.pipeline.snapshot import read_events
+from course_eco_service.pipeline.snapshot import read_events, read_histories
 
 # The contract title: "Highest temperature in Atlanta on November 10?" and
 # "Highest temperature in Seoul (Incheon) on November 10?".
@@ -91,6 +114,43 @@ LEGITIMATE_LADDER = re.compile(r"^(?:[-+]?\d+(?:\.\d+)?\s*(?:°|º)?\s*[FC]?\s*(
 # the closed upper edge, which leaves a one-unit gap between two
 # neighbouring legs; the partition check has to allow exactly that.
 LADDER_GAP = 1.0
+
+# The named settlement-window presets.  The dates are the local observation
+# days of the three frozen windows of path J (ticket 21); ``all`` expands to
+# the three of them, so one flag reproduces the frozen panel from the
+# full-season snapshot.
+WINDOW_PRESETS: dict[str, tuple[tuple[str, str], ...]] = {
+    "wu": (("2026-07-20", "2026-07-26"),),
+    "ts": (("2026-09-15", "2026-09-21"),),
+    "aw": (("2026-11-10", "2026-11-24"),),
+    "all": (
+        ("2026-07-20", "2026-07-26"),
+        ("2026-09-15", "2026-09-21"),
+        ("2026-11-10", "2026-11-24"),
+    ),
+}
+
+
+def parse_date_window(value: str) -> tuple[date, date]:
+    """Parse an inclusive ``START:END`` local-date window."""
+    parts = value.split(":")
+    if len(parts) != 2:
+        raise argparse.ArgumentTypeError(f"expected START:END, got {value!r}")
+    try:
+        start = date.fromisoformat(parts[0])
+        end = date.fromisoformat(parts[1])
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error)) from error
+    if end < start:
+        raise argparse.ArgumentTypeError(f"window end before start: {value!r}")
+    return start, end
+
+
+def in_windows(day: date | None, windows: list[tuple[date, date]]) -> bool:
+    """True when the observation day falls in any of the inclusive windows."""
+    if day is None:
+        return False
+    return any(start <= day <= end for start, end in windows)
 
 
 def _iso(stamp: str) -> datetime | None:
@@ -205,12 +265,39 @@ def main() -> None:
         choices=["day_open", "end_date"],
         help="the price reading to score; repeat to report several readings",
     )
+    parser.add_argument(
+        "--date-window",
+        "--date-windows",
+        action="append",
+        dest="date_windows_raw",
+        type=parse_date_window,
+        metavar="START:END",
+        help="keep events whose observation day is in the inclusive local date range; repeat for several windows",
+    )
+    parser.add_argument(
+        "--window",
+        action="append",
+        dest="window_presets",
+        choices=sorted(WINDOW_PRESETS),
+        help="named settlement-window preset (wu, ts, aw, or all); repeat to combine",
+    )
     args = parser.parse_args()
+
+    windows: list[tuple[date, date]] = []
+    for name in args.window_presets or []:
+        for start, end in WINDOW_PRESETS[name]:
+            pair = (date.fromisoformat(start), date.fromisoformat(end))
+            if pair not in windows:
+                windows.append(pair)
+    for start, end in args.date_windows_raw or []:
+        if (start, end) not in windows:
+            windows.append((start, end))
+    windows.sort()
 
     readings = list(dict.fromkeys(args.reading))
     snapshot = Path(args.snapshot)
     events = read_events(snapshot)
-    histories = json.loads((snapshot / "histories.json").read_text(encoding="utf-8"))
+    histories = read_histories(snapshot)
     truths = read_table(args.truth, ("city", "observation_date"))
     climatologies = read_table(args.climatology, ("city", "observation_date"))
 
@@ -226,6 +313,8 @@ def main() -> None:
     for event in events:
         city = city_of(event)
         obs_day = observation_date(event)
+        if windows and not in_windows(obs_day, windows):
+            continue
         family = family_of(event)
         family_counts[family] = family_counts.get(family, 0) + 1
         buckets = []
@@ -393,6 +482,19 @@ def main() -> None:
             reading: reading_stats(subset, reading) for reading in readings
         }
 
+    # Per-window counts, written only when a window selection is active: the
+    # unfiltered run has to stay byte-identical to the frozen summary.
+    window_summary: dict[str, Any] | None = None
+    if windows:
+        window_summary = {}
+        for start, end in windows:
+            subset = [row for row in rows if start <= date.fromisoformat(row["observation_date"]) <= end]
+            window_summary[f"{start.isoformat()}:{end.isoformat()}"] = {
+                "contracts": len(subset),
+                "legs": sum(int(row["legs"]) for row in subset),
+                "family_counts": dict(sorted(Counter(row["family"] for row in subset).items())),
+            }
+
     columns: list[str] = []
     for row in rows:
         for key in row:
@@ -400,8 +502,8 @@ def main() -> None:
                 columns.append(key)
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
+    with out_path.open("w", newline="\n", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow({key: row.get(key, "") for key in columns})
@@ -428,6 +530,7 @@ def main() -> None:
             "end_date": "price at the contract settlement instant (contaminated by the settlement print on the winning leg)",
         },
         "snapshot": str(snapshot),
+        **({"date_windows": window_summary} if window_summary is not None else {}),
         "truth_table": str(args.truth) if args.truth else None,
         "climatology_table": str(args.climatology) if args.climatology else None,
     }
