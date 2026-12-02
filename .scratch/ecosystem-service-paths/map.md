@@ -181,3 +181,16 @@
 * **区域最大 AQI 代理偏差只保留方向声明**（高估 ⇒ 毛值是上界），不投入人口加权量化；理由：代理偏差不改变「毛值不是可用服务流估计」的结论，量化不改变任何裁决。
 * **账本收尾**：票 20 转 resolved（第 3 问已由 PR #7 满足）；旧票 `12-temp-daily-family-truth-side.md` 标 superseded（正式票为 `12-truth-in-package-and-checksums.md`）。
 * **降雪事件 2 真值验收**仍是 2026-12-04 结算后的定时动作，不占本轮范围。
+
+### 落地（2026-12-02）
+
+* **票 21 遗留：`temp_daily_family` 窗口参数（PR #13）**——`--window wu|ts|aw|all` 与可重复 `--date-window START:END`（含端点本地日期），只按观测日筛事件；`summary` 仅在带窗口时写 `date_windows`（wu 70/770、ts 70/770、aw 150/1650）。验收：默认快照输出与 `data/processed` `cmp` 逐字节相同；全量快照 + `--window all` 的 scores 逐单元格相等（291 行）、summary 除 `snapshot`/`date_windows` 外逐字段相等；不筛窗口的混算反例（1762 事件 / 1678 complete / 三族三窗口三站点口径混进同一均值）已写入票 21。
+* **票 15 遗留：AirNow 日表入 `data/raw` 快照体系（PR #14）**——新族 `airnow_daily`：`data/raw/20261202T110108Z_airnow/` 共 15 个逐字节 `<YYYYMMDD>_daily_data_v2.dat`（2026-07-14…07-28）+ manifest（URL 模板、覆盖、逐文件 SHA-256、AQI 列与区域最大口径）；`.gitattributes` 标 `-text` 保住 CRLF 字节以免清单翻车；`snapshot.py` 加读取入口，`aqi_gross_value.py` 加 `--snapshot`（登记快照优先、git-ignored 缓存回退）。重放逐项复现 63,487,258,188.52；CHECKSUMS 93 行。
+* **路径 C 终止条件成文（PR #12）**——研究报告 §27：可声称句、三段论、改判条件、四条不可声称说法、与路径 A 的同型对照表。
+
+### 仍延后
+
+* 降雪事件 2 真值验收（2026-12-04 结算后）。
+* EPA benefit-per-ton 分部门网格解析（票 16 遗留，不阻塞）。
+* 人口加权 AQI 代理偏差量化（2026-12-02 裁决：只保留方向声明）。
+* `/tmp` 之外无：`temp_daily_family` 混算硬闸（无窗口 + 全量快照默认报错）仅记为可选后续票。
