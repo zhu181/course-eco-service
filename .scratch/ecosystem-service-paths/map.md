@@ -174,3 +174,10 @@
 * `data/reference/resolution_sources.json` — 口径 id 的机器可读登记（合约族 / 产品 id / 粒度 / 窗口 / 备注 / 证据指针 + `known_gaps`）：降水 5 条、地震 1 条、高温 4 条、气候学基线 3 条。落 `data/reference/**` → 进 checksums 清单。
 * `scripts/verify_family_alignment.py` — 包内族摘要 vs 研究侧 summary 的逐字段比对（不一致非零退出；含负例自测）。当前 120 项一致、1 项跳过（ts 族无价格级重放）。
 * `scripts/regress.py` + `data/reference/regression_baseline.sha256` — 主案例冻结回归一键化：58 个已提交产物的哈希基线（文本 LF 归一、二进制按原字节），`--check` 不一致即非零退出；基线**不含**路径 J 新族产物（那部分由 `verify_family_alignment.py` 对研究侧核验）。
+
+## Decisions-so-far (2026-12-02)
+
+* **延后项下一轮范围（作者决定）**：只做三件 ——（1）`temp_daily_family` 加窗口参数并让全量快照可按窗口复放（与三窗口冻结产物逐位比对）；（2）AirNow 日表纳入 `data/raw/` 的新快照类型并登记，使路径 G 毛值可自举复现；（3）路径 C 的服务侧终止条件成文（整理成可引用结论段）。不做：EPA benefit-per-ton 分部门网格解析、路线三重写服务侧损失函数。
+* **区域最大 AQI 代理偏差只保留方向声明**（高估 ⇒ 毛值是上界），不投入人口加权量化；理由：代理偏差不改变「毛值不是可用服务流估计」的结论，量化不改变任何裁决。
+* **账本收尾**：票 20 转 resolved（第 3 问已由 PR #7 满足）；旧票 `12-temp-daily-family-truth-side.md` 标 superseded（正式票为 `12-truth-in-package-and-checksums.md`）。
+* **降雪事件 2 真值验收**仍是 2026-12-04 结算后的定时动作，不占本轮范围。

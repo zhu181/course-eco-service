@@ -1,7 +1,7 @@
 # 口径纪律落地：真值取数的五类误差检查清单与「口径 id」登记
 
 Type: task
-Status: open
+Status: resolved
 
 ## Question
 
@@ -51,3 +51,8 @@ Status: open
 * **第 3 问：真值侧仍留 `research/raw/`，不建 `pipeline/truth_sources.py`。** 理由与票 02、票 19 一致：真值侧搬进包内会连带把外部口径漂移（USGS 目录事后修订、IEM 限流）与取数纪律一起搬进来，而本轮论文并未采用新族数字；包内继续以 `--truth` / `--climatology` 外部真值表接入，取数纪律的清单与口径 id 已在 `docs/data-sources.md` 与 `data/reference/resolution_sources.json` 两处落地。
 * **第 4 问：「五层真值误差」不进论文方法学。** 理由：它是一份取数纪律清单，不是本研究的估计量；写进正文会引入「论文声称了并未使用的方法」这一风险，与 `paper/wording-check.md` 的红线冲突。本轮论文新增的内容只有读数窗口声明与读法敏感性附录（票 14），纪律清单留在仓库文档与研究记录里。
 * 本轮不写 ADR：以上裁决不满足 ADR 的三个条件（难以逆转、跨系统架构影响、无可替代方案）。
+
+（2026-12-02，第 3 问的状态更新 —— 票转 resolved）
+
+* **第 3 问已由票 12（PR #7）满足**：2026-12-01 起 `src/course_eco_service/pipeline/truth_sources.py` 在包内重建三个族的六张真值/气候学侧表（纯标准库、手写夏令时、as-of 两列），`reproduce.py --with-truth-sources` 默认关闭、离线默认路径不变；`docs/data-sources.md` 与 `data/reference/resolution_sources.json` 的门径（第 1、2 问）此前已落地，三个族模块的 docstring 已引用清单。第 4 问按 2026-11-28 的裁决不进论文方法学。
+* 本票因此无剩余未决项；口径纪律现以「文档清单 + 机器可读登记 + 包内真值重建 + export.check 数字规则」四处落地，可被检查而非人记。
