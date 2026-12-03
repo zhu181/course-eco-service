@@ -1,0 +1,922 @@
+{
+ "question": "How large is the regional-maximum AQI proxy bias in path G (regional max vs population-proxy exposure), and what does the gross value become under a population-weighted reading?",
+ "status": "magnitude band, not a replacement gross value",
+ "snapshot": {
+  "family": "airnow_daily",
+  "path": "data/raw/20261202T110108Z_airnow",
+  "coverage": {
+   "start": "2026-07-14",
+   "end": "2026-07-28",
+   "n_days": 15,
+   "days": [
+    "2026-07-14",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-18",
+    "2026-07-19",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-25",
+    "2026-07-26",
+    "2026-07-27",
+    "2026-07-28"
+   ]
+  },
+  "conventions": {
+   "station": "AQSID = split('|')[1]; coordinates = fields 10/11; per station and pollutant the day's maximum AQI wins",
+   "row_filter": "PM2.5 rows (field 3 starts with 'PM2.5') in the city's core county FIPS set from the snapshot manifest; OZONE-8HR reported separately as a secondary check",
+   "concentration": "AQI -> µg/m³ with the EPA 2024 PM2.5-24hr breakpoints used by research/raw/aqi_gross_value.py; AQI > 500 extrapolated on the top band, as in the gross value",
+   "exposure_days": "read from research/raw/aqi_gross_value/summary.json, not recomputed here"
+  }
+ },
+ "weighting": {
+  "station_equal": "unweighted mean over the city's monitors (the simplest stand-in when no population raster exists); the station median is reported as a robustness figure",
+  "distance_decay": "w = 1/(1+d_km) around the monitor-network centroid; chosen over 1/d² because with 4-10 monitors per city 1/d² collapses the weight onto the nearest monitor and makes the weighted mean unstable when that monitor is missing; 1/d² is reported as a sensitivity, not a headline bound",
+  "headline_bounds": "station-equal mean and inverse-distance mean; their spread across days and cities defines the bias interval"
+ },
+ "regional_max_check": {
+  "all_days_match_gross_value": true,
+  "days_checked": 15,
+  "note": "The station set's daily maximum AQI must equal the regional maximum the gross value used; a mismatch would mean the monitor filter no longer reproduces the settlement quantity."
+ },
+ "cities": {
+  "NYC": {
+   "population": 19940274,
+   "n_exposure_days": 4,
+   "exposure_days": [
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-18"
+   ],
+   "monitor_network": {
+    "n_distinct_stations": 10,
+    "centroid_lat": 40.74198,
+    "centroid_lon": -73.9351,
+    "nucleus": "monitor-network centroid (no population-centre coordinates are recorded in research/raw/aqi_gross_value/summary.json)"
+   },
+   "daily": [
+    {
+     "day": "2026-07-15",
+     "pm25": {
+      "n_stations": 9,
+      "max_aqi": 146,
+      "median_aqi": 130,
+      "max_ug": 53.8,
+      "median_ug": 47.3,
+      "mean_ug": 47.4,
+      "dist_weighted_mean_ug": 48.1,
+      "dist2_weighted_mean_ug": 47.8,
+      "max_over_median_aqi": 1.123,
+      "max_over_median_ug": 1.137
+     },
+     "regional_max": {
+      "aqi": 146,
+      "ug": 53.8
+     },
+     "factor": {
+      "ug_equal_mean": 1.135,
+      "ug_equal_median": 1.137,
+      "ug_dist": 1.117,
+      "ug_dist2": 1.125,
+      "aqi_equal_mean": 1.121,
+      "aqi_dist": 1.105
+     },
+     "gross_usd": 1438186686.68,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 1266817176.28,
+      "ug_equal_median": 1264403521.2,
+      "ug_dist": 1287076427.26,
+      "ug_dist2": 1277933473.02,
+      "aqi_equal_mean": 1282766207.6,
+      "aqi_dist": 1301139968.99
+     }
+    },
+    {
+     "day": "2026-07-16",
+     "pm25": {
+      "n_stations": 10,
+      "max_aqi": 189,
+      "median_aqi": 174.0,
+      "max_ug": 129.1,
+      "median_ug": 100.0,
+      "mean_ug": 98.7,
+      "dist_weighted_mean_ug": 95.1,
+      "dist2_weighted_mean_ug": 91.1,
+      "max_over_median_aqi": 1.086,
+      "max_over_median_ug": 1.29
+     },
+     "regional_max": {
+      "aqi": 189,
+      "ug": 129.1
+     },
+     "factor": {
+      "ug_equal_mean": 1.308,
+      "ug_equal_median": 1.29,
+      "ug_dist": 1.358,
+      "ug_dist2": 1.417,
+      "aqi_equal_mean": 1.091,
+      "aqi_dist": 1.102
+     },
+     "gross_usd": 4641232314.49,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 3548055075.24,
+      "ug_equal_median": 3596795461.7,
+      "ug_dist": 3418369125.97,
+      "ug_dist2": 3275978568.48,
+      "aqi_equal_mean": 4255690794.19,
+      "aqi_dist": 4209953180.7
+     }
+    },
+    {
+     "day": "2026-07-17",
+     "pm25": {
+      "n_stations": 10,
+      "max_aqi": 155,
+      "median_aqi": 135.0,
+      "max_ug": 63.2,
+      "median_ug": 49.3,
+      "mean_ug": 49.1,
+      "dist_weighted_mean_ug": 47.3,
+      "dist2_weighted_mean_ug": 45.4,
+      "max_over_median_aqi": 1.148,
+      "max_over_median_ug": 1.283
+     },
+     "regional_max": {
+      "aqi": 155,
+      "ug": 63.2
+     },
+     "factor": {
+      "ug_equal_mean": 1.289,
+      "ug_equal_median": 1.283,
+      "ug_dist": 1.336,
+      "ug_dist2": 1.393,
+      "aqi_equal_mean": 1.168,
+      "aqi_dist": 1.197
+     },
+     "gross_usd": 1768041491.27,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 1371959349.31,
+      "ug_equal_median": 1378388902.28,
+      "ug_dist": 1323430884.35,
+      "ug_dist2": 1269176013.33,
+      "aqi_equal_mean": 1513671650.91,
+      "aqi_dist": 1477043705.32
+     }
+    },
+    {
+     "day": "2026-07-18",
+     "pm25": {
+      "n_stations": 9,
+      "max_aqi": 158,
+      "median_aqi": 154,
+      "max_ug": 69.1,
+      "median_ug": 61.3,
+      "mean_ug": 59.5,
+      "dist_weighted_mean_ug": 57.7,
+      "dist2_weighted_mean_ug": 54.6,
+      "max_over_median_aqi": 1.026,
+      "max_over_median_ug": 1.126
+     },
+     "regional_max": {
+      "aqi": 158,
+      "ug": 69.1
+     },
+     "factor": {
+      "ug_equal_mean": 1.161,
+      "ug_equal_median": 1.126,
+      "ug_dist": 1.197,
+      "ug_dist2": 1.265,
+      "aqi_equal_mean": 1.055,
+      "aqi_dist": 1.073
+     },
+     "gross_usd": 1979585186.37,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 1705432574.18,
+      "ug_equal_median": 1757512210.21,
+      "ug_dist": 1653176202.89,
+      "ug_dist2": 1565012725.26,
+      "aqi_equal_mean": 1876568798.33,
+      "aqi_dist": 1844551927.67
+     }
+    }
+   ],
+   "episode": {
+    "regional_max_ug_days": 315.2,
+    "weighted_mean_ug_days": {
+     "equal_mean": 254.6,
+     "equal_median": 257.9,
+     "dist": 248.2,
+     "dist2": 238.9
+    },
+    "factor": {
+     "ug_equal_mean": 1.238,
+     "ug_equal_median": 1.222,
+     "ug_dist": 1.27,
+     "ug_dist2": 1.319,
+     "aqi_equal_mean": 1.106,
+     "aqi_dist": 1.117
+    },
+    "gross_usd": 9827045678.81,
+    "gross_usd_sum_of_daily": 9827045678.81,
+    "scaled_gross_usd": {
+     "ug_equal_mean": 7892264175.01,
+     "ug_equal_median": 7997100095.39,
+     "ug_dist": 7682052640.47,
+     "ug_dist2": 7388100780.09
+    }
+   },
+   "ozone_secondary": [
+    {
+     "day": "2026-07-15",
+     "n_stations": 4,
+     "max_aqi": 93,
+     "median_aqi": 72.5,
+     "max_over_median": 1.283
+    },
+    {
+     "day": "2026-07-16",
+     "n_stations": 5,
+     "max_aqi": 46,
+     "median_aqi": 42,
+     "max_over_median": 1.095
+    },
+    {
+     "day": "2026-07-17",
+     "n_stations": 5,
+     "max_aqi": 67,
+     "median_aqi": 46,
+     "max_over_median": 1.457
+    },
+    {
+     "day": "2026-07-18",
+     "n_stations": 5,
+     "max_aqi": 44,
+     "median_aqi": 42,
+     "max_over_median": 1.048
+    }
+   ]
+  },
+  "Chicago": {
+   "population": 10055638,
+   "n_exposure_days": 5,
+   "exposure_days": [
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-18",
+    "2026-07-19",
+    "2026-07-20"
+   ],
+   "monitor_network": {
+    "n_distinct_stations": 8,
+    "centroid_lat": 41.88214,
+    "centroid_lon": -87.74954,
+    "nucleus": "monitor-network centroid (no population-centre coordinates are recorded in research/raw/aqi_gross_value/summary.json)"
+   },
+   "daily": [
+    {
+     "day": "2026-07-16",
+     "pm25": {
+      "n_stations": 8,
+      "max_aqi": 511,
+      "median_aqi": 359.0,
+      "max_ug": 514.2,
+      "median_ug": 323.3,
+      "mean_ug": 333.1,
+      "dist_weighted_mean_ug": 322.8,
+      "dist2_weighted_mean_ug": 308.9,
+      "max_over_median_aqi": 1.423,
+      "max_over_median_ug": 1.59
+     },
+     "regional_max": {
+      "aqi": 511,
+      "ug": 514.2
+     },
+     "factor": {
+      "ug_equal_mean": 1.544,
+      "ug_equal_median": 1.59,
+      "ug_dist": 1.593,
+      "ug_dist2": 1.665,
+      "aqi_equal_mean": 1.395,
+      "aqi_dist": 1.426
+     },
+     "gross_usd": 40676911756.74,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 26347573121.76,
+      "ug_equal_median": 25577458938.64,
+      "ug_dist": 25534035009.79,
+      "ug_dist2": 24432783137.01,
+      "aqi_equal_mean": 29164390498.78,
+      "aqi_dist": 28527462348.94
+     }
+    },
+    {
+     "day": "2026-07-17",
+     "pm25": {
+      "n_stations": 8,
+      "max_aqi": 220,
+      "median_aqi": 192.0,
+      "max_ug": 169.7,
+      "median_ug": 134.9,
+      "mean_ug": 135.6,
+      "dist_weighted_mean_ug": 129.0,
+      "dist2_weighted_mean_ug": 122.1,
+      "max_over_median_aqi": 1.146,
+      "max_over_median_ug": 1.258
+     },
+     "regional_max": {
+      "aqi": 220,
+      "ug": 169.7
+     },
+     "factor": {
+      "ug_equal_mean": 1.251,
+      "ug_equal_median": 1.258,
+      "ug_dist": 1.315,
+      "ug_dist2": 1.389,
+      "aqi_equal_mean": 1.136,
+      "aqi_dist": 1.162
+     },
+     "gross_usd": 3553296909.86,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 2840174504.3,
+      "ug_equal_median": 2825212488.33,
+      "ug_dist": 2701342968.56,
+      "ug_dist2": 2557442456.16,
+      "aqi_equal_mean": 3127305064.42,
+      "aqi_dist": 3058357250.0
+     }
+    },
+    {
+     "day": "2026-07-18",
+     "pm25": {
+      "n_stations": 8,
+      "max_aqi": 117,
+      "median_aqi": 99.5,
+      "max_ug": 42.0,
+      "median_ug": 34.9,
+      "mean_ug": 36.0,
+      "dist_weighted_mean_ug": 34.8,
+      "dist2_weighted_mean_ug": 33.7,
+      "max_over_median_aqi": 1.176,
+      "max_over_median_ug": 1.202
+     },
+     "regional_max": {
+      "aqi": 117,
+      "ug": 42.0
+     },
+     "factor": {
+      "ug_equal_mean": 1.168,
+      "ug_equal_median": 1.202,
+      "ug_dist": 1.207,
+      "ug_dist2": 1.247,
+      "aqi_equal_mean": 1.146,
+      "aqi_dist": 1.178
+     },
+     "gross_usd": 530820468.17,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 454537112.22,
+      "ug_equal_median": 441610954.14,
+      "ug_dist": 439751050.77,
+      "ug_dist2": 425684533.39,
+      "aqi_equal_mean": 463333677.88,
+      "aqi_dist": 450507355.78
+     }
+    },
+    {
+     "day": "2026-07-19",
+     "pm25": {
+      "n_stations": 8,
+      "max_aqi": 157,
+      "median_aqi": 141.5,
+      "max_ug": 67.1,
+      "median_ug": 51.9,
+      "mean_ug": 52.6,
+      "dist_weighted_mean_ug": 50.5,
+      "dist2_weighted_mean_ug": 48.7,
+      "max_over_median_aqi": 1.11,
+      "max_over_median_ug": 1.292
+     },
+     "regional_max": {
+      "aqi": 157,
+      "ug": 67.1
+     },
+     "factor": {
+      "ug_equal_mean": 1.276,
+      "ug_equal_median": 1.292,
+      "ug_dist": 1.33,
+      "ug_dist2": 1.378,
+      "aqi_equal_mean": 1.118,
+      "aqi_dist": 1.148
+     },
+     "gross_usd": 962319086.54,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 754147982.79,
+      "ug_equal_median": 744788567.25,
+      "ug_dist": 723336879.18,
+      "ug_dist2": 698274966.02,
+      "aqi_equal_mean": 860417463.52,
+      "aqi_dist": 838038581.5
+     }
+    },
+    {
+     "day": "2026-07-20",
+     "pm25": {
+      "n_stations": 8,
+      "max_aqi": 141,
+      "median_aqi": 126.5,
+      "max_ug": 51.7,
+      "median_ug": 45.9,
+      "mean_ug": 45.6,
+      "dist_weighted_mean_ug": 44.3,
+      "dist2_weighted_mean_ug": 42.8,
+      "max_over_median_aqi": 1.115,
+      "max_over_median_ug": 1.128
+     },
+     "regional_max": {
+      "aqi": 141,
+      "ug": 51.7
+     },
+     "factor": {
+      "ug_equal_mean": 1.135,
+      "ug_equal_median": 1.128,
+      "ug_dist": 1.169,
+      "ug_dist2": 1.208,
+      "aqi_equal_mean": 1.12,
+      "aqi_dist": 1.15
+     },
+     "gross_usd": 690776939.53,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 608775273.55,
+      "ug_equal_median": 612163772.15,
+      "ug_dist": 590833323.59,
+      "ug_dist2": 571941267.15,
+      "aqi_equal_mean": 616677640.17,
+      "aqi_dist": 600464726.61
+     }
+    }
+   ],
+   "episode": {
+    "regional_max_ug_days": 844.7,
+    "weighted_mean_ug_days": {
+     "equal_mean": 602.9,
+     "equal_median": 591.0,
+     "dist": 581.3,
+     "dist2": 556.2
+    },
+    "factor": {
+     "ug_equal_mean": 1.401,
+     "ug_equal_median": 1.429,
+     "ug_dist": 1.453,
+     "ug_dist2": 1.519,
+     "aqi_equal_mean": 1.234,
+     "aqi_dist": 1.264
+    },
+    "gross_usd": 46414125160.84,
+    "gross_usd_sum_of_daily": 46414125160.84,
+    "scaled_gross_usd": {
+     "ug_equal_mean": 31005207994.63,
+     "ug_equal_median": 30201234720.5,
+     "ug_dist": 29989299231.89,
+     "ug_dist2": 28686126359.73
+    }
+   },
+   "ozone_secondary": [
+    {
+     "day": "2026-07-16",
+     "n_stations": 10,
+     "max_aqi": 169,
+     "median_aqi": 91.5,
+     "max_over_median": 1.847
+    },
+    {
+     "day": "2026-07-17",
+     "n_stations": 10,
+     "max_aqi": 126,
+     "median_aqi": 58.0,
+     "max_over_median": 2.172
+    },
+    {
+     "day": "2026-07-18",
+     "n_stations": 10,
+     "max_aqi": 45,
+     "median_aqi": 40.5,
+     "max_over_median": 1.111
+    },
+    {
+     "day": "2026-07-19",
+     "n_stations": 10,
+     "max_aqi": 71,
+     "median_aqi": 42.5,
+     "max_over_median": 1.671
+    },
+    {
+     "day": "2026-07-20",
+     "n_stations": 10,
+     "max_aqi": 74,
+     "median_aqi": 50.0,
+     "max_over_median": 1.48
+    }
+   ]
+  },
+  "Columbus": {
+   "population": 2138926,
+   "n_exposure_days": 2,
+   "exposure_days": [
+    "2026-07-16",
+    "2026-07-17"
+   ],
+   "monitor_network": {
+    "n_distinct_stations": 4,
+    "centroid_lat": 40.07153,
+    "centroid_lon": -82.95872,
+    "nucleus": "monitor-network centroid (no population-centre coordinates are recorded in research/raw/aqi_gross_value/summary.json)"
+   },
+   "daily": [
+    {
+     "day": "2026-07-16",
+     "pm25": {
+      "n_stations": 4,
+      "max_aqi": 153,
+      "median_aqi": 123.0,
+      "max_ug": 59.4,
+      "median_ug": 44.4,
+      "mean_ug": 46.6,
+      "dist_weighted_mean_ug": 51.8,
+      "dist2_weighted_mean_ug": 57.7,
+      "max_over_median_aqi": 1.244,
+      "max_over_median_ug": 1.336
+     },
+     "regional_max": {
+      "aqi": 153,
+      "ug": 59.4
+     },
+     "factor": {
+      "ug_equal_mean": 1.273,
+      "ug_equal_median": 1.336,
+      "ug_dist": 1.147,
+      "ug_dist2": 1.029,
+      "aqi_equal_mean": 1.207,
+      "aqi_dist": 1.115
+     },
+     "gross_usd": 174945355.5,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 137444823.65,
+      "ug_equal_median": 130927894.18,
+      "ug_dist": 152538468.91,
+      "ug_dist2": 169997697.88,
+      "aqi_equal_mean": 144930220.98,
+      "aqi_dist": 156909481.23
+     }
+    },
+    {
+     "day": "2026-07-17",
+     "pm25": {
+      "n_stations": 4,
+      "max_aqi": 266,
+      "median_aqi": 230.5,
+      "max_ug": 216.1,
+      "median_ug": 180.3,
+      "mean_ug": 183.5,
+      "dist_weighted_mean_ug": 197.8,
+      "dist2_weighted_mean_ug": 212.3,
+      "max_over_median_aqi": 1.154,
+      "max_over_median_ug": 1.199
+     },
+     "regional_max": {
+      "aqi": 266,
+      "ug": 216.1
+     },
+     "factor": {
+      "ug_equal_mean": 1.177,
+      "ug_equal_median": 1.199,
+      "ug_dist": 1.092,
+      "ug_dist2": 1.018,
+      "aqi_equal_mean": 1.138,
+      "aqi_dist": 1.073
+     },
+     "gross_usd": 1136327209.72,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 965196905.6,
+      "ug_equal_median": 947951216.03,
+      "ug_dist": 1040315327.52,
+      "ug_dist2": 1116575343.4,
+      "aqi_equal_mean": 998558215.31,
+      "aqi_dist": 1059032539.26
+     }
+    }
+   ],
+   "episode": {
+    "regional_max_ug_days": 275.5,
+    "weighted_mean_ug_days": {
+     "equal_mean": 230.2,
+     "equal_median": 224.7,
+     "dist": 249.6,
+     "dist2": 270.0
+    },
+    "factor": {
+     "ug_equal_mean": 1.197,
+     "ug_equal_median": 1.226,
+     "ug_dist": 1.104,
+     "ug_dist2": 1.02,
+     "aqi_equal_mean": 1.162,
+     "aqi_dist": 1.088
+    },
+    "gross_usd": 1311272565.22,
+    "gross_usd_sum_of_daily": 1311272565.22,
+    "scaled_gross_usd": {
+     "ug_equal_mean": 1102641729.24,
+     "ug_equal_median": 1078879110.21,
+     "ug_dist": 1192853796.43,
+     "ug_dist2": 1286573041.29
+    }
+   },
+   "ozone_secondary": [
+    {
+     "day": "2026-07-16",
+     "n_stations": 2,
+     "max_aqi": 84,
+     "median_aqi": 67.5,
+     "max_over_median": 1.244
+    },
+    {
+     "day": "2026-07-17",
+     "n_stations": 2,
+     "max_aqi": 179,
+     "median_aqi": 159.5,
+     "max_over_median": 1.122
+    }
+   ]
+  },
+  "Philadelphia": {
+   "population": 6245051,
+   "n_exposure_days": 4,
+   "exposure_days": [
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-18"
+   ],
+   "monitor_network": {
+    "n_distinct_stations": 6,
+    "centroid_lat": 39.98769,
+    "centroid_lon": -75.11669,
+    "nucleus": "monitor-network centroid (no population-centre coordinates are recorded in research/raw/aqi_gross_value/summary.json)"
+   },
+   "daily": [
+    {
+     "day": "2026-07-15",
+     "pm25": {
+      "n_stations": 6,
+      "max_aqi": 102,
+      "median_aqi": 87.5,
+      "max_ug": 35.9,
+      "median_ug": 29.5,
+      "mean_ug": 29.9,
+      "dist_weighted_mean_ug": 30.4,
+      "dist2_weighted_mean_ug": 30.6,
+      "max_over_median_aqi": 1.166,
+      "max_over_median_ug": 1.219
+     },
+     "regional_max": {
+      "aqi": 102,
+      "ug": 35.9
+     },
+     "factor": {
+      "ug_equal_mean": 1.203,
+      "ug_equal_median": 1.219,
+      "ug_dist": 1.181,
+      "ug_dist2": 1.174,
+      "aqi_equal_mean": 1.153,
+      "aqi_dist": 1.138
+     },
+     "gross_usd": 270382654.88,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 224834790.53,
+      "ug_equal_median": 221812438.85,
+      "ug_dist": 228928030.92,
+      "ug_dist2": 230305034.16,
+      "aqi_equal_mean": 234596715.26,
+      "aqi_dist": 237499713.99
+     }
+    },
+    {
+     "day": "2026-07-16",
+     "pm25": {
+      "n_stations": 6,
+      "max_aqi": 214,
+      "median_aqi": 191.0,
+      "max_ug": 163.6,
+      "median_ug": 133.0,
+      "mean_ug": 134.1,
+      "dist_weighted_mean_ug": 137.0,
+      "dist2_weighted_mean_ug": 137.9,
+      "max_over_median_aqi": 1.12,
+      "max_over_median_ug": 1.23
+     },
+     "regional_max": {
+      "aqi": 214,
+      "ug": 163.6
+     },
+     "factor": {
+      "ug_equal_mean": 1.22,
+      "ug_equal_median": 1.23,
+      "ug_dist": 1.195,
+      "ug_dist2": 1.187,
+      "aqi_equal_mean": 1.109,
+      "aqi_dist": 1.102
+     },
+     "gross_usd": 2082778993.56,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 1706595652.88,
+      "ug_equal_median": 1692634917.01,
+      "ug_dist": 1743530248.05,
+      "ug_dist2": 1754969313.24,
+      "aqi_equal_mean": 1878394139.05,
+      "aqi_dist": 1890015792.06
+     }
+    },
+    {
+     "day": "2026-07-17",
+     "pm25": {
+      "n_stations": 6,
+      "max_aqi": 244,
+      "median_aqi": 194.5,
+      "max_ug": 193.9,
+      "median_ug": 139.7,
+      "mean_ug": 145.8,
+      "dist_weighted_mean_ug": 147.9,
+      "dist2_weighted_mean_ug": 147.2,
+      "max_over_median_aqi": 1.254,
+      "max_over_median_ug": 1.387
+     },
+     "regional_max": {
+      "aqi": 244,
+      "ug": 193.9
+     },
+     "factor": {
+      "ug_equal_mean": 1.33,
+      "ug_equal_median": 1.387,
+      "ug_dist": 1.311,
+      "ug_dist2": 1.317,
+      "aqi_equal_mean": 1.205,
+      "aqi_dist": 1.203
+     },
+     "gross_usd": 2748906953.72,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 2067334156.36,
+      "ug_equal_median": 1981290090.23,
+      "ug_dist": 2097073357.3,
+      "ug_dist2": 2087264741.55,
+      "aqi_equal_mean": 2281367451.35,
+      "aqi_dist": 2284986509.03
+     }
+    },
+    {
+     "day": "2026-07-18",
+     "pm25": {
+      "n_stations": 6,
+      "max_aqi": 167,
+      "median_aqi": 155.5,
+      "max_ug": 86.5,
+      "median_ug": 64.2,
+      "mean_ug": 65.7,
+      "dist_weighted_mean_ug": 66.7,
+      "dist2_weighted_mean_ug": 66.8,
+      "max_over_median_aqi": 1.074,
+      "max_over_median_ug": 1.347
+     },
+     "regional_max": {
+      "aqi": 167,
+      "ug": 86.5
+     },
+     "factor": {
+      "ug_equal_mean": 1.316,
+      "ug_equal_median": 1.347,
+      "ug_dist": 1.296,
+      "ug_dist2": 1.294,
+      "aqi_equal_mean": 1.084,
+      "aqi_dist": 1.074
+     },
+     "gross_usd": 832746181.48,
+     "scaled_gross_usd": {
+      "ug_equal_mean": 632571912.37,
+      "ug_equal_median": 618296207.4,
+      "ug_dist": 642643812.65,
+      "ug_dist2": 643367960.16,
+      "aqi_equal_mean": 767921628.43,
+      "aqi_dist": 775356177.98
+     }
+    }
+   ],
+   "episode": {
+    "regional_max_ug_days": 479.9,
+    "weighted_mean_ug_days": {
+     "equal_mean": 375.4,
+     "equal_median": 366.4,
+     "dist": 382.0,
+     "dist2": 382.5
+    },
+    "factor": {
+     "ug_equal_mean": 1.278,
+     "ug_equal_median": 1.31,
+     "ug_dist": 1.256,
+     "ug_dist2": 1.255,
+     "aqi_equal_mean": 1.139,
+     "aqi_dist": 1.132
+    },
+    "gross_usd": 5934814783.65,
+    "gross_usd_sum_of_daily": 5934814783.64,
+    "scaled_gross_usd": {
+     "ug_equal_mean": 4631336512.14,
+     "ug_equal_median": 4514033653.5,
+     "ug_dist": 4712175448.93,
+     "ug_dist2": 4715907049.12
+    }
+   },
+   "ozone_secondary": [
+    {
+     "day": "2026-07-15",
+     "n_stations": 2,
+     "max_aqi": 90,
+     "median_aqi": 85.0,
+     "max_over_median": 1.059
+    },
+    {
+     "day": "2026-07-16",
+     "n_stations": 3,
+     "max_aqi": 97,
+     "median_aqi": 84,
+     "max_over_median": 1.155
+    },
+    {
+     "day": "2026-07-17",
+     "n_stations": 3,
+     "max_aqi": 100,
+     "median_aqi": 97,
+     "max_over_median": 1.031
+    },
+    {
+     "day": "2026-07-18",
+     "n_stations": 3,
+     "max_aqi": 48,
+     "median_aqi": 47,
+     "max_over_median": 1.021
+    }
+   ]
+  }
+ },
+ "event": {
+  "n_city_days": 15,
+  "regional_max_ug_days": 1915.3,
+  "weighted_mean_ug_days": {
+   "equal_mean": 1463.1,
+   "equal_median": 1440.0,
+   "dist": 1461.1,
+   "dist2": 1447.6
+  },
+  "factor": {
+   "ug_equal_mean": 1.309,
+   "ug_equal_median": 1.33,
+   "ug_dist": 1.311,
+   "ug_dist2": 1.323,
+   "aqi_equal_mean": 1.17,
+   "aqi_dist": 1.17
+  },
+  "gross_usd": 63487258188.52,
+  "gross_source_note": "the published total is used as-is; the per-city published values sum to it, while the sum of the rounded daily rows can differ by one cent (Philadelphia: 5,934,814,783.64 vs 5,934,814,783.65)",
+  "scaled_gross_usd": {
+   "ug_equal_mean": 44631450411.02,
+   "ug_equal_median": 43791247579.6,
+   "ug_dist": 43576381117.72,
+   "ug_dist2": 42076707230.23
+  },
+  "scaled_gross_crosscheck_pooled_factor": {
+   "ug_equal_mean": 48498778873.79,
+   "ug_equal_median": 47733062108.47,
+   "ug_dist": 48432853261.69,
+   "ug_dist2": 47985513223.55
+  },
+  "factor_band": {
+   "low": 1.104,
+   "high": 1.453,
+   "basis": "min/max of the per-city episode factors under the two headline weighting schemes"
+  },
+  "scaled_gross_band_usd": {
+   "low": 43576381117.72,
+   "high": 44631450411.02,
+   "basis": "sum of per-city per-day linear rescalings under the two headline schemes; low/high are the smaller/larger outcome, so the higher factor gives the lower value"
+  }
+ },
+ "limitations": [
+  "No population raster or gridded population weights: both schemes are proxies. Station-equal weights ignore where people live; the distance-decay scheme replaces population density with distance to the monitor-network centroid.",
+  "The centroid is a monitor-network centroid, not a population centre: research/raw/aqi_gross_value/summary.json records no coordinates for the metro populations it uses.",
+  "One event, four cities, 15 city-days: descriptive only (repo §9 convention), no confidence interval, no p-value.",
+  "The gross-value rescaling is linear in concentration, as instructed; the CRF itself is exponential, so a full recomputation would move further toward the weighted mean (the linear rescaling is the conservative, higher number).",
+  "The regional maximum is the contract's settlement quantity and is retained; this replay changes no settlement number and no published gross value.",
+  "AQI-based factors are shown for contrast only: the AQI breakpoints are piecewise linear, so an AQI ratio is not a concentration ratio."
+ ]
+}
