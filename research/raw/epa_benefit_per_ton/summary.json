@@ -1,0 +1,296 @@
+{
+ "generated_at": "2026-12-03T00:49:04Z",
+ "purpose": "Ticket 16 leftover: a per-ton comparison against the EPA BPT sector tables. BPT is an avoided-loss comparison only; it is NOT path G's unit value (the unit value stays the Krewski 2009 dose-response function).",
+ "source": {
+  "publisher": "US EPA, BenMAP",
+  "page": "https://www.epa.gov/benmap/sector-based-pm25-and-ozone-benefit-ton-estimates",
+  "tsd_page": "https://www.epa.gov/benmap/estimating-benefit-ton-reducing-directly-emitted-pm25-pm25-precursors-and-ozone-precursors",
+  "tsd_pdf": "https://www.epa.gov/system/files/documents/2021-10/source-apportionment-tsd-oct-2021_0.pdf",
+  "archive": "https://gaftp.epa.gov/benmap/bpts/archives/2024%20bpts/",
+  "files": {
+   "pm": {
+    "file": "2025_BPT_PM_results_newHIF.xlsx",
+    "url": "https://gaftp.epa.gov/benmap/bpts/archives/2024%20bpts/2025_BPT_PM_results_newHIF.xlsx",
+    "sha256": "0e06b66a1b481fee0908296c1dbe4c5e7de9f82005d7fef09ce562cd0b7d84a3",
+    "bytes": 77933,
+    "downloaded_utc": "2026-12-03T00:34:54Z"
+   },
+   "o3": {
+    "file": "2025_BPT_O3_results_newHIF.xlsx",
+    "url": "https://gaftp.epa.gov/benmap/bpts/archives/2024%20bpts/2025_BPT_O3_results_newHIF.xlsx",
+    "sha256": "6859598161a2c33fd7b557ec9b7c414b95df74a51dcc9304f9de47b9823ae88b",
+    "bytes": 58160,
+    "downloaded_utc": "2026-12-03T00:34:57Z"
+   },
+   "pm_eaf": {
+    "file": "2025_BPT_PM_results_newHIF_eaf.xlsx",
+    "url": "https://gaftp.epa.gov/benmap/bpts/archives/2024%20bpts/2025_BPT_PM_results_newHIF_eaf.xlsx",
+    "sha256": "67b4c54885655697770a91712a012b2b81786365947c1618fc1095467686f0d2",
+    "bytes": 25941,
+    "downloaded_utc": "2026-12-03T00:41:56Z"
+   },
+   "o3_eaf": {
+    "file": "2025_BPT_O3_results_newHIF_eaf.xlsx",
+    "url": "https://gaftp.epa.gov/benmap/bpts/archives/2024%20bpts/2025_BPT_O3_results_newHIF_eaf.xlsx",
+    "sha256": "b4468bd8858efe2ad8b060f58823ebc63376099932aa3e03290b11c48bbd7bca",
+    "bytes": 25692,
+    "downloaded_utc": "2026-12-03T00:41:58Z"
+   }
+  },
+  "version_year": 2024,
+  "analysis_year": 2025,
+  "valuation": "2016 USD",
+  "discount_rate": "2% (the headline table's rate; 3% and 7% exist in the workbook but are not extracted)",
+  "mortality_risk": "Turner et al. (2015) PM2.5 and ozone mortality risk estimates (per the EPA page)",
+  "retrieved_utc": "2026-12-03T00:41:58Z",
+  "retrieved_note": "download timestamps are the cache files' mtimes; the files were fetched in this round with curl from the EPA archive above",
+  "archive_listing": "research/_cache/epa_bpt/2024_listing.html"
+ },
+ "coverage": {
+  "scopes": {
+   "pm25": "benefits of reducing directly-emitted PM2.5 and PM2.5 precursors (PM, SO2, NOX, NH3)",
+   "o3": "benefits of reducing ozone precursors (NOX, VOC)"
+  },
+  "regions": {
+   "national": "one row per sector x precursor",
+   "census_division": "9 Census divisions, but only for boilers and ICE",
+   "north_south_west": "NORTH / SOUTH / WEST, the regionalisation EPA gives the other sectors"
+  },
+  "states": "state-level sheets exist in the workbooks (boilers, ICE) but are not extracted",
+  "sectors_in_main_workbooks": 18,
+  "sectors_in_eaf_workbook": 1,
+  "sector_list": [
+   "boilers",
+   "brick",
+   "cement kilns",
+   "coke ovens",
+   "eaf & iis combined",
+   "electric arc furnaces and argon-oxy.",
+   "ferroalloys",
+   "gasoline distribution bulk terminals",
+   "ice",
+   "integrated iron and steel",
+   "iron and steel foundries",
+   "oil and natural gas",
+   "oil and natural gas transmissions",
+   "paint stripping / misc surface coating",
+   "primary copper smelting",
+   "pulp and paper",
+   "refineries",
+   "residential woodstoves",
+   "secondary lead smelters",
+   "synthetic organic chemical",
+   "taconite mining"
+  ],
+  "ozone_metrics": [
+   "short",
+   "long"
+  ],
+  "note": "The PM workbook splits each estimate into '.lo' and '.hi'; EPA's published headline table uses '.lo', so bpt_usd_per_ton is the '.lo' value and bpt_high_usd_per_ton the '.hi' value. The O3 workbook has no lo/hi split and instead reports short- and long-term ozone mortality (ozone_metric)."
+ },
+ "columns": {
+  "source_file": "workbook the row came from",
+  "scope": "pm25 | o3",
+  "sector": "EPA sector label",
+  "precursor": "PM | SO2 | NOX | NH3 | VOC",
+  "region_type": "national | census_division | north_south_west",
+  "region": "region label, or 'national'",
+  "ozone_metric": "short | long | blank (PM rows)",
+  "discount_pct": "2 (only 2% extracted)",
+  "bpt_usd_per_ton": "2% headline ('.lo') benefit per ton, 2016 USD",
+  "bpt_high_usd_per_ton": "2% '.hi' benefit per ton, 2016 USD (PM only)",
+  "unit_basis": "2016 USD"
+ },
+ "comparison_slice": {
+  "why_this_sector": "A wildfire smoke plume is directly-emitted PM2.5 from biomass combustion; EPA's 21 sectors contain no wildfire sector, so residential woodstoves (the only biomass-combustion sector) is used as the closest sector analogue. The four cities all sit in EPA's NORTH region.",
+  "cities": {
+   "NYC": {
+    "census_division": "Mid Atlantic",
+    "north_south_west_region": "NORTH",
+    "sector": "residential woodstoves",
+    "precursor": "PM",
+    "national": {
+     "source_file": "2025_BPT_PM_results_newHIF.xlsx",
+     "scope": "pm25",
+     "year": "2025",
+     "sector": "residential woodstoves",
+     "precursor": "PM",
+     "region_type": "national",
+     "region": "national",
+     "ozone_metric": "",
+     "discount_pct": "2",
+     "bpt_usd_per_ton": "479000",
+     "bpt_high_usd_per_ton": "1020000",
+     "unit_basis": "2016 USD"
+    },
+    "north_south_west_row": {
+     "source_file": "2025_BPT_PM_results_newHIF.xlsx",
+     "scope": "pm25",
+     "year": "2025",
+     "sector": "residential woodstoves",
+     "precursor": "PM",
+     "region_type": "north_south_west",
+     "region": "NORTH",
+     "ozone_metric": "",
+     "discount_pct": "2",
+     "bpt_usd_per_ton": "408000",
+     "bpt_high_usd_per_ton": "855000",
+     "unit_basis": "2016 USD"
+    },
+    "census_division_row": null,
+    "census_division_note": "EPA only publishes Census-division BPT for boilers and ICE; for residential woodstoves the finest regional split is NORTH / SOUTH / WEST, so all four cities' regional value is the NORTH row."
+   },
+   "Chicago": {
+    "census_division": "East North Central",
+    "north_south_west_region": "NORTH",
+    "sector": "residential woodstoves",
+    "precursor": "PM",
+    "national": {
+     "source_file": "2025_BPT_PM_results_newHIF.xlsx",
+     "scope": "pm25",
+     "year": "2025",
+     "sector": "residential woodstoves",
+     "precursor": "PM",
+     "region_type": "national",
+     "region": "national",
+     "ozone_metric": "",
+     "discount_pct": "2",
+     "bpt_usd_per_ton": "479000",
+     "bpt_high_usd_per_ton": "1020000",
+     "unit_basis": "2016 USD"
+    },
+    "north_south_west_row": {
+     "source_file": "2025_BPT_PM_results_newHIF.xlsx",
+     "scope": "pm25",
+     "year": "2025",
+     "sector": "residential woodstoves",
+     "precursor": "PM",
+     "region_type": "north_south_west",
+     "region": "NORTH",
+     "ozone_metric": "",
+     "discount_pct": "2",
+     "bpt_usd_per_ton": "408000",
+     "bpt_high_usd_per_ton": "855000",
+     "unit_basis": "2016 USD"
+    },
+    "census_division_row": null,
+    "census_division_note": "EPA only publishes Census-division BPT for boilers and ICE; for residential woodstoves the finest regional split is NORTH / SOUTH / WEST, so all four cities' regional value is the NORTH row."
+   },
+   "Columbus": {
+    "census_division": "East North Central",
+    "north_south_west_region": "NORTH",
+    "sector": "residential woodstoves",
+    "precursor": "PM",
+    "national": {
+     "source_file": "2025_BPT_PM_results_newHIF.xlsx",
+     "scope": "pm25",
+     "year": "2025",
+     "sector": "residential woodstoves",
+     "precursor": "PM",
+     "region_type": "national",
+     "region": "national",
+     "ozone_metric": "",
+     "discount_pct": "2",
+     "bpt_usd_per_ton": "479000",
+     "bpt_high_usd_per_ton": "1020000",
+     "unit_basis": "2016 USD"
+    },
+    "north_south_west_row": {
+     "source_file": "2025_BPT_PM_results_newHIF.xlsx",
+     "scope": "pm25",
+     "year": "2025",
+     "sector": "residential woodstoves",
+     "precursor": "PM",
+     "region_type": "north_south_west",
+     "region": "NORTH",
+     "ozone_metric": "",
+     "discount_pct": "2",
+     "bpt_usd_per_ton": "408000",
+     "bpt_high_usd_per_ton": "855000",
+     "unit_basis": "2016 USD"
+    },
+    "census_division_row": null,
+    "census_division_note": "EPA only publishes Census-division BPT for boilers and ICE; for residential woodstoves the finest regional split is NORTH / SOUTH / WEST, so all four cities' regional value is the NORTH row."
+   },
+   "Philadelphia": {
+    "census_division": "Mid Atlantic",
+    "north_south_west_region": "NORTH",
+    "sector": "residential woodstoves",
+    "precursor": "PM",
+    "national": {
+     "source_file": "2025_BPT_PM_results_newHIF.xlsx",
+     "scope": "pm25",
+     "year": "2025",
+     "sector": "residential woodstoves",
+     "precursor": "PM",
+     "region_type": "national",
+     "region": "national",
+     "ozone_metric": "",
+     "discount_pct": "2",
+     "bpt_usd_per_ton": "479000",
+     "bpt_high_usd_per_ton": "1020000",
+     "unit_basis": "2016 USD"
+    },
+    "north_south_west_row": {
+     "source_file": "2025_BPT_PM_results_newHIF.xlsx",
+     "scope": "pm25",
+     "year": "2025",
+     "sector": "residential woodstoves",
+     "precursor": "PM",
+     "region_type": "north_south_west",
+     "region": "NORTH",
+     "ozone_metric": "",
+     "discount_pct": "2",
+     "bpt_usd_per_ton": "408000",
+     "bpt_high_usd_per_ton": "855000",
+     "unit_basis": "2016 USD"
+    },
+    "census_division_row": null,
+    "census_division_note": "EPA only publishes Census-division BPT for boilers and ICE; for residential woodstoves the finest regional split is NORTH / SOUTH / WEST, so all four cities' regional value is the NORTH row."
+   }
+  },
+  "pm_direct_national_cross_sector": {
+   "min": {
+    "bpt_usd_per_ton": 62600,
+    "sector": "taconite mining"
+   },
+   "max": {
+    "bpt_usd_per_ton": 479000,
+    "sector": "residential woodstoves"
+   },
+   "n_sectors": 16
+  }
+ },
+ "area_assumption": {
+  "status": "declared approximation",
+  "problem": "research/raw/aqi_gross_value/summary.json records population but no metropolitan area, and the Census Gazetteer/API is HTTP 403 from this network. Two footprints are therefore carried side by side.",
+  "core_county_km2": {
+   "note": "land+water area of the exact core county sets that aqi_city_probe uses to compute the regional maximum AQI; Wikidata P2046, square miles converted at 2.589988 km2",
+   "NYC": 926.24,
+   "Chicago": 4233.7,
+   "Columbus": 1408.0,
+   "Philadelphia": 370.37
+  },
+  "metro_km2": {
+   "note": "metropolitan-area footprint from Wikidata P2046; the numeric values are those cached in research/_cache/epa_bpt/wikidata_metro_area.json (NYC's unit label is 'square mile' but the magnitude is the MSA land area in km2, 13,318 km2 = 5,143 sq mi; Chicago's 28,120 km2 is the CSA footprint)",
+   "NYC": 13318.0,
+   "Chicago": 28120.0,
+   "Columbus": 8207.7,
+   "Philadelphia": 11922.0
+  }
+ },
+ "box_model": {
+  "mass_formula": "tons = delta_C[ug/m3] * area[km2] * H[m] * 1e-6 [t per ug/m3 per km2 per m]",
+  "mixing_height_m": 1000.0,
+  "note": "A surface concentration is converted to a mass with a box model. H = 1,000 m is a declared central assumption for a daytime mixed layer; the BPT-implied value scales linearly in H, so H = 500 m halves it and H = 1,500 m raises it by half."
+ },
+ "inputs": {
+  "aqi_gross_value_summary": "research/raw/aqi_gross_value/summary.json",
+  "aqi_gross_value_summary_sha256": "56766fb804e02c8e64f853067934617d2a92d45490442f1a616559edba24ef96",
+  "airnow_snapshot": "data/raw/20261202T110108Z_airnow"
+ },
+ "reproduce": {
+  "build": "python research/raw/epa_benefit_per_ton/build_sectors.py",
+  "compare": "python research/raw/epa_benefit_per_ton/compare.py"
+ }
+}
