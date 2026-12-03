@@ -194,3 +194,15 @@
 * EPA benefit-per-ton 分部门网格解析（票 16 遗留，不阻塞）。
 * ~~人口加权 AQI 代理偏差量化~~（2026-12-03 终态：已量化为 1.10–1.45 倍浓度因子，见 §29 与 `research/raw/aqi_proxy_bias/`）。
 * `/tmp` 之外无：`temp_daily_family` 混算硬闸（无窗口 + 全量快照默认报错）仅记为可选后续票。
+
+### 落地（2026-12-03）
+
+* **快照读区块热修 + 新检查（PR #16）**——PR #14 的旧 snapshot.py 覆盖掉了 PR #9 的 `read_events`/`write_events` 等读区块，七个模块 ImportError 而四项既有检查全绿（各管各主体）。热修恢复读区块，并新增 `scripts/check_imports.py`（import 包内全部 37 模块 + 断言 snapshot 读区块 API；可选依赖缺失记 SKIP、包内符号缺失记 FAIL），`check_all` 从 4 项变 5 项。
+* **AQI 代理偏差量化终态（PR #17，票 15 收口）**——只用入仓 AirNow 快照；偏差因子在**浓度口径**计算（AQI 分段线性，AQI 之比会失真）：逐日 1.09–1.59、城市事件 1.10–1.45、事件合并 1.31；毛值缩放带 63.49e9 → 43.58–44.63e9（≈0.69×），明确是区间估计不是新口径；Chicago 07-16（AQI 511）撑起上限。`research/raw/aqi_proxy_bias/` 幂等重放，研究报告 §29。
+* **EPA benefit-per-ton 对照终态（PR #18，票 16 收口）**——2024 版 BPT archive 四个 XLSX（21 部门，2016 USD、2% 折现），zipfile+ElementTree 零依赖解析为 `sectors.csv` 689 行 + 幂等 `compare.py`。剂量反应口径是 BPT 反推的 9–88×（核心县 footprint）/1–6×（都会 footprint），比值随面积假设跨两个数量级 ⇒ 两者不可相减、不互为校验；裁决不变（剂量反应仍是单位价值，BPT 只作量级对照）。报告 §28。
+* **混算硬闸（PR #19，票 21 收口）**——无显式窗口且快照覆盖多个结算窗口时 `temp_daily_family` 报错退出（打印各窗口事件数与三条逃生通道 `--window all` / `--date-window` / `--allow-mixed-windows`）；`--allow-mixed-windows` 在 summary 记 `mixed_windows: true`；窗口预设改从 manifest 读（`window_source: manifest|builtin`）；默认离线产物逐字节不变。
+* **ts 窗口价格级重放 + 气候学全精度（PR #20）**——ts（2026-09-15…09-21）用未改动的 `heat_daily_sample_replay.py` 补齐价格级重放（70 事件 / 770/770 腿 / 0 失败），`verify_family_alignment.py` 三窗口全覆盖、135 项逐位一致 0 跳过。两处 ~1.1e-7 的 climatology 偏差裁决为研究侧 9 月回填 `round(p,6)` 的精度伪影：去掉该舍入、全精度重生成（仅 ts 的 62 行变化，最大概率差 4.5e-7；ts 气候学均值 → 1.0981339365015048，overall 键随动 ~2.8e-8）。不让 verify 放容差——最后一位漂移是信号。
+
+### 仍延后
+
+* 降雪事件 2 真值验收（2026-12-04 结算后，作者指定唯一延后项）。
