@@ -1767,6 +1767,59 @@ python research/raw/heat_service_bridge.py --sample research/raw/heat_daily_samp
 
 两条终止条件与路径 J 的闭合结果合起来就是正文 §4.6.2–§4.6.3 的判别式：**市场腿在情景层可用、在货币化层不可用**。
 
+## 28. benefit-per-ton 对照（票 16 遗留）
+
+票 16 的裁决是：路径 G 的单位价值用**剂量反应函数**（Krewski 2009，每 10 µg/m³ 的 RR = 1.06，反事实 5 µg/m³），**不用** EPA benefit-per-ton；BPT 只作「毛避免损失的对照物」，当时留了一句「若需逐吨对照数值，须另起一轮解析 EPA BPT 分部门网格」。本节补这个对照数值，并给出这条遗留项的终态。**它不进入论文正文，也不改任何一个已发布数字。**
+
+### 28.1 取到的表
+
+EPA 的 BPT 有可机器读表，不需要解析 PDF。取的是 2024 版 archive（分析年 2025，估值 2016 美元，2% 折现，健康风险用 Turner et al. 2015）：
+
+| 文件 | SHA-256（前 12 位） | 内容 |
+|---|---|---|
+| `2025_BPT_PM_results_newHIF.xlsx` | `0e06b66a1b48` | PM2.5 前体物（PM / SO2 / NOX / NH3），national + 9 个 Census division（仅 boilers、ICE）+ NORTH/SOUTH/WEST（其余部门） |
+| `2025_BPT_O3_results_newHIF.xlsx` | `6859598161a2` | 臭氧前体物（NOX / VOC），含短期与长期臭氧死亡两个口径 |
+| `2025_BPT_PM_results_newHIF_eaf.xlsx` | `67b4c5488565` | EAF & IIS 合并部门的 PM 部分 |
+| `2025_BPT_O3_results_newHIF_eaf.xlsx` | `b4468bd8858e` | EAF & IIS 合并部门的臭氧部分 |
+
+* 页面：`https://www.epa.gov/benmap/sector-based-pm25-and-ozone-benefit-ton-estimates`；archive：`https://gaftp.epa.gov/benmap/bpts/archives/2024%20bpts/`；TSD：`source-apportionment-tsd-oct-2021_0.pdf`。
+* 部门数：**21**（18 个主部门 + boilers + ICE + EAF/IIS 合并），与 TSD 标题的「21 sectors」一致。
+* 解析方式：只新增「零依赖」的读取器——`zipfile` + `xml.etree.ElementTree` 直接读 XLSX（`research/raw/epa_benefit_per_ton/build_sectors.py`），没有引入 `openpyxl`/`pandas`/`pdfplumber`。四个工作簿（约 188 KB）放在已被 gitignore 的 `research/_cache/epa_bpt/`，仓内只存 `sectors.csv`（689 行长表）与 `summary.json`（来源元信息、列名映射、本次用到的切片、哈希）。
+* 两张 PM 口径：工作簿把每个估计拆成 `.lo` / `.hi`，EPA 公布的 headline 表用的是 `.lo`，所以 `bpt_usd_per_ton` 取 `.lo`、`bpt_high_usd_per_ton` 取 `.hi`。臭氧没有 lo/hi，改为 `ozone_metric = short|long`。
+* 工作簿里还有 `-Inf` / `Inf` 单元（前体物排放为零导致的除零）；这些单元格原样保留，不删行——删掉会让「没有这一行」和「这一行无穷大」看起来一样。
+
+### 28.2 对照结果
+
+口径 1（我们用的）与口径 2（BPT 反推）并排，四个城市、同一段曝光日、同一个 Δ（区域最大浓度 − 5 µg/m³）：
+
+| 城市 | 曝光天数 | 峰值 AQI | Σ Δ（µg/m³·天） | 可归因死亡 | 毛值（美元） | \$/（µg/m³·天）口径 1 | BPT 反推（核心县 / 都会区） |
+|---|---|---|---|---|---|---|---|
+| NYC | 4 | 189 | 295.2 | 1,128.88 | 9,827,045,678.81 | 33,292,212 | 1.12e8 / 1.60e9 |
+| Chicago | 5 | 511 | 819.7 | 5,331.82 | 46,414,125,160.84 | 56,619,884 | 1.42e9 / 9.40e9 |
+| Columbus | 2 | 266 | 265.5 | 150.63 | 1,311,272,565.22 | 4,939,542 | 1.52e8 / 8.89e8 |
+| Philadelphia | 4 | 244 | 459.9 | 681.76 | 5,934,814,783.65 | 12,904,493 | 6.95e7 / 2.24e9 |
+
+口径 2 的做法：`吨 = Δ[µg/m³] × 面积[km²] × H[m] × 1e-6`（H = 1000 m 的混合层，声明为假设；BPT 值对 H 线性），再乘部门 \$/吨。用的部门是 **residential woodstoves 的直接排放 PM**（NORTH 408,000 美元/吨、national 479,000 美元/吨）：野火烟羽是生物质燃烧的直接排放 PM2.5，EPA 的 21 个部门里没有野火部门，木柴炉是唯一的生物质燃烧部门；四城都在 EPA 的 NORTH 区，而这一部门 EPA 只给到 NORTH/SOUTH/WEST 分区（Census division 级的 BPT 只有 boilers 与 ICE 有）。
+
+**比值**：按每 µg/m³·天的同一口径比，口径 1 是口径 2 的 **9×–88×**（核心县footprint）或 **1×–6×**（都会区 footprint）。按毛值比，剂量反应的 63.49e9 对 BPT 反推的 1.75e9（核心县）–14.13e9（都会区），差 **4×–36×**。
+
+面积是这一轮唯一没有登记的输入：`research/raw/aqi_gross_value/summary.json` 只记人口不记面积，Census Gazetteer / QuickFacts / Census API 从这台机器全部 403，只能用 Wikidata P2046 补，并**并列保留两个 footprint**：核心县集（算出区域最大 AQI 的那几个县，NYC 926.24 / Chicago 4,233.70 / Columbus 1,408.0 / Philadelphia 370.37 km²）与都会区（13,318 / 28,120 / 8,207.7 / 11,922 km²，Chicago 取的是 CSA 口径，NYC 的 Wikidata 单位标签写 square mile 而量级是 MSA 陆地 km²）。因为这个自由度，比值跨两个数量级不是结论，而是警示：**够大的面积能让两个数直接相等**。
+
+### 28.3 为什么它仍然不能当单位价值
+
+1. **部门平均 ≠ 边际。** BPT 是该部门「在任何地方少排一吨」的部门平均收益，取决于该部门自己的排放结构与人口暴露；烟羽落在另一个人群、另一个浓度上。
+2. **区域平均 ≠ 事件。** NORTH 行平均了整个美国北部；事件是四个都市圈的几天。
+3. **吨 ≠ 暴露。** 口径 2 先要把浓度折成吨，而这一步只能靠盒模型（面积、混合层高度都是声明值，不是测量值），吨数是这两个假设的产物；口径 1 完全不需要吨数。
+4. **风险版本不同。** 口径 1 用 Krewski (2009) 全因死亡 + EPA 2024 VSL（2015 美元）；BPT 表用 Turner et al. (2015) 风险 + 2016 美元 + 2% 折现。两边只有量级可比。
+
+所以两个数**不可相减**，也不互为校验：本节能说的是「毛值没有离谱到 BPT 量级之外」，不能说「BPT 校准了毛值」。
+
+### 28.4 这条遗留项的终态
+
+**已补数值。** 逐吨对照表在 `research/raw/epa_benefit_per_ton/`：`sectors.csv`（21 部门 × 区域 × 污染物 × \$/吨）、`summary.json`（来源+哈希+切片+面积假设+盒模型参数）、`compare.py`（标准库重算，写 `comparison.md`）。裁决不变：路径 G 的单位价值仍是剂量反应函数，BPT 仍是「毛避免损失的对照物」。票 16 的遗留条目就此关闭，无后续动作。
+
+复现：`uv run python research/raw/epa_benefit_per_ton/compare.py`（幂等，只写 `comparison.md`）。
+
 ## 29. 区域最大 AQI 代理的偏差：方向与量级（2026-12-03）
 
 §17.5 与 `research/raw/aqi_gross_value/summary.json` 只声明了方向：区域最大 AQI ≥ 人口加权暴露，所以毛值是上界。这一节把方向变成**可复算的量级区间**——不引入新数据源，只用已登记的 AirNow 快照 `data/raw/20261202T110108Z_airnow/` 与路径 G 的结算日集合。
