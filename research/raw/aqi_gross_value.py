@@ -267,7 +267,7 @@ def main() -> None:
         },
         "proxy_bias": "Regional maximum AQI >= population-weighted exposure => concentration "
                       "overstates the population's exposure => gross value is an UPPER BOUND. "
-                      "Direction declared, not tested (ticket 16 answer).",
+                      "Direction declared in ticket 16; magnitude quantified in research/raw/aqi_proxy_bias/ (see research/ecosystem-service-contract-paths.md section 29).",
         "crf_extrapolation_caveat": "The Krewski CRF was validated on ambient annual means "
                       "(roughly 5-30 µg/m³). The 2026 Chicago smoke days reach ~505 µg/m³ "
                       "(AQI 511), far outside that range, and the exponential form is "

@@ -52,7 +52,7 @@ A service-side unit value read as a **dose-response function**: a change in deat
 
 ## Regional-maximum exposure proxy
 
-The substitution of the contract's own resolution quantity — the regional maximum daily AQI across monitors — for population-weighted exposure when computing a health-damage gross value. Because a maximum is at least the population-weighted average, the substituted concentration overstates exposure, so the damage is an **overestimate** and the gross value is an **upper bound**. The direction is declared as an assumption, not tested. See "Gross avoided loss" and "Dose-response unit value".
+The substitution of the contract's own resolution quantity — the regional maximum daily AQI across monitors — for population-weighted exposure when computing a health-damage gross value. Because a maximum is at least the population-weighted average, the substituted concentration overstates exposure, so the damage is an **overestimate** and the gross value is an **upper bound**. The direction was declared as an assumption for ticket 16; a 2026-12-03 replay on the path-G event quantified it at **1.10–1.45× in concentration** (event-combined 1.31×; AQI-ratio arithmetic gives only 1.17× because the AQI breakpoints are piecewise linear), i.e. the gross value is roughly one-third overstated. The population-weighted band is still a monitor-average proxy — no population raster or station exposure weights exist in the repository — so it is a bias band, not a new valuation. See §29 of `research/ecosystem-service-contract-paths.md`. See "Gross avoided loss" and "Dose-response unit value".
 
 ## Overround
 

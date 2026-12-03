@@ -10,7 +10,7 @@
   "crude_death_rate_source": "World Bank WDI SP.DYN.CDRT.IN, USA 2023 (same as path J)",
   "benefit_per_ton_comparison": "EPA Technical Support Document 'Estimating the Benefit per Ton of Reducing PM2.5 and Ozone Precursors from 21 Sectors' — cited as the avoided-loss comparison only, NOT adopted as the unit value (ticket 16 answer)"
  },
- "proxy_bias": "Regional maximum AQI >= population-weighted exposure => concentration overstates the population's exposure => gross value is an UPPER BOUND. Direction declared, not tested (ticket 16 answer).",
+ "proxy_bias": "Regional maximum AQI >= population-weighted exposure => concentration overstates the population's exposure => gross value is an UPPER BOUND. Direction declared in ticket 16; magnitude quantified in research/raw/aqi_proxy_bias/ (see research/ecosystem-service-contract-paths.md section 29).",
  "crf_extrapolation_caveat": "The Krewski CRF was validated on ambient annual means (roughly 5-30 µg/m³). The 2026 Chicago smoke days reach ~505 µg/m³ (AQI 511), far outside that range, and the exponential form is extrapolated linearly in log-risk. The reported gross values are therefore structural upper bounds illustrating path G's boundary, NOT usable service-flow estimates (path-A-type termination).",
  "termination_condition": "Same type as path A (§2.5.1): gross avoided damage is not the present value of the service flow; no service-flow PV computed.",
  "exposure_2026": {
