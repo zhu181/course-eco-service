@@ -58,6 +58,38 @@ The two estimands are reported separately and never mixed:
     ``date_windows`` field that reports, per window, the contract and leg
     counts with the family breakdown.
 
+The window presets are read from the snapshot's ``manifest.json`` when it
+names the same three disjoint settlement windows; otherwise they fall back
+to :data:`WINDOW_PRESETS`.  A manifest that records one wide sweep range
+(the full-season snapshot) is a collection parameter, not a settlement
+window, so it is not adopted.  When a selection is active the summary
+records ``window_source`` (``"manifest"`` or ``"builtin"``).
+
+Mixed-window guard
+------------------
+
+The unfiltered run is only safe on a snapshot that stays inside the frozen
+panel.  Running the full-season snapshot without a window silently aggregates
+events from many observation days, three settlement windows and three station
+conventions into one mean, so the module refuses to do that by default.
+
+After classifying every event by the preset window that contains its
+observation day, the guard fires when **at least two disjoint preset windows
+are covered** and either (a) any event lies outside all three frozen windows,
+or (b) the number of scorable events inside the covered windows exceeds the
+frozen scorable size of that window set (wu 70, ts 70, aw 150; 290 in total).
+A snapshot restricted to one window, or to a subset of one window, is not a
+mixture and passes.  The frozen three-window snapshot passes silently because
+its 290 events sit exactly at the frozen scale and none fall outside.
+
+The error names the event counts per window and points at the three escapes::
+
+    --window all              reproduce the frozen three-window panel
+    --date-window START:END   select another settlement window explicitly
+    --allow-mixed-windows     keep the mixed aggregate deliberately; the
+                              summary gets "mixed_windows": true and a
+                              warning is printed on stderr
+
 Truth and climatology come from outside the package as CSV tables
 (``--truth``, ``--climatology``); the fetching and reconstruction of the
 observations stays in ``research/raw`` (see ticket 02).
@@ -77,6 +109,7 @@ import argparse
 import csv
 import json
 import re
+import sys
 from datetime import date, datetime, timezone
 from collections import Counter
 from pathlib import Path
@@ -119,6 +152,9 @@ LADDER_GAP = 1.0
 # days of the three frozen windows of path J (ticket 21); ``all`` expands to
 # the three of them, so one flag reproduces the frozen panel from the
 # full-season snapshot.
+#
+# These are the fallback values.  ``load_window_presets`` prefers the
+# snapshot manifest when it names exactly these three disjoint windows.
 WINDOW_PRESETS: dict[str, tuple[tuple[str, str], ...]] = {
     "wu": (("2026-07-20", "2026-07-26"),),
     "ts": (("2026-09-15", "2026-09-21"),),
@@ -129,6 +165,112 @@ WINDOW_PRESETS: dict[str, tuple[tuple[str, str], ...]] = {
         ("2026-11-10", "2026-11-24"),
     ),
 }
+
+# Scorable events (a settled winner leg) in the frozen three-window panel,
+# per window and in total.  The mixed-window guard compares the events it
+# actually sees against these frozen sizes; the values are the counts in
+# ``data/processed/temp_daily_family_summary.json`` (wu 70, ts 70, aw 150).
+FROZEN_WINDOW_SCORABLE: dict[str, int] = {"wu": 70, "ts": 70, "aw": 150}
+FROZEN_SCORABLE_EVENTS = sum(FROZEN_WINDOW_SCORABLE.values())
+
+
+def load_window_presets(snapshot: Path) -> tuple[dict[str, tuple[tuple[date, date], ...]], str]:
+    """The named settlement windows and where they came from.
+
+    The snapshot manifest is authoritative when its ``date_windows`` names
+    exactly the same three disjoint settlement windows as the built-in
+    presets (in any order).  The full-season manifest records one wide sweep
+    range (the collection parameter) rather than three settlement windows,
+    so it falls back to :data:`WINDOW_PRESETS`.  Returns ``(presets, source)``
+    with ``source`` in ``{"manifest", "builtin"}``.
+    """
+    builtin = {
+        name: tuple((date.fromisoformat(start), date.fromisoformat(end)) for start, end in windows)
+        for name, windows in WINDOW_PRESETS.items()
+        if name != "all"
+    }
+    order = list(builtin)
+
+    def expand(mapping: dict[str, tuple[tuple[date, date], ...]]) -> dict[str, tuple[tuple[date, date], ...]]:
+        return {**mapping, "all": tuple(window for name in order for window in mapping[name])}
+
+    fallback = expand(builtin)
+    try:
+        manifest = json.loads((Path(snapshot) / "manifest.json").read_text(encoding="utf-8"))
+        raw_windows = manifest.get("date_windows") or []
+        parsed = [
+            (date.fromisoformat(str(item["start"])), date.fromisoformat(str(item["end"])))
+            for item in raw_windows
+        ]
+    except (OSError, ValueError, KeyError, TypeError):
+        return fallback, "builtin"
+
+    by_range = {window: name for name, windows in builtin.items() for window in windows}
+    matched: dict[str, tuple[tuple[date, date], ...]] = {}
+    for window in parsed:
+        name = by_range.get(window)
+        if name is None or name in matched:
+            return fallback, "builtin"
+        matched[name] = (window,)
+    if set(matched) != set(builtin):
+        return fallback, "builtin"
+    ordered = {name: matched[name] for name in order}
+    return expand(ordered), "manifest"
+
+
+def is_scorable(event: dict[str, Any]) -> bool:
+    """True when a ladder has a settled winner leg, i.e. can be scored."""
+    return any((outcome_price_yes(market) or 0.0) > 0.99 for market in event.get("markets", []))
+
+
+def classify_window(day: date | None, presets: dict[str, tuple[tuple[date, date], ...]]) -> str:
+    """The preset window that contains ``day``, or ``"outside"``."""
+    if day is not None:
+        for name, windows in presets.items():
+            if name == "all":
+                continue
+            if any(start <= day <= end for start, end in windows):
+                return name
+    return "outside"
+
+
+def mixed_window_report(
+    events: list[dict[str, Any]], presets: dict[str, tuple[tuple[date, date], ...]]
+) -> dict[str, Any] | None:
+    """Describe a mixed-window aggregate, or return ``None`` when it is safe.
+
+    A mixture needs at least two disjoint preset windows plus either an event
+    outside all frozen windows or more scorable events than the frozen scale
+    of the covered windows.  See the module docstring for the rationale.
+    """
+    counts = {name: 0 for name in presets if name != "all"}
+    outside = 0
+    outside_days: set[date] = set()
+    scorable_inside = 0
+    for event in events:
+        day = observation_date(event)
+        window = classify_window(day, presets)
+        if window == "outside":
+            outside += 1
+            if day is not None:
+                outside_days.add(day)
+            continue
+        counts[window] += 1
+        scorable_inside += int(is_scorable(event))
+    covered = [name for name, count in counts.items() if count]
+    frozen_scale = sum(FROZEN_WINDOW_SCORABLE[name] for name in covered)
+    mixed = len(covered) >= 2 and (outside > 0 or scorable_inside > frozen_scale)
+    if not mixed:
+        return None
+    return {
+        "events": len(events),
+        "window_counts": counts,
+        "outside": outside,
+        "outside_days": len(outside_days),
+        "covered": covered,
+        "scorable_inside": scorable_inside,
+        "frozen_scale": frozen_scale,
+    }
 
 
 def parse_date_window(value: str) -> tuple[date, date]:
@@ -281,12 +423,19 @@ def main() -> None:
         choices=sorted(WINDOW_PRESETS),
         help="named settlement-window preset (wu, ts, aw, or all); repeat to combine",
     )
+    parser.add_argument(
+        "--allow-mixed-windows",
+        action="store_true",
+        help="allow an unfiltered aggregate that mixes settlement windows (records mixed_windows in the summary and warns)",
+    )
     args = parser.parse_args()
 
+    snapshot = Path(args.snapshot)
+    presets, window_source = load_window_presets(snapshot)
     windows: list[tuple[date, date]] = []
     for name in args.window_presets or []:
-        for start, end in WINDOW_PRESETS[name]:
-            pair = (date.fromisoformat(start), date.fromisoformat(end))
+        for start, end in presets[name]:
+            pair = (start, end)
             if pair not in windows:
                 windows.append(pair)
     for start, end in args.date_windows_raw or []:
@@ -295,9 +444,37 @@ def main() -> None:
     windows.sort()
 
     readings = list(dict.fromkeys(args.reading))
-    snapshot = Path(args.snapshot)
     events = read_events(snapshot)
     histories = read_histories(snapshot)
+
+    # Hard gate: an unfiltered run must not silently mix the settlement
+    # windows.  A deliberate mixture is still possible with
+    # --allow-mixed-windows, but it is marked in the summary and on stderr.
+    mixed_windows = False
+    if not windows:
+        report = mixed_window_report(events, presets)
+        if report is not None:
+            counts = ", ".join(f"{name}={count}" for name, count in report["window_counts"].items())
+            if not args.allow_mixed_windows:
+                parser.error(
+                    "refusing to mix settlement windows in one aggregate: "
+                    f"{report['events']} events, {counts}, outside={report['outside']} "
+                    f"({report['outside_days']} observation days); covered windows "
+                    f"{', '.join(report['covered'])} hold {report['scorable_inside']} scorable events "
+                    f"against a frozen scale of {report['frozen_scale']}. "
+                    "Pass --window all to reproduce the frozen three-window panel, "
+                    "--date-window START:END to select a window, or "
+                    "--allow-mixed-windows to keep the mixed aggregate "
+                    "(the summary records \"mixed_windows\": true and a warning is printed)."
+                )
+            mixed_windows = True
+            print(
+                "warning: mixing settlement windows in one aggregate "
+                f"({report['events']} events, {counts}, outside={report['outside']}); "
+                "summary records mixed_windows=true",
+                file=sys.stderr,
+            )
+
     truths = read_table(args.truth, ("city", "observation_date"))
     climatologies = read_table(args.climatology, ("city", "observation_date"))
 
@@ -531,6 +708,8 @@ def main() -> None:
         },
         "snapshot": str(snapshot),
         **({"date_windows": window_summary} if window_summary is not None else {}),
+        **({"window_source": window_source} if window_summary is not None or mixed_windows else {}),
+        **({"mixed_windows": True} if mixed_windows else {}),
         "truth_table": str(args.truth) if args.truth else None,
         "climatology_table": str(args.climatology) if args.climatology else None,
     }
