@@ -183,11 +183,13 @@ def main() -> None:
         if result is None:
             continue
         labels_out, probs = result
+        # Keep full precision: the replay windows (wu/aw) store unrounded
+        # probabilities, and the package verify requires bit-exact agreement.
         climatology_rows[(city_slug, obs_day.isoformat())] = {
             "city": city_slug,
             "observation_date": obs_day.isoformat(),
             "labels": json.dumps(labels_out, ensure_ascii=False),
-            "probs": json.dumps([round(p, 6) for p in probs], ensure_ascii=False),
+            "probs": json.dumps(probs, ensure_ascii=False),
         }
         backfilled += 1
     print(f"September rows back-filled: {backfilled}")
