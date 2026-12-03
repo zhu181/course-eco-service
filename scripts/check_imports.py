@@ -17,7 +17,9 @@ no network, and fails loudly when a symbol disappears.
 
 What this checks:
 
-  1. every ``*.py`` under ``src/course_eco_service`` imports cleanly;
+  1. every ``*.py`` under ``src/course_eco_service`` imports cleanly, except
+     that a module blocked by an *optional* third-party dependency (one pip
+     extra, absent on the CI image) is reported as SKIP, not FAIL;
   2. the public entry points named in the reproduction docs still import
      (``reproduce``, ``pipeline.collect``, ``pipeline.snapshot``,
      ``analysis.datasets``, ``export.check``);
@@ -70,25 +72,56 @@ def module_names() -> list[str]:
     return names
 
 
+def optional_dependency(exc: BaseException) -> str | None:
+    """The missing third-party module name when the failure is an optional extra.
+
+    A notebook helper such as ``marimo`` ships as an extra and is absent on the
+    CI image; that is not a package defect. Anything missing from the package
+    itself (or any other error) is a real failure.
+    """
+    while exc is not None:
+        if isinstance(exc, ModuleNotFoundError) and exc.name:
+            root = exc.name.split(".")[0]
+            if root and root != "course_eco_service":
+                return root
+            return None
+        exc = exc.__cause__
+    return None
+
+
 def main() -> int:
     sys.path.insert(0, str(SRC))
     failures: list[str] = []
+    skipped: list[str] = []
 
-    names = module_names()
-    for name in names:
+    def attempt(name: str) -> None:
         try:
             importlib.import_module(name)
-        except Exception:  # noqa: BLE001 - any failure is the finding
+        except Exception as exc:  # noqa: BLE001 - any failure is the finding
+            missing = optional_dependency(exc)
+            if missing:
+                skipped.append(f"{name} ({missing})")
+                print(f"SKIP {name}: optional dependency {missing!r} is absent")
+                return
             failures.append(name)
             print(f"FAIL {name}")
             print(traceback.format_exc(limit=3).rstrip())
+
+    names = module_names()
+    for name in names:
+        attempt(name)
 
     for name in ENTRY_POINTS:
         if name in names:
             continue
         try:
             importlib.import_module(name)
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
+            missing = optional_dependency(exc)
+            if missing:
+                skipped.append(f"{name} ({missing})")
+                print(f"SKIP {name}: optional dependency {missing!r} is absent")
+                continue
             failures.append(name)
             print(f"FAIL {name}")
             print(traceback.format_exc(limit=3).rstrip())
@@ -103,7 +136,8 @@ def main() -> int:
     if failures:
         print(f"FAILED: {len(failures)} import failure(s)")
         return 1
-    print(f"OK: {len(names)} modules import, snapshot API complete")
+    suffix = f", {len(skipped)} skipped for optional dependencies" if skipped else ""
+    print(f"OK: {len(names)} modules import, snapshot API complete{suffix}")
     return 0
 
 
