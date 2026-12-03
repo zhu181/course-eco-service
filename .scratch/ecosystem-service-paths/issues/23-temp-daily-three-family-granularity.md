@@ -41,3 +41,12 @@ Status: resolved
 4. **两档读法（`day_open` / `end_date`）已实现并都报；第三档「次日首条观测发布后」不作为读法实现，而是作为结算时刻参照。** 理由：日高温族的结算发生在**次日**（合同：次日首条观测发布或次日 23:59 ET 孰早），因此 `end_date`（观测日中午 12:00Z）**不含结算印价**——这与路径 A 的月降水族不同（那里 endDate 已被结算印价污染）。所以不需要第三档；真正需要警惕的是「次日首条观测发布后」那个时刻，它属于结算回声，只能作回声上限报告，与主案例读数窗口的三档约定（§16）一致。
 
 5. **建议：正文容纳扩展案例时选路径 J，路径 C 作为方法可迁移证据保留。** 理由：路径 J 的面板规模大两个数量级（1762 事件 vs 地震 28 阶梯），族级结算复现 210/210（vs 26/26），且是唯一在结构上闭合的服务侧乘接（§22；路径 A 的服务流现值已按终止条件结案）。路径 C 的独特价值在别处：它是**唯一有事件前自洽读法**的灾害族（窗口前 3 天 18/23 自洽），因此它是「市场通道何时有信息」的对照点，不该被当作第二个扩展案例丢掉。**这一条是建议而非决定**——正文结构取舍属人工决断，且在论文尚未采用这些数字之前，两族都不进正文（票 13/14/18 同此状态）。
+
+## Follow-up（2026-12-03，ts 窗口价格级重放已闭合）
+
+此前 ts 族只有结算级比对（`heat_daily_family_truth/window_0915_0921`），没有价格级重放；本条遗留已闭合：用与 wu/aw 相同的 `research/raw/heat_daily_sample_replay.py` 跑了 `--start 2026-09-15 --end 2026-09-21`，产物落在 `research/raw/heat_daily_sample/window_0915_0921/`（summary.json / events.csv / probs.csv / truth_table.csv / climatology_table.csv）。实际数字：70 事件 / 770 腿全部有价（0 失败）、truth 70/70 且全部落在赢家档、两种读法 coherent 70/70；`day_open`：price_sum 1.0368857142857142、market Brier 0.6493028529804891、气候学 1.0981339365015048、胜 59/70；`end_date`：price_sum 1.034、market Brier 0.6455995121831101、胜 59/70。成交额 3,994,763.407202，与结算审计一致。`scripts/verify_family_alignment.py` 已把 `("ts", "heat_daily_sample/window_0915_0921/summary.json")` 接入 `SAMPLE_REPLAYS`，三窗口均有价格级重放。
+已知残留（待裁决，不在本票内处理）：ts 族的 mean_climatology_brier 与包内 `data/processed/temp_daily_family_summary.json` 差 ~1.1e-7（1.0981339365015048 vs 1.0981340511002715），根因是 `research/raw/heat_daily_family_tables.py` 在九月回填 `climatology_table.csv` 时对概率做了 `round(p, 6)`，而重放是全精度；wu/aw 两族行直接来自重放故逐位一致。其余 ts 字段与包内逐位一致。
+
+## Follow-up（2026-12-03 终态，裁决 (a) 已执行）
+
+协调者裁决：两处 1.1e-7 的 ts 气候学差异按研究侧 9 月回填的精度伪影处理，修法是让两侧表示一致（去掉 `research/raw/heat_daily_family_tables.py:190` 的 `round(p, 6)`），而不是在 verify 里放容差。已执行：重生成 `climatology_table.csv`（git diff 确认只有 62 个 ts 行变化、最大概率差 4.5e-7、非 ts 行逐字节不变）；用新表重跑 `data/processed/temp_daily_family_{scores.csv,summary.json}`（只有 ts 行的 4 个 climatology 列变化），ts 族 `mean_climatology_brier` / `mean_climatology_truth_brier` 两种读法均为 **1.0981339365015048**；总体读法的 mean_climatology 同步微移至 1.1157475714805467（day_open）/ 1.1169036108279924（end_date）；`CHECKSUMS.sha256` 已重写并 `--check` 93/93 过；`verify_family_alignment.py` **135 项全 OK、0 SKIP**；`check_all.py` 5/5、`regress --check` 58/58、`export.check` ERROR=0 WARN=0。paper/draft.md 与研究文档均未引用旧值（已 grep）。

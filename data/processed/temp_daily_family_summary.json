@@ -65,8 +65,8 @@
         "mean_price_sum": 1.0368857142857142,
         "mean_market_brier": 0.6493028529804891,
         "mean_truth_brier": 0.6493028529804891,
-        "mean_climatology_brier": 1.0981340511002715,
-        "mean_climatology_truth_brier": 1.0981340511002715,
+        "mean_climatology_brier": 1.0981339365015048,
+        "mean_climatology_truth_brier": 1.0981339365015048,
         "beats_climatology": 59,
         "beats_climatology_market_estimate": 59
       },
@@ -77,8 +77,8 @@
         "mean_price_sum": 1.034,
         "mean_market_brier": 0.6455995121831101,
         "mean_truth_brier": 0.6455995121831101,
-        "mean_climatology_brier": 1.0981340511002715,
-        "mean_climatology_truth_brier": 1.0981340511002715,
+        "mean_climatology_brier": 1.0981339365015048,
+        "mean_climatology_truth_brier": 1.0981339365015048,
         "beats_climatology": 59,
         "beats_climatology_market_estimate": 59
       }
@@ -118,8 +118,8 @@
       "mean_price_sum": 1.0328968531468532,
       "mean_market_brier": 0.6305303216185435,
       "mean_truth_brier": 0.6305303216185435,
-      "mean_climatology_brier": 1.1157475995291959,
-      "mean_climatology_truth_brier": 1.1157475995291959,
+      "mean_climatology_brier": 1.1157475714805467,
+      "mean_climatology_truth_brier": 1.1157475714805467,
       "beats_climatology": 249,
       "beats_climatology_market_estimate": 249
     },
@@ -130,8 +130,8 @@
       "mean_price_sum": 1.0290435540069687,
       "mean_market_brier": 0.6150150930664127,
       "mean_truth_brier": 0.6150150930664127,
-      "mean_climatology_brier": 1.1169036387789113,
-      "mean_climatology_truth_brier": 1.1169036387789113,
+      "mean_climatology_brier": 1.1169036108279924,
+      "mean_climatology_truth_brier": 1.1169036108279924,
       "beats_climatology": 249,
       "beats_climatology_market_estimate": 249
     }

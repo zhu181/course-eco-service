@@ -44,13 +44,13 @@ from typing import Any, Iterable
 
 REPO = Path(__file__).resolve().parent.parent
 
-# Research-side price replays, keyed by the family of the window.  The
-# September window has no price-level counterpart: the settlement audit
-# exists (``heat_daily_family_truth/window_0915_0921``) but the per-reading
-# price replay was never run for it, so the ts family is only compared at
-# the settlement level.  That gap is reported, not hidden.
+# Research-side price replays, keyed by the family of the window.  All three
+# settlement windows now have a price-level counterpart: the September replay
+# (``heat_daily_sample/window_0915_0921``) closes the gap that previously left
+# the ts family compared at the settlement level only.
 SAMPLE_REPLAYS = (
     ("wu", "heat_daily_sample/window_0720_0726/summary.json"),
+    ("ts", "heat_daily_sample/window_0915_0921/summary.json"),
     ("aw", "heat_daily_sample/window_1110_1124/summary.json"),
 )
 
@@ -363,22 +363,6 @@ def check_against_research(
                 f"({len(coherent)} rows; research denominator "
                 f"{len(priced)} rows)",
             )
-
-    # The September window (the ts family) has no research-side price replay,
-    # so there is nothing to compare the readings against.  The gap is
-    # reported rather than hidden: the ts family is only checked at the
-    # settlement level, below.
-    missing = [
-        family
-        for family, _ in FAMILY_TRUTH_WINDOWS
-        if family not in {name for name, _ in SAMPLE_REPLAYS}
-    ]
-    for family in missing:
-        checks.skip(
-            f"research.sample.{family}",
-            "no research-side price replay for this window; "
-            "the family is compared at the settlement level only",
-        )
 
     for family, relative in FAMILY_TRUTH_WINDOWS:
         directory = research_root / relative
