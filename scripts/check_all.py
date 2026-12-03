@@ -3,6 +3,7 @@
 
 The checks are cheap and each one already exists as a single-purpose script:
 
+  scripts/check_imports.py              every module of the package still imports
   scripts/checksums.py --check          the frozen artefacts match the manifest
   scripts/regress.py --check            the main case still matches the baseline
   scripts/verify_family_alignment.py    the package agrees with the research side
@@ -20,6 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CHECKS = (
+    ("imports", ("scripts/check_imports.py",)),
     ("checksums", ("scripts/checksums.py", "--check")),
     ("regression", ("scripts/regress.py", "--check")),
     ("family alignment", ("scripts/verify_family_alignment.py",)),
