@@ -1,0 +1,1153 @@
+{
+ "event": {
+  "slug": "first-snow-2026",
+  "title": "First snow of the 2026 season",
+  "creation_date": "2026-09-02T20:31:03.917952Z",
+  "end_date": "2026-12-04T04:59:00Z",
+  "closed": true,
+  "n_markets": 31
+ },
+ "status": "TRUTH ACCEPTANCE COMPLETE WITH SETTLEMENT ANOMALIES (settled 2026-12-04)",
+ "truth_source": {
+  "product": "RCC-ACIS StnData, elems=snow (NWS Daily Climate Report)",
+  "url_template": "https://data.rcc-acis.org/StnData?sid={sid}&sdate=2026-09-02&edate=2026-12-04&elems=snow&output=json",
+  "units": "inches",
+  "trace": "\"T\" = trace, counted as Yes per the contract"
+ },
+ "window": {
+  "start": "2026-09-02",
+  "end": "2026-12-04",
+  "rule": "creation through deadline, 11:59 PM local time"
+ },
+ "reproducibility_caveats": [
+  "Trace days: a trace-only Yes is reproduced as Yes (ACIS 'T') but the amount is unmeasurable (< 0.1 in).",
+  "Missing ACIS days inside a window are listed, never imputed as zero; the two stations with such days are corroborated by later NWS CLI reports with SNOWFALL MONTH TO DATE 0.0.",
+  "The truth side does not re-read prices; pre-settlement prices are the frozen ones in summary.json / histories.json."
+ ],
+ "missing_day_corroboration": {
+  "KMCI": {
+   "missing_dates": [
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-21"
+   ],
+   "reports": [
+    {
+     "product": "CLIMATE REPORT, Kansas City International MO",
+     "valid_for": "2026-11-21",
+     "snowfall_month_to_date": "0.0",
+     "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLIMCI&sdate=2026-11-21&edate=2026-11-21&fmt=text",
+     "quote": "SNOWFALL (IN) TODAY MM ... MONTH TO DATE 0.0 ... SINCE SEP 1 0.0"
+    },
+    {
+     "product": "CLIMATE REPORT, Kansas City International MO",
+     "valid_for": "2026-11-22",
+     "snowfall_month_to_date": "0.0",
+     "url": "https://forecast.weather.gov/product.php?site=NWS&issuedby=MCI&product=CLI&format=CI&version=38&glossary=0",
+     "quote": "SNOWFALL (IN) TODAY MM ... MONTH TO DATE 0.0 ... SINCE SEP 1 0.0"
+    }
+   ],
+   "conclusion": "No snow and no trace through 2026-11-21; the 11-05/11-06 and 11-21 gaps cannot hide a qualifying day."
+  },
+  "KDCA": {
+   "missing_dates": [
+    "2026-11-27"
+   ],
+   "reports": [
+    {
+     "product": "CLIMATE REPORT, Washington National DC",
+     "valid_for": "2026-11-29",
+     "snowfall_month_to_date": "0.0",
+     "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLIDCA&sdate=2026-11-29&edate=2026-11-29&fmt=text",
+     "quote": "SNOWFALL (IN) TODAY 0.0 ... MONTH TO DATE 0.0 ... SINCE JUL 1 0.0"
+    }
+   ],
+   "conclusion": "No snow and no trace through 2026-11-29; the 11-27 gap cannot hide a qualifying day."
+  }
+ },
+ "counts": {
+  "n_legs": 31,
+  "n_expected_yes": 13,
+  "n_resolved_yes": 14,
+  "n_match": 30,
+  "n_mismatch": 1,
+  "n_settlement_anomalies": 1,
+  "n_unexplained_mismatches": 0,
+  "n_trace_only_yes": 10,
+  "n_legs_with_missing_days": 3,
+  "n_unresolved_missing_legs": 0,
+  "n_truth_staircase_violations": 0
+ },
+ "mismatches": [
+  {
+   "city": "Denver",
+   "station": "KDEN",
+   "deadline": "November 15",
+   "first_qualifying_date": null,
+   "expected_yes": false,
+   "resolved_yes": true
+  }
+ ],
+ "settlement_anomalies": [
+  {
+   "city": "Denver",
+   "station": "KDEN",
+   "deadline": "November 15",
+   "market_id": "4171005",
+   "first_qualifying_date": null,
+   "expected_yes": false,
+   "resolved_yes": true,
+   "closed_time": "2026-11-03 22:07:21.425157+00",
+   "resolved_outcome": "Yes",
+   "truth_outcome": "No",
+   "settled_at": "2026-11-03T22:07:21Z",
+   "source_station": "KDEN",
+   "evidence": [
+    "ACIS KDEN elems=snow: 0.0 on every day 2026-09-02..2026-11-15; the first trace is 2026-11-21.",
+    "All 23 CLIDEN products archived for 2026-10-31..2026-11-05 either omit the SNOWFALL section or print MONTH TO DATE 0.0 / SINCE SEP 1 0.0; none reports snow or trace snow.",
+    "The 2026-11-03 14:29 UTC CLIDEN (the latest report before the 22:07 UTC settlement) shows PRECIPITATION TODAY T but no SNOWFALL section; the next report with a SNOWFALL section (2026-11-04 07:31 UTC) still shows 0.0.",
+    "KDEN METAR 2026-11-01..2026-11-03 has no SN, SG, or other snow code (only -RA, BR, FG).",
+    "On the 2026-11-03 climate day, 11 CoCoRaHS stations in the Denver foothills (Nederland, Evergreen, Conifer, Kittredge, Golden, Floyd Hill) reported T..0.2 in snow; KDEN, the contract's only station, did not."
+   ],
+   "reading": "The settlement is not reproducible from the contract's stated KDEN source.  The timing is consistent with a resolver using nearby foothill stations (contrary to the KDEN-only rule) or reading the 2026-11-03 trace precipitation as trace snowfall; the data cannot distinguish these mechanisms.",
+   "nearby_stations_2026-11-03": [
+    {
+     "name": "CONIFER 1.8 SSE",
+     "sid": "COJF0573 10",
+     "date": "2026-11-03",
+     "snow": "0.2"
+    },
+    {
+     "name": "CONIFER 3.2 SW",
+     "sid": "COJF0053 10",
+     "date": "2026-11-03",
+     "snow": "T"
+    },
+    {
+     "name": "CONIFER 3.9 SE",
+     "sid": "COJF0081 10",
+     "date": "2026-11-03",
+     "snow": "0.2"
+    },
+    {
+     "name": "EVERGREEN 5.3 S",
+     "sid": "COJF0051 10",
+     "date": "2026-11-03",
+     "snow": "T"
+    },
+    {
+     "name": "FLOYD HILL 3.7 N",
+     "sid": "COGL0034 10",
+     "date": "2026-11-03",
+     "snow": "T"
+    },
+    {
+     "name": "GOLDEN 12.5 NW",
+     "sid": "COJF0331 10",
+     "date": "2026-11-03",
+     "snow": "0.1"
+    },
+    {
+     "name": "GOLDEN 9.4 WNW",
+     "sid": "COJF0267 10",
+     "date": "2026-11-03",
+     "snow": "T"
+    },
+    {
+     "name": "KITTREDGE 2.5 SSE",
+     "sid": "COJF0128 10",
+     "date": "2026-11-03",
+     "snow": "T"
+    },
+    {
+     "name": "NEDERLAND 3.7 ENE",
+     "sid": "COBO0296 10",
+     "date": "2026-11-03",
+     "snow": "T"
+    },
+    {
+     "name": "NEDERLAND 4.2 E",
+     "sid": "COBO0233 10",
+     "date": "2026-11-03",
+     "snow": "T"
+    },
+    {
+     "name": "NEDERLAND 4.3 ENE",
+     "sid": "COBO0110 10",
+     "date": "2026-11-03",
+     "snow": "T"
+    }
+   ]
+  }
+ ],
+ "trace_only_legs": [
+  {
+   "city": "Boston",
+   "station": "KBOS",
+   "deadline": "November 15",
+   "trace_days": [
+    "2026-11-13"
+   ]
+  },
+  {
+   "city": "Buffalo",
+   "station": "KBUF",
+   "deadline": "November 15",
+   "trace_days": [
+    "2026-11-13",
+    "2026-11-14"
+   ]
+  },
+  {
+   "city": "Pittsburgh",
+   "station": "KPIT",
+   "deadline": "November 15",
+   "trace_days": [
+    "2026-11-14"
+   ]
+  },
+  {
+   "city": "Boston",
+   "station": "KBOS",
+   "deadline": "November 30",
+   "trace_days": [
+    "2026-11-13"
+   ]
+  },
+  {
+   "city": "Buffalo",
+   "station": "KBUF",
+   "deadline": "November 30",
+   "trace_days": [
+    "2026-11-13",
+    "2026-11-14"
+   ]
+  },
+  {
+   "city": "Denver",
+   "station": "KDEN",
+   "deadline": "November 30",
+   "trace_days": [
+    "2026-11-21",
+    "2026-11-28"
+   ]
+  },
+  {
+   "city": "Detroit",
+   "station": "KDTW",
+   "deadline": "November 30",
+   "trace_days": [
+    "2026-11-27"
+   ]
+  },
+  {
+   "city": "Indianapolis",
+   "station": "KIND",
+   "deadline": "November 30",
+   "trace_days": [
+    "2026-11-25"
+   ]
+  },
+  {
+   "city": "Philadelphia",
+   "station": "KPHL",
+   "deadline": "November 30",
+   "trace_days": [
+    "2026-11-12"
+   ]
+  },
+  {
+   "city": "Pittsburgh",
+   "station": "KPIT",
+   "deadline": "November 30",
+   "trace_days": [
+    "2026-11-14",
+    "2026-11-27"
+   ]
+  }
+ ],
+ "staircase_violations": [],
+ "missing_days": [
+  {
+   "city": "Kansas City",
+   "station": "KMCI",
+   "deadline": "November 15",
+   "missing_days": [
+    "2026-11-05",
+    "2026-11-06"
+   ],
+   "unresolved_missing_days": []
+  },
+  {
+   "city": "Kansas City",
+   "station": "KMCI",
+   "deadline": "November 30",
+   "missing_days": [
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-21"
+   ],
+   "unresolved_missing_days": []
+  },
+  {
+   "city": "Washington",
+   "station": "KDCA",
+   "deadline": "November 30",
+   "missing_days": [
+    "2026-11-27"
+   ],
+   "unresolved_missing_days": []
+  }
+ ],
+ "legs": [
+  {
+   "market_id": "4170998",
+   "city": "Buffalo",
+   "station": "KBUF",
+   "deadline": "October 31",
+   "window": [
+    "2026-09-02",
+    "2026-10-31"
+   ],
+   "n_days": 60,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-01 08:48:22.105653+00",
+   "last_price_pre_settlement": 0.05
+  },
+  {
+   "market_id": "4170999",
+   "city": "Denver",
+   "station": "KDEN",
+   "deadline": "October 31",
+   "window": [
+    "2026-09-02",
+    "2026-10-31"
+   ],
+   "n_days": 60,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-03 22:07:21.499528+00",
+   "last_price_pre_settlement": 0.125
+  },
+  {
+   "market_id": "4171000",
+   "city": "Minneapolis",
+   "station": "KMSP",
+   "deadline": "October 31",
+   "window": [
+    "2026-09-02",
+    "2026-10-31"
+   ],
+   "n_days": 60,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-01 08:48:22.131764+00",
+   "last_price_pre_settlement": 0.033
+  },
+  {
+   "market_id": "4171001",
+   "city": "Salt Lake City",
+   "station": "KSLC",
+   "deadline": "October 31",
+   "window": [
+    "2026-09-02",
+    "2026-10-31"
+   ],
+   "n_days": 60,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-04 11:59:20.141883+00",
+   "last_price_pre_settlement": 0.042
+  },
+  {
+   "market_id": "4171002",
+   "city": "Boston",
+   "station": "KBOS",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [
+    "2026-11-13"
+   ],
+   "first_qualifying_date": "2026-11-13",
+   "trace_days": [
+    "2026-11-13"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-14 07:45:12.256336+00",
+   "last_price_pre_settlement": 0.795
+  },
+  {
+   "market_id": "4171003",
+   "city": "Buffalo",
+   "station": "KBUF",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [
+    "2026-11-13",
+    "2026-11-14"
+   ],
+   "first_qualifying_date": "2026-11-13",
+   "trace_days": [
+    "2026-11-13",
+    "2026-11-14"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-14 08:19:10.065473+00",
+   "last_price_pre_settlement": 0.73
+  },
+  {
+   "market_id": "4171004",
+   "city": "Chicago",
+   "station": "KORD",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-16 08:34:20.149418+00",
+   "last_price_pre_settlement": 0.0095
+  },
+  {
+   "market_id": "4171005",
+   "city": "Denver",
+   "station": "KDEN",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": true,
+   "match": false,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-03 22:07:21.425157+00",
+   "last_price_pre_settlement": 0.2865
+  },
+  {
+   "market_id": "4171006",
+   "city": "Detroit",
+   "station": "KDTW",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-16 08:46:18.350963+00",
+   "last_price_pre_settlement": 0.495
+  },
+  {
+   "market_id": "4171007",
+   "city": "Indianapolis",
+   "station": "KIND",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-16 08:32:48.341982+00",
+   "last_price_pre_settlement": 0.006
+  },
+  {
+   "market_id": "4171008",
+   "city": "Kansas City",
+   "station": "KMCI",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [
+    "2026-11-05",
+    "2026-11-06"
+   ],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-19 09:19:57.741695+00",
+   "last_price_pre_settlement": 0.0225
+  },
+  {
+   "market_id": "4171009",
+   "city": "Minneapolis",
+   "station": "KMSP",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-16 08:25:04.176554+00",
+   "last_price_pre_settlement": 0.465
+  },
+  {
+   "market_id": "4171010",
+   "city": "Pittsburgh",
+   "station": "KPIT",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [
+    "2026-11-14"
+   ],
+   "first_qualifying_date": "2026-11-14",
+   "trace_days": [
+    "2026-11-14"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-15 08:38:05.919159+00",
+   "last_price_pre_settlement": 0.615
+  },
+  {
+   "market_id": "4171011",
+   "city": "Salt Lake City",
+   "station": "KSLC",
+   "deadline": "November 15",
+   "window": [
+    "2026-09-02",
+    "2026-11-15"
+   ],
+   "n_days": 75,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-19 09:19:57.713294+00",
+   "last_price_pre_settlement": 0.073
+  },
+  {
+   "market_id": "4171012",
+   "city": "Boston",
+   "station": "KBOS",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-13"
+   ],
+   "first_qualifying_date": "2026-11-13",
+   "trace_days": [
+    "2026-11-13"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-14 07:45:12.284231+00",
+   "last_price_pre_settlement": 0.55
+  },
+  {
+   "market_id": "4171013",
+   "city": "Buffalo",
+   "station": "KBUF",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-13",
+    "2026-11-14"
+   ],
+   "first_qualifying_date": "2026-11-13",
+   "trace_days": [
+    "2026-11-13",
+    "2026-11-14"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-14 08:19:10.092799+00",
+   "last_price_pre_settlement": 0.6165
+  },
+  {
+   "market_id": "4171014",
+   "city": "Chicago",
+   "station": "KORD",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-12-01 08:39:08.671025+00",
+   "last_price_pre_settlement": 0.27
+  },
+  {
+   "market_id": "4171015",
+   "city": "Cincinnati",
+   "station": "KCVG",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-12-01 07:34:06.444142+00",
+   "last_price_pre_settlement": 0.185
+  },
+  {
+   "market_id": "4171016",
+   "city": "Dallas",
+   "station": "KDFW",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-12-04 07:01:48.662384+00",
+   "last_price_pre_settlement": 0.0965
+  },
+  {
+   "market_id": "4171017",
+   "city": "Denver",
+   "station": "KDEN",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-21",
+    "2026-11-28"
+   ],
+   "first_qualifying_date": "2026-11-21",
+   "trace_days": [
+    "2026-11-21",
+    "2026-11-28"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-03 22:07:21.572133+00",
+   "last_price_pre_settlement": 0.9705
+  },
+  {
+   "market_id": "4171018",
+   "city": "Detroit",
+   "station": "KDTW",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-27"
+   ],
+   "first_qualifying_date": "2026-11-27",
+   "trace_days": [
+    "2026-11-27"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-28 08:38:27.300483+00",
+   "last_price_pre_settlement": 0.75
+  },
+  {
+   "market_id": "4171019",
+   "city": "Indianapolis",
+   "station": "KIND",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-25"
+   ],
+   "first_qualifying_date": "2026-11-25",
+   "trace_days": [
+    "2026-11-25"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-26 09:04:56.856673+00",
+   "last_price_pre_settlement": 0.8745
+  },
+  {
+   "market_id": "4171020",
+   "city": "Kansas City",
+   "station": "KMCI",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-21"
+   ],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-12-04 07:01:48.94776+00",
+   "last_price_pre_settlement": 0.4585
+  },
+  {
+   "market_id": "4171021",
+   "city": "Minneapolis",
+   "station": "KMSP",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-12-01 08:53:06.699221+00",
+   "last_price_pre_settlement": 0.483
+  },
+  {
+   "market_id": "4171022",
+   "city": "Nashville",
+   "station": "KBNA",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-26"
+   ],
+   "first_qualifying_date": "2026-11-26",
+   "trace_days": [],
+   "measured_days": [
+    "2026-11-26"
+   ],
+   "trace_only": false,
+   "total_inches": 0.3,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-27 11:42:29.302246+00",
+   "last_price_pre_settlement": 0.615
+  },
+  {
+   "market_id": "4171023",
+   "city": "New York City",
+   "station": "KNYC",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-12-01 08:38:06.956265+00",
+   "last_price_pre_settlement": 0.141
+  },
+  {
+   "market_id": "4171024",
+   "city": "Philadelphia",
+   "station": "KPHL",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-12"
+   ],
+   "first_qualifying_date": "2026-11-12",
+   "trace_days": [
+    "2026-11-12"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-13 13:27:07.845472+00",
+   "last_price_pre_settlement": 0.37
+  },
+  {
+   "market_id": "4171025",
+   "city": "Pittsburgh",
+   "station": "KPIT",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-14",
+    "2026-11-27"
+   ],
+   "first_qualifying_date": "2026-11-14",
+   "trace_days": [
+    "2026-11-14",
+    "2026-11-27"
+   ],
+   "measured_days": [],
+   "trace_only": true,
+   "total_inches": 0.0,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": true,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-15 08:38:05.890268+00",
+   "last_price_pre_settlement": 0.91
+  },
+  {
+   "market_id": "4171026",
+   "city": "Salt Lake City",
+   "station": "KSLC",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-17",
+    "2026-11-20"
+   ],
+   "first_qualifying_date": "2026-11-17",
+   "trace_days": [
+    "2026-11-20"
+   ],
+   "measured_days": [
+    "2026-11-17"
+   ],
+   "trace_only": false,
+   "total_inches": 0.7,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-18 15:21:10.865712+00",
+   "last_price_pre_settlement": 0.9465
+  },
+  {
+   "market_id": "4171027",
+   "city": "St. Louis",
+   "station": "KSTL",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [
+    "2026-11-25",
+    "2026-11-26"
+   ],
+   "first_qualifying_date": "2026-11-25",
+   "trace_days": [],
+   "measured_days": [
+    "2026-11-25",
+    "2026-11-26"
+   ],
+   "trace_only": false,
+   "total_inches": 7.3,
+   "missing_days": [],
+   "expected_yes": true,
+   "resolved_yes": true,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-11-26 10:43:27.70991+00",
+   "last_price_pre_settlement": 0.77
+  },
+  {
+   "market_id": "4171028",
+   "city": "Washington",
+   "station": "KDCA",
+   "deadline": "November 30",
+   "window": [
+    "2026-09-02",
+    "2026-11-30"
+   ],
+   "n_days": 90,
+   "qualifying_days": [],
+   "first_qualifying_date": null,
+   "trace_days": [],
+   "measured_days": [],
+   "trace_only": false,
+   "total_inches": 0,
+   "missing_days": [
+    "2026-11-27"
+   ],
+   "expected_yes": false,
+   "resolved_yes": false,
+   "match": true,
+   "trace_only_yes": false,
+   "unresolved_missing_days": [],
+   "closed_time": "2026-12-04 07:01:48.943469+00",
+   "last_price_pre_settlement": 0.1
+  }
+ ]
+}

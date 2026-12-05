@@ -1891,3 +1891,73 @@ EPA 的 BPT 有可机器读表，不需要解析 PDF。取的是 2024 版 archiv
 ```bash
 uv run python research/raw/aqi_proxy_bias/replay.py
 ```
+
+## 30. 降雪事件 2 的真值验收：30/31 可重放与一条结算异常（2026-12-04）
+
+票 17 的最后一项遗留（“事件 2 真值验收限 2026-12-04 结算后执行”）在结算后执行。结论一句话：**31 腿中 30 腿可由合同声明的站点源重放，1 腿（Denver by November 15）的结算与源不符；这是结算端异常，不是真值缺口。**
+
+### 30.1 口径
+
+* 事件：`First snow of the 2026 season`，31 腿 / 17 城 / 三个截止日（10-31、11-15、11-30）；每腿是“城市 × 截止日”的二元。
+* 合同：截至截止日当地 23:59，合同站点出现**任何降雪，含 trace**；观测日为 NWS 气候日；窗口自市场创建 `2026-09-02T20:31:03Z` 起算。
+* 真值：ACIS `StnData?elems=snow`，单位英寸；`"T"` = trace，按合同计 Yes；`"M"` 不插零，逐条列出并用后续 NWS CLI 报告的 `SNOWFALL / MONTH TO DATE` 对照（CLI 里 trace 也会印成 `T`，所以 `0.0` 表示既无雪也无 trace）。
+* 价格：**不重读**。结构检查用的是结算前冻结的 `summary.json` / `histories.json`；结算后的 0/1 历史会把事件前读法抹掉。
+
+### 30.2 结果
+
+| 量 | 值 |
+|---|---|
+| 腿数 | 31 |
+| 真值 Yes | 13 |
+| 结算 Yes | 14 |
+| 可重放（match） | **30 / 31** |
+| 结算异常 | **1**（Denver by November 15） |
+| trace-only Yes | 10 |
+| 含缺失日的腿 | 3（KMCI 11-05/06/21；KDCA 11-27） |
+| 未解释的缺失日 | 0 |
+| 真值嵌套违反 | 0 |
+
+trace-only Yes 的 10 腿（括号内为 trace 日）：Boston 11-15 / 11-30（11-13）、Buffalo 11-15 / 11-30（11-13、11-14）、Pittsburgh 11-15（11-14）/ 11-30（11-14、11-27）、Denver 11-30（11-21、11-28）、Detroit 11-30（11-27）、Indianapolis 11-30（11-25）、Philadelphia 11-30（11-12）。这些腿的 Yes 可复现，但 trace 的量（< 0.1 in）不可测——这是合同口径的精度上限，不是数据错误。
+
+三个含缺失日的腿全部有后续 CLI 对照：KMCI 的 11-05/06/21 与 KDCA 的 11-27 在后续报告里 `SNOWFALL MONTH TO DATE` 均为 `0.0`（`truth_acceptance.json` 的 `missing_day_corroboration` 存了原文与 URL），因此没有“缺失日藏了一场雪”的情况。
+
+结构检查的旧结论不变：嵌套闸（容差 0.0）**15/17 城自洽**，Boston −0.245、Buffalo −0.1135 两处违反；价格闸 0 失败；划分闸不适用。**30/31 不是技能分数**——它只说明结算结果与站点源的一致性，事件 2 没有做事件前 Brier，也不在这里新造一个。
+
+### 30.3 Denver by November 15：一条结算异常
+
+| 项 | 值 |
+|---|---|
+| 市场 | `4171005`，`first-snow-2026-denver-co-by-november-15` |
+| 结算 | **Yes**，`closedTime` / `umaEndDate` = `2026-11-03T22:07:21Z` |
+| 合同站点 | KDEN |
+| ACIS 真值 | 2026-09-02…11-15 **逐日 0.0**；首次 trace 是 11-21 |
+| 结算前最后读法 | 2026-11-02：**0.2865**（市场在给 No 定价） |
+| 结算后 | 1.0 |
+
+证据链：
+
+1. **ACIS KDEN 全窗口 0.0**：`research/_cache/acis_snow/KDEN_2026-09-02_2026-12-04.json` 在 11-15 之前没有任何 `T` 或正数；11-21 才是首个 trace。
+2. **23 份 CLIDEN 原文全部为 0.0 或没有 SNOWFALL 段**：IEM AFOS 档案里 2026-10-31…11-05 的 23 份 `CLIDEN`，凡有 `SNOWFALL` 段的都是 `MONTH TO DATE 0.0 / SINCE SEP 1 0.0`；没有一份报雪或 trace snow。
+3. **结算前最后一份报告只有 trace 降水，没有 trace 降雪**：2026-11-03 14:29 UTC 的 CLIDEN（结算前最新一份，22:07 UTC 结算）在 `PRECIPITATION` 段写 `TODAY T`，但**没有 SNOWFALL 段**；下一份带 SNOWFALL 段的报告（11-04 07:31 UTC）仍是 `0.0`。
+4. **KDEN 的 METAR 没有雪**：2026-11-01…11-03 的 73 条 METAR，`wxcodes` 只有 `-RA`、`BR`、`FG`，没有 `SN` / `SG` 或其他雪编码。
+5. **同一天丹佛山麓有雪，但合同不认**：以丹佛都会区 bbox（−105.6, 39.4, −104.3, 40.3）查 ACIS `MultiStnData`，2026-11-03 有 11 个 CoCoRaHS 站报 `T`–`0.2 in`（Nederland、Evergreen、Conifer、Kittredge、Golden、Floyd Hill）；KDEN 不在其中。合同写明“Observations from any other station or location do not count”。
+
+**读法**：这条结算不能从合同声明的 KDEN 源复现。时间上它和“用了山麓站”或“把 11-03 的 trace 降水读成 trace 降雪”都相容，现有数据无法区分这两种机制；能确定的是**源是完整的、说的是 No**，所以它不是数据缺口。结算前市场自己给的是 0.2865（No），这也让“市场错、结算对”与“市场对、结算错”两种叙事在这里分得开：价格站在 No 一边，结算站在 Yes 一边。
+
+### 30.4 对既有结论的影响
+
+* **路径 I 的负技能对照不变**：事件 1 的 0.9427 对 0.8600 仍是单事件、描述性口径；事件 2 没有新的 Brier，也没有 p 值。新增的只是一条**结算可重放率 30/31**。
+* **“闸门通过不蕴含信息量”不变，且多了一层**：原来这句话说的是“真值可重放 + 价格自洽 ≠ 有信息”；现在 Denver 这一条说明**真值闸本身也可能在结算端被解释错误绕过**——源干净不等于结算干净。这是单条异常，不作统计主张，但足以要求把“结算端复核”写成真值闸的第三条检查，而不是默认它。
+* **论文的路径 I 行**：真值闸单元格从“干净”改为“30/31 可重放（1 腿结算与 KDEN 源不符）”；§4.6.3 的路径 I 句后加一句事件 2 的边界说明。事件 1 的 0.9427 / 0.8600 与已发布数字一个都不动。
+
+### 30.5 产物与复现
+
+```bash
+HTTPS_PROXY=http://127.0.0.1:7890 python research/raw/snow_event2_truth.py
+```
+
+* `research/raw/snow_event2_truth.py`：标准库 only；ACIS 逐站缓存、`M` 日对照、真值阶梯、结算异常与山麓站证据都在这里；
+* `research/raw/snow_event2_replay/truth_acceptance.json`：31 腿逐条真值、计数、缺失日、trace-only 清单、`settlement_anomalies`（含 Denver 的五条证据与读法）、`nearby_stations_2026-11-03`；
+* `research/raw/snow_event2_replay/truth_legs.csv`：逐腿表；
+* `research/raw/snow_event2_replay/denver_foothills_2026-11-03.csv`：bbox 命中的 11 个 CoCoRaHS 站；
+* `research/raw/snow_event2_replay/summary.json`：结构检查 + `truth_acceptance` 块（`n_match` 30、`n_mismatch` 1、`n_settlement_anomalies` 1）。
