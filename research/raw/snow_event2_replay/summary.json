@@ -9,8 +9,7 @@
   "n_markets": 31,
   "description_trace_clause": "any snowfall, including trace"
  },
- "status": "STRUCTURAL CHECK ONLY — truth acceptance is pending settlement (outer limit 2026-12-04).",
- "truth_acceptance_todo": "TODO(run after 2026-12-04): for each city fetch ACIS elems=snow from the creation date to the deadline; count any snowfall incl. 'T' trace; flag trace-only Yes legs as 'limited reproducibility on trace days'; compare with the resolved outcomes.",
+ "status": "STRUCTURAL CHECK (pre-settlement, frozen) + TRUTH ACCEPTANCE COMPLETE (2026-12-04 settlement)",
  "reproducibility_caveats": [
   "Trace days: contract counts trace ('T') as snowfall, but trace is unmeasurable (< 0.1 in) — limited reproducibility on trace days.",
   "Window starts at market creation (Gamma creationDate)."
@@ -983,5 +982,17 @@
    "closed": false,
    "resolved": null
   }
- ]
+ ],
+ "truth_acceptance": {
+  "status": "TRUTH ACCEPTANCE COMPLETE WITH SETTLEMENT ANOMALIES (settled 2026-12-04)",
+  "artifact": "truth_acceptance.json",
+  "legs_csv": "truth_legs.csv",
+  "n_match": 30,
+  "n_legs": 31,
+  "n_mismatch": 1,
+  "n_settlement_anomalies": 1,
+  "n_unexplained_mismatches": 0,
+  "n_trace_only_yes": 10,
+  "n_unresolved_missing_legs": 0
+ }
 }

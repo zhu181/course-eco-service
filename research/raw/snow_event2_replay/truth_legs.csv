@@ -1,0 +1,32 @@
+market_id,city,station,deadline,window_start,window_end,first_qualifying_date,qualifying_days,trace_days,measured_days,trace_only,total_inches,missing_days,unresolved_missing_days,expected_yes,resolved_yes,match,trace_only_yes,last_price_pre_settlement,closed_time
+4170998,Buffalo,KBUF,October 31,2026-09-02,2026-10-31,,,,,False,0,,,False,False,True,False,0.05,2026-11-01 08:48:22.105653+00
+4170999,Denver,KDEN,October 31,2026-09-02,2026-10-31,,,,,False,0,,,False,False,True,False,0.125,2026-11-03 22:07:21.499528+00
+4171000,Minneapolis,KMSP,October 31,2026-09-02,2026-10-31,,,,,False,0,,,False,False,True,False,0.033,2026-11-01 08:48:22.131764+00
+4171001,Salt Lake City,KSLC,October 31,2026-09-02,2026-10-31,,,,,False,0,,,False,False,True,False,0.042,2026-11-04 11:59:20.141883+00
+4171002,Boston,KBOS,November 15,2026-09-02,2026-11-15,2026-11-13,2026-11-13,2026-11-13,,True,0.0,,,True,True,True,True,0.795,2026-11-14 07:45:12.256336+00
+4171003,Buffalo,KBUF,November 15,2026-09-02,2026-11-15,2026-11-13,2026-11-13;2026-11-14,2026-11-13;2026-11-14,,True,0.0,,,True,True,True,True,0.73,2026-11-14 08:19:10.065473+00
+4171004,Chicago,KORD,November 15,2026-09-02,2026-11-15,,,,,False,0,,,False,False,True,False,0.0095,2026-11-16 08:34:20.149418+00
+4171005,Denver,KDEN,November 15,2026-09-02,2026-11-15,,,,,False,0,,,False,True,False,False,0.2865,2026-11-03 22:07:21.425157+00
+4171006,Detroit,KDTW,November 15,2026-09-02,2026-11-15,,,,,False,0,,,False,False,True,False,0.495,2026-11-16 08:46:18.350963+00
+4171007,Indianapolis,KIND,November 15,2026-09-02,2026-11-15,,,,,False,0,,,False,False,True,False,0.006,2026-11-16 08:32:48.341982+00
+4171008,Kansas City,KMCI,November 15,2026-09-02,2026-11-15,,,,,False,0,2026-11-05;2026-11-06,,False,False,True,False,0.0225,2026-11-19 09:19:57.741695+00
+4171009,Minneapolis,KMSP,November 15,2026-09-02,2026-11-15,,,,,False,0,,,False,False,True,False,0.465,2026-11-16 08:25:04.176554+00
+4171010,Pittsburgh,KPIT,November 15,2026-09-02,2026-11-15,2026-11-14,2026-11-14,2026-11-14,,True,0.0,,,True,True,True,True,0.615,2026-11-15 08:38:05.919159+00
+4171011,Salt Lake City,KSLC,November 15,2026-09-02,2026-11-15,,,,,False,0,,,False,False,True,False,0.073,2026-11-19 09:19:57.713294+00
+4171012,Boston,KBOS,November 30,2026-09-02,2026-11-30,2026-11-13,2026-11-13,2026-11-13,,True,0.0,,,True,True,True,True,0.55,2026-11-14 07:45:12.284231+00
+4171013,Buffalo,KBUF,November 30,2026-09-02,2026-11-30,2026-11-13,2026-11-13;2026-11-14,2026-11-13;2026-11-14,,True,0.0,,,True,True,True,True,0.6165,2026-11-14 08:19:10.092799+00
+4171014,Chicago,KORD,November 30,2026-09-02,2026-11-30,,,,,False,0,,,False,False,True,False,0.27,2026-12-01 08:39:08.671025+00
+4171015,Cincinnati,KCVG,November 30,2026-09-02,2026-11-30,,,,,False,0,,,False,False,True,False,0.185,2026-12-01 07:34:06.444142+00
+4171016,Dallas,KDFW,November 30,2026-09-02,2026-11-30,,,,,False,0,,,False,False,True,False,0.0965,2026-12-04 07:01:48.662384+00
+4171017,Denver,KDEN,November 30,2026-09-02,2026-11-30,2026-11-21,2026-11-21;2026-11-28,2026-11-21;2026-11-28,,True,0.0,,,True,True,True,True,0.9705,2026-11-03 22:07:21.572133+00
+4171018,Detroit,KDTW,November 30,2026-09-02,2026-11-30,2026-11-27,2026-11-27,2026-11-27,,True,0.0,,,True,True,True,True,0.75,2026-11-28 08:38:27.300483+00
+4171019,Indianapolis,KIND,November 30,2026-09-02,2026-11-30,2026-11-25,2026-11-25,2026-11-25,,True,0.0,,,True,True,True,True,0.8745,2026-11-26 09:04:56.856673+00
+4171020,Kansas City,KMCI,November 30,2026-09-02,2026-11-30,,,,,False,0,2026-11-05;2026-11-06;2026-11-21,,False,False,True,False,0.4585,2026-12-04 07:01:48.94776+00
+4171021,Minneapolis,KMSP,November 30,2026-09-02,2026-11-30,,,,,False,0,,,False,False,True,False,0.483,2026-12-01 08:53:06.699221+00
+4171022,Nashville,KBNA,November 30,2026-09-02,2026-11-30,2026-11-26,2026-11-26,,2026-11-26,False,0.3,,,True,True,True,False,0.615,2026-11-27 11:42:29.302246+00
+4171023,New York City,KNYC,November 30,2026-09-02,2026-11-30,,,,,False,0,,,False,False,True,False,0.141,2026-12-01 08:38:06.956265+00
+4171024,Philadelphia,KPHL,November 30,2026-09-02,2026-11-30,2026-11-12,2026-11-12,2026-11-12,,True,0.0,,,True,True,True,True,0.37,2026-11-13 13:27:07.845472+00
+4171025,Pittsburgh,KPIT,November 30,2026-09-02,2026-11-30,2026-11-14,2026-11-14;2026-11-27,2026-11-14;2026-11-27,,True,0.0,,,True,True,True,True,0.91,2026-11-15 08:38:05.890268+00
+4171026,Salt Lake City,KSLC,November 30,2026-09-02,2026-11-30,2026-11-17,2026-11-17;2026-11-20,2026-11-20,2026-11-17,False,0.7,,,True,True,True,False,0.9465,2026-11-18 15:21:10.865712+00
+4171027,St. Louis,KSTL,November 30,2026-09-02,2026-11-30,2026-11-25,2026-11-25;2026-11-26,,2026-11-25;2026-11-26,False,7.3,,,True,True,True,False,0.77,2026-11-26 10:43:27.70991+00
+4171028,Washington,KDCA,November 30,2026-09-02,2026-11-30,,,,,False,0,2026-11-27,,False,False,True,False,0.1,2026-12-04 07:01:48.943469+00

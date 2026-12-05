@@ -2,7 +2,7 @@
 
 Type: task
 Status: resolved
-Resolved: 2026-12-01（路线二）。负技能对照以一句话入正文（用户裁决修订原 Answer 1）；事件 2 结构检查已通、真值验收待结算；事件 3 CLI 管线判定不可行。
+Resolved: 2026-12-01（路线二）；2026-12-04 事件 2 真值验收收口。负技能对照以一句话入正文（用户裁决修订原 Answer 1）；事件 2 结构检查已通、真值验收完成；事件 3 CLI 管线判定不可行。
 
 ## Question
 
@@ -43,6 +43,14 @@ Resolved: 2026-12-01（路线二）。负技能对照以一句话入正文（用
 4. **事件 3 判定不可行**：forecast.weather.gov CLI 端点只留约 50 期（version 51+ → HTTP 400）；IEM AFOS `CLI<站点>` 覆盖残缺（五城六个样本窗口命中 2/6、1/6、3/6、3/6、0/6）。理由已写进研究报告 §26.5，论文不动。
 5. **窗口起点**：任务书引 2026-11-21，Gamma 实测 `creationDate` = 2026-09-02T20:31:03Z；脚本用 Gamma 值并记录出入，留人审。
 
-**遗留**：事件 2 真值验收限 2026-12-04 结算后执行（脚本内 TODO）。
+**遗留（2026-12-04 已收口）**：事件 2 真值验收已执行，结果见下节与研究报告 §30。
+
+## Implementation（2026-12-04，事件 2 真值验收）
+
+1. **脚本**：`research/raw/snow_event2_truth.py`（标准库 only，代理感知）→ `research/raw/snow_event2_replay/truth_acceptance.json`、`truth_legs.csv`、`denver_foothills_2026-11-03.csv`；并回填 `summary.json` 的 `truth_acceptance` 块，移除 `truth_acceptance_todo`。
+2. **口径**：31 腿 / 17 城；ACIS `elems=snow`，窗口自 Gamma `creationDate`（2026-09-02T20:31:03Z）至各截止日；trace 计 Yes；`M` 日逐条列出并用后续 CLI `SNOWFALL / MONTH TO DATE` 对照；不重读结算后价格。
+3. **结果**：真值 Yes 13、结算 Yes 14、**30/31 可重放**；1 条结算异常（Denver by November 15，KDEN 全程 0.0 却被结算为 Yes）；trace-only Yes 10；缺失日 3 腿（KMCI 11-05/06/21、KDCA 11-27）全部有 0.0 对照，0 未解释；真值嵌套违反 0。
+4. **异常证据**：KDEN ACIS 逐日 0.0 至 11-15（首个 trace 11-21）；2026-10-31…11-05 的 23 份 CLIDEN 全部 0.0 或无 SNOWFALL 段；结算前最新 CLIDEN（11-03 14:29 UTC）只有 `PRECIPITATION TODAY T`、无 SNOWFALL 段；KDEN METAR 无雪编码；同日丹佛山麓 11 个 CoCoRaHS 站 T–0.2 in（合同只认 KDEN）。结论：结算不可由声明源复现，是结算端异常而非数据缺口（详见研究报告 §30.3）。
+5. **论文**：§4.6 表 I 行真值闸改为「事件 2 30/31 可重放（1 腿结算与 KDEN 源不符）」；§4.6.3 路径 I 句后加一句单条异常、不作统计主张；`paper/wording-check.md` 追加「八」节自查。事件 1 的 0.9427/0.8600 与已发布数字未动。
 
 **PR #2 冻结**：本票实施在路线二独立 PR。

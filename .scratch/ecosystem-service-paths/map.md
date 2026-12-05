@@ -203,6 +203,6 @@
 * **混算硬闸（PR #19，票 21 收口）**——无显式窗口且快照覆盖多个结算窗口时 `temp_daily_family` 报错退出（打印各窗口事件数与三条逃生通道 `--window all` / `--date-window` / `--allow-mixed-windows`）；`--allow-mixed-windows` 在 summary 记 `mixed_windows: true`；窗口预设改从 manifest 读（`window_source: manifest|builtin`）；默认离线产物逐字节不变。
 * **ts 窗口价格级重放 + 气候学全精度（PR #20）**——ts（2026-09-15…09-21）用未改动的 `heat_daily_sample_replay.py` 补齐价格级重放（70 事件 / 770/770 腿 / 0 失败），`verify_family_alignment.py` 三窗口全覆盖、135 项逐位一致 0 跳过。两处 ~1.1e-7 的 climatology 偏差裁决为研究侧 9 月回填 `round(p,6)` 的精度伪影：去掉该舍入、全精度重生成（仅 ts 的 62 行变化，最大概率差 4.5e-7；ts 气候学均值 → 1.0981339365015048，overall 键随动 ~2.8e-8）。不让 verify 放容差——最后一位漂移是信号。
 
-### 仍延后
+### 落地（2026-12-04）
 
-* 降雪事件 2 真值验收（2026-12-04 结算后，作者指定唯一延后项）。
+* **降雪事件 2 真值验收（票 17 收口）**——`research/raw/snow_event2_truth.py` 对 31 腿逐条重放：真值 Yes 13、结算 Yes 14、**30/31 可重放**；唯一异常是 Denver by November 15（KDEN 全程 0.0，结算却为 Yes，11-03 22:07 UTC 关闭；同日丹佛山麓 11 个 CoCoRaHS 站 T–0.2 in，合同只认 KDEN）。缺失日 3 腿（KMCI 11-05/06/21、KDCA 11-27）均有后续 CLI 0.0 对照，trace-only Yes 10。产物 `truth_acceptance.json` / `truth_legs.csv` / `denver_foothills_2026-11-03.csv`，研究报告 §30。论文 §4.6 表 I 真值闸改为「事件 2 30/31 可重放（1 腿结算与 KDEN 源不符）」，§4.6.3 加一句单条异常、不作统计主张；事件 1 的 0.9427/0.8600 与已发布数字未动。`paper/wording-check.md` 追加「八」节。
