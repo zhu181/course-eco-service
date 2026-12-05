@@ -1218,14 +1218,14 @@ def _check_headings(doc: Document) -> list[Finding]:
         for item in parsed[section_five + 1 : end]:
             if item["level"] == 3 and item["number"]:
                 child = item["number"].split(".")[-1]
-                if not child.isdigit() or not (1 <= int(child) <= 4):
+                if not child.isdigit() or not (1 <= int(child) <= 5):
                     findings.append(
                         Finding(
                             "WARN",
                             "F",
                             doc.location(item["line"]),
-                            f"§5 下的三级标题编号为 {item['number']}，不在 5.1–5.4 之内。",
-                            "改为 5.1–5.4 之间的编号。",
+                            f"§5 下的三级标题编号为 {item['number']}，不在 5.1–5.5 之内。",
+                            "改为 5.1–5.5 之间的编号。",
                         )
                     )
     for segment in doc.prose_segments():

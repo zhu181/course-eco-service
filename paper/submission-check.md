@@ -1,7 +1,7 @@
 # 稿件提交前一致性检查报告
 
 - 稿件：`D:/sources/course-eco-service/paper/draft.md`
-- 图：5 个；表：14 个；标题：42 个
+- 图：5 个；表：15 个；标题：43 个
 
 ## 一、严重度统计
 
@@ -9,7 +9,7 @@
 |---|---|
 | ERROR | 0 |
 | WARN | 0 |
-| INFO | 13 |
+| INFO | 14 |
 
 ## 图编号一致性（检查组 A）
 
@@ -19,19 +19,20 @@
 
 | 严重度 | 位置 | 问题 | 建议 |
 |---|---|---|---|
-| INFO | D:/sources/course-eco-service/paper/draft.md:131 | 表 3 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:200 | 表 5 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:222 | 表 6 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:249 | 表 7 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:264 | 表 8 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:297 | 表 9 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:310 | 表 10 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:320 | 表 11 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:348 | 表 12 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:369 | 表 13 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:55 | 表 1 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:597 | 表 14 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:79 | 表 2 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:135 | 表 3 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:204 | 表 5 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:226 | 表 6 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:253 | 表 7 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:268 | 表 8 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:301 | 表 9 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:314 | 表 10 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:324 | 表 11 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:352 | 表 12 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:373 | 表 13 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:436 | 表 14 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:59 | 表 1 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:639 | 表 15 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+| INFO | D:/sources/course-eco-service/paper/draft.md:83 | 表 2 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
 
 ## 货币与数学卫生（检查组 C）
 
