@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" role="img" aria-label="体温计与工资条的表情包">
+  <rect width="300" height="130" rx="14" fill="#fef3c7"/>
+  <g stroke="#92400e" fill="none" stroke-width="3"><rect x="24" y="45" width="22" height="65" rx="11"/><circle cx="35" cy="100" r="13" fill="#dc2626"/><path d="M35 90 L35 55"/></g>
+  <text x="70" y="55" font-size="18" font-weight="bold" fill="#78350f">价格是概率</text>
+  <text x="70" y="85" font-size="17" fill="#78350f">WTP 是钱</text>
+  <text x="70" y="112" font-size="13" fill="#92400e">拿体温计当工资条？</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" role="img" aria-label="三闸门与终止条件表情包">
+  <rect width="300" height="130" rx="14" fill="#fee2e2"/>
+  <text x="150" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#991b1b">接口地图 · 三闸门</text>
+  <g font-size="14" fill="#7f1d1d" text-anchor="middle">
+    <rect x="18" y="50" width="82" height="34" rx="8" fill="#fecaca"/><text x="59" y="72">真值可重放 ✓</text>
+    <rect x="109" y="50" width="82" height="34" rx="8" fill="#fecaca"/><text x="150" y="72">价格有信息 ✓</text>
+    <rect x="200" y="50" width="82" height="34" rx="8" fill="#fecaca"/><text x="241" y="72">货币化 ✗</text>
+  </g>
+  <text x="150" y="112" text-anchor="middle" font-size="14" fill="#991b1b">有信息 ≠ 可货币化，路径就此关闭</text>
+</svg>

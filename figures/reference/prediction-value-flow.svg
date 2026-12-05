@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" role="img" aria-label="价格到价值的四步流程图">
+  <defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#c2410c"/></marker></defs>
+  <rect x="5" y="5" width="910" height="200" rx="14" fill="#fffaf7" stroke="#fed7aa"/>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="25" y="45" width="175" height="100" rx="12" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="112" y="80" font-size="16" font-weight="bold" fill="#7c2d12">① 价格 = 概率</text>
+    <text x="112" y="106" font-size="12" fill="#7c2d12">0.15 → 15% chance</text>
+    <text x="112" y="126" font-size="12" fill="#7c2d12">真钱下注，不是报价</text>
+    <line x1="205" y1="95" x2="245" y2="95" stroke="#c2410c" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="250" y="45" width="185" height="100" rx="12" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="342" y="80" font-size="16" font-weight="bold" fill="#1e3a8a">② 通约 + 校准</text>
+    <text x="342" y="106" font-size="12" fill="#1e3a8a">基线/窗口/指数/形态</text>
+    <text x="342" y="126" font-size="12" fill="#1e3a8a">→ 离散隐含分布</text>
+    <line x1="440" y1="95" x2="480" y2="95" stroke="#c2410c" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="485" y="45" width="185" height="100" rx="12" fill="#dcfce7" stroke="#15803d"/>
+    <text x="577" y="80" font-size="16" font-weight="bold" fill="#14532d">③ 情景权重</text>
+    <text x="577" y="106" font-size="12" fill="#14532d">更新服务流中心情景</text>
+    <text x="577" y="126" font-size="12" fill="#14532d">+51%，30/30 同向</text>
+    <line x1="675" y1="95" x2="710" y2="95" stroke="#c2410c" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="715" y="45" width="185" height="100" rx="12" fill="#f3e8ff" stroke="#7e22ce"/>
+    <text x="807" y="80" font-size="16" font-weight="bold" fill="#581c87">④ 价值区间</text>
+    <text x="807" y="106" font-size="12" fill="#581c87">影子价格占方差 99.2%</text>
+    <text x="807" y="126" font-size="12" fill="#581c87">市场不压缩区间</text>
+    <text x="460" y="180" font-size="13" fill="#9a3412">价格 ≠ 支付意愿｜概率 ≠ 货币化价值｜市场是情报员，不是估值师</text>
+  </g>
+</svg>
