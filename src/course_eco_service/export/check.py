@@ -175,6 +175,11 @@ ARTEFACT_CHECKS: tuple[ArtefactCheck, ...] = (
         "市场 / 无市场 NPV 比值",
     ),
     ArtefactCheck(
+        "data/processed/carbon_chain_summary.json",
+        "mean_npv_increment_certainty_equivalent_usd/mean_npv_increment_risk_neutral_usd",
+        "增量现值 CE / 风险中性比值",
+    ),
+    ArtefactCheck(
         "data/processed/carbon_chain_scenarios_summary.json",
         "mean_npv_market_over_no_market",
         "市场 / 无市场 NPV 比值（第二期口径）",
