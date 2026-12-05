@@ -434,6 +434,10 @@ def _(datasets, mo):
     _beta = _chain.get("beta_regression", {})
     _sink = _chain.get("carbon_sink_baseline", {})
     _proj = _chain.get("projection", {})
+    _ce_ratio = (
+        _chain.get("mean_npv_increment_certainty_equivalent_usd", 0.0)
+        / _chain.get("mean_npv_increment_risk_neutral_usd", 1.0)
+    )
     mo.vstack(
         [
             mo.md(
@@ -470,8 +474,8 @@ def _(datasets, mo):
                 {_chain.get('mean_npv_increment_certainty_equivalent_usd')}
                 against a risk-neutral
                 {_chain.get('mean_npv_increment_risk_neutral_usd')} USD for
-                the climate-sensitive part, a ratio of about 0.996, and the
-                equivalent discount rate has no finite solution. The single
+                the climate-sensitive part, a ratio of about {_ce_ratio:.3f},
+                and the equivalent discount rate has no finite solution. The single
                 factor decomposition says the same thing: shadow price
                 {_chain.get('mean_variance_shares', {}).get('carbon_price')},
                 beta {_chain.get('mean_variance_shares', {}).get('beta_regression')},
