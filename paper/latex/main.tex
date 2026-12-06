@@ -774,16 +774,13 @@ python -m course_eco_service.pipeline.threshold --snapshot data/raw/20261113T100
 \begin{verbatim}
 # 11) LaTeX 稿件（XeLaTeX + ctex；编译：cd paper\latex; xelatex -interaction=nonstopmode -halt-on-error main.tex）
 python -m course_eco_service.export.latex
-
-# 12) reveal.js 幻灯片（13 页，中文，学术向）
-python -m course_eco_service.export.slides
 \end{verbatim}
-11)–12) 步可用一条命令一并执行：
+第 11) 步也可用一条命令执行（幻灯片不在 Python 管线里，见下）：
 
 \begin{verbatim}
 python -m course_eco_service.reproduce --with-exports
 \end{verbatim}
-\texttt{paper/draft.md} 是唯一真源：\texttt{paper/latex/main.tex} 与 \texttt{paper/slides/index.html} 均为生成物，不得手工编辑（改稿请改 Markdown 后重跑脚本）。
+\texttt{paper/draft.md} 是唯一真源：\texttt{paper/latex/main.tex} 是生成物，不得手工编辑（改稿请改 Markdown 后重跑脚本）。幻灯片另有独立真源 \texttt{paper/slides/slides.qmd}，由 Quarto 渲染成 \texttt{paper/slides/slides.pptx}（\texttt{python paper/slides/build.py}），同样不手改产物。
 
 关于已移出正文的第二、三、五期：这些分析的脚本、数据与产物仍完整保留在仓库中（\texttt{pipeline/scenario.py}、\texttt{pipeline/threshold.py}、\texttt{data/processed/carbon\_chain\_scenarios.csv}、\texttt{data/processed/threshold\_summary.json}、\texttt{tables/table4}–\texttt{table6}），\texttt{python -m course\_eco\_service.reproduce} 仍默认执行它们，因此上述命令会一并重算；但 2026-11-28 的范围决定把对应结果移出正文（见 \texttt{paper/scope-change-2026-11-28.md} 与 \texttt{research/ecosystem-service-contract-paths.md} §25），正文只保留第一期数字与 §4.6 的接口地图。
 
@@ -800,7 +797,7 @@ python -m course_eco_service.reproduce --with-exports
 \item 离线缓存与校验：\texttt{data/reference/GLB.Ts+dSST.txt}（GISTEMP 首发表）、\texttt{data/reference/fred\_gdpdef\_quarterly.csv}（FRED GDPDEF 平减指数）、\texttt{data/reference/eia\_rclc1\_monthly.csv}（EIA 近月 CL 月度序列）使完整复现无需联网；\texttt{data/reference/CHECKSUMS.sha256} 给出入库数据与产物的 SHA-256 清单，脚本 \texttt{scripts/checksums.py} 可重算与校验。
 \end{itemize}
 \begin{itemize}
-\item 复现与交付：一条命令完成全链条（\texttt{python -m course\_eco\_service.reproduce --with-exports}），随后由 \texttt{paper/draft.md} 这一唯一真源生成 LaTeX 稿件（XeLaTeX + ctex，\texttt{paper/latex/main.pdf}）与 reveal.js 幻灯片（\texttt{paper/slides/index.html}）；\texttt{python -m course\_eco\_service.export.check} 对稿件做图号/表号/公式/引用与「数字—产物」一致性检查（当前 ERROR=0、WARN=0）。逐步说明见 \texttt{docs/reproduce.md}，逐数据集说明见 \texttt{docs/data-availability.md}。
+\item 复现与交付：一条命令完成全链条（\texttt{python -m course\_eco\_service.reproduce --with-exports}），随后由 \texttt{paper/draft.md} 这一唯一真源生成 LaTeX 稿件（XeLaTeX + ctex，\texttt{paper/latex/main.pdf}）；幻灯片由 \texttt{paper/slides/slides.qmd} 经 Quarto 渲染为 pptx（\texttt{paper/slides/slides.pptx}）；\texttt{python -m course\_eco\_service.export.check} 对稿件做图号/表号/公式/引用与「数字—产物」一致性检查（当前 ERROR=0、WARN=0）。逐步说明见 \texttt{docs/reproduce.md}，逐数据集说明见 \texttt{docs/data-availability.md}。
 \end{itemize}
 \begin{itemize}
 \item Polymarket 数据：来自 \texttt{gamma-api.polymarket.com} 与 \texttt{clob.polymarket.com} 的公开接口。原始快照（\texttt{data/raw/}）连同抓取时间戳、端点与参数（\texttt{manifest.json}）一并入库，使论文数字可离线复现。Polymarket 的服务条款在批量抓取前须人工核实。

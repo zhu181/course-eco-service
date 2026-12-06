@@ -1,6 +1,6 @@
 # 汇报配图素材
 
-本目录存放搞怪版汇报（`paper/presentation.md`、`paper/slides/slides.md`）使用的封面截图与自制示意图。
+本目录存放汇报（`paper/presentation.md`、`paper/slides/slides.qmd`）使用的封面截图与自制示意图。
 
 ## B 站视频封面
 
@@ -18,9 +18,20 @@
 
 | 文件 | 用途 |
 |---|---|
-| `prediction-value-flow.svg` | 四步链条：价格=概率 → 通约+校准 → 情景权重 → 价值区间；强调量纲边界与方差来源 |
-| `meme-thermometer-wtp.svg` | 「拿体温计当工资条」：价格 ≠ 支付意愿 |
-| `meme-information-agent.svg` | 「市场是情报员，不是精算师」：三层用途总结 |
-| `meme-three-gates.svg` | 「三闸门 / 有信息 ≠ 可货币化」：接口地图与终止条件 |
+| `prediction-value-flow.svg` | 四步链条：价格=概率 → 通约+校准 → 情景权重 → 价值区间；强调量纲边界与方差来源（第 5 页在用） |
+| `meme-thermometer-wtp.svg` | 「拿体温计当工资条」：价格 ≠ 支付意愿（现已并入第 3 页文字，图未用） |
+| `meme-information-agent.svg` | 「市场是情报员，不是精算师」：三层用途总结（现未用） |
+| `meme-three-gates.svg` | 「三闸门 / 有信息 ≠ 可货币化」：接口地图与终止条件（现已并入第 7 页表格，图未用） |
 
-这些 SVG 为本汇报自制，可自由修改，且可直接被 `slides.md` 的 `![说明](path)` 语法引用。
+这些 SVG 为本汇报自制，可自由修改，可直接被 `slides.qmd` 的 `![](path)` 语法引用。
+
+## 照片与表情包（JPG）
+
+| 文件 | 用途 |
+|---|---|
+| `meme-circular-reasoning.jpg` | 第 8 页「创新点 4」，漫画 The Coldest Winter 讲循环论证——反身性一旦自证，观测就失去独立信息 |
+| `meme-honest-money.jpg` | 第 2 页，与 Polymarket 视频封面并排：老老实实做条件价值法很枯燥，「让市场给生态定价」听着刺激但走不通 |
+| `buffett.jpg` | 第 10 页「讨论：市场数据对估值有什么用」，配「潮水退去才知道谁在裸泳」 |
+
+第 2 页的两张图在 `paper/slides/assets/pair-cover-and-meme.jpg` 里被拼成一张横图（高度对齐、中间留白），
+因为 pandoc 的 pptx 一页只放得下一个图片框。生成命令见 `paper/slides/README.md`。

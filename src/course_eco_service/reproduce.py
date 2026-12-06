@@ -273,7 +273,7 @@ def main() -> None:
     parser.add_argument(
         "--with-exports",
         action="store_true",
-        help="also regenerate the LaTeX manuscript and the reveal.js slides (offline)",
+        help="also regenerate the LaTeX manuscript (offline)",
     )
     args = parser.parse_args()
 
@@ -460,7 +460,6 @@ def main() -> None:
     run_step("figures and tables", ["course_eco_service.pipeline.exports"])
     if args.with_exports:
         run_step("LaTeX manuscript", ["course_eco_service.export.latex"])
-        run_step("reveal.js slides", ["course_eco_service.export.slides"])
         run_step(
             "typesetting check",
             ["course_eco_service.export.check", "--out", "paper/submission-check.md"],

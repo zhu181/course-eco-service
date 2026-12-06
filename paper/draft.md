@@ -583,18 +583,15 @@ python -m course_eco_service.pipeline.threshold --snapshot data/raw/20261113T100
 ```powershell
 # 11) LaTeX 稿件（XeLaTeX + ctex；编译：cd paper\latex; xelatex -interaction=nonstopmode -halt-on-error main.tex）
 python -m course_eco_service.export.latex
-
-# 12) reveal.js 幻灯片（13 页，中文，学术向）
-python -m course_eco_service.export.slides
 ```
 
-11)–12) 步可用一条命令一并执行：
+第 11) 步也可用一条命令执行（幻灯片不在 Python 管线里，见下）：
 
 ```powershell
 python -m course_eco_service.reproduce --with-exports
 ```
 
-`paper/draft.md` 是唯一真源：`paper/latex/main.tex` 与 `paper/slides/index.html` 均为生成物，不得手工编辑（改稿请改 Markdown 后重跑脚本）。
+`paper/draft.md` 是唯一真源：`paper/latex/main.tex` 是生成物，不得手工编辑（改稿请改 Markdown 后重跑脚本）。幻灯片另有独立真源 `paper/slides/slides.qmd`，由 Quarto 渲染成 `paper/slides/slides.pptx`（`python paper/slides/build.py`），同样不手改产物。
 
 关于已移出正文的第二、三、五期：这些分析的脚本、数据与产物仍完整保留在仓库中（`pipeline/scenario.py`、`pipeline/threshold.py`、`data/processed/carbon_chain_scenarios.csv`、`data/processed/threshold_summary.json`、`tables/table4`–`table6`），`python -m course_eco_service.reproduce` 仍默认执行它们，因此上述命令会一并重算；但 2026-11-28 的范围决定把对应结果移出正文（见 `paper/scope-change-2026-11-28.md` 与 `research/ecosystem-service-contract-paths.md` §25），正文只保留第一期数字与 §4.6 的接口地图。
 
@@ -605,7 +602,7 @@ python -m course_eco_service.reproduce --with-exports
 - 数据来源政策（2026-11-15 作者决定）：本文只使用公开、免鉴权、无需付费账户或再分发许可的数据；需要许可的来源（CME 一手结算文件与实时行情、需要鉴权与层级许可的 Metaculus 聚合历史）不纳入。Polymarket 的 `gamma-api` 与 CLOB 公开行情端点属于前者，继续使用；批量抓取前仍须人工核实平台服务条款。
 - 冻结快照清单：`data/raw/20261113T100627Z`（温度主案例，31 个事件 / 181 条腿，论文数字的唯一来源）、`data/raw/20261113T115602Z`（风暴计数扩展案例）、`data/raw/20261115T025554Z`（2026-11-15 刷新快照，仅作结构性复核证据，未覆盖已发布数字）。每个快照含 `events.json`、`histories.json` 与 `manifest.json`（抓取时间戳、端点、参数、腿数）。
 - 离线缓存与校验：`data/reference/GLB.Ts+dSST.txt`（GISTEMP 首发表）、`data/reference/fred_gdpdef_quarterly.csv`（FRED GDPDEF 平减指数）、`data/reference/eia_rclc1_monthly.csv`（EIA 近月 CL 月度序列）使完整复现无需联网；`data/reference/CHECKSUMS.sha256` 给出入库数据与产物的 SHA-256 清单，脚本 `scripts/checksums.py` 可重算与校验。
-- 复现与交付：一条命令完成全链条（`python -m course_eco_service.reproduce --with-exports`），随后由 `paper/draft.md` 这一唯一真源生成 LaTeX 稿件（XeLaTeX + ctex，`paper/latex/main.pdf`）与 reveal.js 幻灯片（`paper/slides/index.html`）；`python -m course_eco_service.export.check` 对稿件做图号/表号/公式/引用与「数字—产物」一致性检查（当前 ERROR=0、WARN=0）。逐步说明见 `docs/reproduce.md`，逐数据集说明见 `docs/data-availability.md`。
+- 复现与交付：一条命令完成全链条（`python -m course_eco_service.reproduce --with-exports`），随后由 `paper/draft.md` 这一唯一真源生成 LaTeX 稿件（XeLaTeX + ctex，`paper/latex/main.pdf`）；幻灯片由 `paper/slides/slides.qmd` 经 Quarto 渲染为 pptx（`paper/slides/slides.pptx`）；`python -m course_eco_service.export.check` 对稿件做图号/表号/公式/引用与「数字—产物」一致性检查（当前 ERROR=0、WARN=0）。逐步说明见 `docs/reproduce.md`，逐数据集说明见 `docs/data-availability.md`。
 - Polymarket 数据：来自 `gamma-api.polymarket.com` 与 `clob.polymarket.com` 的公开接口。原始快照（`data/raw/`）连同抓取时间戳、端点与参数（`manifest.json`）一并入库，使论文数字可离线复现。Polymarket 的服务条款在批量抓取前须人工核实。
 - NASA GISTEMP v4：`https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.txt`（基线 1951–1980）。首发版经 Wayback Machine 快照重建（`data/first_release/gistemp_first_release.csv`）。
 - NOAA GML：`https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt`。

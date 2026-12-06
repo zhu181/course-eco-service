@@ -61,10 +61,9 @@ $env:PYTHONPATH = "src"
 | 11 | `threshold` | `data/processed/threshold_summary.json`、`threshold_sweep.csv` |
 | 12 | `exports` | `figures/*.png|pdf|svg`、`tables/*.csv|md` |
 | 13 | `export.latex` | `paper/latex/main.tex` |
-| 14 | `export.slides` | `paper/slides/index.html` |
-| 15 | `export.check` | `paper/submission-check.md` |
+| 14 | `export.check` | `paper/submission-check.md` |
 
-第 13–15 步由 `--with-exports` 触发，均为离线操作。**注意**：`export.latex` 只生成 `main.tex`，
+第 13–14 步由 `--with-exports` 触发，均为离线操作。**注意**：`export.latex` 只生成 `main.tex`，
 不会调用 TeX 引擎；编译 PDF 需另行执行（见 §6）。
 
 命令末尾会回读 `data/processed/*_summary.json` 打印头条数字（Brier、命中率、NPV、方差份额、门槛等），
@@ -176,8 +175,8 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex   # 第二遍解析 \re
 ```
 
 需要 XeLaTeX + ctex，以及 `geometry`、`booktabs`、`longtable`、`graphicx`、`amsmath`、`caption`、
-`enumitem`、`hyperref`。幻灯片 `paper/slides/index.html` 生成时离线，但页面运行时从
-`cdn.jsdelivr.net` 加载 reveal.js 4.6.1，浏览需要联网。
+`enumitem`、`hyperref`。幻灯片不在 Python 管线里：`paper/slides/slides.qmd` 由 Quarto 渲染成
+`slides.pptx`（`python paper/slides/build.py`），需要另装 Quarto 与 pandoc。
 
 ## 7. 故障排查
 

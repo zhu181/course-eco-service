@@ -1,85 +1,80 @@
-# 演示文稿（reveal.js）
+# 演示文稿（Quarto → pptx）
 
-本目录由 `src/course_eco_service/export/slides.py` 生成，**不要手工编辑 `index.html`**：
-改内容请改 `slides.md`，然后重新生成。
+内容源只有一份：`slides.qmd`。用 Quarto 的原生 pptx 输出渲染，**不要手工改 `slides.pptx`**。
+
+```powershell
+.\.venv\Scripts\python.exe paper\slides\build.py      # 渲染 + 版面整理
+```
+
+一条命令做两件事：`quarto render slides.qmd --to pptx`，然后按 10×5.625 英寸的画布把过宽的图从右栏挪到整幅一行
+（`--no-render` 可只重跑第二遍）。
 
 ## 文件
 
 | 文件 | 说明 |
 | --- | --- |
-| `slides.md` | 内容源文件（手工维护）。`---` 分页，`#`/`##` 标题，`-` 项目符号，Markdown 表格，`` ``` `` 代码块，`![说明](figures/x.png)` 图片，`> 讲者备注` 备注，`<!-- layout: ... -->` 版式提示。 |
-| `index.html` | 生成产物：reveal.js 4.6.1 单页演示文稿（13 页，中文）。 |
+| `slides.qmd` | 内容源（手工维护）。`##` 二级标题即一页，`::: {.notes}` 是讲者备注。 |
+| `slides.pptx` | 生成物：12 页，16:9（10 × 5.625 in）。 |
+| `build.py` | 渲染 + 版面整理。 |
+| `theme/reference.pptx` | 版式模板（由 `theme/build_reference.py` 生成，勿手改）。 |
+| `theme/build_reference.py` | 从 pandoc 默认模板重建 `reference.pptx` 并打补丁，见下节。 |
+| `assets/pair-cover-and-meme.jpg` | 「两位主角」页的并排图（视频封面 + 表情包，由 PIL 拼成一张）。 |
 
-## 生成命令
+## 并排图怎么来的
 
-在仓库根目录执行：
-
-```powershell
-.\.venv\Scripts\python.exe -m course_eco_service.export.slides
-```
-
-可选参数：
+pandoc 一页只放一个图片框，两张图要并排必须先拼成一张（高度对齐、中间留 28 px 白隙）：
 
 ```powershell
-.\.venv\Scripts\python.exe -m course_eco_service.export.slides --source paper\slides\slides.md --out paper\slides\index.html
-.\.venv\Scripts\python.exe -m course_eco_service.export.slides --check-only   # 只解析与校验，不写文件
+.\.venv\Scripts\python.exe -c "from PIL import Image; from pathlib import Path; h=560; gap=28; ps=['figures/reference/polymarket_predict_future_cover.jpg','figures/reference/meme-honest-money.jpg']; ims=[Image.open(p).convert('RGB') for p in ps]; ims=[i.resize((round(i.width*h/i.height), h), Image.LANCZOS) for i in ims]; c=Image.new('RGB',(sum(i.width for i in ims)+gap, h),'white'); x=0
+for i in ims: c.paste(i,(x,0)); x+=i.width+gap
+c.save('paper/slides/assets/pair-cover-and-meme.jpg', quality=90)"
 ```
 
-生成器是**幂等**的：同样的 `slides.md` 重复生成得到逐字节相同的 `index.html`。
-命令会在终端打印页数、图片引用/缺失数、表格数与带备注的页数。
+## 模板改了什么（`theme/build_reference.py`）
 
-## 打开方式
+pandoc 的 pptx writer **直接照抄参考模板里版式的占位符坐标**，所以版式只能改模板，不能改 qmd。脚本改的是：
 
-```powershell
-start paper\slides\index.html
-```
+| 位置 | 改动 | 原因 |
+| --- | --- | --- |
+| `theme1.xml` | 中文（Hans）宋体 → 微软雅黑，西文 → Segoe UI | 默认模板的中文是宋体，投影上一股论文味 |
+| `slideMaster1.xml` | 标题 26 pt 加粗、墨蓝 `#1B3A57`、左对齐；正文 20 pt、段前 12%、行距 108% | 统一字号与颜色 |
+| `slideLayout1`（封面） | 标题 1.5"、副标题 3.0"、日期行 4.5"，标题居中 | 默认标题偏上、日期行缩在角落 |
+| `slideLayout2`（纯文字） | 标题整幅 9"×0.85"，正文整幅 8.9"×4.2" | — |
+| `slideLayout8`（图文两栏） | 标题整幅；文字栏 4.35"，图栏 4.47"；**正文字号 16 pt + 项目符号** | 占位符自带 `sz="1050"`（10.5 pt），带图的页文字一直小两号 |
+| 同上 | 标题占位符宽度由 3.29" 改为 8.9" | 默认只有左栏宽，长标题在 13 字处折行 |
 
-## 需要联网（重要）
+**为什么还有 `build.py`**：pandoc 只有固定几套版式，一页里既有文字又有图时永远选「Two Content」——文字在左、图在右 4.47"。
+竖图、16:9 照片没问题，但图 1 是 2.7:1、流程图是 4.4:1，缩到 4.47" 宽后标签就看不清了。
+所以宽高比大于 2.3 的图，由 `build.py` 挪到文字下方整幅一行（文字按字数估高，图按剩余高度等比缩放并水平居中）。
+其余页面一律不动。
 
-reveal.js 的 CSS / JS 来自 CDN：
+## 页面清单（12 页）
 
-- `https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css`
-- `https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css`
-- `https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js`
+| # | 页面 | 版式 |
+|---|---|---|
+| 1 | 封面 | 居中标题 + 副标题 + 汇报信息 |
+| 2 | 先认识两位主角：预测市场 & Polymarket | 文字在上、并排图在下 |
+| 3 | 问题：市场隐含信息能给生态系统服务定价吗？ | 纯文字五条 |
+| 4 | 数据：一条互斥完备的温度阶梯 | 文字在上、图 1 在下 |
+| 5 | 创新点 1：通约协议 | 文字在上、四步流程图在下 |
+| 6 | 创新点 2：带实测噪声下限的功效表 | 纯文字五条 |
+| 7 | 创新点 3：接口地图与终止条件 | 文字左、族表右 |
+| 8 | 创新点 4：两本账与反身性生态系统服务 | 文字左、循环论证表情包右 |
+| 9 | 结果速览：数字只留骨架 | 纯文字四条 |
+| 10 | 讨论：市场数据对估值有什么用？ | 文字左、巴菲特照片右 |
+| 11 | 局限与不可回答项 | 纯文字五条 |
+| 12 | 讨论：五个欢迎拍砖的问题 | 文字左、Kerry 封面右 |
 
-因此**首次打开需要互联网**。离线环境下的替代方案：
+讲稿 `paper/presentation.md` 第三节按同一页码逐页对应。
 
-1. 打开 `index.html` 后按 <kbd>F12</kbd> → Network 面板确认 CDN 请求失败；此时页面仍能显示正文与图片，但翻页/进度条等交互会失效。
-2. 离线可用做法：把 reveal.js 4.6.1 的 `dist/reveal.css`、`dist/theme/white.css`、`dist/reveal.js` 与 `plugin/` 下载到本地，在 `slides.py` 中把 `CDN` 常量改为本地相对路径（例如 `../vendor/reveal.js`），再重新生成。
-3. 无 reveal.js 时的降级阅读：直接用浏览器打开生成的 `index.html`，各 `<section>` 顺序即幻灯片顺序；或使用任何支持 Markdown 的阅读器查看 `slides.md`。
+## 讲者备注
 
-本目录内已内联的 CSS/JS 只包含**自定义样式**（字体、表格、代码块、页脚等），
-reveal.js 运行时本身仍来自 CDN。
-
-## 图片
-
-`slides.md` 中的图片按 `figures/figN_*.png` 引用，生成器会：
-
-- 依次尝试 `仓库根目录/<path>`、`slides.md 所在目录/<path>`、`index.html 所在目录/<path>`；
-- 找不到时输出占位文本「［图示缺失：说明（路径）］」，**不会**让整页构建失败；
-- 生成的 `<img src>` 为相对于 `paper/slides/` 的仓库相对路径（如 `../../figures/fig1_ladder_structure.png`）。
-
-## 页面清单（当前 13 页）
-
-1. 标题与一句话结论
-2. 问题：市场隐含信息能否给生态系统服务定价？
-3. 数据与链条：Polymarket 阶梯 → 校准 → 价值（图 1）
-4. 第一期结论一：市场移动中心情景（+51%），几乎不贡献风险溢价（CE/RN = 0.997，99.2% 方差来自影子价格）
-5. 第一期结论二：可校准性（0.296 / 0.662 / 25-of-30）与可信度边界（只能排除 >20pp 量级失准）（图 2）
-6. §4.6 生态系统服务接口的可测性
-7. §4.6.1 唯一闭合的乘接：日高温 → 高温健康损害与降温服务
-8. §4.6.2 两条终止条件
-9. 局限与不可回答项
-10. 可复现
-11. 交付形态与守门
-12. 价格还可以读作预期：两本账（§5.3）
-13. 讨论问题
+`::: {.notes}` 块会写进 pptx 的备注页（放映时「演讲者视图」可见），不进正文。改备注只需改 qmd 后重跑。
 
 ## 已知限制
 
-- `---` 是唯一的分页符；代码块内的 `---` 不会被误切分。
-- 备注块 `>` 必须位于每页末尾，按行收集后渲染为 reveal.js 的 `<aside class="notes">`。
-- 嵌套列表按**缩进宽度**（制表符按 4 空格展开）构造层级，缩进不一致会产生非预期层级。
-- 表格仅支持 Markdown 的管道表（`| a | b |`），不支持行内 `|` 与合并单元格。
-- 不支持 LaTeX 公式渲染（`$...$` 原样输出为文本）。
-- `<!-- layout: ... -->` 提示会被读取为该页的 `layout` 属性，但当前模板只使用默认版式。
+- **版式由模板决定，qmd 里调不了**：想改栏宽/字号只能改 `theme/build_reference.py` 再重跑，别在 pptx 里手调——下次渲染会覆盖。
+- 文字高度是按字数估的（`build.py` 里 `CHAR_W` / `LINE`），宽度或字号一改就要同步这两个常数；改完务必看一眼第 2/4/5 页有没有压到图。
+- 两栏页正文 16 pt、纯文字页 20 pt：这是刻意的取舍（窄栏容不下 20 pt），不是笔误。
+- pandoc 不支持 LaTeX 公式；公式写成纯文本，如 `Δ = [V(e) − V(s)] + R(e)`。
+- 一页的正文超过约 420 个字就接近溢出，宁可拆页或删句——幻灯片不是论文。

@@ -5,7 +5,7 @@
 并通过第二期（影子价格改为情景函数）与第三期（市场通道门槛化）检验该链条在什么条件下成立。
 
 全部数字来自 `data/processed/*_summary.json`，正文与表格不手工写死数值。论文手稿是唯一真源：`paper/draft.md`；
-`paper/latex/main.pdf` 与 `paper/slides/index.html` 均为生成物。
+`paper/latex/main.pdf` 与 `paper/slides/slides.pptx` 均为生成物。
 
 ## 主要结果
 
@@ -54,7 +54,7 @@ $env:PYTHONPATH = "src"
 
 该命令按序执行 panel → implied → persistence → calibration → sensitivity → carbon_chain → exports → 第二期
 （oil_reference → scenario_map → carbon_chain_scenarios → phase2_sensitivity）→ 第三期（threshold）；
-`--with-exports` 额外重生成 `paper/latex/main.tex`、生成 `paper/slides/index.html`，
+`--with-exports` 额外重生成 `paper/latex/main.tex`，
 并运行投稿检查 `paper/submission-check.md`（LaTeX 导出只写 `.tex`，编译 PDF 需另用 XeLaTeX，见 `docs/reproduce.md`）。默认快照取 `data/processed/panel_summary.json` 中记录的冻结快照，
 因此重跑不会因为磁盘上存在更新的快照而改变已发布数字。
 
