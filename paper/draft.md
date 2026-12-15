@@ -61,8 +61,12 @@
 | 市场元数据 | `gamma-api.polymarket.com`（公开、无鉴权） | 阶梯结构、腿价、成交、结算源 | **原始快照入库**（`data/raw/<timestamp>/`） |
 | 腿价历史 | `clob.polymarket.com/prices-history`（日频，**公开免鉴权**的行情端点） | 结算前隐含分布 | 同上 |
 | 全球温度 | NASA GISTEMP v4 `GLB.Ts+dSST.txt` | 阶梯结算真值交叉核对 | 入库 |
+| 全球温度（首发版） | Wayback Machine 的 GISTEMP 快照重建 | 结算重放验证（修订敏感性） | 入库 `data/first_release/gistemp_first_release.csv` |
 | 大气 CO₂ | NOAA GML 年均序列 | 碳汇响应 β 的回归 | 入库 |
 | 季节预报 | Copernicus C3S `seasonal-monthly-single-levels`（ECMWF SEAS5） | 硬基准臂 | 仅入库派生量；原始 NetCDF 不入库 |
+| 油价指数 | EIA `RCLC1`（CL 近月期货月度结算价） | 碳价映射的情景指针（第二期输入，正文移出） | 入库 `data/reference/eia_rclc1_monthly.csv`；复现见附录 C 6–9 |
+| 碳价档位 | NGFS 情景（2023）、ICAP EU ETS 价格 | 影子价格 π 的政策档位（第二期输入，正文移出） | 文献引用，不入库 |
+| 平减指数 | FRED `GDPDEF`（美国 GDP 隐含平减指数） | 碳价档位的年份统一（US$2010 → 2025，因子 1.4380） | 入库 `data/reference/fred_gdpdef_quarterly.csv` |
 
 冻结原则：抓取即冻结，分析只读快照，不再回访 API。所有数字可离线复现。
 
