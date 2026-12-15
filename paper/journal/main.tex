@@ -27,26 +27,26 @@
 
 但把预测市场价格当作生态系统服务价值的来源，有一条至今没有被跨越的鸿沟：价格是概率，WTP 是货币化的边际效用，二者量纲与经济学含义都不同。把概率反推成 WTP 需要极强的假设（代表性行为人、效用线性、无财富效应、风险中性、偏好同质），而生态公共品几乎全都不满足这些假设。
 
-\subsection{1.2 本文的定位与空白}
-既有文献沿三条线展开：（i）预测市场用于非市场估值的推断估值理论（实验室尺度，不使用真实市场）；（ii）预测市场用于气候风险预测与政策信念度量（不做估值）；（iii）自然资本核算（NCAVES/SEEA）提供货币化技术（没有概率输入）。尚不存在一项同行评审研究，把真实预测市场的价格引入生态服务估值并完成货币化。
+\subsection{1.2 本文的定位与增量}
+既有文献沿三条线展开：（i）预测市场用于非市场估值的推断估值理论（实验室尺度，不使用真实市场）；（ii）预测市场用于气候风险预测与政策信念度量（不做估值）；（iii）自然资本核算（NCAVES/SEEA）提供货币化技术（没有概率输入）。据本文检索，尚未见同行评审研究把真实预测市场的价格引入生态服务估值并完成货币化；但组件层面的先例已经出现：自然相关风险的预测市场机制已有白皮书讨论（d'Ath 与 Thomas, 2026）[21]，气候相关预测市场已有专家市场实证（Roulston 与 Kaivanto, 2024a, 2024b）[22][23]，天气阶梯价格已被用于重建概率分布与评估校准（Brown, 2026; Crosier, 2026; Kagan 与 Baiocchi, 2026）[24][25][26]。这些工作分别覆盖机制设计、风险预测、分布重建与市场校准，但未把阶梯价格接入生态系统服务流量与货币化链。
 
 本文因此放弃「用市场价给生态系统服务定价」，改做一件更窄的事：
 
 \begin{quote}
 把「合约价格 → 隐含概率分布 → 校准检验 → 情景加权 → 服务价值区间」这条链做成可审计的，并明确标出链上每一环的证据强度。在生态服务的语境下，这条链的作用被限定在情景层：市场可以更新未来服务流量的中心情景，但几乎不压缩估值区间，也不构成对服务的定价。
 \end{quote}
-四项具体贡献：
+四项具体贡献（三项方法/实证，一项概念）：
 
 \begin{enumerate}
 \item 通约协议（commensurability protocol）：给出把不同平台、不同基线、不同窗口、不同分布形态的气候概率放到同一坐标系所需的显式变换，并证明这一步并非形式主义（见 §3.3 与 §4.3）。
 \item 档位层面的校准检验及其功效边界：在 30 个已结算的月度阶梯上，把市场隐含分布与真值逐月配对比较，给出可复现的检验统计量、用实测噪声下限计算的功效表，并说明本研究能排除与不能排除的失准幅度（§3.4、§4.2）。
-\item 一条端到端的服务链及其边界：把隐含分布作为情景权重接入生态系统服务的服务流量层，分解价值区间的不确定性来源，量化市场信息贡献了什么（§4.4）；并给出一张生态系统服务接口的可测性地图（§4.6）：在十条候选服务接口上，市场腿能走通到哪一步、在哪些接口上必须停下。
-\item 货币化层的否定证据：平台上不存在以服务价格为结算物的合约（24 条检索词、400 个去重事件、描述级真实命中 0，含阳性对照），因此「用市场价给生态系统服务定价」这条捷径在市场侧不可达（§2.2、§4.6）。
+\item 一条端到端的服务链、接口地图与否定证据：把隐含分布作为情景权重接入生态系统服务的服务流量层，分解价值区间的不确定性来源，量化市场信息贡献了什么（§4.4）；给出一张生态系统服务接口的可测性地图（§4.6），标出在十条候选接口上市场腿能走通到哪一步、在哪些接口上必须停下；并报告平台侧否定证据——不存在以服务价格为结算物的合约（24 条检索词、400 个去重事件、描述级真实命中 0，含阳性对照），因此「用市场价给生态系统服务定价」这条捷径在市场侧不可达（§2.2、§4.6）。
+\item 两本账与反身性（概念贡献）：把同一价格区分为预测、预期与反身三种读数，给出预期楔子 $\Delta=[V(e)-V(s)]+R(e)$ 的核算框架，并把反身性引入生态系统服务概念（§5.3）。本文只估计第一本账中的信念分量，反身分量 $R(e)$ 未识别；P1–P4 是待检验命题，不是已证结论。
 \end{enumerate}
 \subsection{1.3 研究路线与综述的关系}
 初始综述（用户提供的初步调研）提出四条路线，本文的路线是其中的方案 2（把市场概率作为外生变量嵌入服务估值），但做了一次收缩：Polymarket 上不存在碳政策或碳价合约（§2.2），因此冲击变量无法是「政策通过概率」，只能是气候物理量的隐含分布。
 
-这次收缩带来了本文与综述的实质差异：冲击变量变得可审计、可回溯、可校准，因为它有机器可读的一手结算源；代价是必须处理一组新的通约问题（基线、窗口、指数、分布形态），而这恰是既有文献都未处理的部分。
+这次收缩带来了本文与综述的实质差异：冲击变量变得可审计、可回溯、可校准，因为它有机器可读的一手结算源；代价是必须处理一组新的通约问题（基线、窗口、指数、分布形态）。同行评审文献中尚未见把这一完整链条用于生态系统服务估值的研究；近期的相关预印本与白皮书分别处理了验证对齐、自然风险预测市场与市场校准等局部问题（Brown, 2026; Crosier, 2026; d'Ath 与 Thomas, 2026; Kagan 与 Baiocchi, 2026）[21][24][25][26]，但未接上生态服务估值与货币化。
 
 \medskip
 \section{数据与市场景观}
@@ -55,15 +55,19 @@
 \centering
 \begin{agfittable}
 \small
-\begin{tabular}{p{29.8pt} p{177.0pt} p{58.5pt} p{95.8pt}}
+\begin{tabular}{p{25.7pt} p{131.8pt} p{37.5pt} p{166.0pt}}
 \toprule
 数据 & 来源 & 用途 & 处置 \\
 \midrule
 市场元数据 & \texttt{gamma-api.polymarket.com}（公开、无鉴权） & 阶梯结构、腿价、成交、结算源 & \textbf{原始快照入库}（\texttt{data/raw/\textless{}timestamp\textgreater{}/}） \\
 腿价历史 & \texttt{clob.polymarket.com/prices-history}（日频，\textbf{公开免鉴权}的行情端点） & 结算前隐含分布 & 同上 \\
 全球温度 & NASA GISTEMP v4 \texttt{GLB.Ts+dSST.txt} & 阶梯结算真值交叉核对 & 入库 \\
+全球温度（首发版） & Wayback Machine 的 GISTEMP 快照重建 & 结算重放验证（修订敏感性） & 入库 \texttt{data/first\_release/gistemp\_first\_release.csv} \\
 大气 CO\textsubscript{2} & NOAA GML 年均序列 & 碳汇响应 β 的回归 & 入库 \\
 季节预报 & Copernicus C3S \texttt{seasonal-monthly-single-levels}（ECMWF SEAS5） & 硬基准臂 & 仅入库派生量；原始 NetCDF 不入库 \\
+油价指数 & EIA \texttt{RCLC1}（CL 近月期货月度结算价） & 碳价映射的情景指针（第二期输入，正文移出） & 入库 \texttt{data/reference/eia\_rclc1\_monthly.csv}；复现见附录 C 6–9 \\
+碳价档位 & NGFS 情景（2023）、ICAP EU ETS 价格 & 影子价格 π 的政策档位（第二期输入，正文移出） & 文献引用，不入库 \\
+平减指数 & FRED \texttt{GDPDEF}（美国 GDP 隐含平减指数） & 碳价档位的年份统一（US\$2010 → 2025，因子 1.4380） & 入库 \texttt{data/reference/fred\_gdpdef\_quarterly.csv} \\
 \bottomrule
 \end{tabular}
 \end{agfittable}
@@ -151,7 +155,7 @@ p_k=\frac{u_k}{\sum_j u_j},\qquad \text{保留离散桶质量与分段常数 CDF
 \item 流动性与筛选：点差 \textgreater{} 0.05、单边报价或生命周期成交 \textless{} 1,000 美元的腿剔除；某月存活腿的 $\sum_k u_k$ 偏离 1 超过 0.05 则整月剔除。已结算腿一律用 Gamma \texttt{outcomePrices}（结算后 CLOB 报价读成 1.00），且 \texttt{/book} 对已结算 token 返回 404。
 \end{enumerate}
 \subsection{3.3 通约协议}
-把不同来源关于同一物理量的概率放到一起，需要四项显式变换：
+把不同来源关于同一物理量的概率放到一起，需要四项显式变换。四项在文献中各有先例：基线口径的差异见 Schurer 等[27]，季节预报验证中的窗口与变量选择见 Manrique-Suñén 等[28]，服务侧机制与指标口径见 Vári 等[29]，天气阶梯的离散重建见 Brown[24] 与 Crosier[25]。本文的增量不是提出某一项变换，而是把四项合并为跨平台比较前必须显式声明的协议，并量化不翻译的代价（§4.3）。
 
 \begin{table}[H]
 \centering
@@ -180,6 +184,8 @@ p_k=\frac{u_k}{\sum_j u_j},\qquad \text{保留离散桶质量与分段常数 CDF
 统计量：多分类 Brier 得分（对数得分为辅）。推断：逐月配对符号翻转置换检验（20,000 次），CI 用按月分块 bootstrap（月内自相关，渐近 KS 与正态近似均不适用）。
 
 独立单位是「月」（$N=30$），不是「腿」（≈180）；按腿检验会把功效高估约六倍。
+
+序列相关下 Brier 的抽样分布、预测系统比较与二分类外部验证的最小样本量可分别参考 Wilks[30]、Ferro[31] 与 Riley 等[32]。本文的增量不在统计量本身，而在于按独立单位「月」公开实测噪声与功效表，并把「能排除与不能排除的失准幅度」写成明确边界。
 
 功效：配对差的噪声下限 σ 由数据实测：市场 vs 持续性基准的逐月 Brier 配对差标准差 $\sigma=0.492$（市场 vs 气候学基准为 $\sigma=0.408$）。功效公式
 
@@ -505,6 +511,8 @@ CE / 风险中性 比值 & \textbf{0.997}（风险调整仅 \textbf{0.3\%}） \\
 \end{table}
 （各族的复现脚本、逐月产物与完整判据见研究报告 \texttt{research/ecosystem-service-contract-paths.md} 的 §19–§23；正文只保留每族一个可声称的主张。）
 
+F 族的 0 命中是本文检索时点与检索边界下的否定证据，不能外推为「平台上任何时候都不存在」；阳性对照（平台自身的鸡蛋价格阶梯）说明缺的是环境服务主题，而不是阶梯机制。
+
 \subsection{4.6.1 唯一闭合的乘接：日高温 → 高温健康损害与降温服务}
 路径 J 是十条路径里唯一能把「市场隐含分布」一路乘接到服务侧的：它的服务量是逐日流量而不是资产存量，因而绕开了路径 A 的成本侧换算。在夏季窗口（2026-07-20 → 07-26，10 城 × 7 日 = 70 个事件，成交 US\$5,881,671）上：
 
@@ -564,7 +572,9 @@ P(T \textgreater{} MMT) & 92.4\% & 81.7\% & 95.5\% \\
 \medskip
 \section{讨论}
 \subsection{5.1 本文对文献的增量}
-相对 Wolfers \& Zitzewitz 的「价格→信念」理论（单一事件）、预测市场气候研究（只做风险预测）、Berzaghi 等的外部碳价估值（无概率环节）与 NCAVES/SEEA 的货币化技术（无概率输入），本文的增量是把阶梯式合约价格 → 离散隐含分布 → 校准（含功效边界）→ 生物物理情景 → 服务价值区间串成一条可审计的链，并附通约协议与功效表两项工具。
+预测市场的「价格→信念」理论主要处理单一事件（Manski[1]；Wolfers \& Zitzewitz[2]）。预测市场用于气候风险的工作已经出现：Roulston 与 Kaivanto[22][23] 用专家市场预测区域月度温度/降雨、ENSO、飓风与小麦单产，并讨论联合结果市场中的循环性问题；Kagan 与 Baiocchi[26] 用 Kalshi 全样本（2,324,833 个市场）显示临近结算时校准很好。自然相关风险方面，d'Ath 与 Thomas 的白皮书[21]提出用预测市场做结果验证与前瞻治理；天气阶梯方面，Brown[24] 与 Crosier[25] 分别用 ForecastEx 与 Kalshi 数据把互斥档位价格转成概率分布，并做 CRPS、可靠性与校准比较。这些工作与本文最接近，但都停在机制设计、风险预测或市场校准，没有把阶梯价格接到生态系统服务流量与货币化。
+
+生态与自然资本一侧，Berzaghi 等[33]用外部碳价给野生动物碳汇服务估值，但价格是外生的，不含概率；NCAVES/SEEA 提供货币化技术，但没有概率输入。相对这些工作，本文的增量不是「首次连接价格与价值」，而是把阶梯式合约价格 → 离散隐含分布 → 校准（含功效边界）→ 生物物理情景 → 服务价值区间串成一条可审计的链，并附通约协议与功效表两项工具；在此之上，十族接口地图给出终止条件与平台侧否定证据，§5.3 再把价格区分为预测、预期与反身三种读数。
 
 讨论部分进一步把价格区分为预测读数与预期读数，并给出预期楔子的分解（§5.3）。这一层不依赖新的实证，只界定本文结果能延伸到哪里。
 
@@ -605,7 +615,7 @@ P(T \textgreater{} MMT) & 92.4\% & 81.7\% & 95.5\% \\
 \engcap{Tab. 14  Three readings of the same price}
 \label{tab:14}
 \end{table}
-对本文使用的温度阶梯，预期读数的对象是气候状态，而不是生态系统服务本身；服务层面的共同预期没有对应合约，只能由物理预期与制度参数间接映射。预期不只是对未来的估计，它本身会构造决策所依据的未来[17][18]。设 $s$ 为客观状态，$e$ 为市场隐含的预期分布，$V(s)$ 为客观情景下的服务现值，$V(e)$ 为只用 $e$ 重新加权、生物物理与服务模型不变时的服务现值。预期一致的服务现值还要加上行为反馈：
+对本文使用的温度阶梯，预期读数的对象是气候状态，而不是生态系统服务本身；服务层面的共同预期没有对应合约，只能由物理预期与制度参数间接映射。预期不只是对未来的估计，它本身会构造决策所依据的未来[17][18]。这一机制并非本文发现；在气候预测市场语境中，Roulston 与 Kaivanto[23]已经讨论预测与政策之间的循环性。本文不主张首次提出反身性或循环性，增量是把这一机制区分为信念分量与反身分量，并落到生态系统服务流量核算。设 $s$ 为客观状态，$e$ 为市场隐含的预期分布，$V(s)$ 为客观情景下的服务现值，$V(e)$ 为只用 $e$ 重新加权、生物物理与服务模型不变时的服务现值。预期一致的服务现值还要加上行为反馈：
 
 \begin{equation}
 V^{exp}(e)=V(e)+R(e)
@@ -619,11 +629,11 @@ V^{exp}(e)=V(e)+R(e)
 \end{equation}
 第一项是信念分量：模型不变，只是概率权重变了。它在无反馈时就是偏差，应该向 $V(s)$ 校正。第二项是反身分量：预期改变了服务流量本身，偏差校正的逻辑在这里失效。本文已经估计了第一项的一部分（§4.4 把 $p_k$ 当情景权重），但没有识别第二项。
 
-第二项不为零的服务，需要一个单独的概念。本文把它称为反身性生态系统服务（reflexive ecosystem service）：其实现流量部分取决于关于该服务的共同预期，并至少通过一条可识别渠道反馈到服务本身。渠道有三类：风险转移（悲观预期推高保费或促使承保收缩，恢复能力下降，实际服务损失扩大）、投资与适应（预期影响防灾、修复与土地投资，改变服务供给能力）、政策与规制（预期进入预算、分区与责任规则，改变服务的制度条件）。灾后保险的经验研究已经表明，赔付速度与承保范围直接影响恢复路径[19]。这个概念与生态系统服务的社会-生态共生产框架[20]相邻，但焦点不同：共生产强调管理与制度共同塑造服务，反身性强调预期本身作为因果输入。
+第二项不为零的服务，需要一个单独的概念。本文尝试把这一机制落到生态系统服务，称为反身性生态系统服务（reflexive ecosystem service）：其实现流量部分取决于关于该服务的共同预期，并至少通过一条可识别渠道反馈到服务本身。渠道有三类：风险转移（悲观预期推高保费或促使承保收缩，恢复能力下降，实际服务损失扩大）、投资与适应（预期影响防灾、修复与土地投资，改变服务供给能力）、政策与规制（预期进入预算、分区与责任规则，改变服务的制度条件）。灾后保险的经验研究已经表明，赔付速度与承保范围直接影响恢复路径[19]。这个概念与生态系统服务的社会-生态共生产框架[20]相邻，但焦点不同：共生产强调管理与制度共同塑造服务，反身性强调预期本身作为因果输入。
 
 由此可以提出四条待检验命题。P1：保险渠道占主导时，悲观预期会使 $V^{exp}(e)<V(s)$，即使客观风险不变。P2：反身楔子随保险渗透率与重新定价速度上升。P3：预测市场价格可能领先于保费调整，可作为早期预警指标。P4：$V(s)$ 与 $V^{exp}(e)$ 回答不同决策问题，不能加总成一个「真实价值」。这些命题目前没有在本数据上检验，本文只给出概念区分与识别条件。
 
-对生态相关决策，这个区分改变预测市场的用法。在预测读数下，市场是预报的替代或补充，价值在于及时更新中心情景。在预期读数下，市场是预期监测器：它测的是市场参与者愿意用自己的钱押注的信念，不是代表性公众的意见；后者仍需调查或更广的数据。在反身读数下，市场还是压力测试的输入：悲观预期若先于保险市场调整出现，可以提示承保收缩、恢复能力下降与政策成本。三种用法对应三本账，不能互相替代。把预期情景的服务现值当作客观价值，会把信念偏差误当成生物物理损失；反过来，把客观价值当作预期一致价值，会漏掉保险与投资渠道的实际后果。
+对生态相关决策，这个区分改变预测市场的用法。在预测读数下，市场是预报的替代或补充，价值在于及时更新中心情景。在预期读数下，市场是预期监测器：它测的是市场参与者愿意用自己的钱押注的信念，不是代表性公众的意见；后者仍需调查或更广的数据。在反身读数下，市场还是压力测试的输入：悲观预期若先于保险市场调整出现，可以提示承保收缩、恢复能力下降与政策成本。三种用法对应三种不同的核算与解释对象，不能互相替代；落到价值上，客观情景与预期一致情景的服务现值构成两本账。把预期情景的服务现值当作客观价值，会把信念偏差误当成生物物理损失；反过来，把客观价值当作预期一致价值，会漏掉保险与投资渠道的实际后果。
 
 这里还涉及一个规范问题。无反馈时，预期偏离客观概率是错误，政策目标应是校正信息。有反馈时，预期是经济的一部分，政策目标可能是管理反馈，而不是消除偏离。保险监管是一个例子：用悲观预期收紧承保，可能降低保险公司的短期风险，却会削弱灾后恢复，反过来扩大生态系统服务的实际损失。预测市场若被直接用作承保或监管触发器，可能把预期变成自我实现的螺旋。因此，反身情景下的市场数据适合公开监测与压力测试，不适合单独作为定价或准入门槛。
 
@@ -864,6 +874,19 @@ ladder 数量/成交额在不同普查口径下的差异；GISTEMP 首发版缺�
 \item MACKENZIE D. An engine, not a camera: how financial models shape markets[M]. Cambridge: MIT Press, 2006.
 \item KOUSKY C. The role of natural disaster insurance in recovery and risk reduction[J]. Annual Review of Resource Economics, 2019, 11: 399-418.
 \item REYERS B, BIGGS R, CUMMING G S, et al. Getting the measure of ecosystem services: a social-ecological approach[J]. Frontiers in Ecology and the Environment, 2013, 11(5): 268-273.
+\item D'ATH J, THOMAS G. Prediction markets for nature-related risk: a mechanism for outcome-based validation and forward-looking governance[R/OL]. 2026[2026-12-15]. \url{https://www.eticanews.it/wp-content/uploads/2026/02/Prediction-markets-nature-related-risks-1.pdf}.
+\item ROULSTON M S, KAIVANTO K. Can expert prediction markets forecast climate-related risks?[J]. Bulletin of the American Meteorological Society, 2024, 105(10): E1898-E1914. DOI: 10.1175/bams-d-24-0135.1.
+\item ROULSTON M S, KAIVANTO K. Joint-outcome prediction markets for climate risks[J]. PLoS ONE, 2024, 19(8): e0309164. DOI: 10.1371/journal.pone.0309164.
+\item BROWN P T. Improvement of daily temperature forecasts from a prediction market[EB/OL]. EarthArXiv, 2026[2026-12-15]. DOI: 10.31223/x5522d.
+\item CROSIER A W. Prediction markets beat the weather forecast on tomorrow's high temperature[EB/OL]. arXiv:2609.23969, 2026[2026-12-15]. \url{https://arxiv.org/abs/2609.23969}.
+\item KAGAN N, BAIOCCHI R. Calibration in prediction markets: theory and evidence[R/OL]. Kalshi Research, 2026[2026-12-15]. \url{https://kalshi.com/research/publications/calibration}.
+\item SCHURER A P, MANN M E, HAWKINS E, et al. Importance of the pre-industrial baseline for likelihood of exceeding Paris goals[J]. Nature Climate Change, 2017, 7(8): 563-567. DOI: 10.1038/nclimate3345.
+\item MANRIQUE-SUÑÉN A, GONZÁLEZ-REVIRIEGO N, TORRALBA V, et al. Choices in the verification of S2S forecasts and their implications for climate services[J]. Monthly Weather Review, 2020, 148(10): 3995-4008. DOI: 10.1175/mwr-d-20-0067.1.
+\item VÁRI Á, KOZMA Z, PATAKI B, et al. Disentangling the ecosystem service 'flood regulation': mechanisms and relevant ecosystem condition characteristics[J]. AMBIO, 2022, 51(8): 1855-1870. DOI: 10.1007/s13280-022-01708-0.
+\item WILKS D S. Sampling distributions of the Brier score and Brier skill score under serial dependence[J]. Quarterly Journal of the Royal Meteorological Society, 2010, 136(653): 2109-2118. DOI: 10.1002/qj.709.
+\item FERRO C A T. Comparing probabilistic forecasting systems with the Brier score[J]. Weather and Forecasting, 2007, 22(5): 1076-1088. DOI: 10.1175/waf1034.1.
+\item RILEY R D, ENSOR J, SNELL K I E, et al. Minimum sample size for external validation of a clinical prediction model with a binary outcome[J]. Statistics in Medicine, 2021, 40(19): 4230-4251. DOI: 10.1002/sim.9025.
+\item BERZAGHI F, CHAMI R, COSIMANO T, et al. Financing conservation by valuing carbon services produced by wild animals[J]. Proceedings of the National Academy of Sciences, 2022, 119(22): e2120426119. DOI: 10.1073/pnas.2120426119.
 \end{references}
 
 

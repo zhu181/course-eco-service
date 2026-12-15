@@ -24,7 +24,7 @@ The market price of a binary contract, interpreted as the (risk-neutral, fee-and
 
 ## Bracket ladder
 
-A family of mutually exclusive, collectively exhaustive contracts on a single continuous physical quantity (e.g. global temperature anomaly in 0.05 °C bins). The **implied distribution** over the quantity is obtained by interpolating the ladder's boundary probabilities, not by reading a single price.
+A family of mutually exclusive, collectively exhaustive contracts on a single continuous physical quantity (e.g. global temperature anomaly in 0.05 °C bins). The **implied distribution** is the discrete bucket-mass distribution read from the ladder's adjusted prices (with normalization or monotonicity enforcement where needed), not by reading a single price and not by interpolating a continuous density. This project deliberately does not interpolate: bucket width is itself information, and interpolation would smooth away disagreement between buckets and flatter calibration.
 
 ## Identifiability of WTP
 
@@ -68,7 +68,7 @@ The reference period used by NASA's GISTEMP global temperature series is **1951�
 
 ## Commensurability protocol
 
-The set of explicit transformations needed before probabilities about the same physical quantity from different platforms can be compared: baseline conversion, window alignment, index mapping, and mapping between a bracket ladder and a continuous forecast. The project treats this protocol as one of its methodological contributions.
+The set of explicit transformations needed before probabilities about the same physical quantity from different platforms can be compared: baseline conversion, window alignment, index mapping, and distribution-form alignment (placing a continuous forecast onto the ladder's discrete buckets, or mapping bucket masses across different bucket grids, without unearned interpolation). Individual transformations have precedents in the literature; the project treats the combination as an explicit, auditable protocol and quantifies the cost of skipping it.
 
 ## Dirichlet-multinomial smoothing
 
@@ -80,7 +80,7 @@ A resampling scheme that draws whole contiguous blocks of observations instead o
 
 ## Statistical power of a calibration test
 
-The probability that a test detects a given size of miscalibration at a given sample size. Here the independent unit is the **month** (about 30), not the contract leg (about 180); treating legs as independent overstates power roughly sixfold. With the measured noise floor (sigma about 0.49), 30 months can only rule out a gross shift of roughly 20 percentage points on the main bucket and cannot detect a 5-point shift on a low-probability leg.
+The probability that a test detects a given size of miscalibration at a given sample size. Here the independent unit is the **month** (N=30), not the contract leg (about 180); treating legs as independent overstates power roughly sixfold. The measured month-level paired-difference noise floor is σ=0.492 (market vs persistence) and σ=0.408 (market vs climatology). With N=30, the design can only rule out a gross shift of greater than 20 percentage points on the main bucket and cannot detect a 5-point shift on a low-probability bucket; the public power table gives minimum detectable effects by effect size.
 
 ## Shadow price
 

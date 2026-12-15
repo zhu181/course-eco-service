@@ -11,7 +11,7 @@
 - **[L]** 文献/官方文档/公开网页：本次通过 OpenAlex、magpie 网页检索、下载 PDF 读取；未逐条复核全文的会单独注明“摘要级/题录级”
 - **[P]** 我方提议/判断/建议措辞
 
-**检索边界**：[L] 以英文同行评审文献为主，纳入高可信机构报告与预印本并标注等级；覆盖预测市场与校准、气候季节预报验证、生态/自然资本核算、反身性与保险金融四域；中文文献仅作补充。不做 PRISMA 系统综述，目标约 20–35 篇核心文献。部分出版商页面（Nature 跳转、ScienceDirect 403、Semantic Scholar 429）不可达，相关文献主要依据 DOI/OpenAlex 元数据与摘要；关键预印本（Brown 2026、Crosier 2026）、白皮书（Thomas & d'Ath 2026）与 Roulston & Kaivanto (2024b) 读取了全文。
+**检索边界**：[L] 以英文同行评审文献为主，纳入高可信机构报告与预印本并标注等级；覆盖预测市场与校准、气候季节预报验证、生态/自然资本核算、反身性与保险金融四域；中文文献仅作补充。不做 PRISMA 系统综述，目标约 20–35 篇核心文献。部分出版商页面（Nature 跳转、ScienceDirect 403、Semantic Scholar 429）不可达，相关文献主要依据 DOI/OpenAlex 元数据与摘要；关键预印本（Brown 2026、Crosier 2026）、白皮书（d'Ath & Thomas 2026）与 Roulston & Kaivanto (2024b) 读取了全文。
 
 ---
 
@@ -19,22 +19,22 @@
 
 | 创新点 | 你的主张（`presentation.md`） | 最接近先例 | 三层判定 | 新颖性风险 | 建议 |
 |---|---|---|---|---|---|
-| **P1 通约协议** | 基线/窗口/指数/分布形态四件事显式声明；价格→隐含分布（不插值）→校准（带样本量边界）→情景加权→价值区间 | Schurer 2017；Manrique-Suñén 2020；Brown 2026；Thomas & d'Ath 2026 | 四要素各有充分**组件先例**；合并为面向“预测市场→ES 估值”的协议未检到**直接先例** | **中高**（若主张“首次提出通约/可比性”）；**中**（若限定为四要素协议） | 放弃“首次发现口径影响结论”式主张，改说“把分散的口径选择合并为可审计协议” |
+| **P1 通约协议** | 基线/窗口/指数/分布形态四件事显式声明；价格→隐含分布（不插值）→校准（带样本量边界）→情景加权→价值区间 | Schurer 2017；Manrique-Suñén 2020；Brown 2026；d'Ath & Thomas 2026 | 四要素各有充分**组件先例**；合并为面向“预测市场→ES 估值”的协议未检到**直接先例** | **中高**（若主张“首次提出通约/可比性”）；**中**（若限定为四要素协议） | 放弃“首次发现口径影响结论”式主张，改说“把分散的口径选择合并为可审计协议” |
 | **P2 功效表与噪声下限** | 独立单位是月 N=30 不是≈180 腿；实测噪声 0.492/0.408；只能排除 >20pp 系统失准；不插值 | Wilks 2010；Ferro 2007；Riley 2021；Brown 2026；Kagan & Baiocchi 2026 | 统计工具全是成熟**组件先例**；“月级+实测噪声+公开功效表”未检到直接先例 | **中**（方法不新，应用与边界主张是增量） | 明确“不提出新检验统计量”，贡献是功效边界与反过度声明 |
-| **P3 接口地图与终止条件** | 十族 A–J、三道闸门；只有 J 闭合；F 族 0 命中；A/C 终止；G 仅样板 | Thomas & d'Ath 2026（概念）；Roulston & Kaivanto 2024a（气候市场）；Harrison 2018；Barton 2017 | 概念层有**直接先例**（白皮书，未同行评审）；十族三闸门+终止条件+否定证据未检到直接先例 | **高**（若说“首次提出用预测市场做自然风险/生态估值”）；**中**（限定为系统接口地图） | 必须正面引用并区分 Thomas & d'Ath 2026；把自己的新意压在“地图+闸门+真实平台否定证据” |
+| **P3 接口地图与终止条件** | 十族 A–J、三道闸门；只有 J 闭合；F 族 0 命中；A/C 终止；G 仅样板 | d'Ath & Thomas 2026（概念）；Roulston & Kaivanto 2024a（气候市场）；Harrison 2018；Barton 2017 | 概念层有**直接先例**（白皮书，未同行评审）；十族三闸门+终止条件+否定证据未检到直接先例 | **高**（若说“首次提出用预测市场做自然风险/生态估值”）；**中**（限定为系统接口地图） | 必须正面引用并区分 d'Ath & Thomas 2026；把自己的新意压在“地图+闸门+真实平台否定证据” |
 | **P4 两本账与反身性** | 预测/预期/反身三种读数；Δ=[V(e)−V(s)]+R(e)；P1–P4；只估计信念分量 | Roulston & Kaivanto 2024b（circularity）；MacKenzie 2006；Beckert 2016；Nechepurenko 2026；Maechler & Boisvert 2023；Kousky 2019/2024 | 理论/相邻先例强；特定“生态系统服务两本账”框架未检到直接先例 | **中**（概念综合）；若声称实证识别则**高** | 只作概念/命题贡献，明确 R(e) 未识别；不要声称“首次发现反身性” |
 
 **总体判断 [P]**：四个点里，**没有一个是“完全新问题”**；真正可辩护的新颖性在“把现有组件装成一条可审计链，并用真实市场数据执行、报告边界和否定证据”。最需要主动引用和区分的三篇是：
 
-1. **Thomas & d'Ath (2026)**：已直接提出用 prediction markets 做 nature-related risk 的“outcome-based validation”，并给出 Forecast Fidelity Index（Brier/CRPS、基线预声明、block bootstrap CI、horizon 加权）。这是对 P1/P3 概念层最直接的白皮书先例（非同行评审、无真实市场实证、无 ES 货币化链）。
+1. **d'Ath & Thomas (2026)**：已直接提出用 prediction markets 做 nature-related risk 的“outcome-based validation”，并给出 Forecast Fidelity Index（Brier/CRPS、基线预声明、block bootstrap CI、horizon 加权）。这是对 P1/P3 概念层最直接的白皮书先例（非同行评审、无真实市场实证、无 ES 货币化链）。
 2. **Brown (2026, EarthArXiv 15351)**：用 ForecastEx 美国 24 站日最高温阶梯重建分布并做 CRPS/可靠性/校准斜率比较；已处理“阶梯→分布→校准/显著性”，直接压到 P1/P2。
 3. **Roulston & Kaivanto (2024b, PLoS ONE)**：明确讨论气候预测市场中的 circularity（预测↔减排政策），并把 joint-outcome 市场作为解法；直接相邻 P4 的“预测影响现实”机制。
 
 **最需要收窄的三处表述 [P]**（本次不改原文）：
 
-- `paper/draft.md:49` “而这恰是既有文献都未处理的部分”——过强；Brown 2026 已处理验证对齐/提前期，Thomas & d'Ath 2026 已处理自然风险预测市场与基线预声明。
+- `paper/draft.md:49` “而这恰是既有文献都未处理的部分”——过强；Brown 2026 已处理验证对齐/提前期，d'Ath & Thomas 2026 已处理自然风险预测市场与基线预声明。
 - `research/method-core-evidence.md:72` “把多腿互斥契约转成连续隐含分布的规范做法……仍缺少成熟文献”——需更新：2026 年已有 Brown 2026（PAVA 单调化、不插值）与 Crosier 2026（档内均匀铺开）两篇预印本；可写“同行评审的成熟文献仍薄”，不能写“仍缺少”。
-- 任何“首次提出用预测市场服务自然风险/生态估值”的表述——已被 Thomas & d'Ath 2026（概念）与 Roulston & Kaivanto 2024a（气候市场）覆盖；改为“首个用真实市场数据系统检验十类 ES 接口并报告终止条件与否定证据的研究”。
+- 任何“首次提出用预测市场服务自然风险/生态估值”的表述——已被 d'Ath & Thomas 2026（概念）与 Roulston & Kaivanto 2024a（气候市场）覆盖；改为“首个用真实市场数据系统检验十类 ES 接口并报告终止条件与否定证据的研究”。
 
 ---
 
@@ -61,7 +61,7 @@
 
 - magpie-web-search：`magpie-web-search__web_search` / `web_fetch`（经 `mcp__magpie__run_code` 批量调用）
 - OpenAlex API：`https://api.openalex.org/works?search=...&per_page=...&select=title,publication_year,doi,cited_by_count,primary_location`；DOI 取摘要脚本在 `C:\Users\30922\AppData\Local\Temp\oa_fetch.py`（本机临时文件）
-- 下载并读取 PDF：Thomas & d'Ath 2026 白皮书；Brown 2026（EarthArXiv 15351）；Crosier 2026（arXiv:2609.23969）；Roulston & Kaivanto 2024b（PLoS ONE 网页全文）
+- 下载并读取 PDF：d'Ath & Thomas 2026 白皮书；Brown 2026（EarthArXiv 15351）；Crosier 2026（arXiv:2609.23969）；Roulston & Kaivanto 2024b（PLoS ONE 网页全文）
 - 失败通道：Semantic Scholar API 返回 HTTP 429；Nature 文章跳转登录；ScienceDirect 部分页面 403；ResearchGate 超时
 
 **代表性检索式 [L/P]**：
@@ -90,7 +90,7 @@
 
 ### 3.2 现有研究怎么体现
 
-**直接先例**：**未检到**把“基线/窗口/指数/分布形态”四要素合并成一套面向“预测市场→生态系统服务估值”的显式协议，并用量化表（12/12 错配、六倍功效差）检验的同行评审研究。最接近的直接概念先例是 Thomas & d'Ath (2026) 的 **Forecast Fidelity Index (FFI)** [L-全文]：要求 baseline 事前声明并版本锁定（事件率→climatology；状态量→persistence/no-change；政策结果→historical enactment frequency；或当前 approved method），并用 Brier/CRPS、reliability diagram、block bootstrap CI、horizon 加权来组织验证。但它是 42 页白皮书（非同行评审），未提出四要素 ES 协议，也未做真实市场实证。
+**直接先例**：**未检到**把“基线/窗口/指数/分布形态”四要素合并成一套面向“预测市场→生态系统服务估值”的显式协议，并用量化表（12/12 错配、六倍功效差）检验的同行评审研究。最接近的直接概念先例是 d'Ath & Thomas (2026) 的 **Forecast Fidelity Index (FFI)** [L-全文]：要求 baseline 事前声明并版本锁定（事件率→climatology；状态量→persistence/no-change；政策结果→historical enactment frequency；或当前 approved method），并用 Brier/CRPS、reliability diagram、block bootstrap CI、horizon 加权来组织验证。但它是 42 页白皮书（非同行评审），未提出四要素 ES 协议，也未做真实市场实证。
 
 **组件先例（四要素逐项）**：
 
@@ -111,17 +111,17 @@
   1. **Schurer et al. (2017)**：证明基线选择能把同一情景的概率结论从 61% 改到 88%——你四要素中“基线”的最强证据。
   2. **Manrique-Suñén et al. (2020)**：验证设置选择对评分和气候服务解释的影响——你“窗口/验证口径”的直接方法论先例。
   3. **Brown (2026)**：阶梯价格→单调分布→CRPS/可靠性/校准斜率，并做跨系统对齐——同时压到 P1 的“分布形态/窗口”和 P2。
-  4. （概念层必引）**Thomas & d'Ath (2026)**：FFI 的 baseline 预声明与版本锁定。
+  4. （概念层必引）**d'Ath & Thomas (2026)**：FFI 的 baseline 预声明与版本锁定。
 
 ### 3.4 建议措辞
 
 **中文（答辩/引言）**：
 
-> 既有研究已经分别证明：基线选择会改变气候概率结论（Schurer et al., 2017），验证窗口与提前期会改变评分（Manrique-Suñén et al., 2020），指数定义会改变服务机制的识别（Vári et al., 2022），分布重建方式也会影响概率解释（Brown, 2026; Crosier, 2026）。本文不主张首次发现这些口径效应；我们的增量是把它们合并为四项显式声明，并嵌入从市场价格到服务价值区间的可审计链。据检索，尚无同行评审研究给出面向预测市场—生态系统服务估值接口的同类协议；Thomas & d'Ath (2026) 的 FFI 在基线预声明与版本锁定上已有相近要求，但未覆盖四项要素及 ES 服务层。
+> 既有研究已经分别证明：基线选择会改变气候概率结论（Schurer et al., 2017），验证窗口与提前期会改变评分（Manrique-Suñén et al., 2020），指数定义会改变服务机制的识别（Vári et al., 2022），分布重建方式也会影响概率解释（Brown, 2026; Crosier, 2026）。本文不主张首次发现这些口径效应；我们的增量是把它们合并为四项显式声明，并嵌入从市场价格到服务价值区间的可审计链。据检索，尚无同行评审研究给出面向预测市场—生态系统服务估值接口的同类协议；d'Ath & Thomas (2026) 的 FFI 在基线预声明与版本锁定上已有相近要求，但未覆盖四项要素及 ES 服务层。
 
 **英文（paper 句式）**：
 
-> Prior work has shown that baseline choice, verification window, index definition, and distribution reconstruction each change probabilistic conclusions (Schurer et al., 2017; Manrique-Suñén et al., 2020; Vári et al., 2022; Brown, 2026). We do not claim these individual effects as new. Our contribution is to consolidate them into four explicit declarations and embed them in an auditable chain from market prices to ecosystem-service value intervals. To our knowledge, no peer-reviewed study provides a comparable four-element commensuration protocol at the prediction-market/ecosystem-service interface; Thomas & d'Ath's (2026) Forecast Fidelity Index also requires pre-declared and version-locked baselines, but does not address the four-element service-valuation chain.
+> Prior work has shown that baseline choice, verification window, index definition, and distribution reconstruction each change probabilistic conclusions (Schurer et al., 2017; Manrique-Suñén et al., 2020; Vári et al., 2022; Brown, 2026). We do not claim these individual effects as new. Our contribution is to consolidate them into four explicit declarations and embed them in an auditable chain from market prices to ecosystem-service value intervals. To our knowledge, no peer-reviewed study provides a comparable four-element commensuration protocol at the prediction-market/ecosystem-service interface; d'Ath & Thomas's (2026) Forecast Fidelity Index also requires pre-declared and version-locked baselines, but does not address the four-element service-valuation chain.
 
 ### 3.5 答辩问答
 
@@ -155,7 +155,7 @@
 - **两系统比较与显著性**：Ferro (2007) 比较二元事件概率预报的 Brier score，提出考虑集合大小影响的估计量与置信区间 [L-摘要]。DelSole & Tippett (2014) 指出，比较两个预报系统时常用显著性检验若用共同样本/观测而未计样本估计相关性会失效，检验偏向“无差异”，偏差可由少量参数刻画 [L-摘要]。Ferro & Fricker (2012) 指出标准 Brier 分解在大样本下有偏（reliability 高估、uncertainty 低估、resolution 可高/低估），提出小偏差新分解 [L-摘要]。
 - **样本量与校准精度**：Riley et al. (2021) 讨论二分类预测模型外部验证的最小样本量，目标是精确估计 calibration（O/E、校准斜率）、discrimination（C-statistic）与 clinical utility（net benefit），指出现有验证研究样本普遍太小 [L-摘要]。这是“为校准指定精度反推样本量”的最直接一般统计先例。
 - **预测市场校准的实证**：Page & Clemen (2012) 用大样本交易价显示，距离到期时间越长 favorite-longshot bias 越强，短期限校准较好、长期限偏差 [L-摘要]。Kagan & Baiocchi (2026) 用 Kalshi 2021–2026 年全量 2,324,833 个市场、11 类，发现聚合上临近结算时校准极好；校准随交易量、独立交易者数近单调改善；高关注类别（Economics）优于信息发现期短的类别（Mentions）；首次用“事件实际发生时间”而非 closing timestamp 重标到期时间，改善了 Sports/Elections 校准 [L-摘要/网页]。Brown (2026) 报告 market ladder 的 reliability mean abs diff 0.027、logistic calibration slope 1.23 [1.19,1.27]（favorite-longshot 方向），集合系统 slope<1、过度自信；用 7-day block bootstrap 1,000 次、Holm 校正 25 个 series [L-全文]。
-- **白皮书层面的验证协议**：Thomas & d'Ath (2026) 的 FFI 用 Brier/CRPS、reliability diagram、resolved markets 的 block bootstrap 95% CI，并设最低流动性、参与人数、已结算市场数门槛；提出 horizon-weighted 汇总 [L-全文]。
+- **白皮书层面的验证协议**：d'Ath & Thomas (2026) 的 FFI 用 Brier/CRPS、reliability diagram、resolved markets 的 block bootstrap 95% CI，并设最低流动性、参与人数、已结算市场数门槛；提出 horizon-weighted 汇总 [L-全文]。
 - **其他可借用技术（补充）**：Arnold et al. (2023) 的序贯 e-value 校准检验；Strähl & Ziegel (2017) 的 cross-calibration；Mason (2004) 对气候学参考标准的讨论（补充题录）。
 
 **这对你的定位意味着什么 [P]**：
@@ -210,7 +210,7 @@
 
 **直接先例（概念层）**：
 
-- **Thomas & d'Ath (2026)** [L-全文]：直接把 prediction markets 用于 **nature-related risk / outcome-based validation**。它提出把“测什么”转向“结果是否发生”，用 FFI 做可证伪的绩效问责，并给出用例：巴西 Cerrado 农林恢复、沿海生态系统风险的贷款敞口、biodiversity credit 诚信（长期生物多样性结果合约 + θ=0.75 发行阈值）、保险创新（CFAN/Arbol 参数保险，连接到 mangrove integrity / forest cover / soil health）、IPLC 参与与 FPIC/CARE。也提到监管障碍（CFTC/MiFID II、操纵/利益冲突、开发商或发行方押自己）并明确“prediction market outcomes must be treated as informational inputs, not substitutes for democratic deliberation, policy accountability, or scientific judgement”。**它没有**：十族系统地图、三道闸门、终止条件、真实平台的 F 族零命中检索与阳性对照、J 族的 ES 损害链实证。它是**概念/项目设计层最直接先例**（非同行评审、42 页白皮书）。
+- **d'Ath & Thomas (2026)** [L-全文]：直接把 prediction markets 用于 **nature-related risk / outcome-based validation**。它提出把“测什么”转向“结果是否发生”，用 FFI 做可证伪的绩效问责，并给出用例：巴西 Cerrado 农林恢复、沿海生态系统风险的贷款敞口、biodiversity credit 诚信（长期生物多样性结果合约 + θ=0.75 发行阈值）、保险创新（CFAN/Arbol 参数保险，连接到 mangrove integrity / forest cover / soil health）、IPLC 参与与 FPIC/CARE。也提到监管障碍（CFTC/MiFID II、操纵/利益冲突、开发商或发行方押自己）并明确“prediction market outcomes must be treated as informational inputs, not substitutes for democratic deliberation, policy accountability, or scientific judgement”。**它没有**：十族系统地图、三道闸门、终止条件、真实平台的 F 族零命中检索与阳性对照、J 族的 ES 损害链实证。它是**概念/项目设计层最直接先例**（非同行评审、42 页白皮书）。
 - **Roulston & Kaivanto (2024a, BAMS)** [L-摘要/网页]：分析过去 5 年 **24 个气候相关预测市场**——英国月温度/降雨、ENSO 指数、大西洋飓风活动、英国小麦单产；期限 2–12 个月；专家/团队受邀、无报名费但绩效现金奖励；AMM 解决低活跃问题；论证市场聚合信息可产生概率预报、价格在条件下可解释为概率 [L]。这覆盖了你 J 族“温度阶梯”之外的多类气候市场，但它做的是**风险预测**，没有接生态系统服务估值/损害函数。
 - **Roulston & Kaivanto (2024b, PLoS ONE)** [L-全文]：提出 joint-outcome 市场处理“预测↔减排政策”的 circularity；测试英国月降雨/温度市场；指出长期预报存在信息不对称（用户无法用历史记录判断提供者能力）[L]。是 P4 的直接理论相邻，也是 P3 的“市场设计”组件。
 - **Hsu (2011)** [L-摘要，补充题录]：较早提出用 prediction market 组织气候科学、产生更可信的气候评估；偏政策提议，不是 ES 估值实证。
@@ -224,19 +224,19 @@
 - **F 族/服务定价与合约**：Carriquiry & Osgood (2011) 建立“投入选择—概率季节预报—保险”模型，指出预报可能削弱保险，但适当设计合约可产生协同 [L-摘要]；Coughlan de Perez et al. (2015) 讨论 forecast-based financing：DRR 传统偏长期预防/灾后响应，极端天气预报到灾害之间的窗口可用于提前行动，但存在障碍 [L-摘要]。这两篇是你 F 族“服务定价/合约接口”的相邻先例，但它们不是预测市场价格，也不自己做平台事件检索。
 - **气候风险平台与不确定性**：Dawkins et al. (2023) 指出气候风险平台需在 hazard 数据源、exposure、vulnerability 间做选择，选择有主观性，应评估替代方案与敏感性 [L-摘要]。可支撑“接口地图必须显式列出选择与终止条件”。
 
-**邻近可借用**：Wong et al. (2014) 关于生态特征→最终服务的数据缺口与 benefit transfer 有效性 [L-摘要]；Dawkins et al. (2023) 的平台选择与敏感性 [L-摘要]；Plummer (2009) 的 benefit transfer 陷阱 [L-摘要]；Thomas & d'Ath (2026) 的 IPLC/FPIC、数据主权/伦理讨论 [L-全文]。
+**邻近可借用**：Wong et al. (2014) 关于生态特征→最终服务的数据缺口与 benefit transfer 有效性 [L-摘要]；Dawkins et al. (2023) 的平台选择与敏感性 [L-摘要]；Plummer (2009) 的 benefit transfer 陷阱 [L-摘要]；d'Ath & Thomas (2026) 的 IPLC/FPIC、数据主权/伦理讨论 [L-全文]。
 
 ### 5.3 判定、风险与最接近文献
 
 - **三层判定**：
-  - **直接先例（概念）**：Thomas & d'Ath (2026) 的 nature-related risk prediction markets；Roulston & Kaivanto (2024a) 的 24 个气候市场（但不接 ES 估值）。
+  - **直接先例（概念）**：d'Ath & Thomas (2026) 的 nature-related risk prediction markets；Roulston & Kaivanto (2024a) 的 24 个气候市场（但不接 ES 估值）。
   - **组件先例**：ES 方法选择/信息缺口（Harrison 2018、Barton 2017、Turner 2010）；雨洪避免损害成本（Gallay 2021、Vári 2022）；热健康损害函数（Botzen 2020）；预报触发金融/保险（Carriquiry & Osgood 2011、Coughlan de Perez 2015）；温度市场分布（Brown 2026、Crosier 2026）。
   - **“十族接口地图 + 三道闸门 + 每族终止条件 + 真实平台否定证据（F 族 0 命中含阳性对照）”**：**未检到直接先例**。
 - **新颖性风险**：
-  - 若主张“首次提出用预测市场做自然风险/生态估值”——**高风险**，Thomas & d'Ath 2026（甚至 Roulston 2024a 的气候市场）已在概念层覆盖。
+  - 若主张“首次提出用预测市场做自然风险/生态估值”——**高风险**，d'Ath & Thomas 2026（甚至 Roulston 2024a 的气候市场）已在概念层覆盖。
   - 若限定为“首个系统化、经验执行、带终止条件的预测市场—ES 接口可测性地图”——**中高/中**；风险取决于你是否把“终止条件/否定证据”写足，因为这是白皮书没有的。
 - **最接近的 3 篇**：
-  1. **Thomas & d'Ath (2026)**：概念上最接近；必须引用并明确差异（白皮书 vs 系统地图+实证；FFI vs 十族三闸门+终止条件）。
+  1. **d'Ath & Thomas (2026)**：概念上最接近；必须引用并明确差异（白皮书 vs 系统地图+实证；FFI vs 十族三闸门+终止条件）。
   2. **Roulston & Kaivanto (2024a)**：最接近的气候预测市场实证（24 个市场）；但只做风险预测，不接 ES 估值。
   3. **Harrison et al. (2018)**（或 Barton et al. 2017）：ES 方法选择/信息缺口的相邻框架；说明“选择方法”本身有先例，你的新意在“用真实价格数据把可测性变成可证伪闸门”。
 
@@ -244,15 +244,15 @@
 
 **中文**：
 
-> 预测市场已被提议用于气候结果与自然相关风险的预测和验证（Hsu, 2011; Roulston & Kaivanto, 2024a, 2024b; Thomas & d'Ath, 2026），生态系统服务评估也已有方法选择框架与信息缺口研究（Turner et al., 2010; Barton et al., 2017; Harrison et al., 2018）。本文不主张首次提出“用预测市场服务自然风险或生态估值”；我们的增量是给出十族接口的可测性地图、三条闸门与终止条件，并用真实平台检索与案例执行它，报告 F 族零命中（含阳性对照）以及 A/C/G 族的部分闭合与终止边界。据检索，未见同类系统化接口地图与终止规则；Thomas & d'Ath (2026) 的白皮书在概念上最接近，但未做真实市场执行与否定证据。
+> 预测市场已被提议用于气候结果与自然相关风险的预测和验证（Hsu, 2011; Roulston & Kaivanto, 2024a, 2024b; d'Ath & Thomas, 2026），生态系统服务评估也已有方法选择框架与信息缺口研究（Turner et al., 2010; Barton et al., 2017; Harrison et al., 2018）。本文不主张首次提出“用预测市场服务自然风险或生态估值”；我们的增量是给出十族接口的可测性地图、三条闸门与终止条件，并用真实平台检索与案例执行它，报告 F 族零命中（含阳性对照）以及 A/C/G 族的部分闭合与终止边界。据检索，未见同类系统化接口地图与终止规则；d'Ath & Thomas (2026) 的白皮书在概念上最接近，但未做真实市场执行与否定证据。
 
 **英文**：
 
-> Prediction markets have been proposed for forecasting and validating climate and nature-related risks (Hsu, 2011; Roulston & Kaivanto, 2024a, 2024b; Thomas & d'Ath, 2026), and ecosystem-service assessment already has method-selection and information-gap frameworks (Turner et al., 2010; Barton et al., 2017; Harrison et al., 2018). We do not claim to be first to propose prediction markets for nature-related risk. Our contribution is a systematic ten-family interface map with three gates and explicit termination conditions, executed against real platforms, reporting the zero-hit F family with a positive control and the partial closure/termination of A, C, and G. To our knowledge, no comparable systematic interface map with termination rules exists; Thomas & d'Ath's (2026) whitepaper is the closest conceptual precedent but does not provide real-market execution or negative evidence.
+> Prediction markets have been proposed for forecasting and validating climate and nature-related risks (Hsu, 2011; Roulston & Kaivanto, 2024a, 2024b; d'Ath & Thomas, 2026), and ecosystem-service assessment already has method-selection and information-gap frameworks (Turner et al., 2010; Barton et al., 2017; Harrison et al., 2018). We do not claim to be first to propose prediction markets for nature-related risk. Our contribution is a systematic ten-family interface map with three gates and explicit termination conditions, executed against real platforms, reporting the zero-hit F family with a positive control and the partial closure/termination of A, C, and G. To our knowledge, no comparable systematic interface map with termination rules exists; d'Ath & Thomas's (2026) whitepaper is the closest conceptual precedent but does not provide real-market execution or negative evidence.
 
 ### 5.5 答辩问答
 
-- **“Thomas & d'Ath 已经提出用预测市场做自然风险，你的贡献还剩什么？”** 他们提出机制与 FFI、列用例与监管挑战，但没有十族系统筛选、没有三闸门/终止条件、没有真实平台检索（F 族 0 命中+阳性对照）、没有把 J 族温度分布接到健康损害与降温服务的数值链。我们是“概念审计/可行性地图+实证否定证据”，不是“首次提出”。
+- **“d'Ath & Thomas 已经提出用预测市场做自然风险，你的贡献还剩什么？”** 他们提出机制与 FFI、列用例与监管挑战，但没有十族系统筛选、没有三闸门/终止条件、没有真实平台检索（F 族 0 命中+阳性对照）、没有把 J 族温度分布接到健康损害与降温服务的数值链。我们是“概念审计/可行性地图+实证否定证据”，不是“首次提出”。
 - **“F 族 0 命中能证明什么？”** 不能证明永远没有；它是在明确检索边界（24 条词、400 个去重事件、平台/时间范围）下的当时证据。阳性对照（鸡蛋价格阶梯单事件 >32 万美元成交）说明不是平台不能做阶梯，而是该主题当时没有市场。这个限定必须每次都说。
 - **“为什么只有 J 族闭合？”** 因为要同时过三道闸门：真值可重放、价格有信息、能撑起服务链。J 族恰好有日最高温市场 + 高温健康损害函数；A 族缺分母，C 族缺损失函数，G 族缺事件前读法且嵌套单调性 9/16 违反。其余族停在更早的闸门。
 - **“要不要加第四闸门‘服务面积可定义’？”** 这是合理讨论（`paper/presentation.md:165` 已列开放问题）。A 族的分母失败正说明它可能是 gate 3 的前置条件；若加，建议作为 gate 3 的子条件（“服务量/面积可定义”）而不是另立第四闸门，并对十族重新过一遍以保持一致。
@@ -298,7 +298,7 @@
 4. **自然资本核算的表演性/执行落差**：
    - **Maechler & Boisvert (2023)**：自然资本核算把自然当资产估值；支持者与批评者都 speculate 其承诺；愿景与执行持续脱节，存在技术/概念/本体障碍；直接连接 performativity 与自然资本核算 [L-摘要]。这是把“反身性”从金融/预测市场迁移到自然资本/ES 的最接近桥梁。
    - **Reyers et al. (2013)**：社会—生态共生产框架 [L-摘要]；与“反身性生态系统服务”相邻，但你的区别是把**共同预期本身**作为因果输入（经保险/投资/政策），而不仅是社会与生态的互动。
-   - **Thomas & d'Ath (2026)** [L-全文]：明确预测市场结果是 informational inputs，不能替代民主审议、政策问责或科学判断——可作为规范边界的支持，但不是反身性理论。
+   - **d'Ath & Thomas (2026)** [L-全文]：明确预测市场结果是 informational inputs，不能替代民主审议、政策问责或科学判断——可作为规范边界的支持，但不是反身性理论。
 
 ### 6.3 判定、风险与最接近文献
 
@@ -333,7 +333,7 @@
 
 ### 7.1 最接近的 5 篇必读（按“对你威胁/有用程度”排序）
 
-1. **Thomas & d'Ath (2026)**，*Prediction Markets for Nature-Related Risk: A Mechanism for Outcome-Based Validation and Forward-Looking Governance*（白皮书，42 页）
+1. **d'Ath & Thomas (2026)**，*Prediction Markets for Nature-Related Risk: A Mechanism for Outcome-Based Validation and Forward-Looking Governance*（白皮书，42 页）
    - 为什么必读：直接提出 nature-related risk prediction markets + FFI + 自然资本用例；是你 P1/P3 最直接的概念先例。必须引用并区分。
    - 边界：非同行评审；无真实市场实证；无十族三闸门/终止条件；无 ES 货币化链；无两本账。
 2. **Brown (2026)**，*Improvement of Daily Temperature Forecasts from a Prediction Market*（EarthArXiv 15351，preprint）
@@ -349,17 +349,17 @@
    - 为什么必读：2,324,833 个 Kalshi 市场的大规模校准证据；你 P2 的“市场校准可以很好”这一背景必须承认。
    - 边界：working paper；不涉及月度 ES 阶梯的功效边界；其“临近结算校准极好”与你的“只排除 >20pp”并不矛盾（样本/结算口径不同，需在文中说明）。
 
-### 7.2 建议修改（仅建议，本次未改）
+### 7.2 建议修改（查新阶段的建议；后续文档校准已按用户确认范围采纳）
 
-- `paper/draft.md:49`：“而这恰是既有文献都未处理的部分” → 建议改为“同行评审文献中尚未见把这一完整链条用于生态系统服务估值的研究；近期的相关预印本与白皮书分别处理了验证对齐、自然风险预测市场与市场校准等局部问题（Brown, 2026; Thomas & d'Ath, 2026; Kagan & Baiocchi, 2026）。”
+- `paper/draft.md:49`：“而这恰是既有文献都未处理的部分” → 建议改为“同行评审文献中尚未见把这一完整链条用于生态系统服务估值的研究；近期的相关预印本与白皮书分别处理了验证对齐、自然风险预测市场与市场校准等局部问题（Brown, 2026; d'Ath & Thomas, 2026; Kagan & Baiocchi, 2026）。”
 - `research/method-core-evidence.md:72`：更新“仍缺少成熟文献”的判断；建议写“2026 年已有 Brown (2026) 与 Crosier (2026) 两篇预印本给出阶梯→分布的具体做法；同行评审的成熟文献仍薄，且尚无研究把它接到 ES 服务估值链”。
-- `paper/draft.md:412-420`（§5.1）：在现有比较对象（Wolfers & Zitzewitz；预测市场气候研究；Berzaghi 等外部碳价估值；NCAVES/SEEA）之间/之后，补入 Thomas & d'Ath (2026)、Brown (2026)、Crosier (2026)、Roulston & Kaivanto (2024a,b)、Kagan & Baiocchi (2026)，并明确你的增量是“链+功效表+十族地图/终止条件+否定证据”，不是“首次连接价格与生态价值”。
+- `paper/draft.md:412-420`（§5.1）：在现有比较对象（Wolfers & Zitzewitz；预测市场气候研究；Berzaghi 等外部碳价估值；NCAVES/SEEA）之间/之后，补入 d'Ath & Thomas (2026)、Brown (2026)、Crosier (2026)、Roulston & Kaivanto (2024a,b)、Kagan & Baiocchi (2026)，并明确你的增量是“链+功效表+十族地图/终止条件+否定证据”，不是“首次连接价格与生态价值”。
 - `paper/presentation.md`：若出现“首次/空白/没人做”字样，建议统一改成“据我们检索，同行评审文献中未见……；最接近的是……但未……”。（本次未逐字核对全文，仅作风险提示）
 - `paper/draft.md` §2.2 / §4.6 的 F 族否定证据：建议加一句“该零命中是搜索时点与搜索边界下的证据，不能外推为不存在”，并保持阳性对照的说明。
 
 ### 7.3 哪些点可以继续做（研究空缺）[P]
 
-- **同行评审缺口**：把 Thomas & d'Ath (2026) 的白皮书概念与 Brown/Crosier 的市场分布方法，接成**同行评审的、带真实数据的 ES 估值链**，目前未见。
+- **同行评审缺口**：把 d'Ath & Thomas (2026) 的白皮书概念与 Brown/Crosier 的市场分布方法，接成**同行评审的、带真实数据的 ES 估值链**，目前未见。
 - **J 族的整季/多城市扩展**：现有 J 族是单城市/城市日示例；Brown 2026 有 24 站日温度市场，但没接健康损害；把两者接起来是可发表的增量。
 - **A 族的服务面积/资产存量分母**：这是明确终止条件；谁定义分母、如何审计，是 ES 核算与预测市场交叉的空白。
 - **P4 的 R(e) 识别**：保险渗透率/重新定价速度/政策反馈的外生变化，可能支持 P1–P4 的首次实证检验；目前是概念命题。
@@ -378,14 +378,14 @@
 4. **[L]** Weisheimer, A., & Palmer, T. N. (2014). On the reliability of seasonal climate forecasts. *Journal of the Royal Society Interface*, 11(96), 20131162. DOI: `10.1098/rsif.2013.1162`.（摘要级）
 5. **[L]** Brown, P. T. (2026). Improvement of Daily Temperature Forecasts from a Prediction Market. *EarthArXiv* preprint 15351.（preprint；读取全文；ForecastEx 24 站、PAVA 单调、CRPS/可靠性/校准斜率、block bootstrap）
 6. **[L]** Crosier, A. W. (2026). Prediction Markets Beat the Weather Forecast on Tomorrow's High Temperature. *arXiv*:2609.23969.（preprint；读取全文；Kalshi 7 城、档内均匀铺开、尾部几何衰减、流动性筛选）
-7. **[L]** Thomas, G., & d'Ath, J. (2026). Prediction Markets for Nature-Related Risk: A Mechanism for Outcome-Based Validation and Forward-Looking Governance. 白皮书，42 页. URL: `https://www.eticanews.it/wp-content/uploads/2026/02/Prediction-markets-nature-related-risks-1.pdf`.（非同行评审；PDF metadata 2025-10；读取全文）
+7. **[L]** d'Ath, J., & Thomas, G. (2026). Prediction Markets for Nature-Related Risk: A Mechanism for Outcome-Based Validation and Forward-Looking Governance. 白皮书，42 页. URL: `https://www.eticanews.it/wp-content/uploads/2026/02/Prediction-markets-nature-related-risks-1.pdf`.（非同行评审；PDF metadata 2025-10；SSRN DOI: `10.2139/ssrn.5881524`；读取全文）
 8. **[L]** La Notte, A., D'Amato, D., Mäkinen, H., Paracchini, M. L., Liquete, C., Egoh, B., Geneletti, D., & Crossman, N. D. (2016). Ecosystem services classification: A systems ecology perspective of the cascade framework. *Ecological Indicators*, 74, 392–402. DOI: `10.1016/j.ecolind.2016.11.030`.（摘要级）
 9. **[L]** Potschin-Young, M., Haines-Young, R., Görg, C., Heink, U., Jax, K., & Schleyer, C. (2017). Understanding the role of conceptual frameworks: Reading the ecosystem service cascade. *Ecosystem Services*, 29(Pt C), 428–440. DOI: `10.1016/j.ecoser.2017.05.015`.（摘要级）
 10. **[L]** Wong, C. P., Jiang, B., Kinzig, A. P., Lee, K. N., & Ouyang, Z. (2014). Linking ecosystem characteristics to final ecosystem services for public policy. *Ecology Letters*, 18(1), 108–118. DOI: `10.1111/ele.12389`.（摘要级）
 11. **[L]** Harrison, P. A., Dunford, R. W., Barton, D. N., et al. (2018). Selecting methods for ecosystem service assessment: A decision tree approach. *Ecosystem Services*, 29(Pt C), 481–498. DOI: `10.1016/j.ecoser.2017.09.016`.（摘要/highlights）
 12. **[L]** Turner, R. K., Morse-Jones, S., & Fisher, B. et al. (2010). Ecosystem valuation: A sequential decision support system and quality assessment issues. *Annals of the New York Academy of Sciences*, 1185(1), 79–101. DOI: `10.1111/j.1749-6632.2009.05280.x`.（题录/摘要级）
 13. **[L]** Barton, D. N., Kelemen, E., et al. (2017). (Dis)integrated valuation – Assessing the information gaps in ecosystem service appraisals for governance support. *Ecosystem Services*, 29(Pt C), 529–541. DOI: `10.1016/j.ecoser.2017.10.021`.（摘要级）
-14. **[L]** Kagan, D., & Baiocchi, G. (2026). [Kalshi market calibration]. Kalshi Research working paper, Aug 2026. URL: `https://kalshi.com/research/publications/calibration`.（working paper；摘要/网页级；2,324,833 markets）
+14. **[L]** Kagan, N., & Baiocchi, R. (2026). Calibration in Prediction Markets: Theory and Evidence. Kalshi Research working paper, Aug 2026 (rev. Oct/Nov 2026). URL: `https://kalshi.com/research/publications/calibration`.（working paper；摘要/网页级；2,324,833 markets）
 15. **[L]** Page, J. K., & Clemen, R. T. (2012). [Favorite-longshot bias and time to expiration in prediction markets]. *The Economic Journal*. DOI: `10.1111/j.1468-0297.2012.02561.x`.（摘要级）
 16. **[L]** Wilks, D. S. (2010). Sampling distributions of the Brier score and Brier skill score under serial dependence. *Quarterly Journal of the Royal Meteorological Society*, 136(653), 2109–2118. DOI: `10.1002/qj.709`.（摘要级）
 17. **[L]** Ferro, C. A. T. (2007). Comparing Probabilistic Forecasting Systems with the Brier Score. *Weather and Forecasting*, 22(5), 1076–1088. DOI: `10.1175/waf1034.1`.（摘要级）
@@ -435,5 +435,5 @@
 ## 10. 给答辩/写作的三句话总结 [P]
 
 1. **你的真正卖点不是“没人做过”，而是“把分散组件接成可审计链，并诚实报告它在哪里断掉”**：通约协议、功效表、十族接口地图/终止条件、F 族否定证据，四者合起来才构成贡献；单拎任何一条都会被现有文献部分覆盖。
-2. **必须主动引用的三篇**：Thomas & d'Ath (2026)（概念最接近，白皮书）、Brown (2026)（方法最接近，日温度市场）、Roulston & Kaivanto (2024a,b)（气候市场与 circularity 最接近）。引用它们不会削弱你，反而让你的“差异点”（ES 服务链/终止条件/信念分量 vs 反身分量）变得清楚。
+2. **必须主动引用的三篇**：d'Ath & Thomas (2026)（概念最接近，白皮书）、Brown (2026)（方法最接近，日温度市场）、Roulston & Kaivanto (2024a,b)（气候市场与 circularity 最接近）。引用它们不会削弱你，反而让你的“差异点”（ES 服务链/终止条件/信念分量 vs 反身分量）变得清楚。
 3. **把“只排除 >20pp”“R(e) 未识别”“F 族零命中有搜索边界”三句边界放在最显眼处**：这是审稿人最可能认可的方法诚信，也是你和过度声明文献的分界线。
