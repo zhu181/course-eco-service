@@ -1,7 +1,7 @@
 # 稿件提交前一致性检查报告
 
-- 稿件：`D:/sources/course-eco-service/paper/draft.md`
-- 图：5 个；表：15 个；标题：43 个
+- 稿件：`D:/source/course-eco-service/paper/draft.md`
+- 图：5 个；表：14 个；标题：34 个
 
 ## 一、严重度统计
 
@@ -9,7 +9,7 @@
 |---|---|
 | ERROR | 0 |
 | WARN | 0 |
-| INFO | 14 |
+| INFO | 0 |
 
 ## 图编号一致性（检查组 A）
 
@@ -17,22 +17,7 @@
 
 ## 表编号一致性（检查组 B）
 
-| 严重度 | 位置 | 问题 | 建议 |
-|---|---|---|---|
-| INFO | D:/sources/course-eco-service/paper/draft.md:135 | 表 3 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:204 | 表 5 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:226 | 表 6 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:253 | 表 7 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:268 | 表 8 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:301 | 表 9 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:314 | 表 10 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:324 | 表 11 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:352 | 表 12 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:373 | 表 13 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:436 | 表 14 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:59 | 表 1 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:639 | 表 15 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
-| INFO | D:/sources/course-eco-service/paper/draft.md:83 | 表 2 在正文中从未被引用。 | 在正文中引用该表，或删除它。 |
+（无发现）
 
 ## 货币与数学卫生（检查组 C）
 
@@ -60,8 +45,8 @@
 
 | 产物 | 键 | 说明 | 规范值 | 稿件中的写法 | 状态 |
 |---|---|---|---|---|---|
-| data/processed/calibration_tests.json | `mean_market_brier` | 市场臂平均 Brier 得分 | 0.29587830656618763 | 0.295878 | ✓ 一致 |
-| data/processed/calibration_tests.json | `mean_probability_on_realised_bucket` | 市场给实际落档的平均概率 | 0.6619064026824037 | 0.661906 | ✓ 一致 |
+| data/processed/calibration_tests.json | `mean_market_brier` | 市场臂平均 Brier 得分 | 0.29587830656618763 | 0.2959 | ✓ 一致 |
+| data/processed/calibration_tests.json | `mean_probability_on_realised_bucket` | 市场给实际落档的平均概率 | 0.6619064026824037 | 0.662 | ✓ 一致 |
 | data/processed/calibration_tests.json | `months_scored` | 已评分月份数 | 30.0 | 30 | ✓ 一致 |
 | data/processed/calibration_tests.json | `top_bucket_accuracy.hits` | 众数档命中数 | 25.0 | 25 | ✓ 一致 |
 | data/processed/carbon_chain_summary.json | `mean_npv_risk_neutral_usd` | 风险中性 NPV 均值（30 个月） | 5784245369064.7 | 5.78*10^12 | ✓ 一致 |
@@ -76,7 +61,7 @@
 | data/processed/scenario_price_map.json | `price_vintage.factor` | 价格年份换算因子（A12） | 1.438 | 1.4380 | ✓ 一致 |
 | data/processed/precip_family_summary.json | `truth_in_winner_bucket` | 降水族真值落档数（路径 A） | 30.0 | 30 | ✓ 一致 |
 | data/processed/precip_family_summary.json | `readings.month_end.coherent` | 降水族月末读法自洽阶梯数（路径 A） | 43.0 | 43 | ✓ 一致 |
-| data/processed/precip_family_summary.json | `readings.month_end.mean_market_brier` | 降水族月末读法市场 Brier（路径 A） | 0.067538 | 0.067538 | ✓ 一致 |
+| data/processed/precip_family_summary.json | `readings.month_end.mean_market_brier` | 降水族月末读法市场 Brier（路径 A） | 0.067538 | 0.0675 | ✓ 一致 |
 | data/processed/precip_family_summary.json | `readings.month_end.mean_climatology_brier` | 降水族月末读法气候学 Brier（路径 A） | 0.764691 | 0.7647 | ✓ 一致 |
 | data/processed/earthquake_family_summary.json | `truth_available` | 地震族真值可得阶梯数（路径 C） | 26.0 | 26 | ✓ 一致 |
 | data/processed/earthquake_family_summary.json | `readings.window_end.mean_truth_brier` | 地震族窗口终点真值档 Brier（路径 C） | 0.427308 | 0.4273 | ✓ 一致 |
